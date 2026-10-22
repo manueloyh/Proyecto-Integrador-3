@@ -1,11 +1,20 @@
-# ADR 0002: contrato KNX, interfaz host y framing UART
+# ADR 0002: KVT v1 como base documental del contrato host
 
-Estado: pendiente de decisión con el equipo. No hay protocolo definitivo implementado.
+Estado: diseño recuperado; aceptación operacional e implementación bidireccional pendientes. Actualización: 22/10/2026, segunda incorporación.
 
-Separar representación KNX, servicios de interfaz host y delimitación/integridad UART. Comparar cEMI, representación de telegrama KNX con servicios propios acotados y un subconjunto documentado de interfaz NCN5121. La preferencia histórica posterior a la guía es estudiar NCN5121; no existe evidencia de un emulador compatible.
+La bitácora `resources/archive/import-20261022/bitacora-knx-python.md` documenta una decisión posterior al expediente: Python transforma cEMI en representación KNX TP y la transporta con KVT Host Protocol v1. No emula literalmente NCN5121 ni TP-UART. La versión anterior de esta ADR sólo conocía las alternativas de septiembre y queda superada en ese punto.
 
-La decisión debe cerrar campos/endianness, receive/send/confirm/error, longitudes, versión, IDs, ACK/duplicados, errores, reconexión, baud/paridad, framing/escape, algoritmo de integridad completo y vectores. COBS/SLIP son opciones a comparar, no decisiones tomadas.
+Usar KVT v1 documentado como base para retomar el trabajo, conservando campos, servicios reservados y vectores. No equivale a concluir el contrato UART ni a afirmar que se recuperó un puente funcional. Las fuentes Python mencionadas no están en el ZIP; el firmware recibido es idéntico al ya importado.
 
-Vectores existentes: ON `2900BCE010010001010081`, OFF `2900BCE010010001010080`. Ambos son `L_Data.ind` recibidos. No se reutilizan literalmente como solicitudes de envío.
+[Formato, parámetros y evidencia](../protocols/kvt-v1-recuperado.md). STM32 interpreta KNX/DPT y mapea a DALI; PC adapta/transporta. UI de visualización.
 
-Dependencia física: J7 sólo RX. Estudiar PA2/USART2_TX y adaptador de 3,3 V; no cablear ni considerar aprobado el retorno por el hecho de tener ese pin libre.
+## Pendientes de integración
+
+1. Recuperar cinco scripts PC originales o acordar explícitamente una reconstrucción.
+2. Payloads TX_CON/ERROR/STATUS, códigos de error, confirmaciones, timeouts, duplicados y reconexión.
+3. Máximo operacional de payload, buffers, saturación, recepción parcial y resincronización.
+4. Baud/paridad y retorno físico: J7 sólo RX; PA2 sigue como candidato no cableado/aprobado.
+5. TP→cEMI, TX_REQ, origen efectivo en tunneling y consumidor de GA de estado.
+6. Tramas extendidas, Additional Information y alcance del parser.
+
+No completar por inferencia a partir de LENGTH de dos bytes o ejemplos de nueve bytes TP. Los tests de vectores no acreditan UART, STM32, KNXnet/IP en vivo ni DALI físico.

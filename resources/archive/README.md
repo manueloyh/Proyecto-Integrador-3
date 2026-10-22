@@ -13,3 +13,7 @@
 El firmware ZIP original y el expediente completo se recuperan desde los materiales originales usando el inventario; no se duplican sus bytes masivos aquí. Si se comparte el repositorio en otra máquina, se deberá acordar almacenamiento compartido del archivo histórico y permisos de redistribución. No afirmar que las rutas locales constituyen un backup remoto.
 
 No se eligió licencia global ni se revisó completamente la redistribución de todos los documentos de terceros. Preservar avisos de copyright existentes. No subir a un remoto sin revisar ese alcance.
+
+## Segunda incorporación
+
+import-20261022 conserva cuatro originales nuevos, manifiesto de 1919 miembros permitidos, catálogo de paquetes y receta de modelos. Embebidos excluido. Bitácora documenta KVT y desarrollo PC, sin fuentes Python. Ver informe de incorporación.

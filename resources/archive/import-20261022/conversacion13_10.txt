@@ -1,0 +1,170 @@
+no me refiero a sin delay
+Te has detenido después de 0s
+que tengo que hacer para que este todo el tiempo la cuadrada
+
+Para que PA8 genere la cuadrada todo el tiempo, dejá estos dos bloques así:
+
+1. Antes del while, dentro de USER CODE BEGIN 2:
+
+/* USER CODE BEGIN 2 */
+
+// Cuadrada continua al 50 %.
+__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 500);
+
+if (HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1) != HAL_OK)
+{
+    Error_Handler();
+}
+
+/* USER CODE END 2 */
+
+2. Dejá el while (1) vacío, quitá los cambios de comparación y los HAL_Delay:
+
+/* USER CODE BEGIN WHILE */
+while (1)
+{
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+}
+/* USER CODE END 3 */
+
+Podés borrar también el #define DALI_PRUEBA_CONTINUA, porque ya no lo usamos.
+
+Recompilá, cargá y presioná Resume (F8). Con TIM1 a 72 MHz, prescaler 59 y período 999, el timer genera continuamente 1200 Hz: 416,7 µs en alto y 416,7 µs en bajo, aunque el bucle esté vacío.
+no esta andando. revisa y mostrame como quedan las 3 secciones
+
+Dejá las tres secciones exactamente así, para eliminar la selección de modos y generar solamente la cuadrada continua.
+
+1. En USER CODE BEGIN PD: borrá la definición DALI_PRUEBA_CONTINUA.
+
+/* USER CODE BEGIN PD */
+
+/* USER CODE END PD */
+
+Si tenés otras definiciones propias, conservalas.
+
+2. En USER CODE BEGIN 2: reemplazá todo el código de nuestra prueba por esto. Las inicializaciones deben quedar antes, como se muestra:
+
+MX_GPIO_Init();
+MX_TIM1_Init();
+
+/* USER CODE BEGIN 2 */
+
+// Comparación en 500: PWM al 50 % con período 999.
+__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 500);
+
+// Arrancar TIM1, canal 1.
+if (HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1) != HAL_OK)
+{
+    Error_Handler();
+}
+
+/* USER CODE END 2 */
+
+3. La sección del while debe quedar así, vacía:
+
+/* Infinite loop */
+/* USER CODE BEGIN WHILE */
+while (1)
+{
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+}
+/* USER CODE END 3 */
+
+No debe quedar ningún cambio de comparación a 1000, ningún HAL_Delay() ni ningún #if DALI_PRUEBA_CONTINUA de la prueba anterior. TIM1 genera la onda por hardware después de arrancarlo.
+
+Esto supone que el .ioc mantiene:
+Ajuste	Valor
+TIM1 Channel 1	PWM Generation CH1
+Salida	PA8
+Reloj de TIM1	72 MHz
+Prescaler	59
+Counter Period	999
+PWM mode	1
+Pulse	500
+Polarity	High
+
+Guardá, recompilá y cargá el programa; después presioná F8 para que ejecute. Si sigue sin aparecer la cuadrada, mandame tu main.c y, si existe, tim.c: con lo que veo acá puedo revisar los bloques propuestos, pero todavía no la configuración que quedó en tu proyecto.
+me podes buscar el balasto dali disponible localmente mas barato que haya?
+
+Sí. El más barato que encontré en Uruguay con stock indicado es el Mean Well LCM-40DA, a US$33,18, vendido por Tecnobox en Mercado Libre. La publicación indica envío gratis y más de 10 unidades disponibles.
+
+👉 Ver LCM-40DA en Mercado Libre
+
+Por sus especificaciones, es una opción adecuada para probar el SmartHome Bridge:
+
+    Tiene interfaz DALI.
+    Se alimenta con 180–295 V AC, rango que incluye nuestra red.
+    Es un driver LED de unos 40 W, con corriente seleccionable entre 350 y 1050 mA.
+    Para la prueba de iluminación necesita un módulo LED compatible con la corriente y el rango de tensión de salida. 
+
+También encontré el mismo modelo en Tienda Montevideo, con precios que aparecen entre US$30 y US$33, pero no pude confirmar stock y la página muestra un aviso de combinación inexistente. Por eso tomaría la oferta de Tecnobox como primera opción.
+
+Antes de comprar, pediría una foto de la etiqueta que confirme “LCM-40DA”: la publicación de Tecnobox dice «24 W» en un campo, dato que contradice la ficha del fabricante. Y tené presente que ese precio corresponde al driver; falta sumar el módulo LED para ver el encendido y la regulación.
+
+MEAN WELL - FUENTE DE ALIMENTACION MULTIPLE LCM-40DA - DALI DIMMING.  Voltaje de salida: 12V. Potencia de salida: 42W. Salida auxiliar:  10V/50mA. 
+FUENTE DE ALIMENTACION MULTIPLE
+LCM-40DA
+
+LED driver regulable.
+Especialmente diseñado para alimentar LEDs directamente en corriente constante.
+Formato en caja de plásticoIP20.
+Rango de entrada180-295Vca47-63Hz.
+Salida en corriente seleccionable mediante micro-interruptor350, 500, 600, 700, 900 ó 1050mA
+Factor corrector de potencia>0.975a 230Vca a plena carga.
+Consumo sin carga <0,5W. (<1,2 para LCM-40DA-AUX)
+Rango de temperatura de funcionamiento de cajaTcdesde-30ºChasta+60ºC.
+Dimensiones (Largo x Ancho x Alto):123,5 x 81,5 x 23mm.
+Fabricante: MEAN WELL.
+
+
+Garantía: 1 año.
+Contra defecto de fabricación.
+
+…
+
+Sí, el LCM-40DA sirve como equipo DALI para probar el SmartHome Bridge. Revisé la ficha oficial de Mean Well; la descripción de la tienda tiene algunos datos mezclados.
+Dato	Lo que corresponde al LCM-40DA
+Alimentación	180–295 V AC
+Control	DALI, mediante bornes DA+ y DA−
+Salida principal	Corriente constante seleccionable: 350, 500, 600, 700, 900 o 1050 mA
+Tensión de salida	Se adapta a los LED dentro del rango permitido para cada corriente
+Potencia máxima	42 W, según la configuración
+Salida auxiliar	12 V / 50 mA, solamente en la variante AUX
+
+Por eso, «salida de 12 V» y «auxiliar de 10 V» no describen correctamente este modelo. Por ejemplo, al seleccionar 350 mA, la salida admite entre 2 y 100 V; con 700 mA, entre 2 y 57 V.
+
+Para nuestro banco, las conexiones funcionales serían:
+
+    Red eléctrica → entrada de alimentación del driver.
+    Bus DALI del SmartHome Bridge → DA+ y DA−.
+    Salida del driver → módulo LED compatible.
+
+El siguiente componente que necesitamos elegir es el módulo LED. Para una primera prueba buscaría uno de 350 mA, con tensión de funcionamiento dentro del rango indicado y su disipador correspondiente. Así podemos verificar el encendido, apagado y regulación con una carga de poca potencia.
+
+Antes de comprar, confirmá que la etiqueta diga exactamente LCM-40DA. La versión AUX no es necesaria para esta prueba.
+y que modulos led se pueden usar con esto?
+
+Podés usar LED de potencia o módulos LED preparados para corriente constante. El módulo LED no necesita tener DALI: esa comunicación la recibe el LCM-40DA, que regula la corriente de los LED.
+
+Encontré estas opciones locales:
+Opción	Características publicadas	Precio publicado
+LED blanco de 1 W sobre placa estrella	300–350 mA; 2,9–3,4 V	$210 por unidad
+Pack de 3 LED blancos Pro-light de 3 W	700 mA; aproximadamente 3,8 V por LED	$165 el pack
+
+Ambas publicaciones indican stock. En la segunda, la descripción especifica 3,8 V, pero un campo automático dice 220 V: pediría confirmar el componente antes de comprar.
+
+Para empezar, el LED de 1 W sobre estrella es una opción sencilla. Según sus valores publicados, entra dentro del rango del LCM-40DA configurado a 350 mA, que admite cargas de 2 a 100 V. No necesitás consumir los 42 W del driver.
+
+La prueba sería:
+
+    Con todo apagado, configurar el driver a 350 mA. Viene de fábrica a 700 mA, demasiado para ese LED de 1 W.
+    Montar la estrella sobre un disipador de aluminio, con buen contacto térmico.
+    Conectar +V del driver al ánodo (+) y −V al cátodo (−) del LED. El driver se ocupa de limitar la corriente. 
+
+También podemos usar varios LED iguales en serie: circula la misma corriente por todos y sus tensiones se suman.
+
+Para comprar otro módulo, buscá que indique corriente nominal y tensión de funcionamiento. Una tira común de 12/24 V o una lámpara de 220 V con electrónica incorporada requiere otro criterio de alimentación; no la elegiría para esta primera prueba.

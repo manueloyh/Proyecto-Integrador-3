@@ -1,0 +1,37 @@
+{
+  "provenance": "resources/archive/import-20261022/bitacora-knx-python.md, sections 13,22,23,27",
+  "status": "Documented vectors, not recovered production implementation",
+  "vectors": [
+    {
+      "name": "on-seq-2a",
+      "cemi_hex": "2900BCE010010001010081",
+      "tp_hex": "BC10010001E1008133",
+      "sequence": 42,
+      "host_hex": "A55A01012A0900BC10010001E1008133AE93",
+      "crc": 37806
+    },
+    {
+      "name": "on-seq-00",
+      "cemi_hex": "2900BCE010010001010081",
+      "tp_hex": "BC10010001E1008133",
+      "sequence": 0,
+      "host_hex": "A55A0101000900BC10010001E10081334CE0",
+      "crc": 57420
+    },
+    {
+      "name": "off-seq-01",
+      "cemi_hex": "2900BCE010010001010080",
+      "tp_hex": "BC10010001E1008032",
+      "sequence": 1,
+      "host_hex": "A55A0101010900BC10010001E100803229C0",
+      "crc": 49193
+    }
+  ],
+  "corruption": {
+    "vector": "on-seq-2a",
+    "index": 12,
+    "xor": 1,
+    "received_crc": 37806,
+    "calculated_crc": 58650
+  }
+}

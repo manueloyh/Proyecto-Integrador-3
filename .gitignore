@@ -30,3 +30,6 @@
 .vscode/*.local.*
 .DS_Store
 Thumbs.db
+
+# Modelos 3D restaurables desde el archivo original
+/hardware/kicad/libs/models/

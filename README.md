@@ -20,14 +20,15 @@ flowchart LR
 2. [Revisión seleccionada y procedencia](docs/decisions/0001-revision-de-trabajo.md).
 3. [Esquemáticos PDF](hardware/exports/recovered-20260907/SHBRIDGE1.0.pdf), para revisar sin KiCad.
 4. Abrir `hardware/kicad/SHBRIDGE1.0.kicad_pro` en KiCad 10.0.6.
-5. [Verificación inicial](docs/reports/verificacion-inicial.md) y [entorno/build](docs/firmware/entorno-y-compilacion.md).
+5. [Bitácoras nuevas y KVT](docs/reports/incorporacion-materiales-20261022.md).
+6. [Verificación inicial](docs/reports/verificacion-inicial.md) y [entorno/build](docs/firmware/entorno-y-compilacion.md).
 
 ## Estado real
 
 - Fuentes KiCad recuperadas del árbol local del 07/09, sin mezclar PCB y hojas de otras instantáneas. No son una nueva liberación de fabricación.
 - Proyecto STM32 recibido: generador PWM de prueba en PA8; aplicación original preservada. No implementa todavía gateway ni FreeRTOS.
 - Captura KNX ON/OFF disponible en `tests/fixtures/prueba.xml`; no acredita integración con STM32/DALI.
-- Contrato UART y retorno físico MCU→PC pendientes. J7 sólo conecta RX a PA3; PA2 está libre en la carrier.
+- Nueva bitácora: avances PC y formato **KVT v1 con payload KNX TP** documentados; sus fuentes Python no llegaron. Contrato operacional UART y retorno físico pendientes: J7 sólo RX, PA2 libre.
 - USB J5 sólo alimenta. La UI prevista muestra estados; las órdenes de demostración nacen en KNX Virtual o entradas locales.
 
 ## Organización
@@ -44,4 +45,4 @@ flowchart LR
 | `resources/archive/` | Manifiestos y revisiones históricas seleccionadas |
 | `tools/` | Build portable y verificación de conectividad |
 
-La carpeta recibida `SmartHome Bridge/` permanece intacta y está excluida de Git. [Catálogo histórico](resources/archive/README.md). No se ha elegido licencia global ni autorizado publicación de documentos de terceros. Equipo/roles actuales, remotos y colaboradores quedan por confirmar.
+La carpeta recibida `SmartHome Bridge/` permanece intacta y está excluida de Git. [Catálogo histórico](resources/archive/README.md). Repositorio privado: [manueloyh/Proyecto-Integrador-3](https://github.com/manueloyh/Proyecto-Integrador-3). Sin licencia global elegida ni autorización general para redistribuir documentos de terceros. Equipo/roles y colaboradores por confirmar.

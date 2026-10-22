@@ -1,5 +1,7 @@
 # SmartHome Bridge: diagnóstico y plan inicial
 
+> Histórico de primera inspección. La segunda incorporación añade evidencia de desarrollo PC y KVT v1; ver incorporacion-materiales-20261022.md y ADR 0002 para el estado actualizado.
+
 Fecha: 22/10/2026, America/Montevideo. Etapa: inspección y propuesta, sin implementación autorizada.
 
 ## 1. Resultado y alcance de la revisión

@@ -1,0 +1,964 @@
+[
+  {
+    "path": "proyecto 3/Versiones-CubeIDE/smarthouse_bridge_1.zip",
+    "sha256": "e723e8158e05bab48798269644c2f0a831285d3f0c5c84078f0f603d6f9cf5c1",
+    "members": [
+      {
+        "path": "smarthouse_bridge/.cproject",
+        "bytes": 24918
+      },
+      {
+        "path": "smarthouse_bridge/.mxproject",
+        "bytes": 7076
+      },
+      {
+        "path": "smarthouse_bridge/.project",
+        "bytes": 1223
+      },
+      {
+        "path": "smarthouse_bridge/.settings/language.settings.xml",
+        "bytes": 2171
+      },
+      {
+        "path": "smarthouse_bridge/.settings/org.eclipse.core.resources.prefs",
+        "bytes": 57
+      },
+      {
+        "path": "smarthouse_bridge/.settings/stm32cubeide.project.prefs",
+        "bytes": 201
+      },
+      {
+        "path": "smarthouse_bridge/Core/Inc/main.h",
+        "bytes": 2057
+      },
+      {
+        "path": "smarthouse_bridge/Core/Inc/stm32f1xx_hal_conf.h",
+        "bytes": 15727
+      },
+      {
+        "path": "smarthouse_bridge/Core/Inc/stm32f1xx_it.h",
+        "bytes": 1926
+      },
+      {
+        "path": "smarthouse_bridge/Core/Src/main.c",
+        "bytes": 8323
+      },
+      {
+        "path": "smarthouse_bridge/Core/Src/stm32f1xx_hal_msp.c",
+        "bytes": 4096
+      },
+      {
+        "path": "smarthouse_bridge/Core/Src/stm32f1xx_it.c",
+        "bytes": 5408
+      },
+      {
+        "path": "smarthouse_bridge/Core/Src/syscalls.c",
+        "bytes": 2847
+      },
+      {
+        "path": "smarthouse_bridge/Core/Src/sysmem.c",
+        "bytes": 2726
+      },
+      {
+        "path": "smarthouse_bridge/Core/Src/system_stm32f1xx.c",
+        "bytes": 14575
+      },
+      {
+        "path": "smarthouse_bridge/Core/Startup/startup_stm32f103c8tx.s",
+        "bytes": 9725
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/main.cyclo",
+        "bytes": 205
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/main.d",
+        "bytes": 2805
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/main.o",
+        "bytes": 741944
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/main.su",
+        "bytes": 263
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/stm32f1xx_hal_msp.cyclo",
+        "bytes": 238
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/stm32f1xx_hal_msp.d",
+        "bytes": 2831
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/stm32f1xx_hal_msp.o",
+        "bytes": 738260
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/stm32f1xx_hal_msp.su",
+        "bytes": 270
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/stm32f1xx_it.cyclo",
+        "bytes": 465
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/stm32f1xx_it.d",
+        "bytes": 2881
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/stm32f1xx_it.o",
+        "bytes": 734680
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/stm32f1xx_it.su",
+        "bytes": 528
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/subdir.mk",
+        "bytes": 2165
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/syscalls.cyclo",
+        "bytes": 712
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/syscalls.d",
+        "bytes": 45
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/syscalls.o",
+        "bytes": 83528
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/syscalls.su",
+        "bytes": 853
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/sysmem.cyclo",
+        "bytes": 35
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/sysmem.d",
+        "bytes": 41
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/sysmem.o",
+        "bytes": 55996
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/sysmem.su",
+        "bytes": 43
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/system_stm32f1xx.cyclo",
+        "bytes": 113
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/system_stm32f1xx.d",
+        "bytes": 2789
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/system_stm32f1xx.o",
+        "bytes": 734272
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Src/system_stm32f1xx.su",
+        "bytes": 128
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Startup/startup_stm32f103c8tx.d",
+        "bytes": 83
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Startup/startup_stm32f103c8tx.o",
+        "bytes": 5484
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Core/Startup/subdir.mk",
+        "bytes": 984
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.cyclo",
+        "bytes": 1984
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.d",
+        "bytes": 2835
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o",
+        "bytes": 745652
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.su",
+        "bytes": 2162
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.cyclo",
+        "bytes": 2307
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.d",
+        "bytes": 2849
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o",
+        "bytes": 748704
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.su",
+        "bytes": 2573
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.cyclo",
+        "bytes": 1092
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.d",
+        "bytes": 2843
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.o",
+        "bytes": 744044
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.su",
+        "bytes": 1194
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.cyclo",
+        "bytes": 799
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.d",
+        "bytes": 2845
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.o",
+        "bytes": 738692
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.su",
+        "bytes": 871
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.cyclo",
+        "bytes": 1255
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.d",
+        "bytes": 2847
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.o",
+        "bytes": 741628
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.su",
+        "bytes": 1361
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.cyclo",
+        "bytes": 1458
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.d",
+        "bytes": 2853
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.o",
+        "bytes": 744704
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.su",
+        "bytes": 1581
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.cyclo",
+        "bytes": 682
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.d",
+        "bytes": 2845
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o",
+        "bytes": 740012
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.su",
+        "bytes": 744
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.cyclo",
+        "bytes": 284
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.d",
+        "bytes": 2851
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.o",
+        "bytes": 733516
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.su",
+        "bytes": 306
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.cyclo",
+        "bytes": 1573
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.d",
+        "bytes": 2843
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.o",
+        "bytes": 742112
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.su",
+        "bytes": 1824
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.cyclo",
+        "bytes": 1290
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.d",
+        "bytes": 2843
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o",
+        "bytes": 746540
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.su",
+        "bytes": 1420
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.cyclo",
+        "bytes": 289
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.d",
+        "bytes": 2849
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.o",
+        "bytes": 736728
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.su",
+        "bytes": 311
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.cyclo",
+        "bytes": 10676
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.d",
+        "bytes": 2843
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.o",
+        "bytes": 823880
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.su",
+        "bytes": 11597
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.cyclo",
+        "bytes": 4032
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.d",
+        "bytes": 2849
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.o",
+        "bytes": 769096
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.su",
+        "bytes": 4355
+      },
+      {
+        "path": "smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/subdir.mk",
+        "bytes": 6552
+      },
+      {
+        "path": "smarthouse_bridge/Debug/makefile",
+        "bytes": 3114
+      },
+      {
+        "path": "smarthouse_bridge/Debug/objects.list",
+        "bytes": 979
+      },
+      {
+        "path": "smarthouse_bridge/Debug/objects.mk",
+        "bytes": 285
+      },
+      {
+        "path": "smarthouse_bridge/Debug/smarthouse_bridge.elf",
+        "bytes": 742140
+      },
+      {
+        "path": "smarthouse_bridge/Debug/smarthouse_bridge.list",
+        "bytes": 218827
+      },
+      {
+        "path": "smarthouse_bridge/Debug/smarthouse_bridge.map",
+        "bytes": 264941
+      },
+      {
+        "path": "smarthouse_bridge/Debug/sources.mk",
+        "bytes": 631
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h",
+        "bytes": 842883
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f1xx.h",
+        "bytes": 10110
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h",
+        "bytes": 1758
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Device/ST/STM32F1xx/LICENSE.txt",
+        "bytes": 369
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/cmsis_armcc.h",
+        "bytes": 28208
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/cmsis_armclang.h",
+        "bytes": 56497
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/cmsis_compiler.h",
+        "bytes": 9014
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/cmsis_gcc.h",
+        "bytes": 62344
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/cmsis_iccarm.h",
+        "bytes": 28414
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/cmsis_version.h",
+        "bytes": 1716
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_armv8mbl.h",
+        "bytes": 97995
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_armv8mml.h",
+        "bytes": 168914
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_cm0.h",
+        "bytes": 42208
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_cm0plus.h",
+        "bytes": 50464
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_cm1.h",
+        "bytes": 43456
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_cm23.h",
+        "bytes": 104628
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_cm3.h",
+        "bytes": 111854
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_cm33.h",
+        "bytes": 175600
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_cm4.h",
+        "bytes": 123607
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_cm7.h",
+        "bytes": 148588
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_sc000.h",
+        "bytes": 47249
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/core_sc300.h",
+        "bytes": 110523
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/mpu_armv7.h",
+        "bytes": 11711
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/mpu_armv8.h",
+        "bytes": 10958
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/Include/tz_context.h",
+        "bytes": 2757
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/CMSIS/LICENSE.txt",
+        "bytes": 11558
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h",
+        "bytes": 237664
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h",
+        "bytes": 11091
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_cortex.h",
+        "bytes": 17067
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h",
+        "bytes": 7425
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma.h",
+        "bytes": 17754
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h",
+        "bytes": 12389
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_exti.h",
+        "bytes": 11814
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash.h",
+        "bytes": 8820
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h",
+        "bytes": 36013
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h",
+        "bytes": 11876
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h",
+        "bytes": 36048
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h",
+        "bytes": 11533
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h",
+        "bytes": 66691
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h",
+        "bytes": 99301
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h",
+        "bytes": 122732
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h",
+        "bytes": 9578
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_bus.h",
+        "bytes": 45017
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_cortex.h",
+        "bytes": 24204
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_dma.h",
+        "bytes": 76231
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_exti.h",
+        "bytes": 31206
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_gpio.h",
+        "bytes": 90429
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_pwr.h",
+        "bytes": 12582
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_rcc.h",
+        "bytes": 83977
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_system.h",
+        "bytes": 23460
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_tim.h",
+        "bytes": 164051
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_utils.h",
+        "bytes": 8610
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/LICENSE.txt",
+        "bytes": 377
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c",
+        "bytes": 20257
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c",
+        "bytes": 19261
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c",
+        "bytes": 27418
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c",
+        "bytes": 15048
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c",
+        "bytes": 29013
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c",
+        "bytes": 35761
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c",
+        "bytes": 21479
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c",
+        "bytes": 4149
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c",
+        "bytes": 20744
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c",
+        "bytes": 48748
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c",
+        "bytes": 29870
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c",
+        "bytes": 243960
+      },
+      {
+        "path": "smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c",
+        "bytes": 78962
+      },
+      {
+        "path": "smarthouse_bridge/release/find_cubeide_tools.bat",
+        "bytes": 1887
+      },
+      {
+        "path": "smarthouse_bridge/release/session.cfg",
+        "bytes": 167
+      },
+      {
+        "path": "smarthouse_bridge/release/start_openocd.bat",
+        "bytes": 387
+      },
+      {
+        "path": "smarthouse_bridge/release/tool_paths.txt",
+        "bytes": 486
+      },
+      {
+        "path": "smarthouse_bridge/smarthouse_bridge.ioc",
+        "bytes": 3405
+      },
+      {
+        "path": "smarthouse_bridge/STM32F103C8TX_FLASH.ld",
+        "bytes": 5307
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BlackPill_PinHeaders_B_SWD.zip",
+    "sha256": "92eafc65570fb371872d82c39e4e3102405197a80eec3b5d101503717e3ff2bd",
+    "members": [
+      {
+        "path": "YAAJ_BlackPill_PinHeaders_B_SWD_cp.step",
+        "bytes": 73676915
+      },
+      {
+        "path": "YAAJ_BlackPill_PinHeaders_B_SWD_cp.wrl",
+        "bytes": 7630811
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_No_Headers.zip",
+    "sha256": "5e6c25de826d81fce05080631b584fcb6140e6088fce0cc4cde77f745f3dce5c",
+    "members": [
+      {
+        "path": "YAAJ_BluePill_No_Headers_cp.step",
+        "bytes": 86943558
+      },
+      {
+        "path": "YAAJ_BluePill_No_Headers_cp.wrl",
+        "bytes": 8536304
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Kicad-STM32-master/Packages3d/YAAJ_BlackPill_No_Headers.zip",
+    "sha256": "2d1aa223c3658debb3dab190c09e4af9749e73eade2d1eb802c9643370134841",
+    "members": [
+      {
+        "path": "YAAJ_BlackPill_No_Headers_cp.step",
+        "bytes": 71006237
+      },
+      {
+        "path": "YAAJ_BlackPill_No_Headers_cp.wrl",
+        "bytes": 7278704
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BlackPill_PinSockets_V_SWD.zip",
+    "sha256": "16c9d2999e29a4afe8b26d352203ea1a216ab370f105868a9b399c9c84ebbfab",
+    "members": [
+      {
+        "path": "YAAJ_BlackPill_PinSockets_V_SWD_cp.step",
+        "bytes": 75963849
+      },
+      {
+        "path": "YAAJ_BlackPill_PinSockets_V_SWD_cp.wrl",
+        "bytes": 7946952
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinSockets_V_SWD.zip",
+    "sha256": "05c58e4932bf14af7ab4f7654462e90b78cecb64cb8f71006f5b90f4d0c93962",
+    "members": [
+      {
+        "path": "YAAJ_BluePill_PinSockets_V_SWD_cp.step",
+        "bytes": 92017464
+      },
+      {
+        "path": "YAAJ_BluePill_PinSockets_V_SWD_cp.wrl",
+        "bytes": 9221455
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinSockets_B_SWD.zip",
+    "sha256": "4890546f9ee0ef89fefaa00f7494ddfaad93abf04f83354e49608af5e27a0449",
+    "members": [
+      {
+        "path": "YAAJ_BluePill_PinSockets_B_SWD_cp.step",
+        "bytes": 92576313
+      },
+      {
+        "path": "YAAJ_BluePill_PinSockets_B_SWD_cp.wrl",
+        "bytes": 9315421
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinHeaders_B_SWD.zip",
+    "sha256": "6421cd80d15a964c4c7803d3259884fcc50dc0d116d694acf49c855bc8ea6038",
+    "members": [
+      {
+        "path": "YAAJ_BluePill_PinHeaders_B_SWD_cp.step",
+        "bytes": 89387858
+      },
+      {
+        "path": "YAAJ_BluePill_PinHeaders_B_SWD_cp.wrl",
+        "bytes": 8963570
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BlackPill_PinHeaders_V_SWD.zip",
+    "sha256": "31f7c3febbb9878fd2f535a79a4e14caf7c2cb17d172ffc87b4c1cde4ca91b24",
+    "members": [
+      {
+        "path": "YAAJ_BlackPill_PinHeaders_V_SWD_cp.step",
+        "bytes": 73685528
+      },
+      {
+        "path": "YAAJ_BlackPill_PinHeaders_V_SWD_cp.wrl",
+        "bytes": 7628467
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Kicad-STM32-master/Packages3d/YAAJ_BlackPill_PinHeaders_H_SWD.zip",
+    "sha256": "7aa0803fa1634d4678592576fd68ea11ccc0ba2716f8aab7065fc846823bd2ff",
+    "members": [
+      {
+        "path": "YAAJ_BlackPill_PinHeaders_H_SWD_cp.step",
+        "bytes": 73717362
+      },
+      {
+        "path": "YAAJ_BlackPill_PinHeaders_H_SWD_cp.wrl",
+        "bytes": 7639445
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Kicad-STM32-master/Packages3d/YAAJ_BlackPill_PinSockets_H_SWD.zip",
+    "sha256": "f41036604e9d13d8b0c6111ed0b2d6aa021b9f843e942e2a4e332efc51a4c1a7",
+    "members": [
+      {
+        "path": "YAAJ_BlackPill_PinSockets_H_SWD_cp.step",
+        "bytes": 75997627
+      },
+      {
+        "path": "YAAJ_BlackPill_PinSockets_H_SWD_cp.wrl",
+        "bytes": 7957904
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BlackPill_PinHeaders_No_SWD.zip",
+    "sha256": "de99518ba628a7730e58ba42261da844275309ee12206b9bee993c17d3c3fe24",
+    "members": [
+      {
+        "path": "YAAJ_BlackPill_PinHeaders_No_SWD_cp.step",
+        "bytes": 73081177
+      },
+      {
+        "path": "YAAJ_BlackPill_PinHeaders_No_SWD_cp.wrl",
+        "bytes": 7529754
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Kicad-STM32-master/Packages3d/YAAJ_BlackPill_PinSockets_B_SWD.zip",
+    "sha256": "5d3d7204a808955e3f3f271574a8bc63e33407ceec3f0d156cbccc56bfc93587",
+    "members": [
+      {
+        "path": "YAAJ_BlackPill_PinSockets_B_SWD_cp.step",
+        "bytes": 76504232
+      },
+      {
+        "path": "YAAJ_BlackPill_PinSockets_B_SWD_cp.wrl",
+        "bytes": 8037392
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinSockets_No_SWD.zip",
+    "sha256": "0d59ea13759581f56cb85d15cee5dc9fd5c7154d64feeba0c625f17b76ca4bd5",
+    "members": [
+      {
+        "path": "YAAJ_BluePill_PinSockets_No_SWD_cp.step",
+        "bytes": 91399919
+      },
+      {
+        "path": "YAAJ_BluePill_PinSockets_No_SWD_cp.wrl",
+        "bytes": 9119810
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinHeaders_H_SWD.zip",
+    "sha256": "182b13eb2a01fa099fa7f1451465110e9eabcc5b5cbf45e4e4e370ad74d6a156",
+    "members": [
+      {
+        "path": "YAAJ_BluePill_PinHeaders_H_SWD_cp.step",
+        "bytes": 89445287
+      },
+      {
+        "path": "YAAJ_BluePill_PinHeaders_H_SWD_cp.wrl",
+        "bytes": 8974970
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinSockets_H_SWD.zip",
+    "sha256": "712d6253e7c042662750d9ae3afab4f23e8e6f995339dea0559a1054295be39b",
+    "members": [
+      {
+        "path": "YAAJ_BluePill_PinSockets_H_SWD_cp.step",
+        "bytes": 92076634
+      },
+      {
+        "path": "YAAJ_BluePill_PinSockets_H_SWD_cp.wrl",
+        "bytes": 9235065
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BlackPill_PinSockets_No_SWD.zip",
+    "sha256": "e54dfb295c75ca43779fb8e7ca4c948fcb51526f02a4e14460aa972c0ec2e442",
+    "members": [
+      {
+        "path": "YAAJ_BlackPill_PinSockets_No_SWD_cp.step",
+        "bytes": 75346543
+      },
+      {
+        "path": "YAAJ_BlackPill_PinSockets_No_SWD_cp.wrl",
+        "bytes": 7848503
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinHeaders_V_SWD.zip",
+    "sha256": "b4f436af07e5c46f4a633a8441d90596dff370f366c3b0c2d4b9cc0bcee93f1a",
+    "members": [
+      {
+        "path": "YAAJ_BluePill_PinHeaders_V_SWD_cp.step",
+        "bytes": 89386369
+      },
+      {
+        "path": "YAAJ_BluePill_PinHeaders_V_SWD_cp.wrl",
+        "bytes": 8961314
+      }
+    ]
+  },
+  {
+    "path": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinHeaders_No_SWD.zip",
+    "sha256": "a77e6e77d0584ce5f68ecda1aead43d27316832ff965d592af196d866b17717b",
+    "members": [
+      {
+        "path": "YAAJ_BluePill_PinHeaders_No_SWD_cp.step",
+        "bytes": 88772431
+      },
+      {
+        "path": "YAAJ_BluePill_PinHeaders_No_SWD_cp.wrl",
+        "bytes": 8859321
+      }
+    ]
+  }
+]

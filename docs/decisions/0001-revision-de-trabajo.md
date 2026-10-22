@@ -11,3 +11,5 @@ Cambios locales permitidos en esta importación: bibliotecas/tablas relativas al
 Los footprints personalizados se recuperan del PCB cuando no existe archivo de biblioteca portable. Se consideran recursos recuperados a verificar, sin atribuirles aprobación del fabricante. Las advertencias de biblioteca/courtyard permanecen visibles.
 
 La fabricación, MPN instalados de Q2/Q3/Q4, D3 y montaje de borneras/sockets siguen pendientes de comprobación. El manifiesto `resources/archive/import-manifest.json` conserva origen y hash de cada archivo importado; las diferencias deliberadas de portabilidad se documentan aquí.
+
+Actualización documental: WRL antes no extraídos localizados en ZIP de bibliotecas y restaurados mediante receta con hashes. Sin cambiar selección ni PCB; manifiesto import-20261022.

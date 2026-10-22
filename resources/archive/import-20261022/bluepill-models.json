@@ -1,0 +1,54 @@
+{
+  "source_file": "proyecto 3-20261022T222744Z-1-001.zip",
+  "source_sha256": "50df91585ebab717fb165e92c14be6bee9d8e346a111c193a36585c9e3245272",
+  "models": [
+    {
+      "archive_member": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinHeaders_H_SWD.zip",
+      "nested_zip_sha256": "182b13eb2a01fa099fa7f1451465110e9eabcc5b5cbf45e4e4e370ad74d6a156",
+      "model_member": "YAAJ_BluePill_PinHeaders_H_SWD_cp.wrl",
+      "bytes": 8974970,
+      "sha256": "acb7962d7ab4b51f5faa7a6f046f25fc9df2117b4800c8496f5015c57cdb4b91",
+      "destination": "hardware/kicad/libs/models/STM32_Blue_Pill/YAAJ_BluePill_PinHeaders_H_SWD_cp.wrl"
+    },
+    {
+      "archive_member": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinHeaders_No_SWD.zip",
+      "nested_zip_sha256": "a77e6e77d0584ce5f68ecda1aead43d27316832ff965d592af196d866b17717b",
+      "model_member": "YAAJ_BluePill_PinHeaders_No_SWD_cp.wrl",
+      "bytes": 8859321,
+      "sha256": "faa666c4a0495d8dde24e07cbc7e07c85a893838691d0e9b8f8a0f0061525e69",
+      "destination": "hardware/kicad/libs/models/STM32_Blue_Pill/YAAJ_BluePill_PinHeaders_No_SWD_cp.wrl"
+    },
+    {
+      "archive_member": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinHeaders_V_SWD.zip",
+      "nested_zip_sha256": "b4f436af07e5c46f4a633a8441d90596dff370f366c3b0c2d4b9cc0bcee93f1a",
+      "model_member": "YAAJ_BluePill_PinHeaders_V_SWD_cp.wrl",
+      "bytes": 8961314,
+      "sha256": "44dba2732807a51d6b1b6493ec48f9ec202f6f48e4a4a239ef3af4d1ab90d4de",
+      "destination": "hardware/kicad/libs/models/STM32_Blue_Pill/YAAJ_BluePill_PinHeaders_V_SWD_cp.wrl"
+    },
+    {
+      "archive_member": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinSockets_H_SWD.zip",
+      "nested_zip_sha256": "712d6253e7c042662750d9ae3afab4f23e8e6f995339dea0559a1054295be39b",
+      "model_member": "YAAJ_BluePill_PinSockets_H_SWD_cp.wrl",
+      "bytes": 9235065,
+      "sha256": "bee2c90aee008de733a34847a286b67ffb4f01a2e971537a173ce7b38fef20c9",
+      "destination": "hardware/kicad/libs/models/STM32_Blue_Pill/YAAJ_BluePill_PinSockets_H_SWD_cp.wrl"
+    },
+    {
+      "archive_member": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinSockets_No_SWD.zip",
+      "nested_zip_sha256": "0d59ea13759581f56cb85d15cee5dc9fd5c7154d64feeba0c625f17b76ca4bd5",
+      "model_member": "YAAJ_BluePill_PinSockets_No_SWD_cp.wrl",
+      "bytes": 9119810,
+      "sha256": "f144d9656b79444167b0b59cdc9a09dc87ff5c17a4c22eeea77690ea722ef173",
+      "destination": "hardware/kicad/libs/models/STM32_Blue_Pill/YAAJ_BluePill_PinSockets_No_SWD_cp.wrl"
+    },
+    {
+      "archive_member": "proyecto 3/SHBRIDGE1.0 - copia-20260907T104340Z-1-001/SHBRIDGE1.0 - copia/Kicad-STM32-master/Packages3d/YAAJ_BluePill_PinSockets_V_SWD.zip",
+      "nested_zip_sha256": "05c58e4932bf14af7ab4f7654462e90b78cecb64cb8f71006f5b90f4d0c93962",
+      "model_member": "YAAJ_BluePill_PinSockets_V_SWD_cp.wrl",
+      "bytes": 9221455,
+      "sha256": "b162bd02e7bbc7a4b8ecc6e4b5548346e29a217f2dfb4170d893a18371c4f233",
+      "destination": "hardware/kicad/libs/models/STM32_Blue_Pill/YAAJ_BluePill_PinSockets_V_SWD_cp.wrl"
+    }
+  ]
+}

@@ -18,3 +18,6 @@
 *.png binary
 *.zip binary
 *.xlsx binary
+# Preserve imported originals byte-for-byte, including their line endings.
+resources/archive/import-20261022/bitacora-knx-python.md -text
+resources/archive/import-20261022/conversacion13_10.txt -text

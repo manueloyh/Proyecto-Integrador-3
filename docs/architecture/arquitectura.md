@@ -13,3 +13,7 @@ PA8/TIM1_CH1 para generación temporal; PB10/EXTI con timestamps o TIM2_CH3 rema
 Control conserva estado deseado, enviado, confirmado/desconocido. Arbitraje candidato: FIFO por evento estable, último valor absoluto admitido por destino y toma de control analógica para evitar que un reóstato anule continuamente órdenes remotas. El detalle se acuerda antes de implementar.
 
 MVP: un gear direccionado, ON/OFF, nivel, entradas, retorno de estado y recuperación. Grupos/escenas/commissioning/persistencia son ampliaciones. Consultar diagnóstico y ADR para presupuesto, límites y decisiones abiertas.
+
+## Evidencia incorporada
+
+Bitácora reporta KNX Virtual→XKNX→cEMI→TP→KVT probado en PC, sin UART física. Se recupera descripción KVT y se recalculan vectores, pero faltan scripts originales. Adaptación PC tiene base documental concreta; retorno y contrato operacional pendientes. Ver ADR 0002 y protocolo KVT.
