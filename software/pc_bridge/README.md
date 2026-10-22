@@ -1,3 +1,5 @@
-# Puente de PC (pendiente)
+# Puente de PC
 
-Responsable de KNXnet/IP, representación/interfaz host acordada, UART, reconexión y registros. El mapeo funcional KNX↔DALI pertenece a STM32. No existe puente funcional importado. Implementar después de resolver ADR 0002; no adoptar automáticamente el framing de la guía histórica.
+La implementación activa está en [KNXBridge](../../KNXBridge/README.md). Incluye KVT v1, parser incremental, conversores cEMI/TP, transceiver XKNX RX/TX y enlace host en memoria. Ver [ADR 0003](../../docs/decisions/0003-integracion-knxbridge-kvt.md), que actualiza el estado anterior del ADR 0002 para el software Python.
+
+El mapeo funcional KNX↔DALI permanece en STM32. UART física, retorno MCU→PC, contrato de errores locales con el firmware e integración real siguen pendientes. Las fuentes se mantienen en una sola ubicación; esta carpeta enlaza a ellas.

@@ -8,7 +8,8 @@
 - No modificar BOM/CPL/Gerbers, sustituciones, polaridad D3 o componentes para resolver contradicciones sin orden específica.
 - PA8 TX DALI activo bajo, reposo alto; PB10 RX invertido. J5 sólo alimentación. J7 sólo RX; PA2 no tiene retorno funcional existente.
 - Respetar GND, GND_DALI y DALI_B separados, y las condiciones de medición documentadas.
-- PC transporta/adapta KNX; STM32 interpreta y mapea a DALI. Contrato host pendiente: no fijar cEMI/NCN5121/framing por inferencia.
+- PC transporta/adapta KNX; STM32 interpreta y mapea a DALI. El software incorporado conserva KVT v1 y TP lógico completo según ADR 0003; UART física y contrato de errores hacia STM32 siguen pendientes. No adoptar NCN5121 ni otro framing por inferencia.
+- Para `KNXBridge/`, leer sus instrucciones, contexto y bitácora; mantener la separación entre regresión de software y validación experimental.
 - No reemplazar firmware existente sin revisarlo. No generar semibits con el tick ni `vTaskDelay`.
 - Fuentes de aplicación originales permanecen funcionalmente sin cambios en el commit de organización inicial.
 - Documentar pruebas pertinentes; conservar fallos y advertencias. Pruebas en PC no validan hardware.

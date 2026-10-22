@@ -1,0 +1,49 @@
+# Interfaz KNX virtual Python
+
+Python transporta/adapta KNX; STM32 interpreta GA/DPT y realiza el mapping KNX↔DALI. Esta carpeta incorpora los avances que se desarrollaron por separado del repositorio de hardware/firmware. Ver [ADR 0003](../docs/decisions/0003-integracion-knxbridge-kvt.md).
+
+## Entorno y pruebas
+
+Entorno comprobado: Windows, Python 3.13.15 y XKNX 3.20.0. Desde la raíz del repositorio, en PowerShell:
+
+```powershell
+cd KNXBridge
+py -3.13 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe -B -m unittest discover -s tests -q
+```
+
+Recrear `.venv` si se trasladó desde otra carpeta. El entorno y las cachés están excluidos por el `.gitignore` raíz. `requirements.txt` fija XKNX; no es un lock de todas las dependencias transitivas.
+
+La suite incluye pruebas negativas exitosas: entradas corruptas y fallos provocados que se rechazan como se esperaba. No conecta a KNX Virtual ni abre UART. Las pruebas asíncronas necesitan los sockets internos del event loop de Windows; en la sesión de desarrollo se ejecutaron fuera del sandbox restringido.
+
+## Componentes
+
+| Archivo | Responsabilidad |
+|---|---|
+| `host_protocol.py` | KVT v1, CRC y parser incremental con límites y polling |
+| `knx_tp.py` | Conversión estructural cEMI↔TP estándar y check byte |
+| `knx_transceiver.py` | KNX/IP, RX y una solicitud TX activa con confirmación |
+| `host_link.py` | Sesiones de bytes en memoria, lecturas acotadas y FIFO TX |
+| `tests/` | Regresión automatizada y dobles de KNX/IP |
+
+El enlace en memoria usa un cliente KNX inyectado en los tests; su implementación también puede componer XKNX real. No simula el estado físico de un balasto ni el firmware.
+
+## Ensayos con KNX Virtual
+
+Abrir KNX Virtual con la topología documentada y cerrar ETS. Estos comandos son manuales; TX envía feedback ON a `0/0/3`:
+
+```powershell
+.venv/Scripts/python.exe -B knx_transceiver_rx_test.py
+.venv/Scripts/python.exe -B knx_transceiver_tx_test.py
+```
+
+Ejecutarlos por separado. Mantener D4 CH4, `0/0/2` comando, `0/0/3` feedback e IA del túnel `1.0.255`; D7 CH2 permanece desvinculado. Verificar Tracer y D4 por separado: `L_Data.con` confirma enlace local, no actuación DALI.
+
+Los scripts experimentales anteriores siguen disponibles. Algunos instalan interceptores globales al importarse; no importarlos junto con el adaptador en un mismo proceso.
+
+## Estado y límites
+
+La [bitácora](BITACORA.md) contiene comandos, resultados y tareas pendientes. El [contexto maestro](SmartHomeBridge_Contexto_Completo.md) conserva los vectores y la arquitectura; su nota inicial remite al avance actualizado.
+
+KVT v1 y el comportamiento del software cuentan con regresión automatizada. Los ensayos históricos con KNX Virtual no sustituyen repetirlos sobre el adaptador nuevo. UART física, protocolo de errores locales hacia STM32 y firmware integrado siguen pendientes. No se implementó ni se acredita compatibilidad con NCN5121. Las pruebas Python no resuelven el retorno eléctrico MCU→PC documentado en hardware.
