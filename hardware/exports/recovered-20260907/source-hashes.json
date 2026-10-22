@@ -1,0 +1,9 @@
+{
+  "hardware/kicad/01_Inputs.kicad_sch": "99c2b8753e3caf86f3e0b2eb706bb33f04bd9d00412716c9f20b085a8040ced8",
+  "hardware/kicad/02_MCU.kicad_sch": "d8b2bb328712251ddd329b6acffea6ed77014621fef48cac61f327f417393842",
+  "hardware/kicad/03_DALI_Interface.kicad_sch": "397801b63e1996b84a61840c48b5a466d1eb02b8057a9f84cc84c5061fb15745",
+  "hardware/kicad/04_POWER.kicad_sch": "19a96a5546672dfc3ee1f3ab577f18e9e98f537457be11c4d71c17034d1ed7c5",
+  "hardware/kicad/SHBRIDGE1.0.kicad_pcb": "8586b8e15054c3769fb65db644b65214ea7fb26d9b49ba88085231ae506eb637",
+  "hardware/kicad/SHBRIDGE1.0.kicad_pro": "131fd0f367277a4da0ad190f61b52aca0d378bd5dff5efa0f85f52bc71136828",
+  "hardware/kicad/SHBRIDGE1.0.kicad_sch": "8cb4d0541c912ca6a9518e270cddd02b992f23375f42e47f294da04bba36a244"
+}

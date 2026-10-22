@@ -1,0 +1,31 @@
+{
+  "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614",
+  "target": "STM32F103C8T6",
+  "flash_bytes": 65536,
+  "ram_bytes": 20480,
+  "elf_sha256": "41b25d94e21f1d80213f89c7745b616a7ccc01ee824eb92b3a19dc6ee0919ba4",
+  "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   8044\t     12\t   1644\t   9700\t   25e4\t<repo>\\build\\stm32\\smarthouse_bridge.elf\n",
+  "sources": {
+    "firmware/stm32/Core/Src/main.c": "58a25f7c9ef379a9ca76e42f4b7e6676ac75694f163609d6bd8e5e439b8f826b",
+    "firmware/stm32/Core/Src/stm32f1xx_hal_msp.c": "a9977acd2bcc24827950726002e956a67cc562cefcf91bea061d8293ddb3f1d4",
+    "firmware/stm32/Core/Src/stm32f1xx_it.c": "d2787d0f161bf514f80a74ff91acf21e50f01262a95658164042121a343a3a4e",
+    "firmware/stm32/Core/Src/syscalls.c": "1589f3d61a3625fb2e4604c6ffd48518fda29d1b78bf774b2d91d76236e1777f",
+    "firmware/stm32/Core/Src/sysmem.c": "ae7da85ddcf68727218002cace4d885d363c9e1cd1955ca1b10ccc5e3075b9b5",
+    "firmware/stm32/Core/Src/system_stm32f1xx.c": "6f13b57054f33b4dcb8f3f23fa05b2942d9dca8abd9a2a08ecde6f99693505a5",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c": "607343f969fce8d49111fe4d8d32001c9b289742408d0452ae49761034f39f01",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c": "21ccc3b54e45e62b278e7f32fd34533bb1e0f4105c7f47c9218ffa0801bfbddd",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c": "9ec6e91366c9b27c64b93c4d31fb4636dbc830b055ec501dc728c34eff6900da",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c": "6f201feccce8c53717098109bd4d2b4a0894ce4334cd1d6cdd8d15d5e69a8eb6",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c": "cddd2adcf578c7d63fd27f55a6ef88f50540a3b65927dfc411c192900c127bb1",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c": "5e0631a9ce807629cc24d26effb6dba3b0e4eeca10e9d46ae9d5dc40fa1989da",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c": "a2e12792c9d49eecdc567ab9fc1a49ed90723007f9579b702c28960dfd83e121",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c": "5ec9f22de1b3ee82e8437b3ba52725f8f031cf9075848582a0a297d4d1176450",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c": "d7db81f800f7f41c942b485e2f3fe9a27f5b21def71830297ecb44f131d91e60",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c": "5c64b13347aa70dd970f803331d3e106e915e13e2bb029d27c673cfba7cd394c",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c": "2dc02facf7141e4a25ae5653287d7100adbc3847b8a25e3e00969927c2e727d5",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c": "d48299529390beba290db650bdac9851d69b9c127d6f9f7bd3dc9f205c843aaf",
+    "firmware/stm32/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c": "5f129af0c70c87e7c960c11cc046864d5d2f3963b4a952526d306a88d3295c0d",
+    "firmware/stm32/Core/Startup/startup_stm32f103c8tx.s": "a9a5fc7ed5ff617527dd98b3092830f4d17ed4bf57c99eac2c53bdb514ce138c"
+  },
+  "status": "Compilado; no programado ni probado electricamente."
+}

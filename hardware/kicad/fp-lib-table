@@ -1,0 +1,5 @@
+(fp_lib_table (version 7)
+ (lib (name "KICADSTM32") (type "KiCad") (uri "${KIPRJMOD}/libs/KICADSTM32.pretty") (options "") (descr "Recovered from PCB U1"))
+ (lib (name "footprints") (type "KiCad") (uri "${KIPRJMOD}/libs/footprints.pretty") (options "") (descr "Recovered from PCB U3"))
+)
+

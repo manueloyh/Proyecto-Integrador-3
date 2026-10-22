@@ -1,0 +1,32 @@
+# Material recibido: archivo histórico local, nunca mezclar con fuentes activas.
+/SmartHome Bridge/
+# Productos regenerables y preferencias personales
+/build/
+**/Debug/
+**/Release/
+**/release/
+**/.history/
+**/.metadata/
+**/__pycache__/
+*.py[cod]
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.kicad_prl
+*.lck
+~*.lck
+*-backups/
+*.bak
+.env
+.env.*
+!.env.example
+.venv/
+.vscode/*.local.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunicationLog xmlns="http://knx.org/xml/telegrams/01">
+  <RecordStart Timestamp="2026-09-14T15:59:56.815214Z" ConnectionName="KNX Virtual " Mode="LinkLayer" Host="THINKPADHENRY" ConnectionOptions="Type=IpTunneling;HostAddress=127.0.0.1;SerialNumber=00FA:00000001;MacAddress=060606030E47;ProtocolType=Udp;Name=&quot;KNX Virtual &quot;;AutoReconnect=True" ConnectorType="IpTunneling" MediumType="Tp" />
+  <Telegram Timestamp="2026-09-14T16:00:06.842229Z" ConnectionName="KNX Virtual  (127.0.0.1:3671 Udp)" Service="L_Data.ind" FrameFormat="CommonEmi" RawData="2900BCE010010001010081" />
+  <Telegram Timestamp="2026-09-14T16:00:45.5473141Z" ConnectionName="KNX Virtual  (127.0.0.1:3671 Udp)" Service="L_Data.ind" FrameFormat="CommonEmi" RawData="2900BCE010010001010080" />
+</CommunicationLog>

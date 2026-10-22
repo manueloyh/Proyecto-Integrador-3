@@ -1,0 +1,582 @@
+[
+  {
+    "index": 1,
+    "original_name": "03_DALI_Interface(1).kicad_sch",
+    "archive_path": "fuentes/2026-09-06/001/03_DALI_Interface.kicad_sch",
+    "created_at": "2026-09-06T20:48:21.802872Z",
+    "file_id": "file_00000000402c820eb6e4f97e431f590e",
+    "library_file_id": "libfile_b7e27a47568481918fd60769d694c1cc",
+    "bytes": 64641,
+    "sha256": "c144611a0e5edb68cb5e861693964331a893d9fbf43f6758918fb1dd53e46949"
+  },
+  {
+    "index": 2,
+    "original_name": "03_DALI_Interface(2).kicad_sch",
+    "archive_path": "fuentes/2026-09-07/002/03_DALI_Interface.kicad_sch",
+    "created_at": "2026-09-07T12:46:26.392063Z",
+    "file_id": "file_000000004090820e85464e2210dbac51",
+    "library_file_id": "libfile_fbbb673b9a508191a9010df2c0b6d8d2",
+    "bytes": 72702,
+    "sha256": "0d7cd993dcc5067ef5f9eaf16cf5aede4387a9f51f926f4bd0a114ff39457bc3"
+  },
+  {
+    "index": 3,
+    "original_name": "03_DALI_Interface.kicad_sch",
+    "archive_path": "fuentes/2026-09-06/003/03_DALI_Interface.kicad_sch",
+    "created_at": "2026-09-06T17:15:59.830357Z",
+    "file_id": "file_00000000ccd0820ea3ba5adbe86444fd",
+    "library_file_id": "libfile_485e9e29c3508191a39ab28f5c80425c",
+    "bytes": 64561,
+    "sha256": "7cf225c2c2aa1a585e6ddc7b1c1b9fd50f161fc5a9b5ffc194a529b7c644c019"
+  },
+  {
+    "index": 4,
+    "original_name": "04_DALI_PSU(1).kicad_sch",
+    "archive_path": "fuentes/2026-09-07/004/04_DALI_PSU.kicad_sch",
+    "created_at": "2026-09-07T12:46:26.242088Z",
+    "file_id": "file_0000000066c0820e8a5f8261a0c4e3b6",
+    "library_file_id": "libfile_64f06d158d38819184f0f359eb33df27",
+    "bytes": 78236,
+    "sha256": "887992b6b59fd0eefe2192582ed56aff92667c1b7e1710803d41b393ad5a8dae"
+  },
+  {
+    "index": 5,
+    "original_name": "04_DALI_PSU.kicad_sch",
+    "archive_path": "fuentes/2026-09-06/005/04_DALI_PSU.kicad_sch",
+    "created_at": "2026-09-06T17:15:59.586931Z",
+    "file_id": "file_00000000dc40820ea7d23bd867b46faa",
+    "library_file_id": "libfile_78408c39c0808191aea98cd07b7a1070",
+    "bytes": 78091,
+    "sha256": "7f92788b7fb00b0739acb1e94334ae7699a1bd1659e6f6e33de2abcfd33b1333"
+  },
+  {
+    "index": 6,
+    "original_name": "Anteproyecto_PI3_Blueprint_Corregida.zip",
+    "archive_path": "fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip",
+    "created_at": "2026-09-03T21:09:35.269656Z",
+    "file_id": "file_00000000b444820eaac02a7183c9b9ad",
+    "library_file_id": "libfile_995fc7e4945c81919fd62de5dfe7c87b",
+    "bytes": 672995,
+    "sha256": "6bd2518fea9fe62c6c7c3cf11b690b7f943e6751ede8fda0f216f7929a635147"
+  },
+  {
+    "index": 7,
+    "original_name": "Arquitectura del SmartHome Bridge KNX-DALI.png",
+    "archive_path": "fuentes/2026-09-10/007/Arquitectura_del_SmartHome_Bridge_KNX-DALI.png",
+    "created_at": "2026-09-10T19:21:38.934715Z",
+    "file_id": "file_0000000092bc820ea0d60e9752886f3c",
+    "library_file_id": "libfile_4ebe9146f45081919aefb8c8a8699597",
+    "bytes": 1069189,
+    "sha256": "9fa6fceb3af79f4edc8a47cb82c93d7c02f6b84db12ba64f5cc991a2491363af"
+  },
+  {
+    "index": 8,
+    "original_name": "BOM_SHBRIDGE_V1.xlsx",
+    "archive_path": "fuentes/2026-09-06/008/BOM_SHBRIDGE_V1.xlsx",
+    "created_at": "2026-09-06T19:49:23.901731Z",
+    "file_id": "file_0000000089d4820e882af4a082387ef6",
+    "library_file_id": "libfile_1de86a714d288191bde03dae68e79663",
+    "bytes": 16571,
+    "sha256": "6e1f46c6cc525a6705d340fe1c0dd427ef66581cd2d1849e122f3ea93598b052"
+  },
+  {
+    "index": 9,
+    "original_name": "BOM_SHBRIDGE_V1_REVISED_EN(1).xlsx",
+    "archive_path": "fuentes/2026-09-06/009/BOM_SHBRIDGE_V1_REVISED_EN.xlsx",
+    "created_at": "2026-09-06T20:48:28.785820Z",
+    "file_id": "file_000000005400820e944264274e54dd27",
+    "library_file_id": "libfile_8f110bca6c2481918abb09e27f202225",
+    "bytes": 12086,
+    "sha256": "74ee226dd8d96bc4d01a8eb5e675cd69331f4365cdb64224eeb0a302e05e8d16"
+  },
+  {
+    "index": 10,
+    "original_name": "BOM_SHBRIDGE_V1_REVISED_EN.xlsx",
+    "archive_path": "fuentes/2026-09-06/010/BOM_SHBRIDGE_V1_REVISED_EN.xlsx",
+    "created_at": "2026-09-06T20:18:56.347389Z",
+    "file_id": "file_000000008684820ebfe09af47603b30c",
+    "library_file_id": "libfile_ea13216004c48191b4028119096d903c",
+    "bytes": 12086,
+    "sha256": "74ee226dd8d96bc4d01a8eb5e675cd69331f4365cdb64224eeb0a302e05e8d16"
+  },
+  {
+    "index": 11,
+    "original_name": "BOM_SmartHome_Bridge(1).xlsx",
+    "archive_path": "fuentes/2026-09-05/011/BOM_SmartHome_Bridge.xlsx",
+    "created_at": "2026-09-05T22:35:07.739128Z",
+    "file_id": "file_000000009640820eb76c6ad3473ee86d",
+    "library_file_id": "libfile_e7904df2f5d88191a3f33e0cfcebc4af",
+    "bytes": 10521,
+    "sha256": "d06f32419ddfcb5d6fb8e210452227bd43b49b67d9f71ba4f7158ccac4d69eaa"
+  },
+  {
+    "index": 12,
+    "original_name": "BOM_SmartHome_Bridge.xlsx",
+    "archive_path": "fuentes/2026-09-05/012/BOM_SmartHome_Bridge.xlsx",
+    "created_at": "2026-09-05T22:18:54.236059Z",
+    "file_id": "file_000000003904820e845b449c0ad2be7e",
+    "library_file_id": "libfile_32d7f473354c8191a7d599ca160021c6",
+    "bytes": 10521,
+    "sha256": "d06f32419ddfcb5d6fb8e210452227bd43b49b67d9f71ba4f7158ccac4d69eaa"
+  },
+  {
+    "index": 13,
+    "original_name": "C152544.pdf",
+    "archive_path": "fuentes/2026-09-10/013/C152544.pdf",
+    "created_at": "2026-09-10T21:48:16.070617Z",
+    "file_id": "file_000000003cc4820ebe0250aead47443e",
+    "library_file_id": "libfile_b2b42b4029e881919756cd1e896f380c",
+    "bytes": 140663,
+    "sha256": "b2f1ddf42447f25b4e376b6f94c8cd8d6cb9eedf17e426b5ba622adcb9a1e6e7"
+  },
+  {
+    "index": 14,
+    "original_name": "dali-quick-start-guide_public-v1_1_april-2023.pdf",
+    "archive_path": "fuentes/2026-09-05/014/dali-quick-start-guide_public-v1_1_april-2023.pdf",
+    "created_at": "2026-09-05T16:54:33.780251Z",
+    "file_id": "file_000000002b60820e936db46648b34e89",
+    "library_file_id": "libfile_ac6dfe08d8688191a9a465f2bd05a464",
+    "bytes": 338986,
+    "sha256": "63e56843215a1f972d0c4741fa27e7c70cbba67bb0eb6faad669641d70979bf7"
+  },
+  {
+    "index": 15,
+    "original_name": "DALI_click_v101_Schematic.pdf",
+    "archive_path": "fuentes/2026-09-05/015/DALI_click_v101_Schematic.pdf",
+    "created_at": "2026-09-05T16:54:33.712037Z",
+    "file_id": "file_00000000233c820ebef9413b42cba8da",
+    "library_file_id": "libfile_19ca218203848191be459ca2094d1f37",
+    "bytes": 299691,
+    "sha256": "b5229b5fae55655de2c7eb4fa1e4ad6eacaee076240489b99403890a18362202"
+  },
+  {
+    "index": 16,
+    "original_name": "gerbers.7z",
+    "archive_path": "fuentes/2026-09-07/016/gerbers.7z",
+    "created_at": "2026-09-07T11:35:12.206929Z",
+    "file_id": "file_0000000050e0820eba4b5319b310c5af",
+    "library_file_id": "libfile_697a01d1c7348191ae75b4fb17531a38",
+    "bytes": 64870,
+    "sha256": "b9a7c141fdc07b43672ac4c0b880ca5815914de7d6b5836e62432aa911edf000"
+  },
+  {
+    "index": 17,
+    "original_name": "gerbers.zip",
+    "archive_path": "fuentes/2026-09-07/017/gerbers.zip",
+    "created_at": "2026-09-07T12:46:07.525083Z",
+    "file_id": "file_000000000ff8820eb2e8dc96ef0c87f8",
+    "library_file_id": "libfile_fe6d56fbad8481918c087ad0309d1577",
+    "bytes": 110155,
+    "sha256": "bac6bb57b7e8308fac789694b133638a16a920a85b7c2b4ce66457e6792529a0"
+  },
+  {
+    "index": 18,
+    "original_name": "Guia_KNX_Virtual_DALI_SmartHome_Bridge.md",
+    "archive_path": "fuentes/2026-09-14/018/Guia_KNX_Virtual_DALI_SmartHome_Bridge.md",
+    "created_at": "2026-09-14T17:27:21.010541Z",
+    "file_id": "file_00000000f018820ebca910adf2f41ca8",
+    "library_file_id": "libfile_f8a7abbe3eb48191a4f3e10a58796507",
+    "bytes": 48868,
+    "sha256": "bd8bf3585919ce07e094851efb82598db14e20594573b6b34a8c21dc6e4e61ce"
+  },
+  {
+    "index": 19,
+    "original_name": "main(1).pdf",
+    "archive_path": "fuentes/2026-09-10/019/main.pdf",
+    "created_at": "2026-09-10T21:52:02.339843Z",
+    "file_id": "file_00000000f1c4820ea7caedcde5f35698",
+    "library_file_id": "libfile_d98d0e25123081919b7b74016b044f68",
+    "bytes": 2963822,
+    "sha256": "d5983a80cc4199d743768e38455a8969972a39801afbdcd10cb3f85c681ac8fa"
+  },
+  {
+    "index": 20,
+    "original_name": "Pasted markdown.md",
+    "archive_path": "fuentes/2026-09-03/020/Pasted_markdown.md",
+    "created_at": "2026-09-03T21:03:20.842990Z",
+    "file_id": "file_000000001570820ea19a040c3d904669",
+    "library_file_id": "libfile_ea4088ba228c8191a0a5ddaf6c406130",
+    "bytes": 137476,
+    "sha256": "701466c3773904ed2fc69b2baa6601e87ceefe424b4bc4f3d5a72ef18573b5a4"
+  },
+  {
+    "index": 21,
+    "original_name": "Pasted text(20260827-211852).txt",
+    "archive_path": "fuentes/2026-08-27/021/Pasted_text(20260827-211852).txt",
+    "created_at": "2026-08-27T21:18:54.177183Z",
+    "file_id": "file_00000000dadc820ea86f78ad5a910620",
+    "library_file_id": "libfile_ef9b69cb52588191847004fe2a83bade",
+    "bytes": 12763,
+    "sha256": "8393c6e551064f4fa41d842bcd9104c81e6ed6526585f0fb01138d57d47a8a88"
+  },
+  {
+    "index": 22,
+    "original_name": "PI3_Proyectos_Propuestos_2026.pptx.pdf",
+    "archive_path": "fuentes/2026-08-27/022/PI3_Proyectos_Propuestos_2026.pptx.pdf",
+    "created_at": "2026-08-27T21:39:37.651893Z",
+    "file_id": "file_00000000baa0820e92f9db467ccad76b",
+    "library_file_id": "libfile_b16248595d848191b0ea42bfdea1a4e9",
+    "bytes": 1258433,
+    "sha256": "fcf0448a2877e6d9b58ca3dc5dd77aff3ec7709d1bb701daf8e58c813e947f95"
+  },
+  {
+    "index": 23,
+    "original_name": "prueba.xml",
+    "archive_path": "fuentes/2026-09-14/023/prueba.xml",
+    "created_at": "2026-09-14T16:01:49.217046Z",
+    "file_id": "file_000000006a30820eaebfd85bacbe609b",
+    "library_file_id": "libfile_bdc8fe2e76dc8191b90d2de8cbdf83b3",
+    "bytes": 837,
+    "sha256": "ab693de2905b6b7f8f1221ad4b6b4b27cefb5d892d9ba0e622ad1e9a577f6339"
+  },
+  {
+    "index": 24,
+    "original_name": "Se ha pegado el markdown(1).md",
+    "archive_path": "fuentes/2026-09-06/024/Se_ha_pegado_el_markdown.md",
+    "created_at": "2026-09-06T19:17:06.177350Z",
+    "file_id": "file_000000004648820e9b856764e0635c57",
+    "library_file_id": "libfile_9dd496f16980819197dd59437759fa73",
+    "bytes": 27750,
+    "sha256": "0b107e25a1c7c1fb736999b4758b67a7336da99b74edd6c7f76267a88656ac5f"
+  },
+  {
+    "index": 25,
+    "original_name": "Se ha pegado el markdown(2).md",
+    "archive_path": "fuentes/2026-09-06/025/Se_ha_pegado_el_markdown.md",
+    "created_at": "2026-09-06T19:49:54.329218Z",
+    "file_id": "file_00000000dd58820ea205c66348d091d8",
+    "library_file_id": "libfile_f431ac85dd748191bf219c4737fe1a38",
+    "bytes": 10188,
+    "sha256": "06fd22244cbc60fdb4575238c640d20b6132da4a5c323503c43787dee949db32"
+  },
+  {
+    "index": 26,
+    "original_name": "Se ha pegado el markdown.md",
+    "archive_path": "fuentes/2026-09-05/026/Se_ha_pegado_el_markdown.md",
+    "created_at": "2026-09-05T22:35:02.543817Z",
+    "file_id": "file_00000000b5a0820ebc1c286295ebb721",
+    "library_file_id": "libfile_524b36f3a98081919e69df8865c2f9f7",
+    "bytes": 23713,
+    "sha256": "f7bdaebb6447ac369417de1a4793809b8a0c1d9be55e9e9c23aa55ad5b5dff3e"
+  },
+  {
+    "index": 27,
+    "original_name": "SHBRIDGE1.0(1).csv",
+    "archive_path": "fuentes/2026-09-07/027/SHBRIDGE1.0.csv",
+    "created_at": "2026-09-07T11:12:55.573739Z",
+    "file_id": "file_00000000b2c0820ebcf47ae812cfcfa6",
+    "library_file_id": "libfile_be4fea242ae88191a63fcc7b22af23f1",
+    "bytes": 1833,
+    "sha256": "aa8e3f6fc4e5f7a9f05fcb5a1542887e38855fb266611f69dee8a19c629210c2"
+  },
+  {
+    "index": 28,
+    "original_name": "SHBRIDGE1.0(1).kicad_pcb",
+    "archive_path": "fuentes/2026-09-07/028/SHBRIDGE1.0.kicad_pcb",
+    "created_at": "2026-09-07T11:36:03.185850Z",
+    "file_id": "file_000000003044820e8242d71a6618098a",
+    "library_file_id": "libfile_a6f192408bd08191a3f278d7fc84037f",
+    "bytes": 843757,
+    "sha256": "2657b61889ad74e103380c598dde152607f8ed61c9c9eac79d8389ac3cecce36"
+  },
+  {
+    "index": 29,
+    "original_name": "SHBRIDGE1.0(2).csv",
+    "archive_path": "fuentes/2026-09-07/029/SHBRIDGE1.0.csv",
+    "created_at": "2026-09-07T11:15:40.305965Z",
+    "file_id": "file_0000000032fc820eb83a5eafdd90ef61",
+    "library_file_id": "libfile_a63c9c8181348191a545fc08b306c014",
+    "bytes": 1833,
+    "sha256": "aa8e3f6fc4e5f7a9f05fcb5a1542887e38855fb266611f69dee8a19c629210c2"
+  },
+  {
+    "index": 30,
+    "original_name": "SHBRIDGE1.0(3).csv",
+    "archive_path": "fuentes/2026-09-07/030/SHBRIDGE1.0.csv",
+    "created_at": "2026-09-07T11:16:40.468794Z",
+    "file_id": "file_000000002730820ebb3d8ca0dec4809a",
+    "library_file_id": "libfile_6fd5aa29daa8819188de5aed1bde7aa1",
+    "bytes": 1833,
+    "sha256": "aa8e3f6fc4e5f7a9f05fcb5a1542887e38855fb266611f69dee8a19c629210c2"
+  },
+  {
+    "index": 31,
+    "original_name": "SHBRIDGE1.0(4).csv",
+    "archive_path": "fuentes/2026-09-07/031/SHBRIDGE1.0.csv",
+    "created_at": "2026-09-07T11:24:41.854155Z",
+    "file_id": "file_00000000ecd4820ea1c9fa7a0c9d4f8c",
+    "library_file_id": "libfile_58917c5894108191bad224ab109da3c9",
+    "bytes": 4815,
+    "sha256": "821f17a681067c7ef44130ec42ba5219c756341f6e681290f59d8ba537b18031"
+  },
+  {
+    "index": 32,
+    "original_name": "SHBRIDGE1.0(5).csv",
+    "archive_path": "fuentes/2026-09-07/032/SHBRIDGE1.0.csv",
+    "created_at": "2026-09-07T11:49:12.446909Z",
+    "file_id": "file_000000002e4c820e84c9782ad184babb",
+    "library_file_id": "libfile_3f4e37f407b48191a86743eba46bebb3",
+    "bytes": 4815,
+    "sha256": "821f17a681067c7ef44130ec42ba5219c756341f6e681290f59d8ba537b18031"
+  },
+  {
+    "index": 33,
+    "original_name": "SHBRIDGE1.0(6).csv",
+    "archive_path": "fuentes/2026-09-07/033/SHBRIDGE1.0.csv",
+    "created_at": "2026-09-07T12:46:00.824746Z",
+    "file_id": "file_00000000b3fc820e9ea86dc733fdfee0",
+    "library_file_id": "libfile_54b5fb9590188191b6dbf2bf4772e57f",
+    "bytes": 4815,
+    "sha256": "821f17a681067c7ef44130ec42ba5219c756341f6e681290f59d8ba537b18031"
+  },
+  {
+    "index": 34,
+    "original_name": "SHBRIDGE1.0-all-pos(1).csv",
+    "archive_path": "fuentes/2026-09-07/034/SHBRIDGE1.0-all-pos.csv",
+    "created_at": "2026-09-07T11:48:38.641703Z",
+    "file_id": "file_000000009984820e82645c080d20c5ec",
+    "library_file_id": "libfile_af9e457ffb5881918145fa48b99f6524",
+    "bytes": 4509,
+    "sha256": "644af02f66fc47a3fe98d002fb57eb56cec60367953039b42fb3b0e80bf5b260"
+  },
+  {
+    "index": 35,
+    "original_name": "SHBRIDGE1.0-all-pos(2).csv",
+    "archive_path": "fuentes/2026-09-07/035/SHBRIDGE1.0-all-pos.csv",
+    "created_at": "2026-09-07T12:46:15.740803Z",
+    "file_id": "file_000000003824820e8d4460d04cb047b9",
+    "library_file_id": "libfile_13389f0551408191b53c8953f9f4113c",
+    "bytes": 4509,
+    "sha256": "644af02f66fc47a3fe98d002fb57eb56cec60367953039b42fb3b0e80bf5b260"
+  },
+  {
+    "index": 36,
+    "original_name": "SHBRIDGE1.0-all-pos.csv",
+    "archive_path": "fuentes/2026-09-07/036/SHBRIDGE1.0-all-pos.csv",
+    "created_at": "2026-09-07T11:28:27.644978Z",
+    "file_id": "file_00000000a7dc820e968d2ccd69aa3785",
+    "library_file_id": "libfile_c360d452fddc8191a37e412b03cea4c7",
+    "bytes": 4509,
+    "sha256": "644af02f66fc47a3fe98d002fb57eb56cec60367953039b42fb3b0e80bf5b260"
+  },
+  {
+    "index": 37,
+    "original_name": "SHBRIDGE1.0-B_Cu.zip",
+    "archive_path": "fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip",
+    "created_at": "2026-09-07T11:48:31.101936Z",
+    "file_id": "file_000000008bfc820ea1cb616f8444cfe9",
+    "library_file_id": "libfile_a2506bac351881918cfaabf310dff02d",
+    "bytes": 110155,
+    "sha256": "bac6bb57b7e8308fac789694b133638a16a920a85b7c2b4ce66457e6792529a0"
+  },
+  {
+    "index": 38,
+    "original_name": "SHBRIDGE1.0.csv",
+    "archive_path": "fuentes/2026-09-07/038/SHBRIDGE1.0.csv",
+    "created_at": "2026-09-07T02:02:54.838034Z",
+    "file_id": "file_00000000a7a8820eab36df7f34453e81",
+    "library_file_id": "libfile_2ff8c371926c8191b7aa62a98503e52a",
+    "bytes": 1833,
+    "sha256": "aa8e3f6fc4e5f7a9f05fcb5a1542887e38855fb266611f69dee8a19c629210c2"
+  },
+  {
+    "index": 39,
+    "original_name": "SHBRIDGE1.0.kicad_pcb",
+    "archive_path": "fuentes/2026-09-06/039/SHBRIDGE1.0.kicad_pcb",
+    "created_at": "2026-09-06T20:48:21.480082Z",
+    "file_id": "file_000000003df8820e936707019db9ebf2",
+    "library_file_id": "libfile_d148efe87a3c81919a2cb040b3f4ecca",
+    "bytes": 791292,
+    "sha256": "bf1fc3dca0de16549967c9bb2f1d39b22b96e04c90ccf1f58f0030bc69176c10"
+  },
+  {
+    "index": 40,
+    "original_name": "SHBRIDGE1.0.kicad_pro",
+    "archive_path": "fuentes/2026-09-06/040/SHBRIDGE1.0.kicad_pro",
+    "created_at": "2026-09-06T20:48:21.641387Z",
+    "file_id": "file_00000000798c820e9e7d9572807b2886",
+    "library_file_id": "libfile_1de1ab082e348191b9c9f40d5de4a270",
+    "bytes": 18783,
+    "sha256": "68780833b52e11b903b67b8558fb3eeec7b35658090a4b733a6664877023fa6f"
+  },
+  {
+    "index": 41,
+    "original_name": "SHBRIDGE1.0.kicad_sch",
+    "archive_path": "fuentes/2026-09-06/041/SHBRIDGE1.0.kicad_sch",
+    "created_at": "2026-09-06T20:48:21.999344Z",
+    "file_id": "file_00000000a5dc820ea59d913b009e5827",
+    "library_file_id": "libfile_82b7f58a05b88191bfce1f387bc629ff",
+    "bytes": 1380656,
+    "sha256": "36ecf6f329be19c39923259580993a1972d2e8aaeb06aeda3e28570eab78f4a7"
+  },
+  {
+    "index": 42,
+    "original_name": "SHBRIDGE1.0_BOM_READY.zip",
+    "archive_path": "fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip",
+    "created_at": "2026-09-06T20:56:48.627034Z",
+    "file_id": "file_00000000ca20820ea89a9cad47216b99",
+    "library_file_id": "libfile_6ccdf0cf08b08191bb066aaa3e4230a6",
+    "bytes": 1216977,
+    "sha256": "6747f02c8eec4106c356cc0284b930dcaf269454f1445a75b9f7f2cd025b89df"
+  },
+  {
+    "index": 43,
+    "original_name": "SHBRIDGE1.0_GERBERS.zip",
+    "archive_path": "fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip",
+    "created_at": "2026-09-07T11:58:39.018856Z",
+    "file_id": "file_00000000cdfc820eac5a344fbd804b0e",
+    "library_file_id": "libfile_1218dc2d79748191a780da8fc7ef120f",
+    "bytes": 110155,
+    "sha256": "bac6bb57b7e8308fac789694b133638a16a920a85b7c2b4ce66457e6792529a0"
+  },
+  {
+    "index": 44,
+    "original_name": "SHBRIDGE1.0_JLCPCB_BOM.csv",
+    "archive_path": "fuentes/2026-09-07/044/SHBRIDGE1.0_JLCPCB_BOM.csv",
+    "created_at": "2026-09-07T11:58:41.980937Z",
+    "file_id": "file_0000000019e0820eb21b91c7be508c0d",
+    "library_file_id": "libfile_f6013991138c8191854c8b14017c718a",
+    "bytes": 2134,
+    "sha256": "1ad792b98ce5178873b28ecb4fe47c5aa7ce7faf1a1fc02eca5d80af526fa828"
+  },
+  {
+    "index": 45,
+    "original_name": "SHBRIDGE1.0_JLCPCB_CPL.csv",
+    "archive_path": "fuentes/2026-09-07/045/SHBRIDGE1.0_JLCPCB_CPL.csv",
+    "created_at": "2026-09-07T11:58:44.928932Z",
+    "file_id": "file_00000000d980820eab80ba9d0572f961",
+    "library_file_id": "libfile_e363bd4ba1ac8191884262a05c8a6875",
+    "bytes": 2177,
+    "sha256": "ee3c714654552180a763b28fcca633937699982dceb29eb9b8e2ec65a066910f"
+  },
+  {
+    "index": 46,
+    "original_name": "SHBRIDGE1.0_JLCPCB_CPL_CORRECTED.csv",
+    "archive_path": "fuentes/2026-09-07/046/SHBRIDGE1.0_JLCPCB_CPL_CORRECTED.csv",
+    "created_at": "2026-09-07T13:29:54.904617Z",
+    "file_id": "file_00000000fa9c820eb02ae18df3c79e60",
+    "library_file_id": "libfile_2d68f7cee3488191879728a3eee17bb8",
+    "bytes": 2167,
+    "sha256": "f22e6195a272d8866a19100c7b0c3c923b59698f1963f73142f11baee2071ca1"
+  },
+  {
+    "index": 47,
+    "original_name": "SHBRIDGE1.0_JLCPCB_CPL_REV2(1).csv",
+    "archive_path": "fuentes/2026-09-07/047/SHBRIDGE1.0_JLCPCB_CPL_REV2.csv",
+    "created_at": "2026-09-07T14:00:40.648917Z",
+    "file_id": "file_0000000072f0820ea3c985e5a91d168f",
+    "library_file_id": "libfile_d96ccf5103e881919536bdc03b8ac4c1",
+    "bytes": 2170,
+    "sha256": "fa714adb074f736afa258f30f22faea7bdef1b32071fe4b5feacc61eb5cdc14f"
+  },
+  {
+    "index": 48,
+    "original_name": "SHBRIDGE1.0_JLCPCB_CPL_REV2.csv",
+    "archive_path": "fuentes/2026-09-07/048/SHBRIDGE1.0_JLCPCB_CPL_REV2.csv",
+    "created_at": "2026-09-07T14:00:32.191727Z",
+    "file_id": "file_00000000087c820ebc2595cd09e656e3",
+    "library_file_id": "libfile_cd7c786ea8cc8191b2c9e761c3aca8bf",
+    "bytes": 2170,
+    "sha256": "fa714adb074f736afa258f30f22faea7bdef1b32071fe4b5feacc61eb5cdc14f"
+  },
+  {
+    "index": 49,
+    "original_name": "SHBRIDGE1.0_JLCPCB_CPL_REV3.csv",
+    "archive_path": "fuentes/2026-09-07/049/SHBRIDGE1.0_JLCPCB_CPL_REV3.csv",
+    "created_at": "2026-09-07T14:39:17.294326Z",
+    "file_id": "file_000000001d60820e82f9dbe7ae8e07b6",
+    "library_file_id": "libfile_27f3e155515481918b4af032434a4f8a",
+    "bytes": 2168,
+    "sha256": "46043916e2d3c63e1b42945c8452e2b035bb83ccdf56b92cd1b04cfbddfcbd4f"
+  },
+  {
+    "index": 50,
+    "original_name": "SHBRIDGE1.0_JLCPCB_FINAL.xlsx",
+    "archive_path": "fuentes/2026-09-07/050/SHBRIDGE1.0_JLCPCB_FINAL.xlsx",
+    "created_at": "2026-09-07T11:58:47.677806Z",
+    "file_id": "file_0000000070a8820ea531644081f5f6aa",
+    "library_file_id": "libfile_dd82c422a3f081918e9834e7c81cca14",
+    "bytes": 9646,
+    "sha256": "8d1e14f245eb10e79a5ced7f06e6c5a48a24b956a73f538064605bca6a427ba9"
+  },
+  {
+    "index": 51,
+    "original_name": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip",
+    "archive_path": "fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip",
+    "created_at": "2026-09-07T11:58:50.153411Z",
+    "file_id": "file_00000000525c820e988a8c541f0a4d82",
+    "library_file_id": "libfile_66c4f96b915c8191878e4f29e400ab5a",
+    "bytes": 117453,
+    "sha256": "b190df86d58dc1270ff5e144240715d8926a592d0563a4d144421fdddd5d01e0"
+  },
+  {
+    "index": 52,
+    "original_name": "slvrbr6.pdf",
+    "archive_path": "fuentes/2026-09-05/052/slvrbr6.pdf",
+    "created_at": "2026-09-05T22:47:15.283479Z",
+    "file_id": "file_00000000e330820e982693fa51074d4d",
+    "library_file_id": "libfile_87375d16666c819184de4a212d37a13d",
+    "bytes": 2628878,
+    "sha256": "1db68b202fc70d4244691c11c789180b142412b0a61ebe32568518bfa3bc1c4c"
+  },
+  {
+    "index": 53,
+    "original_name": "SmartHome_Bridge_BOM_DALI_Uruguay.xlsx",
+    "archive_path": "fuentes/2026-09-03/053/SmartHome_Bridge_BOM_DALI_Uruguay.xlsx",
+    "created_at": "2026-09-03T22:15:14.086709Z",
+    "file_id": "file_000000003c88820eb9a795689ca5f769",
+    "library_file_id": "libfile_64e87f7827148191b7b966f9ed910fef",
+    "bytes": 13069,
+    "sha256": "c9c83dd37b712ca22a01761a6e1187fb6c7ffb8533f0a6956a38a3974844651a"
+  },
+  {
+    "index": 54,
+    "original_name": "SmartHome_Bridge_PI3.gan",
+    "archive_path": "fuentes/2026-09-10/054/SmartHome_Bridge_PI3.gan",
+    "created_at": "2026-09-10T20:36:56.581864Z",
+    "file_id": "file_00000000cba881f58aed37da72d38b7f",
+    "library_file_id": "libfile_a6c73e3beda48191a059cb75fad1b6ee",
+    "bytes": 16848,
+    "sha256": "e84a7ca008cea27aa8fde128b6c006b1814eb8979c845722f41706e14834f30c"
+  },
+  {
+    "index": 55,
+    "original_name": "SmartHome_Bridge_PI3.png",
+    "archive_path": "fuentes/2026-09-10/055/SmartHome_Bridge_PI3.png",
+    "created_at": "2026-09-10T20:47:48.626657Z",
+    "file_id": "file_000000000b68820e97337c167593b901",
+    "library_file_id": "libfile_11627c94d24c81919f518a929dc9ec96",
+    "bytes": 142099,
+    "sha256": "6bd7cac3b3d8964f0271ea84116b72b5bfb34f788a61d33229e35fbb05e8f2d8"
+  },
+  {
+    "index": 56,
+    "original_name": "tidt312(1).pdf",
+    "archive_path": "fuentes/2026-09-05/056/tidt312.pdf",
+    "created_at": "2026-09-05T22:47:16.905017Z",
+    "file_id": "file_000000000f60820ebf7e3556cd5a6fa7",
+    "library_file_id": "libfile_f13b9754eeec8191ba465599cee15b7b",
+    "bytes": 1308476,
+    "sha256": "998361ff6ea3fc9f6252d115520cb19a6092e2eb605b0da5028429483572c21c"
+  },
+  {
+    "index": 57,
+    "original_name": "tidt312.pdf",
+    "archive_path": "fuentes/2026-09-05/057/tidt312.pdf",
+    "created_at": "2026-09-05T18:59:19.626895Z",
+    "file_id": "file_00000000b3b8820ea96559d2ccfae5df",
+    "library_file_id": "libfile_104ecbf4515081918c16a936ef30dda7",
+    "bytes": 1308476,
+    "sha256": "998361ff6ea3fc9f6252d115520cb19a6092e2eb605b0da5028429483572c21c"
+  },
+  {
+    "index": 58,
+    "original_name": "tidufb0.pdf",
+    "archive_path": "fuentes/2026-09-05/058/tidufb0.pdf",
+    "created_at": "2026-09-05T19:09:28.813900Z",
+    "file_id": "file_00000000dc38820eaf71ddbc93f82bcd",
+    "library_file_id": "libfile_a6422d738a5081919481528a7d806d4e",
+    "bytes": 1012487,
+    "sha256": "a1a352130a77195870cea380b125a2083b702473ca04b573e469dcd452fdffe3"
+  }
+]

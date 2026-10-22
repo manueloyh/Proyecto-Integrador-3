@@ -1,0 +1,87 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-22T18:55:08",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/a319d8d4-0f08-49ca-b861-bf248cb3b79b",
+            "violations": [
+                {
+                    "description": "The current configuration does not include the footprint library 'KICADSTM32'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [YAAJ_BluePill]",
+                            "pos": {
+                                "x": 1.4351,
+                                "y": 0.9652
+                            },
+                            "uuid": "b081957f-f35b-4d94-b090-9c072e696252"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "Symbol 'YAAJ_BluePill' doesn't match copy in library 'YAAJ_BluePill'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [YAAJ_BluePill]",
+                            "pos": {
+                                "x": 1.4351,
+                                "y": 0.9652
+                            },
+                            "uuid": "b081957f-f35b-4d94-b090-9c072e696252"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                }
+            ]
+        },
+        {
+            "path": "/Inputs/",
+            "uuid_path": "/a319d8d4-0f08-49ca-b861-bf248cb3b79b/97edd59c-558c-4525-9237-adbd26179653",
+            "violations": []
+        },
+        {
+            "path": "/MCU/",
+            "uuid_path": "/a319d8d4-0f08-49ca-b861-bf248cb3b79b/83687fc8-8fcb-492d-8d09-5b8852661300",
+            "violations": []
+        },
+        {
+            "path": "/DALI Interface/",
+            "uuid_path": "/a319d8d4-0f08-49ca-b861-bf248cb3b79b/386a9156-1daf-4c12-a006-9befcbe6605b",
+            "violations": []
+        },
+        {
+            "path": "/Power Supply/",
+            "uuid_path": "/a319d8d4-0f08-49ca-b861-bf248cb3b79b/4b2d53a5-01ae-4e7a-8859-a2e95256a018",
+            "violations": []
+        }
+    ],
+    "source": "SHBRIDGE1.0.kicad_sch"
+}

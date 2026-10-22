@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"Verificar hardware y fuentes","type":"process","command":"${config:python.defaultInterpreterPath}","args":["${workspaceFolder}/tools/verify_hardware.py"],"problemMatcher":[]},
+    {"label":"Compilar firmware recibido","type":"process","command":"${config:python.defaultInterpreterPath}","args":["${workspaceFolder}/tools/build_firmware.py"],"group":{"kind":"build","isDefault":true},"problemMatcher":"$gcc"}
+  ]
+}

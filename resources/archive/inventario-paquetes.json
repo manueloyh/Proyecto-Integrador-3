@@ -1,0 +1,1672 @@
+[
+  {
+    "source": "E-275252-0.zip!/Anteproyecto - SmartHome Bridge/Anteproyecto.pdf",
+    "bytes": 3165698,
+    "sha256": "29415e5bd44977a9d4f7331c1d9b154805f39d4c4358036cea7d93bc88f73faf"
+  },
+  {
+    "source": "E-275252-0.zip!/Anteproyecto - SmartHome Bridge/SmartHome_Bridge_PI3.png",
+    "bytes": 109765,
+    "sha256": "612edf5e724ce8dfbbb267a3b39a2bf8f0beb12ea0a25f5c01bff57fe33b10c7"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/.cproject",
+    "bytes": 24918,
+    "sha256": "c69698652c4792e93825c779cfee937710fccc0aeb39944d0a1c51cf17cff707"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/.mxproject",
+    "bytes": 7076,
+    "sha256": "ea854b9f889263a4a6edf3ab78e55e8c51ba0769eb925a93a411d27b094c0c56"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/.project",
+    "bytes": 1223,
+    "sha256": "a4323c64759716972e836453b6b800f4e9e927797ce3c5d62ced71337a464b12"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/.settings/language.settings.xml",
+    "bytes": 2171,
+    "sha256": "f1f471a0efcb127a576b89f19e97d199262ea68a2e89d526989d158b6910d4f2"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/.settings/org.eclipse.core.resources.prefs",
+    "bytes": 57,
+    "sha256": "1a5b17d8a429f89e30d0d5fc6e12e81d37ea8f6f3f4a206383f4af8564292ac0"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/.settings/stm32cubeide.project.prefs",
+    "bytes": 201,
+    "sha256": "55811e071df8d85a8d540d260b431b610faeb7b18baf83049d23a1ade995e2ec"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Inc/main.h",
+    "bytes": 2057,
+    "sha256": "60cb1038e4a6b29c6f160a8ddc688c5d63cc22ee438186ea5b7796ad2b71817f"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Inc/stm32f1xx_hal_conf.h",
+    "bytes": 15727,
+    "sha256": "25dd63f05f91f96d56cc6a546d86d17a563e9e2fba9aff574a7c0bff12488621"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Inc/stm32f1xx_it.h",
+    "bytes": 1926,
+    "sha256": "06681c580fcb7b92162424bbbf22167c326f5d68a2f08b884fbb950221e24dd0"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Src/main.c",
+    "bytes": 8323,
+    "sha256": "58a25f7c9ef379a9ca76e42f4b7e6676ac75694f163609d6bd8e5e439b8f826b"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Src/stm32f1xx_hal_msp.c",
+    "bytes": 4096,
+    "sha256": "a9977acd2bcc24827950726002e956a67cc562cefcf91bea061d8293ddb3f1d4"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Src/stm32f1xx_it.c",
+    "bytes": 5408,
+    "sha256": "d2787d0f161bf514f80a74ff91acf21e50f01262a95658164042121a343a3a4e"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Src/syscalls.c",
+    "bytes": 2847,
+    "sha256": "1589f3d61a3625fb2e4604c6ffd48518fda29d1b78bf774b2d91d76236e1777f"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Src/sysmem.c",
+    "bytes": 2726,
+    "sha256": "ae7da85ddcf68727218002cace4d885d363c9e1cd1955ca1b10ccc5e3075b9b5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Src/system_stm32f1xx.c",
+    "bytes": 14575,
+    "sha256": "6f13b57054f33b4dcb8f3f23fa05b2942d9dca8abd9a2a08ecde6f99693505a5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Core/Startup/startup_stm32f103c8tx.s",
+    "bytes": 9725,
+    "sha256": "a9a5fc7ed5ff617527dd98b3092830f4d17ed4bf57c99eac2c53bdb514ce138c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/main.cyclo",
+    "bytes": 205,
+    "sha256": "7e3936dc5ca4ec90b98b1771fc8fc9a9d1d5ec195ff7f1a38cbcf6d01066e704"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/main.d",
+    "bytes": 2805,
+    "sha256": "bf0cca8b74a230189e2282d1fa2ff57eccb3db2a51d555dd728445c6de9ee9a8"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/main.o",
+    "bytes": 741944,
+    "sha256": "43da93cdcdf54f678d6fbb756a8a6fa055f28b3f4262040c5efcb4d5d4b7ea2c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/main.su",
+    "bytes": 263,
+    "sha256": "e9ef3b4da23ad29a82e92e640a6728a4d06af84bdfaed12596e8e52c5f6ebcf8"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/stm32f1xx_hal_msp.cyclo",
+    "bytes": 238,
+    "sha256": "5d7e9aae08262becd7a086d9f0a6ad6f4c67ed2af129780fe1d8730f863fa044"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/stm32f1xx_hal_msp.d",
+    "bytes": 2831,
+    "sha256": "52c7eb2c2fb3f6d4afda685859fe4aaeb0b52c65dfac0f7ae535526c1079824d"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/stm32f1xx_hal_msp.o",
+    "bytes": 738260,
+    "sha256": "73aa2786a5746a2cf2411dd2544b4acb789d61b6c01e435188211bed6bfaa397"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/stm32f1xx_hal_msp.su",
+    "bytes": 270,
+    "sha256": "c1f65c8f8614b3d05a37aad9d5516436db9dae0fabfd0afc367c291557a49f6e"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/stm32f1xx_it.cyclo",
+    "bytes": 465,
+    "sha256": "d761047024155894ed0df9a98de83696291e15bae2972bb55e9444c406bd3d98"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/stm32f1xx_it.d",
+    "bytes": 2881,
+    "sha256": "8053231259d439e12461532c17eb6664dc5e08e73ea880f7abbb34ff40164be6"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/stm32f1xx_it.o",
+    "bytes": 734680,
+    "sha256": "16c23579f0e28a7d605d9a02c169eb07350b41a9667b2a9a2aaf7c7c66cbfdad"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/stm32f1xx_it.su",
+    "bytes": 528,
+    "sha256": "b9321a376eea815f502bcf1ef13ec042681942be6e349647b3caa7be190c41cc"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/subdir.mk",
+    "bytes": 2165,
+    "sha256": "35766b4757c01af706185ba49a7808e58cd87dbddf08bfdde7d6207eb1e2dcee"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/syscalls.cyclo",
+    "bytes": 712,
+    "sha256": "01832a31b89660113af870f14d457a11601c282acfd852d58310f5eb0bb46db9"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/syscalls.d",
+    "bytes": 45,
+    "sha256": "7e9f161bd6059035d19446ac2862995fdc98b69d85d17d36d34e18b2ec321c33"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/syscalls.o",
+    "bytes": 83528,
+    "sha256": "65a45bbe8266311847ec9df1f058b8389d17f9803be56f7908b18f97842ff62c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/syscalls.su",
+    "bytes": 853,
+    "sha256": "460c72fdd49e12d96718dcfd1e68d93dd0ea56ecba3689abb1499bf50ba717f9"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/sysmem.cyclo",
+    "bytes": 35,
+    "sha256": "022cf05accc88a64a116991e5655695bf325b83e02a9a830608e84002c5102a3"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/sysmem.d",
+    "bytes": 41,
+    "sha256": "99b9963a461df259795599d7fd1e4a335fa2755e15ac62304480a485d97b4e83"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/sysmem.o",
+    "bytes": 55996,
+    "sha256": "012f6776ee53eeea67c7956038c63be6adfec4e9cb954114189224c05f196301"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/sysmem.su",
+    "bytes": 43,
+    "sha256": "53d6e65a5ea45dfedb42dfaab19bfb0076a11fb10cb8743d41e580602c8cd8f5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/system_stm32f1xx.cyclo",
+    "bytes": 113,
+    "sha256": "fc21aa1f0bc950a04511b351cc2863928dd2f8f325e317a4db528269dadb6f58"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/system_stm32f1xx.d",
+    "bytes": 2789,
+    "sha256": "359c42e73a0ba3614482c0a9f7b2443105571ea07e4beb22bea88202ae396ab9"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/system_stm32f1xx.o",
+    "bytes": 734272,
+    "sha256": "8dacc7ab9d01550276e22a1f44688c4c0a889883627215cba5c6516de21961ee"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Src/system_stm32f1xx.su",
+    "bytes": 128,
+    "sha256": "f85d8b4e2d6db49f9836439dbc9bb3223011b50de35995906d09ffab86d6eba3"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Startup/startup_stm32f103c8tx.d",
+    "bytes": 83,
+    "sha256": "83bee1d7c5104b9127a7b088bc4295accdadad4ddf3770d91ec7243ece70e8f3"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Startup/startup_stm32f103c8tx.o",
+    "bytes": 5484,
+    "sha256": "6af815265ec50cee73d647bf28716633eadd1dd5dd412ecaa6051cb85a5f65bb"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Core/Startup/subdir.mk",
+    "bytes": 984,
+    "sha256": "f0c7cf37871467cba35a3e28ada26faccad931f225c6386410c8881eb0660d2e"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.cyclo",
+    "bytes": 1984,
+    "sha256": "5c72d55d8b24493126cad7ed1b02cf98f2ec3dc9eac201ef8e4f34c64535caaa"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.d",
+    "bytes": 2835,
+    "sha256": "d18ee954a7ba37eaadb3aacb6c41a620ad6d1f48bbd5d4fe7b3080e1ee386e6e"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o",
+    "bytes": 745652,
+    "sha256": "ca462c58afe4ca9f0fb08f119371fec9a1c1d2b1348998819fe304abb2eb7f4c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.su",
+    "bytes": 2162,
+    "sha256": "79cf593f57d8f944b35f72b132827c36f48f6714bc586ccbaef7e61448747bf6"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.cyclo",
+    "bytes": 2307,
+    "sha256": "51dab4a1ec8d6b87008693aca1a0d08502aeaceb01797221fddf98950d9a5656"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.d",
+    "bytes": 2849,
+    "sha256": "e2585c8db810330d181e29fa95f2dcb0d37cffb02f9c04f52447bd60752caf36"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o",
+    "bytes": 748704,
+    "sha256": "24c1ad90dea8f3e6c017056eeb59fe511bcaf9be6bb45716ef0316246344ed4a"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.su",
+    "bytes": 2573,
+    "sha256": "79c18b2e51182dad3a3f18341c2568d3119104ae00e30f626a0d58e5aa9dc522"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.cyclo",
+    "bytes": 1092,
+    "sha256": "a1b7caa7c9c6e48d2986c8851a478c1e3ac8118b1fe75c180bcc7d0cb4ea5f55"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.d",
+    "bytes": 2843,
+    "sha256": "9cdb4547267f2f50abd133459c3a1c7ac13ba28cc6ce38a001aa839f6450f933"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.o",
+    "bytes": 744044,
+    "sha256": "93294b9d357129926adeddcc106da2b1d7dbb387a37ad88074d0b8ee45a4208d"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.su",
+    "bytes": 1194,
+    "sha256": "99f6f9936ec53b493e95b019076e5ce25e337afbce521776d7c48821005c99c3"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.cyclo",
+    "bytes": 799,
+    "sha256": "36f4e4c33005d3f511a36cbcc4357af537c1e1327b843de03e0d8921f13690e2"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.d",
+    "bytes": 2845,
+    "sha256": "28d429a43b38324258783793b0f8e27b9b093b57341ffe8c037851ecc33c9912"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.o",
+    "bytes": 738692,
+    "sha256": "6bb0ef0e0c138ba932ad9f12ffec801a78ce901ef04427aa5cfeb2cac3244c75"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.su",
+    "bytes": 871,
+    "sha256": "79f8515ddb5382588f3162fad1d11d265a30ea5d0a57b5d852827a56acc0ad94"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.cyclo",
+    "bytes": 1255,
+    "sha256": "2297cf8a6451112112e695f538fc9019c9c3bb0c43f61c7c388880973a7edaab"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.d",
+    "bytes": 2847,
+    "sha256": "837ead61ebe2051118af9c9cb23f594aa1273b090d6a144122bc246892e5c487"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.o",
+    "bytes": 741628,
+    "sha256": "1c1bf85fb26dfa63efc47d2db9a02e8c15d4c7174a5a712a34ea0bdb25a35e29"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.su",
+    "bytes": 1361,
+    "sha256": "ff47f748cbeba4d45238b592cb144013f01c9090ae24a70cf8e4942e334456c4"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.cyclo",
+    "bytes": 1458,
+    "sha256": "8bf874c094c592b10a8f20a3f7db6c4c84d1ff1eede55197be34aff4e08455d1"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.d",
+    "bytes": 2853,
+    "sha256": "2c4a7abf3cadcbd9ff03cc1cf755ec8e95c49d280007f1d7259a91ab9d8976e9"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.o",
+    "bytes": 744704,
+    "sha256": "81b6369789bfcd0fa503e3f7f31a682323dc17f8c7d681eadded8901b2d91bab"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.su",
+    "bytes": 1581,
+    "sha256": "5e19cb3e73286fbd5cf860f29d078d337de21dca5c022fdeb57a4b1a8c3c3515"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.cyclo",
+    "bytes": 682,
+    "sha256": "2f8dd5a805c23c0888c9a0c99f0a708d51ee46c780425e7dba4bf60083a63b4a"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.d",
+    "bytes": 2845,
+    "sha256": "7bdba0d7de51a53a18ad3c342f39a671b2bdf22978c5f3cd2519d07933420b16"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o",
+    "bytes": 740012,
+    "sha256": "598126d4dccd56177542bf54aec6badb783ff6719f4c98ff8e60f1518f93739c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.su",
+    "bytes": 744,
+    "sha256": "68fb5c55aeb8f9cbb6c89f914a490bfee49fef6707be3aa088c9294d1104dc31"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.cyclo",
+    "bytes": 284,
+    "sha256": "1a778156f07c428c59e7091f67b8344427bee38a720fe9a7974bd4c61f2b1947"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.d",
+    "bytes": 2851,
+    "sha256": "8e4e671a5330894161d2851d419feffe81c9c3a99d4f5c0e7dfa3d1b025de217"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.o",
+    "bytes": 733516,
+    "sha256": "e42f7778dbfef2b1dfb8a19374b53e929fef8184700b0d4a84be8dd1628c7358"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.su",
+    "bytes": 306,
+    "sha256": "654f9e268a30728eda060ab7c1cbe23f050f79433ce65159c5a2c6401359d87e"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.cyclo",
+    "bytes": 1573,
+    "sha256": "fb1209cf66fbd3cea69f50b848372de25a639e7e29613092611ebfb469cf09d9"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.d",
+    "bytes": 2843,
+    "sha256": "e344d710ad8aa033634521040fdb0b203cbc8e2dd84422f14bd03c41a6faad0e"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.o",
+    "bytes": 742112,
+    "sha256": "c5800ab26373f5b18efd8c2f6ac5dadc447171d5d5bfa1c398f26cb7f0a40632"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.su",
+    "bytes": 1824,
+    "sha256": "38918472edaa8481c063190b2130b77ca61f54197bb3e3d34bfa9f595d9dcf1c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.cyclo",
+    "bytes": 1290,
+    "sha256": "b315248a9daa1e81fddfed14e72afa3cf383b8507441e3d2dea1a019f43e8149"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.d",
+    "bytes": 2843,
+    "sha256": "dbd814c2085795655234ae5550bb5d7e5cb813379315bdc4e99aa6bdbfe247ae"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o",
+    "bytes": 746540,
+    "sha256": "a5906995452c7c70ab2318f04a0d4d2400cd206c55aa3053ee8cd2dae84d46df"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.su",
+    "bytes": 1420,
+    "sha256": "b73ca92f1f09379c5bd1a29273017f838ed2d1ce0edd469508fd6d416fe57563"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.cyclo",
+    "bytes": 289,
+    "sha256": "b862b5eb9966adc084de950de5145bc69a79d220cba63e94f6b2e896eae66a65"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.d",
+    "bytes": 2849,
+    "sha256": "98729497c04493ddc8419e0e61c94e35e11e323fd11aa90e3ab5ef34d3b7c394"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.o",
+    "bytes": 736728,
+    "sha256": "84b41dd61ee8e0f2da67b5aa6b983f390290f56e40ce9ac3c99fc1a28ad3e89c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.su",
+    "bytes": 311,
+    "sha256": "186d6e8a47d4499e03c551d94176b0fc4924116236026900d21e398ecb466ac5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.cyclo",
+    "bytes": 10676,
+    "sha256": "56d7a2a114eafa5b6e616f7f7fa747e3250a158940278d76bd71ecfee4eeac3c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.d",
+    "bytes": 2843,
+    "sha256": "1dd6070b10bf0c8d54a92d8c0f0b4423d31efb01a0a0f91cdc51b6d7683cd70a"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.o",
+    "bytes": 823880,
+    "sha256": "75989ba8f9dbe8255aeea130bef45a3f0229a7a468d92cfc2409f898004c8b86"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.su",
+    "bytes": 11597,
+    "sha256": "e81046eb48bd53117cf2986ef813609ab12790141021f15fddf02b22da113128"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.cyclo",
+    "bytes": 4032,
+    "sha256": "7ee8793826b6c7a4e565db3b6b5a5989f6bda6c193504d9a977a9a80802831f0"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.d",
+    "bytes": 2849,
+    "sha256": "9a2a964eac5375e9b63da0069ee14faed9607332a19740f256fea5f350fdebb8"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.o",
+    "bytes": 769096,
+    "sha256": "b7b6a038c6b51ed124a525814a115feb89328b037972d46fbd8d0347f8ed9f77"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.su",
+    "bytes": 4355,
+    "sha256": "0a41bfce02e5dd2cd1c437f4dd8fe42b0155554453cad246d0951e40947b5bb0"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/Drivers/STM32F1xx_HAL_Driver/Src/subdir.mk",
+    "bytes": 6552,
+    "sha256": "d9a1c4ac05c8a907cea13967eb1ac0eb42302504171409a0cee9cfbd7a1f063b"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/makefile",
+    "bytes": 3114,
+    "sha256": "59bf71fcbc93e9f5dd1bf361c3a57e83601c27782c65289b61f40a4402613bca"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/objects.list",
+    "bytes": 979,
+    "sha256": "17e457792f56b2df4cf93965ef4137998554e714f4f0a73ec62ae9d062f42131"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/objects.mk",
+    "bytes": 285,
+    "sha256": "463fd13e6acfda6c30edd5cff64f26423ff7311dac730e53904b38ead8646e8a"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/smarthouse_bridge.elf",
+    "bytes": 742140,
+    "sha256": "4570358c08a6f79bcf70526b7099a9a240d38c32aadd4fbd773381947f4a2f75"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/smarthouse_bridge.list",
+    "bytes": 218827,
+    "sha256": "04d9af4a1e4f82f13960b1eb00617772d286b48312ffe131dfec66c0391d4441"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/smarthouse_bridge.map",
+    "bytes": 264941,
+    "sha256": "0958ea96c829329bb673f5f3454f8dd4d07fcc731bcd88c2ee178f7d980e5cae"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Debug/sources.mk",
+    "bytes": 631,
+    "sha256": "671d01cd242af480d20055da4b1b8f29b8155756d2a312269a36b76e64b279f2"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h",
+    "bytes": 842883,
+    "sha256": "d9c7c613d9fea74220892b4fbc3e80617493acad82a04bafadab2b4a7198399c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f1xx.h",
+    "bytes": 10110,
+    "sha256": "05e93fa3ddefb2e83d762b9ca4de36e3bba9cd8e9690400fe9f2c11fc0a3cef5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h",
+    "bytes": 1758,
+    "sha256": "a54dfbb3480c672f532d472a6e84bcf34df6551771d2e9966c5a3503c676b6ab"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Device/ST/STM32F1xx/LICENSE.txt",
+    "bytes": 369,
+    "sha256": "b616ef9c1ae02a5da902bc4a3efb48a8a3170308b30fc09bfda77ba712f49f95"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/cmsis_armcc.h",
+    "bytes": 28208,
+    "sha256": "57b8d88cd03152f60bf74de0149ec979ae20210d86ab06e837aa69c66f27d615"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/cmsis_armclang.h",
+    "bytes": 56497,
+    "sha256": "da29dbad3cf27f6c86437af6bd0b302e105210742ad7a602bea51b104f1661c9"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/cmsis_compiler.h",
+    "bytes": 9014,
+    "sha256": "cd3cbd1c771a5252827a14c75a12e7ed975f76b9fc1577d53a74ba0e7c1af6c3"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/cmsis_gcc.h",
+    "bytes": 62344,
+    "sha256": "8c16d51f7884a9fc07c5cbe6f2bcd24e5e092ddc519f71d36740c2d2e2ff6a27"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/cmsis_iccarm.h",
+    "bytes": 28414,
+    "sha256": "a600765888c69ee60cd2d01d77356902d4ae5fa98aa7e1d73703663c96b7f87a"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/cmsis_version.h",
+    "bytes": 1716,
+    "sha256": "280b9fc8739aefa878d47e68d7adbd4908a15f98ec193cdba1a4b514133f5c34"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_armv8mbl.h",
+    "bytes": 97995,
+    "sha256": "220d90f3f99126e656c31c32f099ff766b32cf487f7dd77388e4c9a78e1898c8"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_armv8mml.h",
+    "bytes": 168914,
+    "sha256": "825a8799d71f3fa29690b1597dfc2dfb660b103d44e20b8185f26b4f3b4ffdf0"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_cm0.h",
+    "bytes": 42208,
+    "sha256": "1beaa04c859225f75142d055e9c5dacfc9ac1d88c82934177f745b9c5f3f4094"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_cm0plus.h",
+    "bytes": 50464,
+    "sha256": "c953256e1c1b1cd6accbbfca5d47c09a9b0534f3147b125e17e59c0ae6c30ed7"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_cm1.h",
+    "bytes": 43456,
+    "sha256": "460281028a261740cd5ec86840bed01c480d70ba5b54a0f9938d4cefadfd486b"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_cm23.h",
+    "bytes": 104628,
+    "sha256": "6303efec943ca0f9eccdab8fc39200d6f95dc943d4051198e0d49f24395028a5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_cm3.h",
+    "bytes": 111854,
+    "sha256": "368296087a925cf78133d27e0854d748605441915e0f4fece93f2f97eea68adb"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_cm33.h",
+    "bytes": 175600,
+    "sha256": "7f1b6a76b119e1e1680f756da897929f63d98133442c5115678af60adf20f1a8"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_cm4.h",
+    "bytes": 123607,
+    "sha256": "738dff259c25e68ed2529baf425315d8dae1af5dac6c11b66bfdef82e78e86c9"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_cm7.h",
+    "bytes": 148588,
+    "sha256": "6b75e3bef1eb81e0d3e2c311ad26fcdbac4cde2cd3462a62b81a23f6aec0e55f"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_sc000.h",
+    "bytes": 47249,
+    "sha256": "d1528d13fbf91da620ef977e99802d83ded093c0521c04cad128da23e3001524"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/core_sc300.h",
+    "bytes": 110523,
+    "sha256": "fa514ea0cf5327b0523c2bdfebfb76fd2e69f972e5f60fbfb94ade56b31c722b"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/mpu_armv7.h",
+    "bytes": 11711,
+    "sha256": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/mpu_armv8.h",
+    "bytes": 10958,
+    "sha256": "8280a1d4d3d25f60cdc05b84718cf504f02b7265fc3b7c5790cb29cd7dcf116c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/Include/tz_context.h",
+    "bytes": 2757,
+    "sha256": "7fcc21fc190f6fd970390e9caaa6a86d72fd10f9edf4efab36f12aecf1a8baa0"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/CMSIS/LICENSE.txt",
+    "bytes": 11558,
+    "sha256": "e03ba41d7fab20700769fe4118bab50d800cb74f990353a05d2f5fff1c228363"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h",
+    "bytes": 237664,
+    "sha256": "583cd8373bde87cbf384a9153b7c8ba9c456139baebb248bffe7116c926e2286"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h",
+    "bytes": 11091,
+    "sha256": "cc3851d46bc92478fe355f8b1fedd013deaa70da5e8e4136ce5cbb2536519803"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_cortex.h",
+    "bytes": 17067,
+    "sha256": "11ef612e231958eb9f3d4f825cda6bed35bd482996ecbf51f34b5ee7d84371f7"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h",
+    "bytes": 7425,
+    "sha256": "377e7fc68715cfb6d09715e9d77bd5cee09e79f00479f502d3191016c3c388dd"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma.h",
+    "bytes": 17754,
+    "sha256": "22cbcbf02ef1867f0d9bbf28c600c9aeb71a7d221608449ae64cb48339687928"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h",
+    "bytes": 12389,
+    "sha256": "1b09d5229c87587ab894fc3237182a7027b1672a20433b9659433fb978e459f3"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_exti.h",
+    "bytes": 11814,
+    "sha256": "745bd5b830259f613d116286a445d18c26677a72170117f2b35b7e0607fd563c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash.h",
+    "bytes": 8820,
+    "sha256": "fc9d0c2df0c277cbcb37a5baca8e0b6f112e4c7e879dc753b62aa9095732fff5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h",
+    "bytes": 36013,
+    "sha256": "6bdda70eea1f54de098cf7033091c1d367e40043e3e0759ec08700718d38ab35"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h",
+    "bytes": 11876,
+    "sha256": "3ae8ac366a2a55952fc4bada166e88f6d15fb884492048191f267f79ffa73d44"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h",
+    "bytes": 36048,
+    "sha256": "769eb507539209ec99906cb586e60c760c96ffcede2754e5c43717404e3f18de"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h",
+    "bytes": 11533,
+    "sha256": "1353dc09e32e7e6ec686b725b80981a9286c7e8b5383f8f4259f672470d481c3"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h",
+    "bytes": 66691,
+    "sha256": "8bf099bedb0c4fa035df81520f99e289464293b27e71d7e8759c8d5160ce8ac1"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h",
+    "bytes": 99301,
+    "sha256": "ed9ac1b6349ed0989367a1daa82819390dcefec0f6cef6fa432e09b2c9ea0adc"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h",
+    "bytes": 122732,
+    "sha256": "7a3dac99a810297b21b785846927dea4b1a43f854b2bd19e0f6b3af767e4eda9"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h",
+    "bytes": 9578,
+    "sha256": "21f24eb4e1b8eaeeb50240dbb0c177619f55cd4b12e366ddf4105c269ff628ac"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_bus.h",
+    "bytes": 45017,
+    "sha256": "6680693a685a8ed0d09d9c6901328ac23bb207ecc9d68e9521b66cf09c8f75a8"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_cortex.h",
+    "bytes": 24204,
+    "sha256": "e46032e4e08ce856c204f91f28018dc4ac59f4b8ea24e3bf0f5a609a4ba7bb32"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_dma.h",
+    "bytes": 76231,
+    "sha256": "1a0eba87b8820b996098d1be8d09ab3df996845cf1c1fa5b536cbf6bce8fe16d"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_exti.h",
+    "bytes": 31206,
+    "sha256": "9f816072941e79763cbc048fe03bf803fd81bf0a0ade876d74a49be8620bfde5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_gpio.h",
+    "bytes": 90429,
+    "sha256": "d2fe5810dc0640bfc6f10be30162425d6b0004444bc40cb5d62257b6f21338fe"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_pwr.h",
+    "bytes": 12582,
+    "sha256": "4e706bc7ad93abf9e67433d7c46abf777e74d9036fa03a16380348c118b8c998"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_rcc.h",
+    "bytes": 83977,
+    "sha256": "8f9653c499ac50a5d874c2606091b1a2fbed71aae7d25e70d9d518337d7922ed"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_system.h",
+    "bytes": 23460,
+    "sha256": "5506acce915aad3a1d0a93f17a07eb2c26c731808dc77c28014eef081c3824bb"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_tim.h",
+    "bytes": 164051,
+    "sha256": "3400329643cad2343f8c357788d5689e8b8db861bd0b1ef953537b45a0e56875"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_utils.h",
+    "bytes": 8610,
+    "sha256": "decb7156d26dc56db7ed76c06c71533ca579905b80824b178749a03a2f224a1b"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/LICENSE.txt",
+    "bytes": 377,
+    "sha256": "d5a162f3eaf2b7b6762f00700017cae5695ebbdce7932fead8316448baafd9c1"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c",
+    "bytes": 20257,
+    "sha256": "607343f969fce8d49111fe4d8d32001c9b289742408d0452ae49761034f39f01"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c",
+    "bytes": 19261,
+    "sha256": "21ccc3b54e45e62b278e7f32fd34533bb1e0f4105c7f47c9218ffa0801bfbddd"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c",
+    "bytes": 27418,
+    "sha256": "9ec6e91366c9b27c64b93c4d31fb4636dbc830b055ec501dc728c34eff6900da"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c",
+    "bytes": 15048,
+    "sha256": "6f201feccce8c53717098109bd4d2b4a0894ce4334cd1d6cdd8d15d5e69a8eb6"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c",
+    "bytes": 29013,
+    "sha256": "cddd2adcf578c7d63fd27f55a6ef88f50540a3b65927dfc411c192900c127bb1"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c",
+    "bytes": 35761,
+    "sha256": "5e0631a9ce807629cc24d26effb6dba3b0e4eeca10e9d46ae9d5dc40fa1989da"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c",
+    "bytes": 21479,
+    "sha256": "a2e12792c9d49eecdc567ab9fc1a49ed90723007f9579b702c28960dfd83e121"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c",
+    "bytes": 4149,
+    "sha256": "5ec9f22de1b3ee82e8437b3ba52725f8f031cf9075848582a0a297d4d1176450"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c",
+    "bytes": 20744,
+    "sha256": "d7db81f800f7f41c942b485e2f3fe9a27f5b21def71830297ecb44f131d91e60"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c",
+    "bytes": 48748,
+    "sha256": "5c64b13347aa70dd970f803331d3e106e915e13e2bb029d27c673cfba7cd394c"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c",
+    "bytes": 29870,
+    "sha256": "2dc02facf7141e4a25ae5653287d7100adbc3847b8a25e3e00969927c2e727d5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c",
+    "bytes": 243960,
+    "sha256": "d48299529390beba290db650bdac9851d69b9c127d6f9f7bd3dc9f205c843aaf"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c",
+    "bytes": 78962,
+    "sha256": "5f129af0c70c87e7c960c11cc046864d5d2f3963b4a952526d306a88d3295c0d"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/release/find_cubeide_tools.bat",
+    "bytes": 1887,
+    "sha256": "3fbdc8496e083ae904250095f423146ff8776f6fc057fef48d3f4fee90f698aa"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/release/session.cfg",
+    "bytes": 167,
+    "sha256": "cb254cc33194bdafa338127da730d9abc8c765100fad441883621acaf1b3f143"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/release/start_openocd.bat",
+    "bytes": 387,
+    "sha256": "2881a963c5d02f29a0de2d448aeb407d855f5bfc3922b32a02ab2ea3757b06f5"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/release/tool_paths.txt",
+    "bytes": 486,
+    "sha256": "f447d30dd9aab76264ff512faced59609ff8d53f1da05eb8255a88e5fb62a0c1"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/smarthouse_bridge.ioc",
+    "bytes": 3405,
+    "sha256": "c5d7dde25dcfe501a22947485bef2fb4a8dac48e7543bcdb70c6fd914fa095b1"
+  },
+  {
+    "source": "smarthouse_bridge_1.zip!/smarthouse_bridge/STM32F103C8TX_FLASH.ld",
+    "bytes": 5307,
+    "sha256": "5db2ec1344877abc07c464a27fe75bf740c571183ab8df18cceb20ffedc1b391"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Cu.gbr",
+    "bytes": 161350,
+    "sha256": "a4200c5cb8bbd6ccff0398945f951ccb9116165bec0b2425f895adfed05cb7df"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Mask.gbr",
+    "bytes": 4223,
+    "sha256": "9dd7e319ebb35e837bed1ae5c40b4701109773972924a0efbd589928f16b0787"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Silkscreen.gbr",
+    "bytes": 472,
+    "sha256": "89327a12757bed50068db21644d618a71564550187c1578518530893e3ee2190"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-Edge_Cuts.gbr",
+    "bytes": 644,
+    "sha256": "1bccc5b1c0d536a48215350e99db3ec2f3c7838faef66371e5557fc1977ffe24"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Cu.gbr",
+    "bytes": 163667,
+    "sha256": "0acce4d6de3799787bc2ff633e1a4a91559c55e3e84f413400dc305c40ed38c2"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Mask.gbr",
+    "bytes": 10412,
+    "sha256": "00e7d989ad9e689e0c01f7193427b7c0651b1d0433f9a2a0e1c15367bab324ef"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Silkscreen.gbr",
+    "bytes": 191208,
+    "sha256": "3a33e869681c8527a7d5815636eea57357d624543895a4960ef821723496b410"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-job.gbrjob",
+    "bytes": 2583,
+    "sha256": "4aaf53e679d6d15958d7de1657ad6f8c5a291bd9322447e5f666dceb8f495369"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-NPTH.drl",
+    "bytes": 407,
+    "sha256": "a29480a8100c0f0176fd56a4d01c8ad4b8faa3305f407bf54e650736b7c39640"
+  },
+  {
+    "source": "SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-PTH.drl",
+    "bytes": 3003,
+    "sha256": "046de87cc1a2100c54961908dc4760ef40425fa4c7f136454a469ae2e4181c36"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip",
+    "bytes": 110155,
+    "sha256": "bac6bb57b7e8308fac789694b133638a16a920a85b7c2b4ce66457e6792529a0"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Cu.gbr",
+    "bytes": 161350,
+    "sha256": "a4200c5cb8bbd6ccff0398945f951ccb9116165bec0b2425f895adfed05cb7df"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Mask.gbr",
+    "bytes": 4223,
+    "sha256": "9dd7e319ebb35e837bed1ae5c40b4701109773972924a0efbd589928f16b0787"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Silkscreen.gbr",
+    "bytes": 472,
+    "sha256": "89327a12757bed50068db21644d618a71564550187c1578518530893e3ee2190"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-Edge_Cuts.gbr",
+    "bytes": 644,
+    "sha256": "1bccc5b1c0d536a48215350e99db3ec2f3c7838faef66371e5557fc1977ffe24"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Cu.gbr",
+    "bytes": 163667,
+    "sha256": "0acce4d6de3799787bc2ff633e1a4a91559c55e3e84f413400dc305c40ed38c2"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Mask.gbr",
+    "bytes": 10412,
+    "sha256": "00e7d989ad9e689e0c01f7193427b7c0651b1d0433f9a2a0e1c15367bab324ef"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Silkscreen.gbr",
+    "bytes": 191208,
+    "sha256": "3a33e869681c8527a7d5815636eea57357d624543895a4960ef821723496b410"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-job.gbrjob",
+    "bytes": 2583,
+    "sha256": "4aaf53e679d6d15958d7de1657ad6f8c5a291bd9322447e5f666dceb8f495369"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-NPTH.drl",
+    "bytes": 407,
+    "sha256": "a29480a8100c0f0176fd56a4d01c8ad4b8faa3305f407bf54e650736b7c39640"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-PTH.drl",
+    "bytes": 3003,
+    "sha256": "046de87cc1a2100c54961908dc4760ef40425fa4c7f136454a469ae2e4181c36"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_JLCPCB_BOM.csv",
+    "bytes": 2134,
+    "sha256": "1ad792b98ce5178873b28ecb4fe47c5aa7ce7faf1a1fc02eca5d80af526fa828"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_JLCPCB_CPL.csv",
+    "bytes": 2177,
+    "sha256": "ee3c714654552180a763b28fcca633937699982dceb29eb9b8e2ec65a066910f"
+  },
+  {
+    "source": "SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_JLCPCB_FINAL.xlsx",
+    "bytes": 9646,
+    "sha256": "8d1e14f245eb10e79a5ced7f06e6c5a48a24b956a73f538064605bca6a427ba9"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/SHBRIDGE_Recopilacion_Maestra.md",
+    "bytes": 92257,
+    "sha256": "0d86fefc2ea7072761fe659a2543f5b009e688cc8830a0ff3bc282a57518b002"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/LEEME.md",
+    "bytes": 1573,
+    "sha256": "969eb827068d4722a05127f04d28e74af22541435624d12c652d673c73c82013"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/SHBRIDGE_Manifiesto_Fuentes.json",
+    "bytes": 24343,
+    "sha256": "bc1824b376a9854ba03d90e63f22d3d1a717af530bbe622e31fce88c4e18a8b6"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/001/03_DALI_Interface.kicad_sch",
+    "bytes": 64641,
+    "sha256": "c144611a0e5edb68cb5e861693964331a893d9fbf43f6758918fb1dd53e46949"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/002/03_DALI_Interface.kicad_sch",
+    "bytes": 72702,
+    "sha256": "0d7cd993dcc5067ef5f9eaf16cf5aede4387a9f51f926f4bd0a114ff39457bc3"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/003/03_DALI_Interface.kicad_sch",
+    "bytes": 64561,
+    "sha256": "7cf225c2c2aa1a585e6ddc7b1c1b9fd50f161fc5a9b5ffc194a529b7c644c019"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/004/04_DALI_PSU.kicad_sch",
+    "bytes": 78236,
+    "sha256": "887992b6b59fd0eefe2192582ed56aff92667c1b7e1710803d41b393ad5a8dae"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/005/04_DALI_PSU.kicad_sch",
+    "bytes": 78091,
+    "sha256": "7f92788b7fb00b0739acb1e94334ae7699a1bd1659e6f6e33de2abcfd33b1333"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip",
+    "bytes": 672995,
+    "sha256": "6bd2518fea9fe62c6c7c3cf11b690b7f943e6751ede8fda0f216f7929a635147"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Apendices/ApendiceA.tex",
+    "bytes": 172,
+    "sha256": "b67eeba3881a4695a7d7769aa2bc6bdaf5ca63807058e362fcb26ef0bb0bd209"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/ref.bib",
+    "bytes": 254,
+    "sha256": "fe18e3b935ceb5901dbb1158e03cfdf95f089d7931946554be19f6a823b579b2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/main.tex",
+    "bytes": 4256,
+    "sha256": "0faa88d60af76ea21f71422ba53f2fc5fb708a762c3ef0ffdd95ee622551cf72"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/fotoagus.jpg",
+    "bytes": 211519,
+    "sha256": "9b8093896a41f96f0b45c8b46fdb18f9b9999eda2f27bafc771ff4b66cf829a4"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Portada.tex",
+    "bytes": 1426,
+    "sha256": "e594b9c09bb4262ebca34ebf8166ff0646ecbb835d17de7e146cf579c91fd887"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/fotohernan.jpg",
+    "bytes": 325221,
+    "sha256": "35c94b78dc02b9f52a1d5245025f4a33a9b04af3df97e9b1f4d0249a195d83a0"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Imagenes/Untitled Project 1.png",
+    "bytes": 82330,
+    "sha256": "5be0558c6bcc3908628ce8da439df83cda79fe7a6ef75f5e25ded8e310e170f8"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Imagenes/logo_catmat.png",
+    "bytes": 19908,
+    "sha256": "18699e0d45714a765f21a793b016a729cd09a30a2bd688270ff7ce79ba714269"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Imagenes/ortlogo.png",
+    "bytes": 8697,
+    "sha256": "283eff493c8c8e3d224ae62436091d731f34f286ae3b522e9dc91860937451a4"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/fotomanuel.jpg",
+    "bytes": 51045,
+    "sha256": "7b670525b80502d69eba30f1e5121c66fff871cfde1c16b8fd67ab77cc6e2c78"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Capitulos/01_problema_necesidad.tex",
+    "bytes": 272,
+    "sha256": "623f0045c768ecc7f32acb45ce732d56b98d986c068c8f3f75e7db52ec4e2feb"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Capitulos/02_solucion_arquitectura.tex",
+    "bytes": 248,
+    "sha256": "a2e8665a65e4063ae505aaa4b93e51c1b3ef2ef8e0bbe8fd3462c976e08b98b6"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Capitulos/05_entregables_criterios.tex",
+    "bytes": 185,
+    "sha256": "d005eaadfbb83e919dcf20a633d4fa56789074b6507cc7aadacb62302edd90d2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Capitulos/03_modulos_alcance.tex",
+    "bytes": 242,
+    "sha256": "e14874d58144595aab57fae59d8ca2748f4478827df1f8b6a44859405780d4a7"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Capitulos/07_conclusiones.tex",
+    "bytes": 90,
+    "sha256": "e532c786c1ae80c9c8cdd107c82be736b10a547d10b90050e5701ee13b005553"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Capitulos/06_validacion_inicial.tex",
+    "bytes": 276,
+    "sha256": "9989e6b42790479b0a1a5f8c957145ca9bf29221395291fbbec24e11e98bb6ad"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/006/Anteproyecto_PI3_Blueprint_Corregida.zip!/anteproyecto_fixed/Capitulos/04_plan_trabajo_roles.tex",
+    "bytes": 213,
+    "sha256": "b5484c5c8543605cbfd77f999819644bc102803350a7a668f97daf16b872bc27"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-10/007/Arquitectura_del_SmartHome_Bridge_KNX-DALI.png",
+    "bytes": 1069189,
+    "sha256": "9fa6fceb3af79f4edc8a47cb82c93d7c02f6b84db12ba64f5cc991a2491363af"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/008/BOM_SHBRIDGE_V1.xlsx",
+    "bytes": 16571,
+    "sha256": "6e1f46c6cc525a6705d340fe1c0dd427ef66581cd2d1849e122f3ea93598b052"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/009/BOM_SHBRIDGE_V1_REVISED_EN.xlsx",
+    "bytes": 12086,
+    "sha256": "74ee226dd8d96bc4d01a8eb5e675cd69331f4365cdb64224eeb0a302e05e8d16"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/010/BOM_SHBRIDGE_V1_REVISED_EN.xlsx",
+    "bytes": 12086,
+    "sha256": "74ee226dd8d96bc4d01a8eb5e675cd69331f4365cdb64224eeb0a302e05e8d16"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-05/011/BOM_SmartHome_Bridge.xlsx",
+    "bytes": 10521,
+    "sha256": "d06f32419ddfcb5d6fb8e210452227bd43b49b67d9f71ba4f7158ccac4d69eaa"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-05/012/BOM_SmartHome_Bridge.xlsx",
+    "bytes": 10521,
+    "sha256": "d06f32419ddfcb5d6fb8e210452227bd43b49b67d9f71ba4f7158ccac4d69eaa"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-10/013/C152544.pdf",
+    "bytes": 140663,
+    "sha256": "b2f1ddf42447f25b4e376b6f94c8cd8d6cb9eedf17e426b5ba622adcb9a1e6e7"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-05/014/dali-quick-start-guide_public-v1_1_april-2023.pdf",
+    "bytes": 338986,
+    "sha256": "63e56843215a1f972d0c4741fa27e7c70cbba67bb0eb6faad669641d70979bf7"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-05/015/DALI_click_v101_Schematic.pdf",
+    "bytes": 299691,
+    "sha256": "b5229b5fae55655de2c7eb4fa1e4ad6eacaee076240489b99403890a18362202"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/016/gerbers.7z",
+    "bytes": 64870,
+    "sha256": "b9a7c141fdc07b43672ac4c0b880ca5815914de7d6b5836e62432aa911edf000"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip",
+    "bytes": 110155,
+    "sha256": "bac6bb57b7e8308fac789694b133638a16a920a85b7c2b4ce66457e6792529a0"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-B_Cu.gbr",
+    "bytes": 161350,
+    "sha256": "a4200c5cb8bbd6ccff0398945f951ccb9116165bec0b2425f895adfed05cb7df"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-B_Mask.gbr",
+    "bytes": 4223,
+    "sha256": "9dd7e319ebb35e837bed1ae5c40b4701109773972924a0efbd589928f16b0787"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-B_Silkscreen.gbr",
+    "bytes": 472,
+    "sha256": "89327a12757bed50068db21644d618a71564550187c1578518530893e3ee2190"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-Edge_Cuts.gbr",
+    "bytes": 644,
+    "sha256": "1bccc5b1c0d536a48215350e99db3ec2f3c7838faef66371e5557fc1977ffe24"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-F_Cu.gbr",
+    "bytes": 163667,
+    "sha256": "0acce4d6de3799787bc2ff633e1a4a91559c55e3e84f413400dc305c40ed38c2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-F_Mask.gbr",
+    "bytes": 10412,
+    "sha256": "00e7d989ad9e689e0c01f7193427b7c0651b1d0433f9a2a0e1c15367bab324ef"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-F_Silkscreen.gbr",
+    "bytes": 191208,
+    "sha256": "3a33e869681c8527a7d5815636eea57357d624543895a4960ef821723496b410"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-job.gbrjob",
+    "bytes": 2583,
+    "sha256": "4aaf53e679d6d15958d7de1657ad6f8c5a291bd9322447e5f666dceb8f495369"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-NPTH.drl",
+    "bytes": 407,
+    "sha256": "a29480a8100c0f0176fd56a4d01c8ad4b8faa3305f407bf54e650736b7c39640"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/017/gerbers.zip!/SHBRIDGE1.0-PTH.drl",
+    "bytes": 3003,
+    "sha256": "046de87cc1a2100c54961908dc4760ef40425fa4c7f136454a469ae2e4181c36"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-14/018/Guia_KNX_Virtual_DALI_SmartHome_Bridge.md",
+    "bytes": 48868,
+    "sha256": "bd8bf3585919ce07e094851efb82598db14e20594573b6b34a8c21dc6e4e61ce"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-10/019/main.pdf",
+    "bytes": 2963822,
+    "sha256": "d5983a80cc4199d743768e38455a8969972a39801afbdcd10cb3f85c681ac8fa"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/020/Pasted_markdown.md",
+    "bytes": 137476,
+    "sha256": "701466c3773904ed2fc69b2baa6601e87ceefe424b4bc4f3d5a72ef18573b5a4"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-08-27/021/Pasted_text(20260827-211852).txt",
+    "bytes": 12763,
+    "sha256": "8393c6e551064f4fa41d842bcd9104c81e6ed6526585f0fb01138d57d47a8a88"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-08-27/022/PI3_Proyectos_Propuestos_2026.pptx.pdf",
+    "bytes": 1258433,
+    "sha256": "fcf0448a2877e6d9b58ca3dc5dd77aff3ec7709d1bb701daf8e58c813e947f95"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-14/023/prueba.xml",
+    "bytes": 837,
+    "sha256": "ab693de2905b6b7f8f1221ad4b6b4b27cefb5d892d9ba0e622ad1e9a577f6339"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/024/Se_ha_pegado_el_markdown.md",
+    "bytes": 27750,
+    "sha256": "0b107e25a1c7c1fb736999b4758b67a7336da99b74edd6c7f76267a88656ac5f"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/025/Se_ha_pegado_el_markdown.md",
+    "bytes": 10188,
+    "sha256": "06fd22244cbc60fdb4575238c640d20b6132da4a5c323503c43787dee949db32"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-05/026/Se_ha_pegado_el_markdown.md",
+    "bytes": 23713,
+    "sha256": "f7bdaebb6447ac369417de1a4793809b8a0c1d9be55e9e9c23aa55ad5b5dff3e"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/027/SHBRIDGE1.0.csv",
+    "bytes": 1833,
+    "sha256": "aa8e3f6fc4e5f7a9f05fcb5a1542887e38855fb266611f69dee8a19c629210c2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/028/SHBRIDGE1.0.kicad_pcb",
+    "bytes": 843757,
+    "sha256": "2657b61889ad74e103380c598dde152607f8ed61c9c9eac79d8389ac3cecce36"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/029/SHBRIDGE1.0.csv",
+    "bytes": 1833,
+    "sha256": "aa8e3f6fc4e5f7a9f05fcb5a1542887e38855fb266611f69dee8a19c629210c2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/030/SHBRIDGE1.0.csv",
+    "bytes": 1833,
+    "sha256": "aa8e3f6fc4e5f7a9f05fcb5a1542887e38855fb266611f69dee8a19c629210c2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/031/SHBRIDGE1.0.csv",
+    "bytes": 4815,
+    "sha256": "821f17a681067c7ef44130ec42ba5219c756341f6e681290f59d8ba537b18031"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/032/SHBRIDGE1.0.csv",
+    "bytes": 4815,
+    "sha256": "821f17a681067c7ef44130ec42ba5219c756341f6e681290f59d8ba537b18031"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/033/SHBRIDGE1.0.csv",
+    "bytes": 4815,
+    "sha256": "821f17a681067c7ef44130ec42ba5219c756341f6e681290f59d8ba537b18031"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/034/SHBRIDGE1.0-all-pos.csv",
+    "bytes": 4509,
+    "sha256": "644af02f66fc47a3fe98d002fb57eb56cec60367953039b42fb3b0e80bf5b260"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/035/SHBRIDGE1.0-all-pos.csv",
+    "bytes": 4509,
+    "sha256": "644af02f66fc47a3fe98d002fb57eb56cec60367953039b42fb3b0e80bf5b260"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/036/SHBRIDGE1.0-all-pos.csv",
+    "bytes": 4509,
+    "sha256": "644af02f66fc47a3fe98d002fb57eb56cec60367953039b42fb3b0e80bf5b260"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip",
+    "bytes": 110155,
+    "sha256": "bac6bb57b7e8308fac789694b133638a16a920a85b7c2b4ce66457e6792529a0"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-B_Cu.gbr",
+    "bytes": 161350,
+    "sha256": "a4200c5cb8bbd6ccff0398945f951ccb9116165bec0b2425f895adfed05cb7df"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-B_Mask.gbr",
+    "bytes": 4223,
+    "sha256": "9dd7e319ebb35e837bed1ae5c40b4701109773972924a0efbd589928f16b0787"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-B_Silkscreen.gbr",
+    "bytes": 472,
+    "sha256": "89327a12757bed50068db21644d618a71564550187c1578518530893e3ee2190"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-Edge_Cuts.gbr",
+    "bytes": 644,
+    "sha256": "1bccc5b1c0d536a48215350e99db3ec2f3c7838faef66371e5557fc1977ffe24"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-F_Cu.gbr",
+    "bytes": 163667,
+    "sha256": "0acce4d6de3799787bc2ff633e1a4a91559c55e3e84f413400dc305c40ed38c2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-F_Mask.gbr",
+    "bytes": 10412,
+    "sha256": "00e7d989ad9e689e0c01f7193427b7c0651b1d0433f9a2a0e1c15367bab324ef"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-F_Silkscreen.gbr",
+    "bytes": 191208,
+    "sha256": "3a33e869681c8527a7d5815636eea57357d624543895a4960ef821723496b410"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-job.gbrjob",
+    "bytes": 2583,
+    "sha256": "4aaf53e679d6d15958d7de1657ad6f8c5a291bd9322447e5f666dceb8f495369"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-NPTH.drl",
+    "bytes": 407,
+    "sha256": "a29480a8100c0f0176fd56a4d01c8ad4b8faa3305f407bf54e650736b7c39640"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/037/SHBRIDGE1.0-B_Cu.zip!/SHBRIDGE1.0-PTH.drl",
+    "bytes": 3003,
+    "sha256": "046de87cc1a2100c54961908dc4760ef40425fa4c7f136454a469ae2e4181c36"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/038/SHBRIDGE1.0.csv",
+    "bytes": 1833,
+    "sha256": "aa8e3f6fc4e5f7a9f05fcb5a1542887e38855fb266611f69dee8a19c629210c2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/039/SHBRIDGE1.0.kicad_pcb",
+    "bytes": 791292,
+    "sha256": "bf1fc3dca0de16549967c9bb2f1d39b22b96e04c90ccf1f58f0030bc69176c10"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/040/SHBRIDGE1.0.kicad_pro",
+    "bytes": 18783,
+    "sha256": "68780833b52e11b903b67b8558fb3eeec7b35658090a4b733a6664877023fa6f"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/041/SHBRIDGE1.0.kicad_sch",
+    "bytes": 1380656,
+    "sha256": "36ecf6f329be19c39923259580993a1972d2e8aaeb06aeda3e28570eab78f4a7"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip",
+    "bytes": 1216977,
+    "sha256": "6747f02c8eec4106c356cc0284b930dcaf269454f1445a75b9f7f2cd025b89df"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/01_Inputs.kicad_sch",
+    "bytes": 101475,
+    "sha256": "99c2b8753e3caf86f3e0b2eb706bb33f04bd9d00412716c9f20b085a8040ced8"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/02_MCU.kicad_sch",
+    "bytes": 67912,
+    "sha256": "d8b2bb328712251ddd329b6acffea6ed77014621fef48cac61f327f417393842"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/03_DALI_Interface.kicad_sch",
+    "bytes": 68550,
+    "sha256": "397801b63e1996b84a61840c48b5a466d1eb02b8057a9f84cc84c5061fb15745"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/04_POWER.kicad_sch",
+    "bytes": 85867,
+    "sha256": "19a96a5546672dfc3ee1f3ab577f18e9e98f537457be11c4d71c17034d1ed7c5"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/BOM_FIELD_MAP.json",
+    "bytes": 7188,
+    "sha256": "f285e9d000e6900247794b7d1a170e68446b7e724f8aa4a56054c26b39ff9d9b"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/BOM_SHBRIDGE_V1_REVISED_EN.xlsx",
+    "bytes": 12086,
+    "sha256": "74ee226dd8d96bc4d01a8eb5e675cd69331f4365cdb64224eeb0a302e05e8d16"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/README_BOM_READY.txt",
+    "bytes": 1653,
+    "sha256": "fcb3e9910ce3cdeabe5860871669dd4641b354f154b0b9c9f0192809746541d0"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/SHBRIDGE1.0.kicad_pcb",
+    "bytes": 791292,
+    "sha256": "bf1fc3dca0de16549967c9bb2f1d39b22b96e04c90ccf1f58f0030bc69176c10"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/SHBRIDGE1.0.kicad_pro",
+    "bytes": 18783,
+    "sha256": "68780833b52e11b903b67b8558fb3eeec7b35658090a4b733a6664877023fa6f"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-06/042/SHBRIDGE1.0_BOM_READY.zip!/SHBRIDGE1.0_BOM_READY/SHBRIDGE1.0.kicad_sch",
+    "bytes": 1380656,
+    "sha256": "36ecf6f329be19c39923259580993a1972d2e8aaeb06aeda3e28570eab78f4a7"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip",
+    "bytes": 110155,
+    "sha256": "bac6bb57b7e8308fac789694b133638a16a920a85b7c2b4ce66457e6792529a0"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Cu.gbr",
+    "bytes": 161350,
+    "sha256": "a4200c5cb8bbd6ccff0398945f951ccb9116165bec0b2425f895adfed05cb7df"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Mask.gbr",
+    "bytes": 4223,
+    "sha256": "9dd7e319ebb35e837bed1ae5c40b4701109773972924a0efbd589928f16b0787"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Silkscreen.gbr",
+    "bytes": 472,
+    "sha256": "89327a12757bed50068db21644d618a71564550187c1578518530893e3ee2190"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-Edge_Cuts.gbr",
+    "bytes": 644,
+    "sha256": "1bccc5b1c0d536a48215350e99db3ec2f3c7838faef66371e5557fc1977ffe24"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Cu.gbr",
+    "bytes": 163667,
+    "sha256": "0acce4d6de3799787bc2ff633e1a4a91559c55e3e84f413400dc305c40ed38c2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Mask.gbr",
+    "bytes": 10412,
+    "sha256": "00e7d989ad9e689e0c01f7193427b7c0651b1d0433f9a2a0e1c15367bab324ef"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Silkscreen.gbr",
+    "bytes": 191208,
+    "sha256": "3a33e869681c8527a7d5815636eea57357d624543895a4960ef821723496b410"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-job.gbrjob",
+    "bytes": 2583,
+    "sha256": "4aaf53e679d6d15958d7de1657ad6f8c5a291bd9322447e5f666dceb8f495369"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-NPTH.drl",
+    "bytes": 407,
+    "sha256": "a29480a8100c0f0176fd56a4d01c8ad4b8faa3305f407bf54e650736b7c39640"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/043/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-PTH.drl",
+    "bytes": 3003,
+    "sha256": "046de87cc1a2100c54961908dc4760ef40425fa4c7f136454a469ae2e4181c36"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/044/SHBRIDGE1.0_JLCPCB_BOM.csv",
+    "bytes": 2134,
+    "sha256": "1ad792b98ce5178873b28ecb4fe47c5aa7ce7faf1a1fc02eca5d80af526fa828"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/045/SHBRIDGE1.0_JLCPCB_CPL.csv",
+    "bytes": 2177,
+    "sha256": "ee3c714654552180a763b28fcca633937699982dceb29eb9b8e2ec65a066910f"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/046/SHBRIDGE1.0_JLCPCB_CPL_CORRECTED.csv",
+    "bytes": 2167,
+    "sha256": "f22e6195a272d8866a19100c7b0c3c923b59698f1963f73142f11baee2071ca1"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/047/SHBRIDGE1.0_JLCPCB_CPL_REV2.csv",
+    "bytes": 2170,
+    "sha256": "fa714adb074f736afa258f30f22faea7bdef1b32071fe4b5feacc61eb5cdc14f"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/048/SHBRIDGE1.0_JLCPCB_CPL_REV2.csv",
+    "bytes": 2170,
+    "sha256": "fa714adb074f736afa258f30f22faea7bdef1b32071fe4b5feacc61eb5cdc14f"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/049/SHBRIDGE1.0_JLCPCB_CPL_REV3.csv",
+    "bytes": 2168,
+    "sha256": "46043916e2d3c63e1b42945c8452e2b035bb83ccdf56b92cd1b04cfbddfcbd4f"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/050/SHBRIDGE1.0_JLCPCB_FINAL.xlsx",
+    "bytes": 9646,
+    "sha256": "8d1e14f245eb10e79a5ced7f06e6c5a48a24b956a73f538064605bca6a427ba9"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip",
+    "bytes": 117453,
+    "sha256": "b190df86d58dc1270ff5e144240715d8926a592d0563a4d144421fdddd5d01e0"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip",
+    "bytes": 110155,
+    "sha256": "bac6bb57b7e8308fac789694b133638a16a920a85b7c2b4ce66457e6792529a0"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Cu.gbr",
+    "bytes": 161350,
+    "sha256": "a4200c5cb8bbd6ccff0398945f951ccb9116165bec0b2425f895adfed05cb7df"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Mask.gbr",
+    "bytes": 4223,
+    "sha256": "9dd7e319ebb35e837bed1ae5c40b4701109773972924a0efbd589928f16b0787"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-B_Silkscreen.gbr",
+    "bytes": 472,
+    "sha256": "89327a12757bed50068db21644d618a71564550187c1578518530893e3ee2190"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-Edge_Cuts.gbr",
+    "bytes": 644,
+    "sha256": "1bccc5b1c0d536a48215350e99db3ec2f3c7838faef66371e5557fc1977ffe24"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Cu.gbr",
+    "bytes": 163667,
+    "sha256": "0acce4d6de3799787bc2ff633e1a4a91559c55e3e84f413400dc305c40ed38c2"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Mask.gbr",
+    "bytes": 10412,
+    "sha256": "00e7d989ad9e689e0c01f7193427b7c0651b1d0433f9a2a0e1c15367bab324ef"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-F_Silkscreen.gbr",
+    "bytes": 191208,
+    "sha256": "3a33e869681c8527a7d5815636eea57357d624543895a4960ef821723496b410"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-job.gbrjob",
+    "bytes": 2583,
+    "sha256": "4aaf53e679d6d15958d7de1657ad6f8c5a291bd9322447e5f666dceb8f495369"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-NPTH.drl",
+    "bytes": 407,
+    "sha256": "a29480a8100c0f0176fd56a4d01c8ad4b8faa3305f407bf54e650736b7c39640"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_GERBERS.zip!/SHBRIDGE1.0-PTH.drl",
+    "bytes": 3003,
+    "sha256": "046de87cc1a2100c54961908dc4760ef40425fa4c7f136454a469ae2e4181c36"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_JLCPCB_BOM.csv",
+    "bytes": 2134,
+    "sha256": "1ad792b98ce5178873b28ecb4fe47c5aa7ce7faf1a1fc02eca5d80af526fa828"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_JLCPCB_CPL.csv",
+    "bytes": 2177,
+    "sha256": "ee3c714654552180a763b28fcca633937699982dceb29eb9b8e2ec65a066910f"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-07/051/SHBRIDGE1.0_JLCPCB_UPLOAD_PACKAGE.zip!/SHBRIDGE1.0_JLCPCB_FINAL.xlsx",
+    "bytes": 9646,
+    "sha256": "8d1e14f245eb10e79a5ced7f06e6c5a48a24b956a73f538064605bca6a427ba9"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-05/052/slvrbr6.pdf",
+    "bytes": 2628878,
+    "sha256": "1db68b202fc70d4244691c11c789180b142412b0a61ebe32568518bfa3bc1c4c"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-03/053/SmartHome_Bridge_BOM_DALI_Uruguay.xlsx",
+    "bytes": 13069,
+    "sha256": "c9c83dd37b712ca22a01761a6e1187fb6c7ffb8533f0a6956a38a3974844651a"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-10/054/SmartHome_Bridge_PI3.gan",
+    "bytes": 16848,
+    "sha256": "e84a7ca008cea27aa8fde128b6c006b1814eb8979c845722f41706e14834f30c"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-10/055/SmartHome_Bridge_PI3.png",
+    "bytes": 142099,
+    "sha256": "6bd7cac3b3d8964f0271ea84116b72b5bfb34f788a61d33229e35fbb05e8f2d8"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-05/056/tidt312.pdf",
+    "bytes": 1308476,
+    "sha256": "998361ff6ea3fc9f6252d115520cb19a6092e2eb605b0da5028429483572c21c"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-05/057/tidt312.pdf",
+    "bytes": 1308476,
+    "sha256": "998361ff6ea3fc9f6252d115520cb19a6092e2eb605b0da5028429483572c21c"
+  },
+  {
+    "source": "SHBRIDGE_Expediente_Recuperado.zip!/fuentes/2026-09-05/058/tidufb0.pdf",
+    "bytes": 1012487,
+    "sha256": "a1a352130a77195870cea380b125a2083b702473ca04b573e469dcd452fdffe3"
+  }
+]
