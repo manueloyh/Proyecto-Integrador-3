@@ -4,6 +4,8 @@
 
 PC gestiona transporte, adaptación de representación, conexión serial, registros y UI de estados. STM32 interpreta KNX, mapea, arbitra local/remoto, controla transacciones y produce estados. Una orden enviada no es un estado confirmado.
 
+Estado Python incorporado: `KNXBridge/` implementa KVT v1, parser incremental, conversión TP/cEMI, RX/TX y enlace host en memoria; ver [ADR 0003](../decisions/0003-integracion-knxbridge-kvt.md). No prueba UART física ni firmware integrado.
+
 Módulos previstos de firmware: board, inputs, host_transport/parser, knx, mapping/control, dali_service/phy, state y diagnostics. Son módulos planificados; el código existente sigue siendo la prueba PA8.
 
 Cuatro tareas de aplicación propuestas: DaliService (prioridad relativa 4, stack 1536 B), HostLink (3, 1536 B), Control (2, 1536 B), Inputs (2, 768 B), más Idle (512 B). Un único propietario del bus; colas acotadas, buffers con dueño definido, rechazo explícito ante saturación y coalescencia controlada de niveles pendientes. Presupuesto inicial 14272 B RAM, no una medición. C8: 64 KiB Flash/20 KiB SRAM.
@@ -16,4 +18,4 @@ MVP: un gear direccionado, ON/OFF, nivel, entradas, retorno de estado y recupera
 
 ## Evidencia incorporada
 
-Bitácora reporta KNX Virtual→XKNX→cEMI→TP→KVT probado en PC, sin UART física. Se recupera descripción KVT y se recalculan vectores, pero faltan scripts originales. Adaptación PC tiene base documental concreta; retorno y contrato operacional pendientes. Ver ADR 0002 y protocolo KVT.
+La incorporación documental de `68ac692` recuperó descripción KVT y vectores sin las fuentes Python. Esa evidencia se conserva; la incorporación posterior de `KNXBridge/` agrega las fuentes y su regresión de software (ADR 0003 y bitácora activa). Los ensayos históricos KNX Virtual→XKNX→cEMI→TP→KVT no prueban UART física ni sustituyen la validación experimental del adaptador actual; retorno y contrato operacional embebido siguen pendientes.

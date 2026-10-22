@@ -1,5 +1,13 @@
 # ADR 0002: KVT v1 como base documental del contrato host
 
+## Actualización tras incorporar las fuentes Python — 2026-10-22
+
+El [ADR 0003](0003-integracion-knxbridge-kvt.md) y la [bitácora activa](../../KNXBridge/BITACORA.md) registran la implementación ahora presente en `KNXBridge/`: KVT v1, parser incremental, conversores, RX/TX con confirmaciones y enlace de bytes en memoria. Se mantienen UART física, errores locales hacia STM32 y validación experimental del adaptador como pendientes.
+
+El texto siguiente documenta la incorporación anterior de materiales (`68ac692`), cuando las fuentes Python aún no se habían recibido. Se conserva su evidencia, sus vectores y los límites físicos. Los puntos ya implementados en software no se consideran pendientes de reconstrucción; el estado vigente de cada capa se consulta en ADR 0003 y la bitácora activa.
+
+## Registro histórico de la incorporación documental
+
 Estado: diseño recuperado; aceptación operacional e implementación bidireccional pendientes. Actualización: 22/10/2026, segunda incorporación.
 
 La bitácora `resources/archive/import-20261022/bitacora-knx-python.md` documenta una decisión posterior al expediente: Python transforma cEMI en representación KNX TP y la transporta con KVT Host Protocol v1. No emula literalmente NCN5121 ni TP-UART. La versión anterior de esta ADR sólo conocía las alternativas de septiembre y queda superada en ese punto.

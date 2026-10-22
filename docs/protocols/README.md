@@ -1,7 +1,9 @@
 # Protocolos
 
-La bitácora recupera una decisión posterior a la guía: **KNX TP dentro de KVT v1**, con SYNC A5 5A, versión/tipo/secuencia, longitud LE y CRC16/CCITT-FALSE. [Formato y evidencia](kvt-v1-recuperado.md).
+El software Python incorporado usa **KVT v1** con TP lógico completo como payload. Ver [ADR 0003](../decisions/0003-integracion-knxbridge-kvt.md), [contexto y vectores](../../KNXBridge/SmartHomeBridge_Contexto_Completo.md) y [bitácora](../../KNXBridge/BITACORA.md).
 
-ADR 0002 conserva esa base con integración pendiente: fuentes Python, retorno/confirmación/error, buffers, recuperación serial, baud y retorno físico MCU→PC. No se declara emulación compatible NCN5121/TP-UART.
+El [ADR 0002](../decisions/0002-contrato-host-pendiente.md) conserva el análisis histórico. Siguen pendientes UART física, dimensionamiento embebido, contrato de errores locales hacia STM32 e integración del firmware; el enlace en memoria no demuestra flow control físico.
 
-`tests/fixtures/prueba.xml` contiene indicaciones CommonEmi ON/OFF. Los vectores KVT se preservan aparte: capas diferentes, sin acreditar integración STM32/DALI.
+Mantener separados representación KNX, servicios host y framing. Captura `tests/fixtures/prueba.xml`: dos indicaciones CommonEmi ON/OFF; no son evidencia STM32/DALI ni solicitudes de transmisión. No se acredita compatibilidad NCN5121.
+
+El [formato recuperado y sus vectores](kvt-v1-recuperado.md), las [capturas documentadas](../../tests/fixtures/kvt-v1/documented-vectors.json) y sus pruebas en `tests/unit/` se conservan como evidencia independiente de las pruebas del software activo.

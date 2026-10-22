@@ -1,5 +1,7 @@
 # KVT Host Protocol v1 recuperado
 
+> Registro histórico de la incorporación documental `68ac692`. Las fuentes que aquí se declaran ausentes se incorporaron después en [KNXBridge](../../KNXBridge/README.md). Consultar [ADR 0003](../decisions/0003-integracion-knxbridge-kvt.md) y [bitácora activa](../../KNXBridge/BITACORA.md) para TX_CON, parser, límites y pruebas del software. Este documento y sus fixtures se conservan como evidencia documental; no se atribuyen pruebas físicas nuevas.
+
 Estado: diseño documentado y vectores comprobados en PC; contrato de integración incompleto. Fuente: `resources/archive/import-20261022/bitacora-knx-python.md`, secciones 13–29 y 37–41. La fecha y el entorno de los ensayos descritos no se acreditan sólo con el documento.
 
 ## Frontera funcional recuperada

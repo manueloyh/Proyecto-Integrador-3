@@ -7,7 +7,7 @@ SmartHome Bridge combina **control local** (contactos, reóstatos y analógicas 
 ```mermaid
 flowchart LR
   K[KNX Virtual] <-->|KNXnet/IP| P[PC / Python]
-  P <-->|UART: contrato pendiente| M[STM32 / FreeRTOS previsto]
+  P <-->|KVT v1 / UART física pendiente| M[STM32 / FreeRTOS previsto]
   L[Entradas locales] --> M
   M <-->|PA8 TX / PB10 RX| D[PHY y bus DALI]
   D <--> G[Equipo DALI real]
@@ -27,8 +27,9 @@ flowchart LR
 
 - Fuentes KiCad recuperadas del árbol local del 07/09, sin mezclar PCB y hojas de otras instantáneas. No son una nueva liberación de fabricación.
 - Proyecto STM32 recibido: generador PWM de prueba en PA8; aplicación original preservada. No implementa todavía gateway ni FreeRTOS.
+- Interfaz Python incorporada en [`KNXBridge/`](KNXBridge/README.md): KVT v1, conversión TP/cEMI, transceiver RX/TX y enlace host en memoria. Pruebas de software registradas en su [bitácora](KNXBridge/BITACORA.md); integración física pendiente. Ver [ADR 0003](docs/decisions/0003-integracion-knxbridge-kvt.md).
 - Captura KNX ON/OFF disponible en `tests/fixtures/prueba.xml`; no acredita integración con STM32/DALI.
-- Nueva bitácora: avances PC y formato **KVT v1 con payload KNX TP** documentados; sus fuentes Python no llegaron. Contrato operacional UART y retorno físico pendientes: J7 sólo RX, PA2 libre.
+- Integración UART, contrato de errores hacia STM32 y retorno físico MCU→PC pendientes. J7 sólo conecta RX a PA3; PA2 está libre en la carrier.
 - USB J5 sólo alimenta. La UI prevista muestra estados; las órdenes de demostración nacen en KNX Virtual o entradas locales.
 
 ## Organización
@@ -39,7 +40,8 @@ flowchart LR
 | `hardware/exports/` | PDF, netlist y comprobaciones de consulta |
 | `hardware/manufacturing/` | Sólo futuras liberaciones aprobadas |
 | `firmware/stm32/` | Proyecto existente, HAL y configuración C8 |
-| `software/` | Contratos y alcance del puente PC/UI; pendientes de implementación |
+| `KNXBridge/` | Interfaz Python, pruebas y bitácora; ver instrucciones de ejecución |
+| `software/` | Referencia al puente Python y alcance de la UI prevista |
 | `docs/` | Arquitectura, decisiones, esquemáticos, planificación y resultados |
 | `tests/` | Vectores, procedimientos y futuras pruebas ejecutables |
 | `resources/archive/` | Manifiestos y revisiones históricas seleccionadas |

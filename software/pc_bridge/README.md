@@ -1,9 +1,7 @@
-# Interfaz KNX de PC
+# Puente de PC
 
-La bitácora documenta desarrollo previo en otra máquina: KNX Virtual/XKNX, captura raw cEMI, conversión a KNX TP y encapsulado KVT v1. Hay avance documentado, pero **los cinco archivos Python de esa implementación no fueron recuperados**.
+La implementación activa está en [KNXBridge](../../KNXBridge/README.md). Incluye KVT v1, parser incremental, conversores cEMI/TP, transceiver XKNX RX/TX y enlace host en memoria. Ver [ADR 0003](../../docs/decisions/0003-integracion-knxbridge-kvt.md), que actualiza el estado anterior del ADR 0002 para el software Python.
 
-Archivos a recuperar: knx_test.py, knx_cemi_test.py, host_protocol_test.py, host_protocol.py y knx_bridge_rx_test.py. No se sustituyeron por código nuevo bajo sus nombres. Python 3.13.15 y xknx 3.20.0 son versiones mencionadas por la fuente, no instalaciones verificadas aquí.
+El mapeo funcional KNX↔DALI permanece en STM32. UART física, retorno MCU→PC, contrato de errores locales con el firmware e integración real siguen pendientes. Las fuentes se mantienen en una sola ubicación; esta carpeta enlaza a ellas.
 
-Ver `docs/protocols/kvt-v1-recuperado.md`, ADR 0002 y fixtures KVT. Tests verifican aritmética/coherencia documental, no el puente original ni conexión KNXnet/IP actual.
-
-PC transporta KNXnet/IP, adapta cEMI↔TP y KVT, futura UART, reconexión y logs. STM32 interpreta y mapea a DALI. Camino inverso, confirmaciones, topología y contrato UART operacional pendientes.
+La incorporación documental previa registró que faltaban cinco scripts; esa limitación de recepción queda superada al incorporar las fuentes actuales. Se conserva la [bitácora recuperada](../../resources/archive/import-20261022/bitacora-knx-python.md) y la [evidencia KVT](../../docs/protocols/kvt-v1-recuperado.md), sin presentar las pruebas documentales como ensayos reales del adaptador.
