@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1500" viewBox="0 0 1120 1500" role="img" aria-labelledby="title desc">
+  <title id="title">Panel SmartHome Bridge de 100 por 60 cm, frente y dorso</title>
+  <desc id="desc">Dos vistas a la misma escala. Frente con dos lámparas y tres controles centrales. Dorso con dos placas de aluminio, dos drivers, placa central y distribución inferior. El dorso invierte las lámparas A y B. Distribución propuesta, sin agujeros ni validación térmica.</desc>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#243345;font-size:18px}
+    .heading{font-size:25px;font-weight:bold}
+    .small{font-size:15px}
+    .board{fill:#f5f3ed;stroke:#88929b;stroke-width:2}
+    .lamp{fill:#fff9df;stroke:#a59b7c;stroke-width:2}
+    .device{fill:#e2e8ee;stroke:#718293;stroke-width:2}
+    .reserve{fill:#eaf0f5;stroke:#718293;stroke-width:2;stroke-dasharray:8 5}
+    .metal{fill:#cbd0d4;stroke:#6e767c;stroke-width:2}
+    .dim{fill:none;stroke:#718293;stroke-width:1.5}
+  </style>
+  <rect width="1120" height="1500" fill="white"/>
+  <text x="60" y="38" class="heading">SmartHome Bridge · distribución propuesta</text>
+  <text x="60" y="67">Panel de MDF de 1000 × 600 × 18 mm · todas las cotas en mm</text>
+  <text x="60" y="106" class="heading">Frente</text>
+  <path class="dim" d="M60 130H1060 M60 123V137 M1060 123V137"/>
+  <text x="535" y="124">1000</text>
+  <g transform="translate(60 150)">
+    <rect class="board" width="1000" height="600"/>
+    <circle class="lamp" cx="200" cy="140" r="100"/>
+    <circle class="lamp" cx="800" cy="140" r="100"/>
+    <text x="200" y="135" text-anchor="middle">Lámpara A</text>
+    <text x="200" y="161" text-anchor="middle">Ø 200</text>
+    <text x="800" y="135" text-anchor="middle">Lámpara B</text>
+    <text x="800" y="161" text-anchor="middle">Ø 200</text>
+    <rect class="device" x="395" y="257" width="60" height="86" rx="5"/>
+    <rect fill="white" stroke="#718293" x="411" y="280" width="28" height="40" rx="2"/>
+    <circle class="device" cx="500" cy="300" r="24"/>
+    <path stroke="#718293" stroke-width="3" d="M500 280V291"/>
+    <rect class="device" x="545" y="257" width="60" height="86" rx="5"/>
+    <rect fill="white" stroke="#718293" x="561" y="280" width="28" height="40" rx="2"/>
+    <text x="425" y="372" text-anchor="middle" class="small">Switch 1</text>
+    <text x="500" y="396" text-anchor="middle" class="small">Potenciómetro</text>
+    <text x="575" y="372" text-anchor="middle" class="small">Switch 2</text>
+    <text x="500" y="526" text-anchor="middle">Controles locales en baja tensión</text>
+    <text x="500" y="554" text-anchor="middle" class="small">Posiciones de mecanismos y fijaciones a replantear con las piezas reales</text>
+  </g>
+  <path class="dim" d="M34 150V750 M27 150H41 M27 750H41"/>
+  <text transform="translate(24 470) rotate(-90)">600</text>
+  <text x="60" y="800" class="heading">Dorso · visto desde atrás</text>
+  <g transform="translate(60 825)">
+    <rect class="board" width="1000" height="600"/>
+    <rect class="metal" x="100" y="40" width="200" height="200"/>
+    <rect class="metal" x="700" y="40" width="200" height="200"/>
+    <text x="200" y="105" text-anchor="middle">Aluminio B</text>
+    <text x="200" y="133" text-anchor="middle">200 × 200 × 6</text>
+    <text x="200" y="163" text-anchor="middle" class="small">Ensayo térmico</text>
+    <text x="200" y="186" text-anchor="middle" class="small">pendiente</text>
+    <text x="800" y="105" text-anchor="middle">Aluminio A</text>
+    <text x="800" y="133" text-anchor="middle">200 × 200 × 6</text>
+    <text x="800" y="163" text-anchor="middle" class="small">Ensayo térmico</text>
+    <text x="800" y="186" text-anchor="middle" class="small">pendiente</text>
+    <rect fill="#d5e9df" stroke="#648e79" stroke-width="2" x="439.5" y="120" width="121" height="95"/>
+    <text x="500" y="156" text-anchor="middle" class="small">PCB</text>
+    <text x="500" y="181" text-anchor="middle" class="small">121 × 95</text>
+    <rect class="device" x="138.25" y="270" width="123.5" height="81.5" rx="5"/>
+    <rect class="device" x="738.25" y="270" width="123.5" height="81.5" rx="5"/>
+    <text x="200" y="301" text-anchor="middle" class="small">LCM-40DA B</text>
+    <text x="200" y="326" text-anchor="middle" class="small">123,5 × 81,5</text>
+    <text x="800" y="301" text-anchor="middle" class="small">LCM-40DA A</text>
+    <text x="800" y="326" text-anchor="middle" class="small">123,5 × 81,5</text>
+    <text x="500" y="292" text-anchor="middle" class="small">Espacio para mecanismos</text>
+    <text x="500" y="317" text-anchor="middle" class="small">y cables de los controles</text>
+    <rect class="reserve" x="70" y="400" width="220" height="160" rx="7"/>
+    <text x="180" y="446" text-anchor="middle">Fuente 24 V</text>
+    <text x="180" y="475" text-anchor="middle" class="small">+ protección de bornes</text>
+    <text x="180" y="508" text-anchor="middle" class="small">Reserva 220 × 160</text>
+    <rect class="device" x="403" y="380" width="194" height="180" rx="7"/>
+    <text x="500" y="432" text-anchor="middle">Distribución</text>
+    <text x="500" y="461" text-anchor="middle">230 V · DIN</text>
+    <text x="500" y="495" text-anchor="middle" class="small">Referencia 194 × 180</text>
+    <text x="500" y="523" text-anchor="middle" class="small">Protecciones a definir</text>
+    <rect class="reserve" x="710" y="400" width="220" height="160" rx="7"/>
+    <text x="820" y="446" text-anchor="middle">Cargador USB</text>
+    <text x="820" y="475" text-anchor="middle" class="small">+ toma protegida</text>
+    <text x="820" y="508" text-anchor="middle" class="small">Reserva 220 × 160</text>
+    <text x="500" y="587" text-anchor="middle" class="small">Envolventes y guardas ventiladas por definir; el dibujo no representa bornes accesibles permitidos</text>
+  </g>
+  <text x="60" y="1465" class="small">Esquema de ocupación. No usar como plantilla de perforación ni como comprobación eléctrica o térmica.</text>
+</svg>
