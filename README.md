@@ -22,6 +22,7 @@ flowchart LR
 4. Abrir `hardware/kicad/SHBRIDGE1.0.kicad_pro` en KiCad 10.0.6.
 5. [Bitácoras nuevas y KVT](docs/reports/incorporacion-materiales-20261022.md).
 6. [Verificación inicial](docs/reports/verificacion-inicial.md) y [entorno/build](docs/firmware/entorno-y-compilacion.md).
+7. [Construcción del panel de demostración](docs/hardware/panel-demostracion.md) y [lista de compras en Uruguay](docs/hardware/lista-compras-panel.md).
 
 ## Estado real
 
