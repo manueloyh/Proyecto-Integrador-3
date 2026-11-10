@@ -26,3 +26,7 @@ resources/archive/import-20261022/conversacion13_10.txt -text
 # native encoding, CRLF and whitespace emitted by PowerShell/Python.
 KNXBridge/validation/**/*.log -text -whitespace
 KNXBridge/validation/**/*.txt -text -whitespace
+
+.clang-format text eol=lf
+# Preserve exact upstream bytes for SHA-256 verification on Windows checkouts.
+firmware/stm32/Middlewares/FreeRTOS/** -text
