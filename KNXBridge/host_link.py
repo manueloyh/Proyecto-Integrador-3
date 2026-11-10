@@ -10,9 +10,16 @@ from dataclasses import dataclass
 import math
 import time
 
-from host_protocol import HostStreamParser, TYPE_KNX_TX_REQ, parse_host_frame
+from xknx.core.connection_state import XknxConnectionState
+
+from host_protocol import HostStreamParser, TYPE_KNX_RX_IND, TYPE_KNX_TX_REQ, parse_host_frame
+from host_session import HostSession, RecoveryReason, SessionState
 from knx_tp import validate_tp_frame
-from knx_transceiver import KnxTransceiver, TxError
+from knx_transceiver import KnxTransceiver, TxError, TxBusyError, CONFIRM_TIMEOUT
+
+
+class SessionNotReadyError(RuntimeError):
+    """El canal protegido requiere READY vigente antes de start()."""
 
 
 def _positive_int(name, value):
@@ -139,6 +146,8 @@ class HostLinkCounters:
     discarded: int = 0
     events_dropped: int = 0
     peak_tx_queued: int = 0
+    guard_stops: int = 0
+    output_discarded: int = 0
 
 
 class MemoryHostLink:
@@ -157,6 +166,11 @@ class MemoryHostLink:
     Conserva eventos hasta el siguiente start, identificados por session.
     close() del extremo host dispara limpieza; await wait_closed() espera su
     finalización. El cierre aborta, no drena. Los contadores son acumulativos.
+
+    session_guard es optativo para conservar ensayos de transporte existentes.
+    Con guard, start exige ACTIVE y fija su contexto. Un reset/cambio de contexto
+    cierra los extremos y obliga a otra sincronización antes de start. El control
+    READY sigue fuera de banda: este enlace no implementa payloads STATUS/ERROR.
     """
 
     def __init__(
@@ -164,12 +178,19 @@ class MemoryHostLink:
         read_size: int, stream_capacity: int, tx_queue_capacity: int,
         poll_interval: float, event_capacity: int = 32, clock=time.monotonic,
         client=None, confirm_timeout=3.0, send_timeout=3.0, shutdown_timeout=3.0,
+        session_guard: HostSession | None = None,
     ):
         for name, value in (("read_size", read_size), ("stream_capacity", stream_capacity),
                             ("tx_queue_capacity", tx_queue_capacity), ("event_capacity", event_capacity)):
             _positive_int(name, value)
         if not math.isfinite(poll_interval) or poll_interval <= 0:
             raise ValueError("poll_interval debe ser positivo y finito")
+        if session_guard is not None and not isinstance(session_guard, HostSession):
+            raise TypeError("session_guard debe ser HostSession o None")
+        self._session_guard = session_guard
+        self._guard_context = None
+        self._guard_lost = False
+        self._guard_unsubscribe = None
         self.parser = HostStreamParser(max_payload_length=max_payload_length,
                                        frame_timeout=frame_timeout, clock=clock)
         self.stats = HostLinkCounters()
@@ -201,9 +222,17 @@ class MemoryHostLink:
             raise RuntimeError("Usar el mismo event loop")
         async with self._lock:
             if self._active:
+                if not self._check_guard():
+                    raise SessionNotReadyError("Esperar wait_closed() y sincronizar otra vez")
                 if self.host.closed:
                     raise RuntimeError("Esperar wait_closed() antes de abrir otra sesión")
                 return self.host
+            if self._session_guard is not None:
+                self._session_guard.poll()
+                if self._session_guard.state is not SessionState.ACTIVE:
+                    raise SessionNotReadyError("Confirmar READY vigente antes de start()")
+                self._guard_context = self._session_guard.session_context
+            self._guard_lost = False
             self._loop = loop
             self.parser.reset()
             while not self.events.empty():
@@ -218,9 +247,20 @@ class MemoryHostLink:
             self._active = True
             try:
                 await self.transceiver.start()
+                if self._session_guard is not None:
+                    self._guard_unsubscribe = (
+                        self.transceiver.client.connection_manager.register_connection_state_changed_cb(
+                            self._connection_changed
+                        )
+                    )
+                    if not self.transceiver.client.connection_manager.connected.is_set():
+                        self._invalidate_guard(RecoveryReason.DISCONNECTED)
+                    if not self._check_guard():
+                        raise SessionNotReadyError("La sesión cambió durante start()")
                 self._tasks = [asyncio.create_task(self._read_loop(), name="host-read"),
                                asyncio.create_task(self._tx_loop(), name="host-tx")]
             except BaseException as error:
+                self._invalidate_guard(RecoveryReason.LINK_ERROR)
                 self._failure = error
                 try:
                     await self._finish_close()
@@ -256,6 +296,10 @@ class MemoryHostLink:
 
     async def _close(self) -> None:
         self._active = False
+        if (self._session_guard is not None
+                and self._session_guard.session_context == self._guard_context
+                and self._session_guard.state is SessionState.ACTIVE):
+            self._session_guard.close()
         self._device.close()
         try:
             for task in self._tasks:
@@ -268,16 +312,70 @@ class MemoryHostLink:
                 self._event(parse_host_frame(raw).sequence, "session_closed")
             await self.transceiver.stop()
         except BaseException as error:
+            self._invalidate_guard(RecoveryReason.LINK_ERROR)
             self._failure = error
             raise
         finally:
+            if self._guard_unsubscribe is not None:
+                self._guard_unsubscribe()
+                self._guard_unsubscribe = None
             self.parser.reset()
             self._tx_queue = None
             self._tasks = []
             self._closed.set()
 
+    def _check_guard(self):
+        if self._session_guard is None:
+            return True
+        if not self._active:
+            return False
+        self._session_guard.poll()
+        if (self.host.closed
+                and self._session_guard.session_context == self._guard_context
+                and self._session_guard.state is SessionState.ACTIVE):
+            self._session_guard.invalidate(RecoveryReason.DISCONNECTED)
+        if (not self._guard_lost
+                and self._session_guard.state is SessionState.ACTIVE
+                and self._session_guard.session_context == self._guard_context):
+            return True
+        if not self._guard_lost:
+            self._guard_lost = True
+            self.stats.guard_stops += 1
+            self._event(None, "host_session_invalidated")
+            # Cierre sin await: bloquear bytes antiguos antes de ceder CPU.
+            self._device.close()
+            self._schedule_close()
+        return False
+
+    def _invalidate_guard(self, reason):
+        if (self._session_guard is not None
+                and self._session_guard.session_context == self._guard_context):
+            if (self._session_guard.state is not SessionState.RECOVERING
+                    and not (self._session_guard.state is SessionState.OFFLINE
+                             and reason is RecoveryReason.DISCONNECTED)):
+                self._session_guard.invalidate(reason)
+            self._check_guard()
+
+    def _connection_changed(self, state):
+        if self._active and state != XknxConnectionState.CONNECTED:
+            self._invalidate_guard(RecoveryReason.DISCONNECTED)
+
     async def _host_output(self, raw: bytes) -> None:
-        await self._device.write(raw)
+        if not self._check_guard():
+            self.stats.output_discarded += 1
+            return
+        if self._session_guard is not None:
+            parsed = parse_host_frame(raw)
+            if parsed.message_type == TYPE_KNX_RX_IND:
+                if not self._session_guard.admit_application_frame(raw):
+                    self.stats.output_discarded += 1
+                    self._check_guard()
+                    return
+        try:
+            await self._device.write(raw)
+        except Exception:
+            self._invalidate_guard(RecoveryReason.LINK_ERROR)
+            raise
 
     def _event(self, sequence, reason):
         try:
@@ -296,6 +394,10 @@ class MemoryHostLink:
                 self.stats.rejected += 1
                 self._event(parsed.sequence, "invalid_request")
                 continue
+            if not self._check_guard():
+                self.stats.rejected += 1
+                self._event(parsed.sequence, "host_session_not_active")
+                continue
             try:
                 self._tx_queue.put_nowait(raw)
             except asyncio.QueueFull:
@@ -309,9 +411,13 @@ class MemoryHostLink:
         pending_read = None
         try:
             while self._active:
+                if not self._check_guard():
+                    break
                 if pending_read is None:
                     pending_read = asyncio.create_task(self._device.read(self._read_size))
                 done, _ = await asyncio.wait({pending_read}, timeout=self._poll_interval)
+                if not self._check_guard():
+                    break
                 if not done:
                     self.stats.polls += 1
                     self._dispatch(self.parser.poll())
@@ -325,6 +431,7 @@ class MemoryHostLink:
         except asyncio.CancelledError:
             raise
         except Exception as error:
+            self._invalidate_guard(RecoveryReason.LINK_ERROR)
             self._failure = error
             self._event(None, "read_error")
         finally:
@@ -332,6 +439,7 @@ class MemoryHostLink:
                 pending_read.cancel()
                 await asyncio.gather(pending_read, return_exceptions=True)
             if self._active:
+                self._invalidate_guard(RecoveryReason.DISCONNECTED)
                 self._schedule_close()
 
     def _schedule_close(self):
@@ -356,18 +464,38 @@ class MemoryHostLink:
             raw = await self._tx_queue.get()
             sequence = parse_host_frame(raw).sequence
             try:
+                if not self._check_guard():
+                    self.stats.discarded += 1
+                    self._event(sequence, "host_session_not_active")
+                    continue
+                if self._session_guard is not None:
+                    if not self._session_guard.admit_application_frame(raw):
+                        self.stats.discarded += 1
+                        self._event(sequence, "host_session_not_active")
+                        self._check_guard()
+                        continue
                 try:
-                    await self.transceiver.handle_host_frame(raw)
+                    result = await self.transceiver.handle_host_frame(raw)
                 except (TxError, ValueError, NotImplementedError) as error:
                     self.stats.tx_errors += 1
                     self._event(sequence, type(error).__name__)
+                    if isinstance(error, TxError) and not isinstance(error, TxBusyError):
+                        self._invalidate_guard(RecoveryReason.TX_UNCERTAIN)
                 else:
-                    self.stats.completed += 1
+                    if not self._check_guard():
+                        self.stats.discarded += 1
+                        self._event(sequence, "host_session_not_active")
+                    else:
+                        self.stats.completed += 1
+                        if (self._session_guard is not None
+                                and parse_host_frame(result).payload == bytes([CONFIRM_TIMEOUT])):
+                            self._invalidate_guard(RecoveryReason.TX_UNCERTAIN)
             except asyncio.CancelledError:
                 self.stats.discarded += 1
                 self._event(sequence, "session_closed")
                 raise
             except Exception as error:
+                self._invalidate_guard(RecoveryReason.LINK_ERROR)
                 self.stats.tx_errors += 1
                 self._failure = error
                 self._event(sequence, "dispatch_error")

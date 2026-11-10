@@ -12,13 +12,13 @@ Quedan fuera de V1: KNX TP1 físico, commissioning DALI, escenas, grupos, config
 
 | Capa | Presente al entregar este documento | Pendiente |
 |---|---|---|
-| PC/Python | KVT v1, parser incremental, TP/cEMI, RX/TX, asociación de confirmación y enlace de bytes en memoria | UART física y sesión READY/errores de integración |
+| PC/Python | KVT v1, parser incremental, TP/cEMI, RX/TX, asociación de confirmación, enlace en memoria y sesión lógica READY optativa | UART física y payloads binarios READY/ERROR de integración |
 | Banco KNX Virtual | RX ON/OFF a 0/0/2; TX feedback ON/OFF a 0/0/3 con TX_CON positivo; D4 observado y Tracer ON | Integración con STM32 y DALI; Tracer OFF no capturado |
 | RX repetido | Captura aportada de ocho indicaciones, SEQ 00–07, contadores 8/0/0/0 y cierre | No mide tasa, latencia, carga ni pérdidas anteriores al adaptador |
 | STM32 del repo | Proyecto C8, HAL y prueba PWM PA8/TIM1; build inicial registrado | FreeRTOS, entradas, host, KNX, Gateway y protocolo/PHY DALI completos |
 | Hardware | Revisión seleccionada en ADR 0001 y conectividad documental contrastada | Identificación de montaje, calibración, temporización y ensayos físicos |
 
-Los ensayos virtuales anteriores fueron ejecutados por el usuario; no se presentan como ensayos de hardware. La suite de base importada tiene 154 pruebas; la ampliación local ON/OFF pasó 156, todavía fuera del commit documental de esta entrega. Los logs y cambios locales de esa campaña no son un requisito para entender este documento ni se publican implícitamente con él.
+Los ensayos virtuales anteriores fueron ejecutados por el usuario; no se presentan como ensayos de hardware. La suite de base importada tenía 154 pruebas. La ampliación ON/OFF pasó 156 y la sesión lógica compuesta elevó la suite a 205 pruebas aprobadas. El commit documental b805659 no incluía esos cambios de código/logs; su publicación posterior incorpora fuentes, pruebas y evidencia en KNXBridge. El documento sigue siendo autosuficiente como contrato de diseño.
 
 Precedencia: este documento y ADR 0004 gobiernan la arquitectura V1 de aplicación; la lectura de esquemáticos gobierna conectividad; el código y vectores comprobados gobiernan KVT ya implementado. La antigua arquitectura de un equipo/otras tareas queda superada. Los documentos históricos se conservan. Ningún texto convierte una propiedad no medida en una verificación física.
 
@@ -301,7 +301,7 @@ Python asocia L_Data.con por estructura de cEMI con la solicitud activa. El caso
 
 ## 13. Contrato de sesión READY y errores: interfaz fijada, wire por cerrar
 
-Esta entrega fija **qué debe hacer** la sesión. No asigna un payload arbitrario a los TYPE 04/05 reservados: todavía no existe ese contrato en Python, y sus instrucciones exigen acordarlo antes de emitirlo. Implementar el siguiente puerto lógico con un doble en pruebas; la codificación binaria se entrega después en un ADR y fixtures comunes C/Python. Esta es una dependencia explícita de integración, no una funcionalidad existente ni una autorización para enviar mensajes provisionales.
+Esta entrega fija **qué debe hacer** la sesión. No asigna un payload arbitrario a los TYPE 04/05 reservados: todavía no existe ese contrato en Python, y sus instrucciones exigen acordarlo antes de emitirlo. El siguiente puerto lógico ya está implementado en [HostSession](../../KNXBridge/HOST_SESSION.md) y compuesto con MemoryHostLink mediante session_guard, probado con control y KNX/IP simulados; la codificación binaria se entrega después en un ADR y fixtures comunes C/Python. Esta es una dependencia explícita de integración, no una funcionalidad existente ni una autorización para enviar mensajes provisionales.
 
 ```text
 HostSessionState = OFFLINE | SYNCHRONIZING | WAIT_READY | ACTIVE | RECOVERING
