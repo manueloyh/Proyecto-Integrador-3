@@ -1,0 +1,28 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261109205843
+Username: THINKPADHENRY\herna
+RunAs User: THINKPADHENRY\herna
+Configuration Name: 
+Machine: THINKPADHENRY (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 31288
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is validation\2026-11-09-main-130f46f\rx-ciclos-01.txt
+PS C:\Users\herna\Documents\SmartHomeBridge-repo\KNXBridge> .\.venv\Scripts\python.exe -B -u knx_transceiver_rx_test.py
+
+PS C:\Users\herna\Documents\SmartHomeBridge-repo\KNXBridge> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+PS C:\Users\herna\Documents\SmartHomeBridge-repo\KNXBridge> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261109210034
+**********************

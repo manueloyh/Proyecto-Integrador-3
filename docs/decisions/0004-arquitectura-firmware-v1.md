@@ -33,3 +33,9 @@ No se programó una placa, regeneró CubeMX, modificó el PHY ni afirmó certifi
 - Presupuestos de colas, créditos y suma de reservas de memoria recalculados, coherentes (11858 B parciales, no total SRAM).
 - `.venv` de KNXBridge: `python -B -m unittest discover -s tests/unit -p "test_*.py" -q` desde raíz; seis pruebas de vectores documentados, OK.
 - `git diff --check` sin errores de whitespace. No se modificó código ejecutable ni hardware; no se repitieron ensayos HIL/build STM32 por este cambio documental.
+
+## Actualización de software — 2026-11-09
+
+Después del commit documental b805659, se incorporan a publicación las fuentes/pruebas de la sesión lógica READY y su composición optativa con MemoryHostLink, el ensayo TX OFF y los registros KNX Virtual. Suite KNXBridge: 205 pruebas, OK; vectores documentales raíz: 6, OK. Ver [guía de sesión](../../KNXBridge/HOST_SESSION.md) y [bitácora](../../KNXBridge/BITACORA.md).
+
+Esto supera el estado de cambios locales sin publicar descrito en la entrega documental original. B1 sigue abierto: no hay payload binario READY/ERROR, transporte UART ni firmware interoperable acreditado. No se cambia la arquitectura de hardware ni se atribuyen ensayos DALI físicos.

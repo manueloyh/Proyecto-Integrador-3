@@ -24,21 +24,27 @@ La suite incluye pruebas negativas exitosas: entradas corruptas y fallos provoca
 | `host_protocol.py` | KVT v1, CRC y parser incremental con límites y polling |
 | `knx_tp.py` | Conversión estructural cEMI↔TP estándar y check byte |
 | `knx_transceiver.py` | KNX/IP, RX y una solicitud TX activa con confirmación |
-| `host_link.py` | Sesiones de bytes en memoria, lecturas acotadas y FIFO TX |
+| `host_link.py` | Bytes en memoria, FIFO TX y modo protegido optativo con HostSession |
+| `host_session.py` | Modelo lógico READY, contexto y recuperación; composición en memoria disponible |
 | `tests/` | Regresión automatizada y dobles de KNX/IP |
 
 El enlace en memoria usa un cliente KNX inyectado en los tests; su implementación también puede componer XKNX real. No simula el estado físico de un balasto ni el firmware.
 
+## Modelo de sesión READY
+
+[HOST_SESSION.md](HOST_SESSION.md) documenta el modelo lógico OFFLINE/SYNCHRONIZING/WAIT_READY/ACTIVE/RECOVERING y sus pruebas. Rechaza tramas de aplicación antes de READY, descarta correlaciones antiguas y admite recuperación explícita. MemoryHostLink admite session_guard de forma explícita: exige READY antes de start(), protege RX/TX y descarta trabajo antiguo al recuperar. Las 205 pruebas locales cubren esa composición con dobles. El enlace sin guard y los scripts directos no tienen esta protección. READY/ERROR binarios y UART con MCU siguen pendientes del contrato compartido.
+
 ## Ensayos con KNX Virtual
 
-Abrir KNX Virtual con la topología documentada y cerrar ETS. Estos comandos son manuales; TX envía feedback ON a `0/0/3`:
+Abrir KNX Virtual con la topología documentada y cerrar ETS. Estos comandos son manuales; TX envía un feedback a `0/0/3`, ON por defecto u OFF con `--state off`:
 
 ```powershell
 .venv/Scripts/python.exe -B knx_transceiver_rx_test.py
 .venv/Scripts/python.exe -B knx_transceiver_tx_test.py
+.venv/Scripts/python.exe -B knx_transceiver_tx_test.py --state off
 ```
 
-Ejecutarlos por separado. Mantener D4 CH4, `0/0/2` comando, `0/0/3` feedback e IA del túnel `1.0.255`; D7 CH2 permanece desvinculado. Verificar Tracer y D4 por separado: `L_Data.con` confirma enlace local, no actuación DALI.
+Ejecutarlos por separado. Cada ejecución TX envía una sola solicitud con SEQ=2A en una sesión nueva y finaliza; no alterna ON/OFF automáticamente. Mantener D4 CH4, `0/0/2` comando, `0/0/3` feedback e IA del túnel `1.0.255`; D7 CH2 permanece desvinculado. Verificar Tracer y D4 por separado: `L_Data.con` confirma enlace local, no actuación DALI.
 
 Los scripts experimentales anteriores siguen disponibles. Algunos instalan interceptores globales al importarse; no importarlos junto con el adaptador en un mismo proceso.
 

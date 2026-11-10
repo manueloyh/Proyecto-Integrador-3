@@ -88,6 +88,41 @@ class TxTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.client.received, [CONFIRM])
         self.assertEqual(self.bridge.tx.ok, 1)
 
+    async def test_off_feedback_cycle(self):
+        confirmation = bytes.fromhex("2E00BCE010FF0003010080")
+
+        async def confirm_off():
+            self.confirm(confirmation)
+
+        self.client.action = confirm_off
+        result = await self.bridge.handle_host_frame(
+            bytes.fromhex("A55A01022A0900BC10FF0003E10080CE1B08"),
+        )
+        expected = bytes.fromhex("A55A01032A010000B7CD")
+        self.assertEqual(self.client.sent, [bytes.fromhex("1100BCE010FF0003010080")])
+        self.assertEqual(self.output, [expected])
+        self.assertEqual(result, expected)
+        self.assertEqual(self.client.received, [confirmation])
+        self.assertEqual(self.bridge.tx.accepted, 1)
+        self.assertEqual(self.bridge.tx.ok, 1)
+
+    async def test_on_confirmation_does_not_complete_off_request(self):
+        async def confirm_on_then_off():
+            self.confirm(CONFIRM)
+            self.assertEqual(self.output, [])
+            self.assertEqual(self.bridge.tx.ok, 0)
+            self.confirm(bytes.fromhex("2E00BCE010FF0003010080"))
+
+        self.client.action = confirm_on_then_off
+        result = await self.bridge.handle_host_frame(
+            bytes.fromhex("A55A01022A0900BC10FF0003E10080CE1B08"),
+        )
+        expected = bytes.fromhex("A55A01032A010000B7CD")
+        self.assertEqual(result, expected)
+        self.assertEqual(self.output, [expected])
+        self.assertEqual(self.bridge.tx.ignored_confirmations, 1)
+        self.assertEqual(self.bridge.tx.ok, 1)
+
     async def test_fragmented_bidirectional_stream_with_rx_and_tx(self):
         host_input = HostStreamParser(max_payload_length=9, frame_timeout=1)
         host_output = HostStreamParser(max_payload_length=9, frame_timeout=1)

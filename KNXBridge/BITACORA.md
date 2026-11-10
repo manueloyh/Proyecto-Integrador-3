@@ -559,3 +559,179 @@ Invocación de pruebas (el ejecutable local se seleccionó con ruta explícita):
 - Conflictos Git resueltos; revisión de espacios preservando los saltos de línea Markdown históricos de dos espacios.
 
 **Límites:** no se modificó la implementación Python ni las fuentes hardware/firmware para resolver el merge. Las pruebas documentales y los archivos de materiales incorporados no sustituyen la validación real KNX Virtual/UART/DALI. Publicación de main autorizada expresamente por el usuario; no se cambia el alcance del protocolo ni se acredita compatibilidad NCN5121.
+
+
+## 011 — 2026-10-22 — Preparación de validación real KNX Virtual sobre main
+
+**Estado:** en curso; RX/TX pendientes de ejecución y observación del usuario.
+
+**Base:** `main` en `130f46f2cec2aebb0b0cb9505930eaf65299f5e7`, sin cambios locales al iniciar el pedido. Python 3.13.15 y XKNX 3.20.0 comprobados con el ejecutable de `.venv` del repositorio. No se reinstalaron dependencias ni se modificaron scripts.
+
+**Preparación:** [hoja de resultados](validation/2026-10-22-main-130f46f/RESULTADOS.md) con pasos, rutas de captura, criterios y estado pendiente por caso. Se ejecutará primero `knx_transceiver_rx_test.py` con acciones ON/OFF en D4 CH4 y después `knx_transceiver_tx_test.py`, que emite un único feedback ON con `SEQ=2A`.
+
+**Por registrar:** conexión e IA, TP/KVT ON/OFF, secuencias, cierre RX, TX_REQ/TX_CON, contadores, Tracer/D4 y estado de D7 CH2. Las salidas esperadas de la hoja no son resultados medidos. RX y TX no se ejecutaron por el asistente en esta preparación.
+
+**Límites:** no UART/STM32/DALI físicos; `L_Data.con` es confirmación local de enlace. Se conservarán advertencias y fallos y se distinguirán resultados de consola de observaciones visuales del usuario. Los logs quedarán locales para revisión; este pedido no ejecuta commit/push de resultados.
+
+
+## 012 ? 2026-11-05 ? Retoma de validaci?n real KNX Virtual
+
+**Estado:** en curso; conexi?n RX y ensayos ON/OFF/TX pendientes de observaci?n.
+
+**Base revisada:** main local `130f46f`, Python 3.13.15 y XKNX 3.20.0 disponibles con el ejecutable del entorno del repositorio. Los ?nicos cambios locales previos corresponden a documentaci?n de la validaci?n pendiente. No se modific? c?digo ni se ejecutaron scripts KNX en esta preparaci?n.
+
+**Registro nuevo:** [hoja de resultados](validation/2026-11-05-main-130f46f/RESULTADOS.md). La hoja de octubre se conserva; no contiene logs RX/TX ni evidencia de una ejecuci?n completada. Los logs nuevos usar?n la carpeta de noviembre.
+
+**Secuencia:** abrir KNX Virtual con la topolog?a acordada, cerrar ETS y otros clientes, iniciar RX y comprobar conexi?n/IA antes de pulsar D4 CH4. Luego observar ON/OFF y cierre; reci?n despu?s probar TX de feedback ON a 0/0/3. Registrar salidas y observaciones del usuario sin atribuir UART/STM32/DALI f?sicos.
+
+## 013 — 2026-11-05 — Recuperación de D4 en KNX Virtual
+
+**Estado:** dirección y aplicación de D4 recuperadas según capturas del usuario. Validación RX/TX de main todavía pendiente.
+
+**Incidencia:** descargas fallidas; en un intento apareció el aviso BCU/BAU. Se consultó el workaround oficial de KNX Virtual y se guio una reinicialización con respaldo del estado local, seguida de descarga de dirección y aplicación de D4. No se afirma que el asistente ejecutó el procedimiento ni se diagnosticó una contraseña real.
+
+**Resultado observado:** D4 KliX, SN 00FA-00250400, en 1.0.1, ProgVersion v1.0 y Status Loaded. D20 permanece Loaded en 1.0.255. D7 aún aparece Unloaded en 15.15.255. La recuperación no valida los enlaces de grupo, el transceiver Python ni DALI.
+
+**Evidencia y secuencia:** [registro de recuperación](validation/2026-11-05-main-130f46f/RECUPERACION_KNX_VIRTUAL.md) y captura final conservada en esa carpeta.
+
+**Próximo paso:** comprobar objetos 31/33 de D4 CH4 para 0/0/2 y 0/0/3; recuperar D7 por separado manteniendo CH2 desvinculado. Después retomar el ensayo RX/TX con capturas de consola y Tracer. No se modificó código ni se ejecutaron nuevas pruebas automatizadas en este registro documental.
+
+## 014 — 2026-11-05 — Recuperación del banco y comprobación de grupos ETS
+
+**Estado:** según capturas del usuario, D4, D7, D0 y D2 están Loaded v1.0 con IA 1.0.1, 1.0.2, 1.0.3 y 1.0.4 respectivamente. D20 está Loaded v1.0 en 1.0.255. Este resultado actualiza el estado de D7 registrado en la entrada 013.
+
+**Configuración observada en ETS:** D4 CH4 objeto 31 en 0/0/2 y objeto 33 en 0/0/3, ambos de 1 bit. D7 conserva CH1 en 0/0/1 y CH2, objetos 11/12, sin direcciones de grupo. El usuario informó una descarga completa a los dispositivos del proyecto; el asistente no la ejecutó.
+
+**Evidencia:** tres capturas adicionales conservadas y descritas en el [registro de recuperación](validation/2026-11-05-main-130f46f/RECUPERACION_KNX_VIRTUAL.md).
+
+**Pendiente:** cerrar ETS para iniciar RX, comprobar conexión/IA, observar ON/OFF de D4 CH4 y luego TX de feedback con su confirmación y respuesta visual. La configuración visible no valida tráfico, ausencia de actuación de D7 durante el ensayo ni UART/STM32/DALI físicos. No se modificó código ni se ejecutaron pruebas automatizadas; cambios documentales locales, sin commit/push.
+
+## 015 — 2026-11-05 — Conexión RX inicial y terminación sin causa determinada
+
+**Resultado parcial:** el listener ejecutado por el usuario mostró conexión con IA 1.0.255. Se conservó rx-recuperacion.log y se actualizó la [hoja de resultados](validation/2026-11-05-main-130f46f/RESULTADOS.md).
+
+**Incidencia:** PowerShell presentó el INFO de XKNX como NativeCommandError al combinar stderr con Tee-Object; luego la consola compartida volvió al prompt. La consulta posterior no encontró python.exe activo. No hay traceback ni mensajes de cierre en el log; la causa de terminación permanece sin determinar. No se atribuye este resultado a un defecto del adaptador ni se valida cierre controlado.
+
+**Pendiente:** repetir con ejecución directa y Start-Transcript; comprobar permanencia del listener antes de ON/OFF. No se recibieron tramas KVT ni se ejecutó TX. Sin cambios de código, nuevas pruebas automatizadas ni commit/push.
+
+## 016 — 2026-11-05 — RX real ON/OFF a 0/0/1
+
+**Resultado:** el usuario repitió el listener original y recibió dos KVT RX_IND (TYPE=01), SEQ 00 y 01, origen 1.0.1, destino 0/0/1, APDU 00 81 y 00 80. Se copió el log actual a rx-ga001-on-off.log. El comando reutilizó el nombre del primer intento, cuyo archivo quedó reemplazado; su observación histórica permanece en la entrada 015.
+
+**Comprobación offline:** parse_host_frame y validate_tp_frame aceptaron ambas tramas; CRC KVT, longitud TP de 9 bytes y check TP válidos. Dos secuencias consecutivas observadas. No se abrió una conexión KNX desde el asistente ni se cambió código.
+
+**Interpretación del ensayo:** recepción real y entrega KVT al host simulado observadas para 0/0/1 (asociada a D4 CH1 en ETS). No valida aún D4 CH4, cuyo comando esperado es 0/0/2. El retorno al prompt sin contadores ni mensajes finales no permite validar cierre ordenado ni atribuir una causa.
+
+**Siguiente paso:** repetir ON/OFF de D4 CH4 usando un nombre nuevo para el log; comprobar 0/0/2 antes de TX. Detalle y bytes en la [hoja de resultados](validation/2026-11-05-main-130f46f/RESULTADOS.md). TX, Tracer, UART/STM32/DALI siguen pendientes. Sin commit/push.
+
+## 017 — 2026-11-05 — RX D4 CH4 validado y cierre manual confirmado
+
+**Resultado real:** rx-ch4-01.log contiene ON y OFF de origen 1.0.1 a 0/0/2, RX_IND TYPE=01, secuencias 00/01. Payload TP: BC 10 01 00 02 E1 00 81 30 y BC 10 01 00 02 E1 00 80 31.
+
+**Validación offline:** parse_host_frame y validate_tp_frame aceptaron ambos frames KVT, verificando CRC, longitud TP de 9 bytes y check TP. Coinciden con el banco D4 CH4 esperado. No se modificó código ni se abrió otra conexión desde el asistente.
+
+**Cierre:** el usuario confirmó que terminó con Ctrl+C. Se registra cierre manual y se descarta inferir una terminación espontánea por el solo retorno al prompt. El log no muestra contadores finales ni limpieza interna; ese detalle no queda verificado.
+
+**Siguiente paso:** TX de feedback ON a 0/0/3 con SEQ=2A, confirmación local y observación de Tracer/D4/D7. Detalle en la [hoja de resultados](validation/2026-11-05-main-130f46f/RESULTADOS.md). TX y UART/STM32/DALI físicos pendientes. Sin commit/push.
+
+## 018 — 2026-11-05 — TX feedback ON confirmado y observado en D4
+
+**Resultado real:** el script TX emitió la solicitud histórica a 0/0/3 desde 1.0.255, SEQ=2A, y recibió TX_CON TYPE=03, misma SEQ=2A, payload 00. Validación offline: CRC KVT de ambos frames y estructura/check TP de la solicitud válidos.
+
+**Contadores:** TX accepted=1, ok=1; confirm_errors, timeouts, ignored_confirmations, rejected_confirmations, local_errors y output_errors en cero. RX de esta instancia: delivered/rejected/dropped/output_errors en cero. Log con contadores finales y retorno al prompt, sin traceback registrado.
+
+**Observación visual:** el usuario informó que se encendieron en rojo y quedaron. La captura de D4 muestra la fila CH4 con etiquetas 0 y 1 rojas. El script solo envía ON, sin OFF posterior. Se conservó tx-feedback-on-d4.png junto al log tx-feedback-on-01.log y se actualizó la [hoja de resultados](validation/2026-11-05-main-130f46f/RESULTADOS.md).
+
+**Alcance y pendientes:** RX ON/OFF, TX ON y asociación de confirmación KVT comprobados para este banco virtual. Falta Tracer y observación de D7 CH2; no se valida UART/STM32/DALI ni READY. Sin cambios de código, nueva emisión desde el asistente ni commit/push.
+
+**Aclaración posterior de la entrada 018:** el usuario no observó D7 CH2 durante TX. Se registra expresamente como no observado. Se prepara repetición dirigida con observación de estado previo/posterior y Tracer, usando tx-feedback-on-02.log; todavía pendiente. El resultado positivo de la solicitud/confirmación y feedback de D4 no cambia.
+
+## 019 — 2026-11-05 — TX repetido, recepción en Tracer y observación de D7
+
+**Resultado:** segunda ejecución manual del script TX, log tx-feedback-on-02.log. Mismos TX_REQ/TX_CON históricos con SEQ=2A y status=00; accepted=1, ok=1, sin errores ni timeouts en contadores. Son dos sesiones separadas con una solicitud cada una, no concurrencia ni reintento automático.
+
+**Tracer:** la captura del usuario muestra Nr. 1, D4, HC=6, BUS=AL, AES=-, GA=0/0/3. Se guardó tx-feedback-on-02-tracer.png. Esto verifica recepción por la aplicación virtual de D4 además de la confirmación local.
+
+**D7:** el usuario informó «No vi nada en d7». Se registra ausencia de cambios visuales advertidos durante esta repetición, con la limitación de no contar con estado previo explícito de CH2 ni captura completa de D7. No se convierte esa observación en prueba de ausencia absoluta de procesamiento; la configuración ETS de CH2 sin GA ya estaba documentada.
+
+**Balance:** RX ON/OFF y TX feedback ON con confirmación asociada comprobados en el banco virtual de main 130f46f. La [hoja de resultados](validation/2026-11-05-main-130f46f/RESULTADOS.md) conserva evidencia y límites. Ampliaciones: TX OFF, más ciclos RX y contadores de cierre RX. UART/STM32/DALI, READY y carga pendientes. Cambios documentales, sin nueva emisión desde el asistente, cambios de código ni commit/push.
+
+## 020 — 2026-11-05 — Ensayo TX OFF preparado con regresión
+
+**Cambio:** knx_transceiver_tx_test.py incorpora --state on/off (on por defecto), conserva el vector ON histórico y añade el vector OFF literal a 0/0/3 con SEQ=2A. Un envío y cierre por ejecución; sin cambios al transceiver productivo, KVT v1 ni frontera Python/STM32. README y nota inicial del contexto maestro actualizados; registro experimental ampliado con el procedimiento OFF pendiente.
+
+**Pruebas:** tests/test_knx_tx.py añade ciclo OFF completo y confirmación ON que no completa una solicitud OFF. Comando desde KNXBridge: .venv/Scripts/python.exe -B -m unittest discover -s tests -q; 156 pruebas en 6.218 s, OK. Aviso asyncio de tarea de 0.100 s conservado como diagnóstico, sin fallos. Comprobación offline adicional del script con adaptador simulado: selección ON por defecto y OFF, cierre y rechazo de CLI inválida antes de conectar, OK. git diff --check sin errores de whitespace; Git avisa normalización CRLF/LF.
+
+**Vector OFF previsto:** TX_REQ A5 5A 01 02 2A 09 00 BC 10 FF 00 03 E1 00 80 CE 1B 08. CRC y check TP comprobados offline. Confirmación positiva esperada igual a la del ON para mismo SEQ/status; no se atribuye resultado real hasta ejecutarlo.
+
+**Pendiente:** usuario ejecutará --state off, guardando tx-feedback-off-01.log y observando D4 CH4, D7 y Tracer. No se emitió OFF real desde el asistente. UART, STM32/DALI físicos y READY pendientes. Cambios locales sin commit/push.
+
+## 021 — 2026-11-05 — TX feedback OFF confirmado y apagado de D4 observado
+
+**Resultado real:** el usuario ejecutó --state off. tx-feedback-off-01.log coincide con el TX_REQ OFF comprobado y contiene TX_CON TYPE=03, SEQ=2A, payload=00. TX accepted=1, ok=1; todos los contadores de error, timeout y confirmaciones ignoradas/rechazadas en cero. RX de esta instancia en cero. Contadores finales y retorno al prompt observados, sin traceback registrado.
+
+**Observación:** el usuario informó «El d4 se apagó pero no vi nada en d7». Se registra apagado del feedback de D4 y ausencia de cambios advertidos en D7 con alcance visual limitado. No se recibió captura de D4 ni del Tracer de este OFF; la evidencia de Tracer disponible corresponde a ON.
+
+**Balance:** banco virtual con RX ON/OFF y TX feedback ON/OFF confirmados; detalle en la [hoja de resultados](validation/2026-11-05-main-130f46f/RESULTADOS.md), contexto actualizado. No se modificó código ni se repitió la suite; últimas 156 pruebas aprobadas en la entrada 020. Pendientes adicionales: más ciclos RX, contadores de cierre RX, captura Tracer OFF. UART/STM32/DALI físicos y READY pendientes. Sin commit/push.
+
+## 022 — 2026-11-09 — Retoma y preparación de RX repetido con cierre
+
+**Base revisada:** main 130f46f, con cambios locales de la sesión anterior; no se hicieron commit/push. Los casos básicos RX y TX ON/OFF permanecen documentados como observados el 2026-11-05. Última suite: 156 pruebas aprobadas; no se repitió sin cambios nuevos de código.
+
+**Preparación:** nueva [hoja de resultados](validation/2026-11-09-main-130f46f/RESULTADOS.md) para cinco ciclos RX ON/OFF de D4 CH4 a 0/0/2 y contadores al cerrar. Se indica ejecución directa del listener con Start-Transcript, Ctrl+C una vez y Stop-Transcript posterior, conservando los registros anteriores.
+
+**Estado:** ensayo aún no ejecutado por el usuario en esta sesión; no se abrió conexión KNX desde el asistente. Se registrarán los bytes, continuidad de secuencias, cantidad, contadores y cierre antes de afirmar éxito. No es una prueba bajo carga. UART/STM32/DALI, READY y captura Tracer OFF siguen pendientes. Sin cambios nuevos de código.
+
+## 023 — 2026-11-09 — Cuatro ciclos RX válidos y cierre con contadores
+
+**Evidencia:** salida de consola aportada por el usuario, ocho KVT RX_IND de D4 CH4 a 0/0/2, cuatro ON/OFF alternados y SEQ 00–07. El usuario informó intervalos distintos a dos segundos y varias mediciones; solo se registra la ejecución visible, sin imponer el total de diez eventos del procedimiento inicial.
+
+**Validación:** parse_host_frame y validate_tp_frame aceptaron los ocho frames; CRC KVT, longitud y check TP correctos. Contadores delivered=8, rejected=0, dropped=0, output_errors=0, coherentes con las ocho líneas KVT. Contadores finales y Programa finalizado. visibles antes del prompt.
+
+**Captura y límites:** Start-Transcript no guardó salida nativa Python; su archivo se conserva íntegro. Se guardó un extracto identificado del mensaje del usuario y rx-validacion-offline.json junto a la [hoja de resultados](validation/2026-11-09-main-130f46f/RESULTADOS.md). No se midieron intervalos, latencias ni cantidad independiente de pulsaciones emitidas: no se atribuye pérdida ni rendimiento bajo carga. No hace falta repetir solo por el ritmo irregular.
+
+**Estado:** funcionalidad RX repetida y cierre observados, sin cambios de código ni nueva suite. UART/STM32/DALI físicos, READY y captura Tracer OFF pendientes. Sin commit/push.
+
+## 024 — 2026-11-09 — Arquitectura consolidada para entrega de firmware
+
+**Pedido:** concretar la arquitectura en un MD, commitear y publicar en main para el compañero que implementará STM32.
+
+**Entrega:** docs/architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md, revisión A; capas, pines, tareas/colas estáticas, ownership, estado deseado/observado, arbitraje, brillo, DALI, UART/KVT, memoria, fases, bloqueos y 28 criterios de aceptación. ADR 0004 registra precedencia y decisiones; README raíz, índice de arquitectura, configuración y build apuntan al documento. La antigua arquitectura de un equipo/otras tareas queda superada.
+
+**Límites:** no se modificó firmware ni hardware. B1 READY/ERROR wire y datos B2–B6 de mapping/direcciones/perfil temporal/calibración/cableado quedan identificados sin inventarlos. Nuevos presupuestos, créditos y política de equivalentes de banda son diseño a verificar, no mediciones.
+
+**Comprobaciones:** seis archivos/25 enlaces locales, fences y Unicode; cinco KVT y dos cEMI válidos; sumas de memoria y colas coherentes; seis tests documentales KVT aprobados; diff --check sin errores. Publicación documental autorizada en main, sin incluir implícitamente los cambios locales previos de código/logs de validación. Este registro local conserva esa separación; el ADR acompaña al commit documental.
+
+**Publicación verificada de la entrada 024:** commit b8056595454e00fc63b30d4675e6ff2b1ab4cd39, «docs: consolidar arquitectura V1 para firmware STM32», enviado a origin/main el 2026-11-09. git ls-remote confirmó exactamente el mismo SHA en refs/heads/main. Se publicaron seis archivos documentales; los cambios previos de KNXBridge y sus registros locales permanecen sin commit.
+
+## 025 — 2026-11-09 — Modelo lógico de sesión host y compuerta READY
+
+**Incremento KNX/PC:** host_session.py agrega OFFLINE/SYNCHRONIZING/WAIT_READY/ACTIVE/RECOVERING, consultas/snapshots inmutables y correlación local por contexto. Deadline absoluto inyectable, sin renovación por consultas o INITIALIZING. READY con fallos de intentos puede habilitar con configuración completa; no se interpreta como apagado DALI verificado. Invalidación por desconexión/reset/TX incierto/fallo, cierre y contadores acumulativos.
+
+**Admisión:** validación estructural de RX_IND/TX_REQ y autorización solo en ACTIVE, sin guardar bytes para replay ni interpretar GA/DPT. API no entrega por sí sola ni se instala automáticamente en MemoryHostLink/KnxTransceiver. TX_CON/control tienen ruta separada. El adaptador de control futuro debe respetar correlación/epoch reales y conectar ambas direcciones y el ciclo de vida.
+
+**Pruebas:** tests/test_host_session.py añade 24 casos. Comando .venv/Scripts/python.exe -B -m unittest discover -s tests -q: 180 pruebas en 2.036 s, OK. Correlaciones antiguas, contexto nuevo, timeout sin tráfico, no renovación del plazo, READY degradado, config incompleta, reset, descarte sin replay, frames inválidos y límites de la API comprobados sin red/MCU. No se cambió el adaptador productivo ni se abrió KNX Virtual desde el asistente.
+
+**Documentación:** HOST_SESSION.md, README y nota del contexto actualizados. B1 sigue abierto: sin payloads STATUS/ERROR inventados, heartbeat ni codec wire. Pendientes: ADR compartido y composición integrada con transporte, luego UART/STM32. Cambios locales sin commit/push.
+
+## 026 — 2026-11-09 — Sesión READY integrada al enlace host en memoria
+
+**Cambio:** MemoryHostLink acepta session_guard optativo, exige ACTIVE antes de start y fija session_context. Comprobaciones antes de despacho/ejecución TX, salida RX/TX_CON y polling; cierre síncrono de extremos ante invalidación/contexto nuevo antes de ceder CPU. Descarte de parser, bytes/colas/salidas antiguas y tareas, sin reactivar un canal viejo aunque el modelo nuevo ya sea ACTIVE. HostSession expone su contexto lógico de solo lectura.
+
+**Fallos y ciclo de vida:** peer cerrado, reset, desconexión KNX/IP y errores de lectura/salida/TX incierto cierran el canal protegido. TX ocupado y confirmación negativa se distinguen de incertidumbre. Stop normal cierra su contexto; recuperación conserva causa y limpieza vieja no borra un contexto nuevo. Suscripciones de conexión retiradas al terminar. El cierre aborta y puede descartar TX_CON todavía no consumido; B1 debe resolver el informe binario de incertidumbre.
+
+**Pruebas:** tests/test_host_link_session.py añade 25 casos integrados con dobles KNX/control. Incluye READY inicial/config incompleta, RX/TX fragmentado, fallos de init, colas/fragmentos/confirmaciones antiguas, nuevo ACTIVE antes de limpieza, carrera de cierre de peer con TX en cola, backpressure RX, desconexión, timeout y errores de arranque/envío/lectura provocados, callbacks y cierre explícito. Comando .venv/Scripts/python.exe -B -m unittest discover -s tests -q: 205 pruebas en 2.286 s, OK. Los fallos simulados son negativos intencionales comprobados. diff --check sin errores de whitespace.
+
+**Documentación y límites:** HOST_SESSION.md, README y nota inicial del contexto actualizados. Control READY tipado fuera de banda en este banco; no se inventaron payloads STATUS/ERROR ni se modificó firmware. Modo sin guard y scripts KNX directos conservan el comportamiento previo. No hubo nueva conexión real KNX/UART/MCU. B1 y ensayo físico siguen pendientes. Cambios locales sin commit/push.
+
+## 027 — 2026-11-09 — Publicación conjunta de cambios KNX pendientes
+
+**Autorización:** el usuario pidió subir todos los cambios realizados. Se publican en main los cambios de código, pruebas, documentación y evidencia KNX que habían quedado locales, después de b805659.
+
+**Contenido:** TX de feedback ON/OFF; HostSession y su compuerta/correlación/deadline; composición optativa con MemoryHostLink, ciclo de vida y descarte entre contextos; 24 pruebas de modelo y 25 de integración, además de dos regresiones OFF. Guía, README/contexto, bitácora y registros de recuperación/validación del 22 de octubre, 5 y 9 de noviembre, con logs/capturas y límites de observación preservados. Arquitectura/ADR 0004 actualizados en su estado de software, sin modificar contratos ni hardware.
+
+**Verificación previa:** main sin divergencia respecto de origin/main b805659. Suite KNXBridge: 205 pruebas en 2.429 s, OK. Suite documental raíz: 6 pruebas, OK. Los fallos simulados forman parte de negativos intencionales. Se revisaron integridad KVT de logs, JSON, enlaces Markdown y ausencia de patrones de claves en logs. No se abrieron KNX/IP, UART o MCU reales durante estos checks. Se conserva la evidencia original incluso cuando PowerShell no capturó salida nativa.
+
+**Alcance:** B1 de READY/ERROR binarios sigue abierto; guard optativo en memoria no acredita UART/firmware. No se incluyen entornos virtuales, cachés o builds ignorados. Publicación por commit normal y push a origin/main, sin force-push; el SHA remoto se verificará tras el envío. Esta entrada forma parte del commit para dejar el árbol limpio.
+
+**Preservación de evidencia:** se añadieron atributos Git -text/-whitespace para logs/transcripts de validation, conservando codificación, CRLF y espacios originales. El transcript de PowerShell contiene un espacio final en Configuration Name vacío; se conserva sin editar en vez de tratarlo como error del código. La revisión de whitespace sigue activa en fuentes/documentación. Se comprobará igualdad de bytes entre evidencia de trabajo e índice antes de commitear.

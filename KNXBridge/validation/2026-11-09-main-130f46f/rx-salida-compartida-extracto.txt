@@ -1,0 +1,13 @@
+Extracto de la salida compartida por el usuario en el chat; no es el transcript automatico completo.
+Conexion informada: 1.0.255
+KVT: A5 5A 01 01 00 09 00 BC 10 01 00 02 E1 00 81 30 FD 3E
+KVT: A5 5A 01 01 01 09 00 BC 10 01 00 02 E1 00 80 31 98 1E
+KVT: A5 5A 01 01 02 09 00 BC 10 01 00 02 E1 00 81 30 17 38
+KVT: A5 5A 01 01 03 09 00 BC 10 01 00 02 E1 00 80 31 72 18
+KVT: A5 5A 01 01 04 09 00 BC 10 01 00 02 E1 00 81 30 29 33
+KVT: A5 5A 01 01 05 09 00 BC 10 01 00 02 E1 00 80 31 4C 13
+KVT: A5 5A 01 01 06 09 00 BC 10 01 00 02 E1 00 81 30 C3 35
+KVT: A5 5A 01 01 07 09 00 BC 10 01 00 02 E1 00 80 31 A6 15
+RX: RxCounters(delivered=8, rejected=0, dropped=0, output_errors=0)
+Programa finalizado.
+Usuario informa intervalos distintos a dos segundos y varias mediciones; este extracto contiene una ejecucion.

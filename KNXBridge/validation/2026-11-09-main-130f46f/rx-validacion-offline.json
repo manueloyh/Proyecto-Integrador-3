@@ -1,0 +1,85 @@
+{
+  "source": "rx-salida-compartida-extracto.txt (user supplied console output)",
+  "frames_checked": 8,
+  "on": 4,
+  "off": 4,
+  "consecutive_sequences": true,
+  "observed_sequence_range": [
+    "00",
+    "07"
+  ],
+  "reported_counters": {
+    "delivered": 8,
+    "rejected": 0,
+    "dropped": 0,
+    "output_errors": 0
+  },
+  "intervals_seconds": null,
+  "sent_click_count_independently_measured": false,
+  "frames": [
+    {
+      "sequence": 0,
+      "type": 1,
+      "tp": "BC 10 01 00 02 E1 00 81 30",
+      "state_in_test": "ON",
+      "kvt_crc_valid": true,
+      "tp_valid": true
+    },
+    {
+      "sequence": 1,
+      "type": 1,
+      "tp": "BC 10 01 00 02 E1 00 80 31",
+      "state_in_test": "OFF",
+      "kvt_crc_valid": true,
+      "tp_valid": true
+    },
+    {
+      "sequence": 2,
+      "type": 1,
+      "tp": "BC 10 01 00 02 E1 00 81 30",
+      "state_in_test": "ON",
+      "kvt_crc_valid": true,
+      "tp_valid": true
+    },
+    {
+      "sequence": 3,
+      "type": 1,
+      "tp": "BC 10 01 00 02 E1 00 80 31",
+      "state_in_test": "OFF",
+      "kvt_crc_valid": true,
+      "tp_valid": true
+    },
+    {
+      "sequence": 4,
+      "type": 1,
+      "tp": "BC 10 01 00 02 E1 00 81 30",
+      "state_in_test": "ON",
+      "kvt_crc_valid": true,
+      "tp_valid": true
+    },
+    {
+      "sequence": 5,
+      "type": 1,
+      "tp": "BC 10 01 00 02 E1 00 80 31",
+      "state_in_test": "OFF",
+      "kvt_crc_valid": true,
+      "tp_valid": true
+    },
+    {
+      "sequence": 6,
+      "type": 1,
+      "tp": "BC 10 01 00 02 E1 00 81 30",
+      "state_in_test": "ON",
+      "kvt_crc_valid": true,
+      "tp_valid": true
+    },
+    {
+      "sequence": 7,
+      "type": 1,
+      "tp": "BC 10 01 00 02 E1 00 80 31",
+      "state_in_test": "OFF",
+      "kvt_crc_valid": true,
+      "tp_valid": true
+    }
+  ]
+}
