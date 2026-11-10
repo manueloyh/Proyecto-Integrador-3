@@ -2,6 +2,11 @@
 
 > Para implementar el gateway, usar la [arquitectura V1](../architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md). Este documento describe el build de la prueba PWM recibida; agregar FreeRTOS y fuentes nuevas requiere actualizar y verificar el build portable.
 
+Desde el 09/11/2026 existe además un [núcleo V1 portable](../../firmware/stm32/README.md)
+con pruebas nativas (`python tools/test_firmware_core.py --cc gcc`) y compilación
+aislada ARM (`--arm --cc arm-none-eabi-gcc`). No está enlazado a este build PWM.
+Continuación e integración: [plan de trabajo](continuacion-v1.md).
+
 ## Fuente recibida
 
 `firmware/stm32` conserva Core, Drivers, `.ioc`, linker y metadatos CubeIDE. CubeMX 6.15.0 y STM32Cube FW_F1 V1.8.7 figuran en el `.ioc`. No se regeneró código ni se agregaron tareas FreeRTOS. Los makefiles Debug originales tienen rutas personales y quedan en los materiales históricos excluidos, no en el build compartido.

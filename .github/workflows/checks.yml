@@ -10,4 +10,5 @@ jobs:
           python-version: '3.11'
       - run: python tools/verify_hardware.py
       - run: python -m unittest discover -s tests/unit -p "test_*.py" -v
+      - run: python tools/test_firmware_core.py --cc gcc
 # No acredita banco, ETS, conexión SWD ni temporización eléctrica.

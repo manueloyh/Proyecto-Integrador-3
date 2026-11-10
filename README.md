@@ -30,7 +30,7 @@ Leer [SHBRIDGE V1 — Arquitectura y contrato de implementación STM32](docs/arc
 ## Estado real
 
 - Fuentes KiCad recuperadas del árbol local del 07/09, sin mezclar PCB y hojas de otras instantáneas. No son una nueva liberación de fabricación.
-- Proyecto STM32 recibido: generador PWM de prueba en PA8; aplicación original preservada. No implementa todavía gateway ni FreeRTOS.
+- Núcleo V1 en C11 implementado y probado en PC: entradas, brillo, arbitraje de dos equipos, protocolos y piezas de planificación/sesión. Ver [firmware/stm32/README.md](firmware/stm32/README.md). Todavía no hay gateway integrado ni FreeRTOS; la aplicación original PA8 PWM queda preservada como referencia.
 - Interfaz Python incorporada en [`KNXBridge/`](KNXBridge/README.md): KVT v1, conversión TP/cEMI, transceiver RX/TX y enlace host en memoria. Pruebas de software registradas en su [bitácora](KNXBridge/BITACORA.md); integración física pendiente. Ver [ADR 0003](docs/decisions/0003-integracion-knxbridge-kvt.md).
 - Captura KNX ON/OFF disponible en `tests/fixtures/prueba.xml`; no acredita integración con STM32/DALI.
 - Integración UART, contrato de errores hacia STM32 y retorno físico MCU→PC pendientes. J7 sólo conecta RX a PA3; PA2 está libre en la carrier.
