@@ -14,6 +14,10 @@ flowchart LR
   P --> V[UI de estados prevista]
 ```
 
+## Empezar el firmware
+
+Leer [SHBRIDGE V1 — Arquitectura y contrato de implementación STM32](docs/architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md): documento de entrega del 2026-11-09 con módulos, tareas, eventos, arbitraje, protocolos, memoria, fases y pruebas. [ADR 0004](docs/decisions/0004-arquitectura-firmware-v1.md) fija su precedencia y los datos de integración que deben completarse. El proyecto STM32 todavía contiene la prueba PWM; el documento describe el firmware a desarrollar.
+
 ## Empezar por el hardware
 
 1. [Lectura completa de los esquemáticos](docs/hardware/lectura-esquematicos.md): redes, componentes, polaridades y consecuencias para firmware.
