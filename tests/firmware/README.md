@@ -10,6 +10,16 @@ históricos y los cinco frames de §19 de arquitectura V1. Comprueba cada fronte
 de fragmentación, CRC y bytes de retorno. Un fallo de CHECK termina con código 1,
 archivo y línea. `-Wall -Wextra -Werror -Wpedantic` convierte warnings en fallo.
 
+`test_services.c` prueba el manager completo por un puerto inyectado: dos equipos,
+ausencia/fallo de uno, INIT_OFF acotado incluso sin admitir TX, fade/deadlines,
+supersession, status ausente con nivel válido y lamp-fault. Prueba además los 256
+bytes del decoder backward con wrap de timestamp, feedback/TX_CON y sesión lógica
+conciliada con Python. Cada ejecutable tiene su propio `main` y reporte de checks.
+
+`python tools/build_firmware_v1.py` enlaza Tasks/Platform/FreeRTOS: es distinto del
+runner nativo. `--synthetic` usa el fixture ficticio para tamaño/enlace, nunca para
+programar. Ver [guía del target](../../docs/firmware/target-v1.md).
+
 Cobertura actual:
 
 - Fronteras de bandas y DPT; observación fuera de banda y MASK.
@@ -27,7 +37,8 @@ Cobertura actual:
 - Cadena software de dos canales: TP/KVT fragmentado → deseado → forward DALI →
   observación **inyectada** → Response de banda. No conecta UART ni esclavos.
 
-No es cobertura completa A01–A28: quedan ejecutor DALI, PHY backward/tiempos,
-RTOS, UART/DMA, TX_CON, publicaciones y HIL. Los checks del bucle de basura no
+No es cobertura completa A01–A28: servicios/decoder/TX_CON tienen pruebas puras,
+pero quedan temporización real, orquestación RTOS, registros UART/DMA y HIL.
+Los checks del bucle de basura no
 son 50000 escenarios funcionales independientes. CI incorpora este runner con GCC;
 su resultado remoto solo existe después de ejecutar el workflow.

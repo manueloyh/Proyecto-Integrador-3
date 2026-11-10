@@ -7,6 +7,9 @@ con pruebas nativas (`python tools/test_firmware_core.py --cc gcc`) y compilaci�
 aislada ARM (`--arm --cc arm-none-eabi-gcc`). No está enlazado a este build PWM.
 Continuación e integración: [plan de trabajo](continuacion-v1.md).
 
+También existe el [target V1 CMSIS/FreeRTOS](target-v1.md), con build propio
+`python tools/build_firmware_v1.py`, separado del `.ioc`/HAL/PWM de este documento.
+
 ## Fuente recibida
 
 `firmware/stm32` conserva Core, Drivers, `.ioc`, linker y metadatos CubeIDE. CubeMX 6.15.0 y STM32Cube FW_F1 V1.8.7 figuran en el `.ioc`. No se regeneró código ni se agregaron tareas FreeRTOS. Los makefiles Debug originales tienen rutas personales y quedan en los materiales históricos excluidos, no en el build compartido.

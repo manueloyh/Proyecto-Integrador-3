@@ -1,8 +1,11 @@
 # Cuando lleguen los dos esclavos DALI
 
-Guía de preparación para V1. **El repositorio aún no tiene un gateway completo
-para cargar y operar**: terminar las etapas de [continuación](continuacion-v1.md)
-antes de esta campaña. Esta guía no es un procedimiento de instalación de 220 V.
+Los dos esclavos ya están disponibles; todavía no se conectaron porque falta
+resolver la disipación de los LED. Hay un [target integrado compilado](target-v1.md),
+sin HIL y con configuración inicialmente inhibida. El wire READY/ERROR sigue
+pendiente por decisión del usuario. Terminar las verificaciones de
+[continuación](continuacion-v1.md) antes de operación completa. Esta guía no es un
+procedimiento de instalación de 220 V.
 
 ## Información que conviene guardar ahora
 
@@ -38,9 +41,10 @@ antes del primer forward; el antiguo PWM continuo no sirve para esa prueba.
    calibración del montaje sin comprobarlos. Registrar posiciones de jumpers.
 4. Seleccionar perfil DALI y validar tiempos, fade y niveles iniciales 170/220/254
    con los equipos reales. Esos niveles no significan 20/60/100 % de luz medida.
-5. Compilar el **target V1 integrado**, revisar mapa y grabar por SWD conforme al
-   procedimiento de banco. Si solo existe `build_firmware.py` del PWM, detener
-   aquí: todavía falta el target operativo.
+5. Compilar con `python tools/build_firmware_v1.py`, revisar mapa/configuración y
+   realizar revisión antes de grabar por SWD conforme al procedimiento de banco.
+   `build_firmware.py` produce PWM; `--synthetic` es solo enlace/memoria y nunca
+   debe programarse. No habilitar LED sin disipación ni abrir KNX saltando B1.
 
 ## Primera campaña y uso esperado
 

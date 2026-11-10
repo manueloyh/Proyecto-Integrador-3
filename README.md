@@ -7,7 +7,7 @@ SmartHome Bridge combina **control local** (contactos, reóstatos y analógicas 
 ```mermaid
 flowchart LR
   K[KNX Virtual] <-->|KNXnet/IP| P[PC / Python]
-  P <-->|KVT v1 / UART física pendiente| M[STM32 / FreeRTOS previsto]
+  P <-->|KVT v1 / integración física pendiente| M[STM32 / target FreeRTOS compilado]
   L[Entradas locales] --> M
   M <-->|PA8 TX / PB10 RX| D[PHY y bus DALI]
   D <--> G[Equipo DALI real]
@@ -16,7 +16,7 @@ flowchart LR
 
 ## Empezar el firmware
 
-Leer [SHBRIDGE V1 — Arquitectura y contrato de implementación STM32](docs/architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md): documento de entrega del 2026-11-09 con módulos, tareas, eventos, arbitraje, protocolos, memoria, fases y pruebas. [ADR 0004](docs/decisions/0004-arquitectura-firmware-v1.md) fija su precedencia y los datos de integración que deben completarse. El proyecto STM32 todavía contiene la prueba PWM; el documento describe el firmware a desarrollar.
+Leer [arquitectura V1](docs/architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md), [entrada al firmware](firmware/stm32/README.md) y [target V1](docs/firmware/target-v1.md). Hay un target CMSIS/FreeRTOS compilado, separado del PWM original; falta validación en placa y cerrar los datos/contratos de integración. ADR 0004/0005 fijan diseño y concretización.
 
 ## Empezar por el hardware
 
@@ -30,10 +30,10 @@ Leer [SHBRIDGE V1 — Arquitectura y contrato de implementación STM32](docs/arc
 ## Estado real
 
 - Fuentes KiCad recuperadas del árbol local del 07/09, sin mezclar PCB y hojas de otras instantáneas. No son una nueva liberación de fabricación.
-- Núcleo V1 en C11 implementado y probado en PC: entradas, brillo, arbitraje de dos equipos, protocolos y piezas de planificación/sesión. Ver [firmware/stm32/README.md](firmware/stm32/README.md). Todavía no hay gateway integrado ni FreeRTOS; la aplicación original PA8 PWM queda preservada como referencia.
+- Núcleo V1 en C11 probado en PC y target CMSIS/FreeRTOS compilado: cuatro tareas, tres colas, manager/PHY DALI, UART DMA y feedback KNX. Configuración inicial inhibida; backend y RTOS no ejecutados en placa. La prueba PA8 PWM queda preservada.
 - Interfaz Python incorporada en [`KNXBridge/`](KNXBridge/README.md): KVT v1, conversión TP/cEMI, transceiver RX/TX y enlace host en memoria. Pruebas de software registradas en su [bitácora](KNXBridge/BITACORA.md); integración física pendiente. Ver [ADR 0003](docs/decisions/0003-integracion-knxbridge-kvt.md).
 - Captura KNX ON/OFF disponible en `tests/fixtures/prueba.xml`; no acredita integración con STM32/DALI.
-- Integración UART, contrato de errores hacia STM32 y retorno físico MCU→PC pendientes. J7 sólo conecta RX a PA3; PA2 está libre en la carrier.
+- Backend UART compilado; integración física y contrato binario READY/ERROR pendientes. Sesiones lógicas C/Python probadas por software; Task_KNX sigue cerrada. J7 sólo conecta RX a PA3; PA2 está libre en la carrier.
 - USB J5 sólo alimenta. La UI prevista muestra estados; las órdenes de demostración nacen en KNX Virtual o entradas locales.
 
 ## Organización

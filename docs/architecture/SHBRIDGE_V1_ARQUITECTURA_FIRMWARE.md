@@ -15,7 +15,7 @@ Quedan fuera de V1: KNX TP1 físico, commissioning DALI, escenas, grupos, config
 | PC/Python | KVT v1, parser incremental, TP/cEMI, RX/TX, asociación de confirmación, enlace en memoria y sesión lógica READY optativa | UART física y payloads binarios READY/ERROR de integración |
 | Banco KNX Virtual | RX ON/OFF a 0/0/2; TX feedback ON/OFF a 0/0/3 con TX_CON positivo; D4 observado y Tracer ON | Integración con STM32 y DALI; Tracer OFF no capturado |
 | RX repetido | Captura aportada de ocho indicaciones, SEQ 00–07, contadores 8/0/0/0 y cierre | No mide tasa, latencia, carga ni pérdidas anteriores al adaptador |
-| STM32 del repo | Proyecto C8, HAL y prueba PWM PA8/TIM1; build inicial registrado | FreeRTOS, entradas, host, KNX, Gateway y protocolo/PHY DALI completos |
+| STM32 del repo | Prueba PWM preservada, núcleo C probado y target V1 CMSIS/FreeRTOS compilado; ver guía de target | Perfil/configuración de banco, wire READY/ERROR y validación HIL de RTOS/PHY/UART |
 | Hardware | Revisión seleccionada en ADR 0001 y conectividad documental contrastada | Identificación de montaje, calibración, temporización y ensayos físicos |
 
 Los ensayos virtuales anteriores fueron ejecutados por el usuario; no se presentan como ensayos de hardware. La suite de base importada tenía 154 pruebas. La ampliación ON/OFF pasó 156 y la sesión lógica compuesta elevó la suite a 205 pruebas aprobadas. El commit documental b805659 no incluía esos cambios de código/logs; su publicación posterior incorpora fuentes, pruebas y evidencia en KNXBridge. El documento sigue siendo autosuficiente como contrato de diseño.

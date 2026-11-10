@@ -1,7 +1,8 @@
 # Núcleo portable V1
 
-Código C11 sin HAL, FreeRTOS, heap, red, UART ni acceso a GPIO. La aplicación futura
-lo integrará por eventos, manteniendo un dueño por estado. Los headers son el
+Domain/, Protocol/, Services/ y Drivers/ son C11 portable sin HAL/RTOS ni GPIO.
+Tasks/ integra ese núcleo por eventos con FreeRTOS y el backend de Platform/.
+Los headers son el
 contrato público; inicializar las estructuras con `{0}` salvo cuando exista una
 función `init`. Las funciones requieren punteros válidos a sus objetos; no son
 interfaces para datos binarios sin validar ni son thread-safe.
@@ -20,6 +21,15 @@ interfaces para datos binarios sin validar ni son thread-safe.
 | Services/dali_pending | Dos pendientes de actuación, dos consultas, alternancia y expiración | Task_DALI |
 | Services/host_session | Compuerta lógica de READY con correlación inyectada | Task_KNX |
 | Services/host_ingress | RX_IND → validación TP → mapping, condicionado a sesión y MCU listos | Task_KNX |
+| Services/dali_manager | INIT_OFF, reintentos acotados, status/fade/nivel, resultados y supersession | Task_DALI |
+| Services/knx_feedback | Flags antes de valores; publicaciones y respuestas a lecturas coalescidas | Task_KNX |
+| Services/knx_tx | Única TX_REQ, SEQ variable, TX_CON y recuperación tras incertidumbre | Task_KNX |
+| Drivers/dali_rx | Decodificación backward por flancos normalizados, sin registros MCU | Task_DALI |
+| Drivers/dali_timing | Coherencia interna de perfil temporal inyectado; no certifica IEC | Función pura |
+
+Uso del target de placa: [target V1](../../../docs/firmware/target-v1.md).
+Los nombres «futuro» de los pasos siguientes describen las fronteras del núcleo;
+Tasks/ ya las conecta, con las limitaciones de esa guía y sin HIL ejecutado.
 
 ## Flujo de uso
 
@@ -29,8 +39,9 @@ interfaces para datos binarios sin validar ni son thread-safe.
 2. Inicializar `ShbGateway` con cuatro muestras reales ya filtradas de POT. La
    función deja ambos equipos deseados OFF y `ready=false`. Las entradas digitales
    toman su referencia inicial sin generar toggle.
-3. La futura orquestación ejecuta INIT_OFF acotado por equipo. Solo tras concluir
-   ambos intentos fija `ready=true`; esta biblioteca no ejecuta esa fase todavía.
+3. Task_DALI ejecuta INIT_OFF acotado por equipo mediante DALIManager. Gateway
+   habilita READY local tras concluir ambos intentos y disponer de entradas
+   inicializadas; esto no abre la sesión host ni afirma observación OFF.
 4. Cada 20 ms, entregar muestras reales a Inputs. Eventos TOGGLE pasan a
    `shb_gateway_toggle`; POT entrega **percent y band estabilizada** a
    `shb_gateway_pot`. No recalcular la banda desde percent en el consumidor.
@@ -85,11 +96,13 @@ bloqueada y esperar que este contenedor la cancele por sí mismo.
 
 ## Fronteras de integración pendientes
 
-No existen todavía Tasks, colas RTOS/créditos, HAL drivers, DMA ring, TX_CON,
-publicador KNX, perfil temporal/decoder backward ni ejecutor DALIManager. No se
-emiten payloads improvisados de READY/ERROR. `host_session` es un doble/puerto
-lógico, no protección contra replay en el wire actual. La correlación debe
-provenir del contrato acordado; nunca habilitarla manualmente en producción.
+Tasks/, DALIManager, feedback/TX_CON y backend CMSIS/DMA ya existen. Su compilación
+y las pruebas puras no validan periféricos ni scheduler real. Falta perfil de
+banco y contrato binario READY/ERROR: `host_session` replica el puerto lógico
+Python, no protege contra replay arbitrario en el wire actual. `begin`,
+`next_query`, `status` y `poll` manejan contexto/consulta consumible y deadline
+absoluto. La correlación debe provenir del contrato que se acuerde; nunca abrir
+manualmente esa compuerta en producción. Task_KNX permanece OFFLINE por ahora.
 
 `shb_dali_halves` solo dibuja el forward de 16 bits con cuatro semibits finales
 de reposo. No incluye ventanas de recepción, tiempos/guardas ni tolerancias de

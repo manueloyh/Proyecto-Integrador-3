@@ -1,8 +1,10 @@
 # Continuación del firmware V1
 
 Estado al 09/11/2026. Referencia normativa de diseño: [arquitectura V1](../architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md).
-Esta entrega implementa una parte de F2/F3 y piezas puras de F5/F6. No completa F1,
-F4 ni una integración en placa. Seguir por entregas pequeñas, compilables y revisables.
+Hay núcleo portable, manager/feedback y un target CMSIS/FreeRTOS integrado y
+compilado. F1/F4/F5/F6 aún no tienen aceptación HIL. Estado y comandos en
+[target V1](target-v1.md). Los dos esclavos ya están disponibles, desconectados
+por disipación LED pendiente. El usuario decidió mantener abierto el wire B1.
 
 ## 1. Reproducir la base antes de editar
 
@@ -16,33 +18,27 @@ Leer [App/README](../../firmware/stm32/App/README.md) y los headers públicos.
 Las pruebas nativas no necesitan esclavos, ETS ni interfaz serial. El informe de
 ejecución y hashes se genera en `build/firmware-core/report.json`.
 
-## 2. Entregas todavía desarrollables sin esclavos
+## 2. Próximas entregas
 
-1. **DALIManager completo con puerto de driver inyectable.** Consumir el planner
-   existente; implementar INIT_OFF de 500 ms, máximo dos intentos, actuación de
-   2000 ms y consulta de 4000 ms contando residencia; verificación de status/nivel,
-   supersession, recuperación y resultados independientes de GET_STATE. Modelar
-   el perfil de bits/status/fade como configuración validada. Probar silencio,
-   respuesta contradictoria, resultado obsoleto y equipo ausente sin bloquear al otro.
-2. **Publicación KNX y TX_CON.** Ordenar flags/fault antes de valores; no publicar
-   número para valor inválido. Responder Read con Response, no Write. Añadir una
-   única TX pendiente, SEQ variable y plazo de 8 s; sin reintento transparente tras
-   incertidumbre. Probar duplicados, respuesta ajena y reconexiones.
+1. **Revisar perfil y pruebas DALI.** Manager, puerto inyectable, INIT_OFF,
+   deadlines, fade y resultados ya están implementados y probados con un doble.
+   Completar modelo/edición y parámetros reales; medir primero reloj, reposo y
+   forward/backward limitado. No repetir commissioning ni cambiar fade por inferencia.
+2. **Validar feedback y TX_CON integrados.** Publicador y única TX pendiente ya
+   tienen pruebas C (flags, Response, SEQ, duplicados, timeout). Falta medir UART
+   y probar el circuito real PC/MCU con el contrato B1, sin reintentos transparentes.
 3. **ADR común PC/MCU para READY/ERROR (B1).** Acordar versiones, opcodes,
    correlación/epoch, longitudes y errores locales con fixtures C/Python. Hasta
    entonces usar el puerto lógico probado, sin emitir TYPE 04/05 inventados.
-4. **FreeRTOS estático.** Incorporar versión y licencia verificadas del kernel,
-   exactamente cuatro tareas y tres colas del documento V1. Agregar adaptadores
-   explícitos entre eventos y APIs del núcleo; presupuestos de créditos, fallo por
-   pérdida de TOGGLE y notificaciones ISR. No duplicar colas en el planner.
-5. **Build integrado separado del PWM.** Revisar `.ioc`, relojes, startup,
-   SysTick/TIM4, linker, lista de fuentes y port Cortex-M3; actualizar build portable
-   y CI. Mantener un target de referencia PWM claramente identificado. Verificar
-   `.map` total dentro de 64 KiB Flash y 20 KiB RAM; tamaños reales de eventos y
-   estructuras RTOS. La compilación aislada de App no cubre esto.
-6. **Drivers y dobles.** UART DMA circular con contabilidad HT/TC/NDTR, RX/TX
-   independientes, detección de pérdida y recuperación de sesión; DALI Output
-   Compare/captura con tolerancias y perfil explícitos. Ningún semibit por tick.
+4. **Validar FreeRTOS en placa.** Kernel V11.1.0 ya incorporado con licencia,
+   cuatro tareas, tres colas y créditos estáticos. Medir stacks, máximos de colas,
+   pérdida/reintento de eventos y jitter bajo carga. No confundir enlace con ejecución.
+5. **Revisar target integrado para banco.** Build y CI ARM ya existen; `.ioc`
+   original queda para PWM y V1 usa backend CMSIS (ADR 0005). Revisar configuración
+   central, mapa y HSE real. Nunca cargar el ELF sintético de comprobación de memoria.
+6. **HIL de drivers.** DMA circular, captura dual y compares ya están escritos y
+   compilados; falta verificar registros, wraps, captura simultánea y recuperación
+   con instrumentos. El test de 256 bytes backward prueba el decoder, no PB10 real.
 
 ## 3. Datos externos para habilitar hardware
 
