@@ -22,14 +22,18 @@ def main():
     parser.add_argument("--cc", default=os.environ.get("HOST_CC", "cc"))
     parser.add_argument("--cc-arg", action="append", default=[])
     parser.add_argument("--arm", action="store_true", help="Compile Cortex-M3 objects only; do not execute/link firmware")
+    parser.add_argument("--sanitize", action="store_true", help="ASan/UBSan native builds (Linux GCC/Clang)")
     args = parser.parse_args()
     cc = shutil.which(args.cc)
     if not cc:
         parser.error("Compiler unavailable: set HOST_CC or --cc (native gcc/clang, or ARM GCC with --arm)")
     OUT.mkdir(parents=True, exist_ok=True)
-    sources = sorted(APP.rglob("*.c"))
-    includes = [APP / name for name in ("Domain", "Protocol", "Services", "Config")]
+    sources = sorted(p for p in APP.rglob("*.c") if "Tasks" not in p.relative_to(APP).parts)
+    includes = [APP / name for name in ("Domain", "Protocol", "Services", "Config", "Drivers")]
     flags = ["-std=c11", "-Wall", "-Wextra", "-Werror", "-Wpedantic", "-O2"]
+    if args.sanitize:
+        if args.arm or os.name == 'nt': parser.error('--sanitize requires native Linux GCC/Clang')
+        flags += ['-fsanitize=address,undefined','-fno-omit-frame-pointer']
     for directory in [*includes, OUT]:
         flags += ["-I", str(directory)]
     if args.arm:
@@ -53,16 +57,18 @@ def main():
               f"#define VECTOR_COUNT {len(vectors)}u", "static const TestVector vectors[] = {"]
     header += ["{%d,{%s}}," % (len(v), ",".join(str(b) for b in v)) for v in vectors]
     (OUT / "vectors.h").write_text("\n".join([*header, "};\n"]), encoding="utf-8")
-    test = ROOT / "tests/firmware/test_core.c"
-    exe = OUT / ("test_core.exe" if os.name == "nt" else "test_core")
-    command = [cc, *args.cc_arg, *flags, *map(str, sources), str(test), "-o", str(exe)]
-    subprocess.run(command, check=True)
-    result = subprocess.run([str(exe)], check=True, capture_output=True, text=True)
-    print(result.stdout, end="")
-    report = {"status": "native software tests passed; no HIL", "output": result.stdout.strip(),
+    tests = sorted((ROOT / 'tests/firmware').glob('test_*.c'))
+    results = []
+    for test in tests:
+        exe = OUT / (test.stem + (".exe" if os.name == "nt" else ""))
+        command = [cc, *args.cc_arg, *flags, *map(str, sources), str(test), "-o", str(exe)]
+        subprocess.run(command, check=True)
+        result = subprocess.run([str(exe)], check=True, capture_output=True, text=True)
+        print(result.stdout, end=""); results.append(result.stdout.strip())
+    report = {"status": "native software tests passed; no HIL", "output": results,
               "compiler": subprocess.check_output([cc, *args.cc_arg, "--version"], text=True).splitlines()[0],
               "sources": {str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest()
-                          for p in [*sources, *APP.rglob("*.h"), test, Path(__file__)]}}
+                          for p in [*sources, *APP.rglob("*.h"), *tests, Path(__file__)]}}
     (OUT / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
 
