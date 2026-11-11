@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-11",
+  "origin": "User confirms Listo after requested final power interruption and supplies p3_verify0/p3_status $17",
+  "operation": "p3_verify0 after restoring address 0 and power interruption",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 401,
+    "last_rx": 255,
+    "frames": 10,
+    "answers": 10,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 10,
+    "elapsed_ms": 9550,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 9
+  },
+  "test_result": "PASS: ten replies at restored address 0 after reported power interruption; no RX/DMA errors",
+  "campaign_result": "Single-gear functional 0 to 1 to 0 assignment and retention at both addresses demonstrated in the reported trials",
+  "limits": [
+    "Not whole-project P3 acceptance: second gear still pending",
+    "No independent waveform/conformity, LED, thermal, endurance or prolonged reliability validation",
+    "MCU configured for C8/64K, reported device_id/256K retained as unverified part-identification data"
+  ],
+  "next": "Optional remaining planned bus-supply-loss/recovery test; waveform measurement left to colleague, second driver deferred"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted p3_verify0 stop and p3_status $19 after restoring bus supply as instructed",
+  "operation": "p3_verify0 recovery after bus supply loss",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 401,
+    "last_rx": 255,
+    "frames": 10,
+    "answers": 10,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 10,
+    "elapsed_ms": 9550,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 11
+  },
+  "test_result": "PASS: ten valid replies at address 0 after the deliberate bus-unavailable IO_ERROR",
+  "sequence": [
+    {
+      "run_id": 10,
+      "result": 4,
+      "state": 4,
+      "answers": 0,
+      "verified": 0,
+      "elapsed_ms": 50
+    },
+    {
+      "run_id": 11,
+      "result": 1,
+      "state": 3,
+      "answers": 10,
+      "verified": 10,
+      "elapsed_ms": 9550
+    }
+  ],
+  "interpretation": "Application recovers without new MCU reset/session indicated, run_id progression consistent with the guided sequence. RX/DMA counters stay zero; no address programming.",
+  "campaign_state": "Planned single-gear functional scan/negative/recovery/assignment/retention tests completed in reported trials; A remains address 0",
+  "limits": [
+    "No independent voltage reading or waveform measurement supplied for the bus-off trial",
+    "Second gear and simultaneous operation pending",
+    "LED output, thermal validation, endurance and formal conformity not tested"
+  ]
+}

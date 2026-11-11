@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-11",
+  "reference": "Obligatorio, read-only review; no hardware accessed",
+  "reference_sources_sha256": {
+    "Core/Src/main.c": "a756eb23e50ab4538faa44c56a6bfacee192ba6b280507458717bf6720beade1",
+    "Core/Src/stm32f1xx_hal_msp.c": "37035bbc7829d9967c15cf800a2bc2dd511694f8ed257804d9f3899d2045d929",
+    "Core/Startup/startup_stm32f103c8tx.s": "420c2b8412c2247bdff38e22d963adcae2e563064b723370facffef552d9caa8",
+    "Core/Src/system_stm32f1xx.c": "6d73104f1f3c9835f5e1a2b53ef59c98b5015675acdc09124d55ac9fe42dee79",
+    "tools/openocd/session.cfg": "02b06c1a9f330f5f8243149c9f6d7a082dc5b3a4c2eacd153f5d02fb1ce89ed7",
+    "tools/openocd/start_openocd.bat": "47f9fdcd2e1466f898e9e2d441ff4e524b3c2869ee9e05d267d38de5b621d033"
+  },
+  "identical_startup_sources_normalized": {
+    "Core/Startup/startup_stm32f103c8tx.s": true,
+    "Core/Src/system_stm32f1xx.c": true
+  },
+  "tools": "Same installed OpenOCD, ST scripts and ARM GDB paths in both local tool_paths files. Generic IPv4 127.0.0.1:3333 profiles, reset halt, same ELF image/symbols, Flash comparisons.",
+  "differences": {
+    "swj_before": "Obligatorio: full JTAG+SWD; P3: JTAG disabled, SWD enabled. SWD-only is a valid documented mode, not proof of failure.",
+    "swj_after": "P3 now explicitly writes SWJ_CFG_RESET, full JTAG+SWD, while retaining TIM2 partial remap 2.",
+    "clock": "Obligatorio explicitly ensures HSI ready and runs HSI 8 MHz. P3 uses external HSE 8 MHz. Unchanged in this iteration.",
+    "swd_clock_khz": {
+      "Obligatorio": 1000,
+      "P3": 100
+    },
+    "runtime": "Obligatorio uses HAL+FreeRTOS; P3 standalone CMSIS, no sleep after previous correction."
+  },
+  "artifacts": [
+    {
+      "elf": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf",
+      "sha256": "aa5fabad192ac55cc34017399c7748717697a97bc883f1ae12a1f313c9a04307",
+      "sleep_instructions": 0,
+      "mailbox": "0x20000000",
+      "memory_bytes": {
+        "text": 3772,
+        "data": 92,
+        "bss": 2316
+      }
+    },
+    {
+      "elf": "build/p3/p3_bench.elf",
+      "sha256": "ac54fd7001da95dbf82bac45d6e93b32867b04f103ce02f35b62989fc2d18ed1",
+      "sleep_instructions": 0,
+      "mailbox": "0x20000000",
+      "memory_bytes": {
+        "text": 3204,
+        "data": 92,
+        "bss": 2316
+      }
+    }
+  ],
+  "source_sha256": "deafc2c61fbf05876029b5896c471b008006c47909b54bb9d2b97b2ca46be3b7",
+  "binary_review": "CubeIDE board_init disassembly clears SWJ bits 0x07000000, clears remap bits 0x300, ORs remap 0x200 before AFIO_MAPR store.",
+  "validation": "CubeIDE clean build, zero errors/warnings, exact six objects; portable Werror build passed. Protocol/commissioning/Python sources unchanged, tests not repeated.",
+  "hardware": "After prior matched comparisons and no-sleep correction, user still reports init mode failed with BOOT0=0, Vtarget 3.260226. New full-SWJ image not physically tested.",
+  "next": "Recover with BOOT0=1 and load/compare the new ELF; do not claim root cause or successful reconnection until observed."
+}

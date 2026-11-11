@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted p3_status, edge_count, overrun, captured from requested repeat",
+  "operation": "scan, second attempt; restarted session reports run_id=1",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 3,
+    "last_tx": 401,
+    "last_rx": 256,
+    "frames": 1,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 55,
+    "dma_errors": 0,
+    "rx_errors": 1,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 1
+  },
+  "edge_count": 18,
+  "overrun": false,
+  "captured": [
+    {
+      "us": 49593,
+      "high": 1
+    },
+    {
+      "us": 49593,
+      "high": 0
+    },
+    {
+      "us": 50440,
+      "high": 1
+    },
+    {
+      "us": 50440,
+      "high": 0
+    },
+    {
+      "us": 51292,
+      "high": 1
+    },
+    {
+      "us": 51292,
+      "high": 0
+    },
+    {
+      "us": 52145,
+      "high": 1
+    },
+    {
+      "us": 52145,
+      "high": 0
+    },
+    {
+      "us": 52997,
+      "high": 1
+    },
+    {
+      "us": 52997,
+      "high": 0
+    },
+    {
+      "us": 53850,
+      "high": 1
+    },
+    {
+      "us": 53850,
+      "high": 0
+    },
+    {
+      "us": 54702,
+      "high": 1
+    },
+    {
+      "us": 54702,
+      "high": 0
+    },
+    {
+      "us": 55555,
+      "high": 1
+    },
+    {
+      "us": 55555,
+      "high": 0
+    },
+    {
+      "us": 56407,
+      "high": 1
+    },
+    {
+      "us": 56407,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    }
+  ],
+  "duplicate_pairs": 9,
+  "distinct_timestamp_gaps_us": [
+    847,
+    852,
+    853,
+    852,
+    853,
+    852,
+    853,
+    852
+  ],
+  "observation": "Nine same-time pairs high=1 then high=0; zero-width intervals and first level invalid for decoder. Not accepted as a valid driver reply.",
+  "historical_reference": "Obligatorio Proyecto/drivers/us015/Src/port_us015.c documents equal CCR3/CCR4 on this board and uses sequential CH3 capture.",
+  "root_cause_limits": "Same signature supports removing dual capture; no oscilloscope comparison or direct peripheral configuration readback yet."
+}

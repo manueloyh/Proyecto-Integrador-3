@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-11",
+  "reference": "Obligatorio tools/openocd; reviewed read-only",
+  "workflow": "External OpenOCD BAT + generic GDB Hardware Debugging",
+  "profile_template": "tools/openocd/SmartHomeBridge_P3.launch.example",
+  "local_profile": "firmware/stm32/smarthouse_bridge P3 OpenOCD.launch (generated, gitignored)",
+  "profile_type": "org.eclipse.cdt.debug.gdbjtag.launchConfigurationType",
+  "connection": "gdb:127.0.0.1:3333#",
+  "elf": "P3_Debug/smarthouse_bridge_p3.elf",
+  "configuration_id": "com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1505959491",
+  "gdb_executable_exists": true,
+  "image_and_symbols": "same project ELF; reset halt before/after loading; compare Flash .isr_vector/.text",
+  "startup": "stays halted after reset; operator resumes with F8",
+  "completion": "GDB command sets temporary hardware breakpoint at p3_operation_finished, after DMA release and terminal state",
+  "cubeide": "1.19.0: P3_Debug built, zero errors/warnings, exact six object set",
+  "flash_load_bytes": 3864,
+  "text": 3772,
+  "data": 92,
+  "bss_including_stack_reservation": 2316,
+  "elf_sha256": "a23338b5d6ad05c9edb7ddcedc64aa2bf76a5d0813cd2be0a99eaae8afd637b1",
+  "native_checks": 3008,
+  "native_output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 3008; fault positions: 200\n",
+  "python_tests": 18,
+  "checks_without_hardware": [
+    "tool discovery/local profile generation",
+    "base OpenOCD cfg parsed and shutdown before init",
+    "GDB loads macro script and finds completion hook in ELF; rejects request with uninitialized clock",
+    "local profile uses generic launch type, IPv4, actual GDB binary and P3 ELF/config ID"
+  ],
+  "not_executed": [
+    "start_openocd.bat/session.cfg init/reset on target",
+    "MCU flash/load",
+    "DALI assignment/HIL"
+  ],
+  "sources": {
+    "firmware/stm32/.project": "a2770f128c36241c17d3e46924dd01b09564d5d17e3caf07c4e14c2f7e1c5a32",
+    "firmware/stm32/.cproject": "c22398831c89e1b5c3b03ce20d3dd324d1ba5af32947e20e1f47867dbcc5fc7b",
+    "firmware/stm32/P3_OpenOCD.cfg": "1d6e1aec40da4756438b9de29b6716ad0b15eeee3654d96545b9ef7610367f80",
+    "firmware/bench/p3/p3_target.c": "2b74ab78b1dac196a4b41bee0bccb27057e39bea49fe0236463915c8e1f36dee",
+    "firmware/bench/p3/p3.gdb": "f0800e56cdb4e512b3bfd0e30911aae885f3c044843515e46f8ff05ccedfeede",
+    "firmware/bench/p3/p3.h": "9ffeb785ae876009d8619f80ef358ea7579471045b54112e311a2988bc623c30",
+    "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+    "firmware/bench/p3/p3_commission.c": "d3c41636e2663d7c8c6f3f732ce99a906319304ae3528a2d063ddf142d02ee35",
+    "firmware/bench/p3/p3_runtime.c": "fddde5ddbaeb43477dfee72b445145af5ed2f7f38d9b749ee489a6ad42cbab1e",
+    "tools/openocd/find_cubeide_tools.bat": "287153a5e31ca182706c28a87429a2db1361f0db5b83ec5ed02125c70b36fa9d",
+    "tools/openocd/start_openocd.bat": "ebc5f0c681a7eb7bfa4d4fc3dd9b28f92d8842916f89a46ddaf0cce5a4385bc6",
+    "tools/openocd/configure_profile.ps1": "da299aa35fd1a47a954ad7a3187fd931ba694ca3c5924cc730251271bc626aaa",
+    "tools/openocd/session.cfg": "5aa82834a401c895c317ba879acc14e307ab35bb4505895f2c812e8033296708",
+    "tools/openocd/SmartHomeBridge_P3.launch.example": "189a35e3064e26ff61013b20973704bf5e19237b586450dab3aa79d2195bedf1"
+  }
+}

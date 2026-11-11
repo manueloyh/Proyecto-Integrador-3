@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-11",
+  "origin": "Second user-pasted p3_status ($3), after installing STM32 in carrier and recovering OpenOCD connection",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 1,
+    "result": 0,
+    "last_tx": 0,
+    "last_rx": 0,
+    "frames": 0,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 0,
+    "old_short": 0,
+    "new_short": 0,
+    "verified": 0,
+    "elapsed_ms": 0,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 0
+  },
+  "decoded": {
+    "magic": "0x50334431",
+    "device_id": "0x10010414",
+    "dev_id": "0x414",
+    "rev_id": "0x1001"
+  },
+  "validated": "P3 initialized and WAITING while mounted in carrier, command/result/frames/errors/run_id zero; configured clock 8 MHz",
+  "physical_setup": "STM32 installed in SmartHome Bridge carrier; user previously measured TP5-TP6 = 3.3 V; first driver LED output disconnected",
+  "limits": [
+    "clock_hz is firmware configuration, not measured frequency",
+    "flash_kib/device_id are reported register values; physical part marking and actual memory not independently identified",
+    "Linker remains 64 KiB Flash / 20 KiB RAM; no memory expansion",
+    "No DALI frames emitted or commissioning demonstrated",
+    "No independent confirmation of post-power-cycle SWD reconnect sequence"
+  ]
+}

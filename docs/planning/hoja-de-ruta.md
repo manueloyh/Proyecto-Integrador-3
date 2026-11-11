@@ -13,4 +13,4 @@ Roles actuales y fecha real de entrega por confirmar. Gantt histórico no acredi
 
 Bloqueos abiertos: MPN de transistores, orientación D3/CPL Q4, borneras/sockets, retorno PA2, contrato UART, curva nivel KNX→DALI y política ON/estado. Ninguno se resolvió mediante cambios automáticos de fabricación.
 
-Candidato histórico de banco: LCM-40DA y LED de corriente constante, mencionado en conversacion13_10. Compra, variante real y carga no acreditadas; precios/stock históricos no son datos actuales.
+Actualización 11/11/2026: usuario dispone de dos LCM-40DA y LEDs de 24 W. Se ensayó un LCM con LED desconectado, completando asignación 0→1→0, retención y recuperación; [cierre](../reports/cierre-sesion-20261111.md). A queda en 0; B y coexistencia pendientes. La fuente/PHY funcionales en este banco no acreditan sus límites eléctricos/térmicos ni fabricación. Osciloscopio al compañero; LED y potencia continua pendientes. Precios/stock históricos no son datos actuales.

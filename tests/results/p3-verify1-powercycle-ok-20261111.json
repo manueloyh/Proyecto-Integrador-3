@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-11",
+  "origin": "User says Listo after requested power interruption and supplies verify1 stop/p3_status $15",
+  "operation": "p3_verify1 after driver/bus power interruption",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 913,
+    "last_rx": 255,
+    "frames": 10,
+    "answers": 10,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 10,
+    "elapsed_ms": 9550,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 7
+  },
+  "test_result": "PASS: newly programmed address 1 still answers ten of ten after reported power interruption/reconnection",
+  "power_cycle": "Performed per preceding user-guided sequence; 30 seconds was instructed, not independently measured",
+  "interpretation": "run_id advances 6 to 7 with MCU session retained, DONE/OK, valid 0xff replies and zero RX/DMA errors; no reassignment in this verify",
+  "next": "Restore A from 1 to 0 using p3_assign0, inspect status, then verify address 0 after interruption",
+  "limits": [
+    "Specific power-cycle retention trial, not endurance or formal nonvolatile certification",
+    "Return to 0 not performed yet",
+    "Second driver and light/thermal tests pending"
+  ]
+}

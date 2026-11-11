@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted p3_status $10 after requested negative p3_verify1",
+  "operation": "p3_verify1, while only gear previously detected at address 0",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 6,
+    "last_tx": 913,
+    "last_rx": 256,
+    "frames": 1,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 55,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 3
+  },
+  "test_result": "PASS: deliberate negative, application FAILED/VERIFY_FAILED expected",
+  "decoded": {
+    "last_tx": "0x0391: QUERY CONTROL GEAR PRESENT at short address 1",
+    "last_rx": "0x100: no valid response byte, not a numeric zero reply"
+  },
+  "interpretation": "Stopped after first unanswered verification query, zero RX/DMA errors; no false successful verification and no address writes. Does not independently prove absence of all physical gear at address 1.",
+  "next": "Without reset/reflash/power cycling, p3_verify0 then p3_status; expect ten valid replies, DONE/OK and next run_id 4 if no other operation occurs",
+  "limits": "Recovery not yet demonstrated; no illumination or thermal testing"
+}

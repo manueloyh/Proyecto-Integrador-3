@@ -735,3 +735,383 @@ Invocación de pruebas (el ejecutable local se seleccionó con ruta explícita):
 **Alcance:** B1 de READY/ERROR binarios sigue abierto; guard optativo en memoria no acredita UART/firmware. No se incluyen entornos virtuales, cachés o builds ignorados. Publicación por commit normal y push a origin/main, sin force-push; el SHA remoto se verificará tras el envío. Esta entrada forma parte del commit para dejar el árbol limpio.
 
 **Preservación de evidencia:** se añadieron atributos Git -text/-whitespace para logs/transcripts de validation, conservando codificación, CRLF y espacios originales. El transcript de PowerShell contiene un espacio final en Configuration Name vacío; se conserva sin editar en vez de tratarlo como error del código. La revisión de whitespace sigue activa en fuentes/documentación. Se comprobará igualdad de bytes entre evidencia de trabajo e índice antes de commitear.
+
+## 028 — 2026-11-11 — Material físico y propuesta de banco LCM-40DA
+
+**Datos del usuario:** dos LED Edison EPSXHRBF/EPSX-HRBF, comercialmente 24 W/700 mA/~35 V con descripción contradictoria de 35 W/CCT/CRI; dos drivers etiquetados LCM-40DA; direcciones cortas desconocidas. Fuente 24 V para dominio DALI, dos chapas de 20×20 cm de 3,1 y 3,6 mm, pasta térmica y propuesta de separación 2 mm de una tabla. Instrumentos confirmados: multímetro, osciloscopio y pistola IR; no termocupla confirmada.
+
+**Análisis:** PDF aportado de ocho páginas, revisión impresa 2026-02-09, extraído y revisado visualmente en tablas DIP/especificación/dimming. Compatibilidad nominal a 700 mA y ~35 V, sin validar el LED exacto. No se aprueba térmicamente la chapa por dimensiones ni el hueco de 2 mm; IR sobre aluminio brillante no demuestra temperatura de COB. Se requiere direccionamiento comprobado antes de dos equipos y no usar la fuente de 24 V directa en DA/LED/LCM.
+
+**Entrega local:** tests/procedures/T-LED-LCM40DA-01.md, plan P0–P7 con fuentes, límites, corriente inicial reducida propuesta, estados de firmware y mediciones. Se revisaron documentos de la rama firmware/v1-integracion-banco, que conserva B1 y banco inhibido. No se fusionó la rama ni se modificó/programó firmware, no se energizó hardware y no se ejecutaron pruebas físicas. Sin commit/push en esta preparación.
+
+## 029 — 2026-11-11 — Campaña física detallada y commissioning desde STM32
+
+**Correcciones del usuario:** LED confirmado de 24 W; separación chapa/tabla 25 mm, no 2 mm. Se actualiza el plan vigente; la entrada 028 conserva los datos iniciales ahora corregidos. Modelos de osciloscopio/IR no proporcionados; termocupla no confirmada. No se da por medida Ts del LED con IR de chapa.
+
+**Alcance de banco:** el usuario indicó que la intención era asignar direcciones desde nuestra placa. Se incluye una utilidad STM32 separada de commissioning, deliberada y con un driver físicamente conectado por vez; objetivos A→0/B→1 solo se considerarán reales tras programación/lectura y persistencia verificadas. No se implementó aún y no se añade comisionado automático al arranque normal V1.
+
+**Plan concretado:** T-LED-LCM40DA-01 revisión B, P0–P7 con entradas, repeticiones, mediciones, aceptación/parada y hoja de registro. P1: tres encendidos/cinco resets. P2: cinco pulsos de 1 ms sin drivers. P3: commissioning y diez consultas por dirección. P4: diez pares de consultas OFF y nueve encendidos de 2 s por conjunto a 350 mA, con OFF ≥10 s. P5: escalones térmicos solo con Ts/ficha y margen; criterio interno de estabilización definido. P6: independencia, entradas y fallo controlado; P7 condicionado a B1/UART/ETS.
+
+**Límites:** 25 mm mejora el punto de partida pero no aprueba térmica por dimensiones. Umbrales internos no son límites del fabricante ni certificación IEC. Se contrastaron ficha Mean Well, referencias Microchip y medición IR de Fluke. Sin cambios/programación de firmware, sin ensayo físico, sin fusión de rama ni commit/push. La utilidad de banco será el próximo desarrollo una vez preparada la base de señales.
+
+## 030 — 2026-11-11 — Alimentación propuesta para pruebas MCU/SWD
+
+**Consulta del usuario:** alimentar STM32 desde ST-Link o USB. Se recomienda una única fuente USB de 5 V y ST-Link para SWD, condicionado al conector y JP7 reales. El esquema del carrier documenta J5 como Micro-USB, no USB-C. J5 alimentando módulo requiere JP7 en su ruta; USB del módulo Bluepill requiere abrir JP7 según expediente y no unir fuentes de 5 V.
+
+**ST-Link pendiente de identificar:** VAPP/VTref de un programador original es entrada de referencia, no fuente; una eventual salida de potencia del modelo debe verificarse antes de usarla o unirla a un target alimentado por USB. Modelo/pinout y elección final del usuario todavía no confirmados. Plan T-LED-LCM40DA-01 actualizado; sin conexiones/mediciones/programación ejecutadas, sin cambios de firmware ni commit/push.
+
+## 031 — 2026-11-11 — Preparación P0 con placa completa y ST-Link mini
+
+**Datos aportados:** usuario confirma placa completa armada y fuente disponible. Foto del ST-Link con etiqueta mini de diez pines: SWDIO=2, SWCLK=6, GND=3/4, 3,3 V=7/8 y 5 V=9/10. No se verificaron internamente el adaptador, capacidad de corriente, función de RST ni cables completos. Se recomienda USB como única alimentación MCU y salidas de potencia del ST-Link desconectadas.
+
+**Preparación documentada:** T-LED-LCM40DA-01 revisión C amplía P0 con conexiones J4/J6/SWD/LED, J5+JP7 propuestos, DIP todos OFF a 350 mA, separación de masas, revisión de montaje y evidencia requerida. Drivers separados del bus al cerrar P0 y durante P1/P2; commissioning posterior de uno por vez. Fuente, USB y red permanecen sin energía en esta inspección. No se declara 0/1 como direcciones existentes.
+
+**Estado:** repaso documental, sin inspección física aprobada, mediciones, encendido ni programación de MCU. Firmware de banco P1/P2 todavía pendiente; no usar PWM de main o ELF sintético. No se modificó código/hardware ni se ejecutó la suite de software por estos cambios documentales. Sin commit/push.
+## 032 — 2026-11-11 — Paso a P3 por pruebas P1/P2 informadas
+
+**Indicación del usuario:** ir directamente a P3 porque ya realizaron pruebas P1 y P2. Se acepta avanzar sin solicitar repetición rutinaria. No se atribuyen resultados numéricos, conteos, firmware o capturas no aportados; el informe del usuario se distingue de una aceptación contrastada con este procedimiento.
+
+**Revisión:** git fetch origin completado. La rama origin/firmware/v1-integracion-banco permanece en 0249502; documentación y fuentes de aplicación consultadas no incluyen commissioning, y su guía de dos esclavos lo excluye expresamente de V1. La utilidad separada prevista para P3 todavía no está implementada en las referencias revisadas. Se solicitó identificar el firmware actualmente cargado para continuar sobre la base real, sin fusionar ni reemplazar firmware por inferencia.
+
+**Preparación:** plan revisión D actualiza estados P1/P2 y entrada de P3. Objetivo A→0 y B→1, de uno por vez; sin asignación ejecutada. Sin nuevas mediciones, energía de hardware, programación, cambios de código ni suite de software. Cambios documentales locales; sin commit/push.
+**Aclaración posterior:** el usuario informa firmware de otro proyecto actualmente en la STM32. No se supone que implemente DALI ni reposo seguro de PA8; drivers y fuente del bus permanecen sin energía para preparar una imagen de banco. Modelo exacto de MCU e identificación/respaldo de la imagen anterior pendientes antes de grabar.
+
+## 033 — 2026-11-11 — Fotos de banco y preparación de identificación/respaldo SWD
+
+**Observación visual:** módulo con USB-C/familia STM32F103 y cristal rotulado 8.000, sufijo no confirmado; permanece en protoboard con conexiones ajenas. Carrier V1.0 armada pero sockets sin módulo en la foto; J4 sin cables y J6 con dos conductores. JP7 aparenta abierto, pendiente de comprobación física. LCM-40DA S/N RB37195483 con Vmax=110 V; DIP parcialmente visible, sin posición aprobada. No se certifica montaje, aislamiento ni desconexión de red mediante las fotos.
+
+**Herramienta:** localizada STM32CubeProgrammer 2.20.0 dentro de CubeIDE instalado. Consulta de enumeración -l st-link devuelve No ST-Link detected!; no hubo conexión target, identificación de memoria, lectura de firmware, borrado ni grabación. Se revisó ayuda local y el uso de -u para respaldo. No se actualizó firmware del programador ni se alteró protección de lectura.
+
+**Entrega:** tests/procedures/P3-PREPARACION-SWD.md con alimentación según módulo fuera/dentro de carrier, SWD por etiqueta, identificación/Flash size, respaldo de C8 condicionado a confirmación, hashes y límites del backup. Protecciones RDP no se retiran automáticamente. Preparación documental; utilidad STM32 de commissioning sigue pendiente y ninguna dirección fue asignada. Sin commit/push ni fusión de rama.
+## 034 — 2026-11-11 — Firmware independiente de prueba P3 y herramientas SWD
+
+**Pedido:** preparar el firmware de la prueba para sustituir, después de identificar y respaldar el MCU, el programa de otro proyecto. No se borró ni programó hardware. Target compilado para STM32F103C8/64 KiB Flash/20 KiB RAM con HSE 8 MHz; sufijo real del chip y reloj medido todavía pendientes.
+
+**Implementación:** firmware/bench/p3 contiene núcleo C, protocolo, target CMSIS, runtime mínimo y linker separado. Arranque WAITING, PA8 HIGH, sin tráfico automático. Órdenes explícitas scan/assign0/assign1/verify0/verify1 por mailbox SWD; run_id por ejecución, sin cola/replay. Scan previo, OFF, INITIALISE/RANDOMISE en pares, búsqueda binaria de 24 bits, preflight por WITHDRAW para detectar otro participante antes de PROGRAM, VERIFY/QUERY_SHORT_ADDRESS, TERMINATE y diez consultas individuales. Un solo driver físico sigue siendo obligatorio; coincidencias de dirección aleatoria o silencios no prueban unicidad. new_short registra escritura intentada, no éxito por sí solo.
+
+**Transporte:** TIM1_UP y DMA1_CH5, 38 transferencias normales a GPIOA_BSRR con semibit configurado 417 us; termina HIGH. TIM2 CH3/CH4 captura ambos flancos de PB10 invertido. HSE directo sin PLL, sin FreeRTOS/UART/KNX/entradas. SysTick solo lleva tiempos de sesión. SWD se conserva explícitamente al escribir SWJ_CFG. Perfil RX amplio de banco documentado, sin atribuir conformidad IEC ni márgenes eléctricos medidos. Deadline lógico 120 s, salida acotada y diagnóstico de errores; corte físico independiente sigue requerido.
+
+**Herramientas/guía:** tools/build_p3.py genera HEX/BIN/ELF/mapa y hashes; tools/test_p3.py ejecuta pruebas nativas. tools/p3_bench.py lee mailbox o solicita una operación deliberada por SWD HOTPLUG y comprueba acuse por run_id; no graba Flash, no modifica Option Bytes ni retira RDP. docs/firmware/banco-p3.md explica alimentación por USB-C del módulo/JP7 abierto, respaldo, carga por ST-Link y operación. README y procedimientos enlazan la entrega. La carga de Flash se deja como comando explícito para el operador después de confirmar MCU/respaldo, sin ejecutarlo desde el asistente.
+
+**Validación de software:** ARM GCC 13.3.1, build final sin warnings: text=3196, data=92, bss=2316 bytes (incluye reserva de stack 2048); carga Flash 3288 bytes y RAM reservada 2408 bytes, sin atribuir máximos medidos. Vectores válidos y mailbox fijo 0x20000000/88 bytes comprobados, ABI protegida por static_assert. Nativas con Zig portable oficial 0.14.1 (descarga temporal y SHA-256 verificado): 3008 comprobaciones, los 256 valores backward con variación temporal/wrap, límites de dirección aleatoria, equipos sin dirección/con dirección/ausente/múltiples, verificación y deadline; 200 posiciones de inyección para error de transporte, trama corrupta y YES numérico inválido. Pruebas Python raíz: 18 aprobadas (12 nuevas de herramienta y 6 KVT existentes). verify_hardware.py: 55 componentes, 135 pads, cuatro hojas, OK; sin nuevo ERC/DRC ni ensayo físico. Evidencia reproducible en tests/results/p3-software-20261111.json.
+
+**Diagnósticos de desarrollo conservados:** primera compilación nativa encontró parámetro usado solo por assert eliminado por optimización; fixture corregido con validación explícita. Primer build ARM avisó stubs de syscalls arrastrados por CRT; se separó runtime C mínimo/nostartfiles, sin suprimir advertencias. Primera prueba Python tuvo expectativa No/no ST-Link con mayúscula distinta, corregida. Los fallos de transporte/corrupción inyectados son negativos deliberados y aprobados; no confundirlos con aquellos diagnósticos iniciales.
+
+**Límites y próximo paso:** identificar MCU por SWD y contrastar inscripción/Flash, resguardar firmware anterior, cargar HEX revisado sin potencia de bus/LCM, comprobar WAITING/reposo y luego ejecutar P3 con un único LCM y bornes protegidos. Falta HIL de tiempos/respuestas y persistencia tras ciclo de energía. No se asignaron direcciones reales, no se fusionó la rama V1 ni se alteraron firmware/vendor/.ioc/esquemas originales. No se ejecutó la suite KNXBridge por no cambiar ese software; seis vectores raíz sí se ejecutaron. Cambios locales sin commit/push.
+## 035 — 2026-11-11 — P3 integrado en el proyecto CubeIDE existente y OpenOCD
+
+**Corrección de entrega solicitada:** el usuario usa STM32CubeIDE/OpenOCD y pidió trabajar sobre el proyecto ya presente en SmartHomeBridge-repo/firmware/stm32. Se reutiliza smarthouse_bridge; no se creó otro proyecto. La entrega anterior de HEX/CLI queda como alternativa, no como flujo principal.
+
+**Revisión e integración:** .project enlaza P3_Bench (fuentes canónicas de firmware/bench/p3) y P3_Common (startup/system originales). .cproject incorpora P3_Debug con C11/-Og/-g3, símbolos STM32F103xB/HSE 8 MHz, linker del banco y runtime sin CRT. Source entries limitados al banco y las dos unidades comunes; el main/IRQ/HAL del PWM no se enlaza a P3. Debug/Release originales comparados estructuralmente con HEAD y sin cambios; Core/Src/main.c, .ioc y fuentes/vendor/hardware no se modificaron. No se fusionó la rama V1.
+
+**Depuración y operación:** perfil compartido smarthouse_bridge P3 OpenOCD.launch selecciona explícitamente configuración/ELF P3, ST-Link/OpenOCD y script P3_OpenOCD.cfg. SWD 1000 kHz, driver nativo ST-Link DAP, reset de sistema por software sin exigir NRST; script no altera protección ni IDs esperados. p3.gdb agrega p3_status, p3_scan, p3_assign0/1 y p3_verify0/1, con guardas de firma/reloj/reposo y reanudación explícita. Estado/resultado se observa en g_p3 desde Live Expressions. No requiere Python/CubeProgrammer para cargar u operar desde el IDE.
+
+**Validación:** tools/check_p3_cubeide.py importó y compiló el proyecto mediante STM32CubeIDE 1.19.0 en workspace temporal: 0 errores, 0 advertencias; comprobó exactamente seis objetos previstos. ELF P3_Debug: text=3764, data=92, bss=2316 bytes (reserva stack 2048 incluida), carga Flash 3856 y RAM reservada 2408 bytes; no son máximos medidos. OpenOCD 0.12 leyó el cfg y salió antes de init, sin USB/target. ARM GDB cargó ELF/macros sin target y rechazó una orden con reloj no inicializado. El BOOT leído en esa validación es contenido del ELF, no observación de MCU. Fuentes C/headers/linker del núcleo coinciden con los hashes de la prueba nativa anterior de 3008 comprobaciones; no se repitió esa suite sin cambios C. Evidencia con hashes en tests/results/p3-cubeide-20261111.json.
+
+**Diagnósticos corregidos:** la primera importación detectó IDs nuevos con sufijo .p3 no reconocido por CubeIDE; se sustituyeron por IDs numéricos compatibles. El primer parseo OpenOCD reveló recursión entre el script HLA legado y la versión instalada; se usó el driver DAP compatible (ST-Link V2J24 o posterior según script del proveedor), sin parchear recursos instalados. Ambos checks finales pasaron. No se actualizó el adaptador ni se conectó una placa.
+
+**Documentación:** banco-p3.md reescrito alrededor de Import/Set Active P3_Debug/Build/Debug OpenOCD y comandos GDB; entorno-y-compilacion, README y procedimiento revisión F actualizados. .gitignore excluye P3_Debug generado. Operación de un solo driver, separación de dominios y corte físico siguen aplicando. Pendiente confirmar MCU/probe, cargar desde CubeIDE y medir/registrar P3 real y persistencia; ningún firmware ni dirección DALI fue grabado por el asistente. Sin commit/push.
+## 036 — 2026-11-11 — Captura de pausa en 0x0 y configuraciones de depuración mezcladas
+
+**Evidencia del usuario:** captura codex-clipboard-c8267a74-d96f-40d7-822c-f0222fd29fe9.png. La sesión seleccionada se llama Obligatorio OpenOCD local y figura como GDB Hardware Debugging, con símbolos smarthouse_bridge_p3.elf. La consola visible corresponde a una compilación Debug de smarthouse_bridge.elf, text=8044/data=12/bss=1644, coherente con el ensayo PWM anterior. Pausa manual SIGINT y frame 0x0, mensaje Source not found. Live Expressions muestra Feature not available. No se ve la traza de carga/arranque ni la imagen realmente grabada; no se atribuye el origen de PC=0 a un fallo del núcleo P3 solo por esta captura.
+
+**Contraste:** el perfil compartido preparado en el repo es smarthouse_bridge P3 OpenOCD, tipo STM32 Cortex-M C/C++ Application, configuración P3_Debug y ELF P3_Debug/smarthouse_bridge_p3.elf, con carga de imagen/símbolos y reset habilitados. Se indica terminar la sesión actual, seleccionar/build P3_Debug y lanzar el perfil P3 correcto antes de repetir observación. Si el perfil genérico no ofrece Live Expressions, inspeccionar Expressions con el núcleo pausado; no interpretar esa limitación de UI como resultado de firmware.
+
+**Estado:** pendiente captura de build P3 y consola de carga/OpenOCD/GDB. Driver y 24 V deben permanecer sin energía durante este diagnóstico. Sin nuevas transmisiones, lectura real de g_p3, asignaciones DALI ni aceptación de P3. No se modificó firmware ni configuración del usuario; se preservan los cambios de preferencias generados por su IDE. Sin suite repetida, commit ni push.
+## 037 — 2026-11-11 — Referencia Obligatorio y perfil GDB Hardware Debugging con OpenOCD externo
+
+**Incidencia y preferencia:** captura codex-clipboard-2b12ffd2-5b70-463d-8fb4-cc0f47b43305.png muestra fallo al iniciar GDB server, Code 0x10b con ruta OpenOCD sin resolver; el servidor no llegó a conectar con MCU en ese intento. El usuario pidió perfil GDB Hardware Debugging y aportó C:\Dev\Obligatorio para revisar tools. Se consultaron instrucciones/contexto, scripts, plantilla, perfil local y registros de depuración de ese repo, sin modificarlo ni ejecutar sus scripts de hardware. Su estado Git conserva los cambios previos de preferencias/probar_uart.
+
+**Flujo de referencia:** find_cubeide_tools.bat detecta ejecutables/scripts y guarda rutas locales; start_openocd.bat inicia un servidor independiente con ST-Link DAP. CubeIDE conecta como cliente genérico a 127.0.0.1:3333, usa el mismo ELF para imagen/símbolos, reset halt antes/después y compara .isr_vector/.text. El repo de referencia documenta conflicto anterior localhost/IPv6 con otro servicio; es antecedente relevante, no prueba de la causa del PC=0 actual de SmartHome Bridge.
+
+**Adaptación al repo SmartHomeBridge:** tools/openocd incorpora finder/start/session, plantilla SmartHomeBridge_P3.launch.example y configure_profile.ps1. Se genera perfil LOCAL smarthouse_bridge P3 OpenOCD.launch de tipo org.eclipse.cdt.debug.gdbjtag.launchConfigurationType, con GDB real de esta instalación, ID de P3_Debug leído desde .cproject, ELF P3 y conexión IPv4. El perfil ST previo se respaldó en build/p3-debug-profile-backups antes de sustituirlo. Perfil y tool_paths.txt ignorados por Git; plantilla sin rutas personales. No se inicia un servidor desde la preparación automática ni se conservan macros de ejecutable sin resolver en el perfil genérico.
+
+**Operación en debugger:** p3_target.c agrega p3_operation_finished, hook sin efectos de aplicación llamado tras liberar DMA/publicar DONE o FAILED. p3.gdb coloca un breakpoint temporal de hardware allí antes de cada orden y reanuda. Permite lectura en Expressions al terminar, sin depender de Live Expressions ni pausar BUSY. No cambia el algoritmo de commissioning. Startup genérico queda detenido después del reset, por lo que requiere F8 antes de interpretar el mailbox.
+
+**Verificaciones realizadas:** finder /nopause detectó las tres rutas y generó XML válido. Perfil inspeccionado: tipo genérico, IPv4, GDB existente, sin atributos ST de servidor, PC no forzado y mismo ELF para imagen/símbolos. OpenOCD leyó configuración base y salió antes de init; se comprobó el include relativo del wrapper, sin ejecutar session.cfg. GDB cargó ELF/macros sin target, encontró el hook y rechazó petición con reloj no inicializado. CubeIDE P3_Debug compiló con 0 errores/advertencias y seis objetos esperados. Build portable también OK; pruebas nativas 3008 comprobaciones y Python raíz18, todas aprobadas. Evidencia/hashes/tamaños en tests/results/p3-openocd-local-20261111.json. Los informes anteriores se conservan como historia de aquellas entregas.
+
+**Documentación/estado:** tools/openocd/README y guía de banco actualizados al flujo familiar del usuario; procedimiento revisión G. Se corrigió además una codificación accidental de la palabra histórico en .gitignore, sin cambiar las reglas originales. No se ejecutó start_openocd contra hardware, no se reseteó/grabó ninguna MCU ni se asignó dirección DALI. Pendiente que el usuario arranque su servidor, conecte el perfil genérico y confirme matched/arranque/P3. Sin commit/push ni cambios en Obligatorio.
+## 038 — 2026-11-11 — ST-Link detectado; falla de conexión con target
+
+**Salida real aportada por el usuario:** OpenOCD 0.12.0+dev-00623 detecta STLINK V2J46S7/API v2, VID:PID 0483:3748; informa Target voltage 3.241039 V y termina con init mode failed (unable to connect to the target). La consola del BAT llegó al ejecutable correcto y al adaptador, pero no estableció acceso a MCU. No acredita lectura de Flash, carga del ELF ni actuación P3; la tensión reportada por el adaptador no sustituye comprobar 3V3/GND de la placa.
+
+**Preparación de diagnóstico:** se contrastó session.cfg con la referencia Obligatorio: ambos usan stlink-dap/dapdirect_swd y stm32f1x. P3 conserva reset sin NRST físico y configuración de reloj del MCU sin cambios. Se baja CLOCK_FREQ de depuración de 1000 a 100 kHz en P3_OpenOCD.cfg para el próximo intento; no modifica temporización DALI ni firmware. Sintaxis validada con salida antes de init, sin acceso a hardware. Pendiente que el usuario retire potencia externa, compruebe SWDIO→PA13, SWCLK→PA14 y GND común por etiquetas, alimentación única y ausencia de accesorios del otro proyecto, y repita el BAT con una sola sesión.
+
+**Límites:** no se atribuye la falla a daño, protección, reloj o firmware que deshabilita SWD sin evidencia. Si persiste tras cableado/frecuencia, revisar reset/arranque con el modelo y conexiones reales antes de aplicar recuperación; no borrar Flash ni modificar RDP/IDs/firmware del programador. No se ejecutó nuevo intento de conexión desde el asistente ni se programó hardware. Sin suite de firmware repetida por este ajuste de depuración; sin commit/push.
+**Check de sintaxis del ajuste:** el primer intento offline detectó un comentario Tcl al final de set sin separador (wrong # args); se movió a una línea propia. Segundo parseo aprobado con P3_SWD_100_CONFIG_PARSED y shutdown antes de init. No hubo intento de conexión física en ninguno de los dos checks.
+
+## 039 — 2026-11-11 — Alimentación real y firmware cargado sin identificar
+
+**Corrección de contexto:** el usuario no dispone de cable USB-C y alimenta el módulo exclusivamente desde la salida rotulada 3,3 V de su ST-Link mini, junto con GND/SWDIO/SWCLK. Se conserva ese conductor; la recomendación previa de retirarlo suponía otra alimentación y no aplicaba a este montaje. No se propone unir fuentes ni conectar 5 V a 3V3. La capacidad de corriente del adaptador no fue medida ni se extiende esta configuración a cargas externas.
+
+**Estado informado:** el usuario primero indicó que pudo haber cargado su software anterior por error y luego aclaró que no está seguro de qué código quedó, porque el comportamiento tampoco coincide con el anterior. La imagen cargada se considera desconocida; no se confirma ejecución de P3 ni se atribuye a ese firmware la falla. También informa que ahora falla el BAT de referencia Obligatorio. La comprobación local previa de procesos/puerto no encontró OpenOCD/GDB ni escucha en 3333 en ese momento; no prueba la causa del fallo.
+
+**Próximo diagnóstico propuesto:** con drivers/red y fuente DALI desconectados, cerrar sesiones, quitar USB del ST-Link y seleccionar BOOT0=1/BOOT1=0 por las etiquetas del módulo; reconectar la única alimentación y probar una sola instancia del BAT de SmartHomeBridge. Se busca arrancar memoria de sistema en lugar de la aplicación desconocida y observar conexión SWD. Cambiar el arranque no borra Flash; no se pide borrar, retirar RDP ni actualizar el programador. Restituir BOOT0=0 con alimentación quitada antes del arranque normal posterior. Configuración contrastada con documentación ST de arranque STM32F103.
+
+**Resultado pendiente:** todavía no se recibió salida de este intento. Sin acceso físico desde el asistente, mediciones nuevas, grabación ni resultado P3. No se modificó firmware ni se repitieron suites por esta aclaración documental. Sin commit/push.
+## 040 — 2026-11-11 — Recuperación de conexión informada tras cambio de BOOT
+
+**Resultado aportado:** después de la indicación BOOT0=1/BOOT1=0 y ciclo de alimentación, el usuario informa que ahora funcionó el BAT. No se recibió todavía la salida completa de OpenOCD, por lo que no se atribuyen identificación de MCU, lectura de Flash ni carga/verificación de P3. El resultado es compatible con una interferencia del arranque de la aplicación desconocida; no determina su causa concreta ni identifica la imagen anterior.
+
+**Siguiente paso guiado:** mantener potencia DALI/drivers apagada y servidor único abierto; seleccionar P3_Debug en CubeIDE y el perfil GDB Hardware Debugging smarthouse_bridge P3 OpenOCD, comprobar P3_Debug/smarthouse_bridge_p3.elf y cargar. Solicitar evidencia matched de .isr_vector/.text antes de ejecución. Con BOOT0=1, el reset sigue seleccionando memoria de sistema; no se indica F8 esperando ejecutar P3 en ese estado. Después de verificar la carga se deberá terminar sesión, quitar alimentación y restaurar BOOT0=0/BOOT1=0 antes del arranque normal.
+
+**Estado:** conexión recuperada según informe del usuario; grabación y ejecución P3 pendientes. Sin acceso físico desde el asistente, cambios de firmware, suite repetida, commit ni push.
+## 041 — 2026-11-11 — Falla al volver a BOOT0=0 y corrección de reposo P3
+
+**Evidencia del usuario:** informó que cargó y, tras restaurar BOOT0=0, dejó de funcionar el BAT. Reenvió consola con STLINK V2J46S7, tensión reportada 3.241039 V e init mode failed (unable to connect to the target). No aportó líneas matched de la carga anterior. Se conserva la distinción: carga informada, imagen/arranque no contrastados, fallo reproducido según su secuencia. No se concluye daño ni se identifica firmware anterior.
+
+**Hallazgo/corrección:** p3_target.c contenía cuatro WFI: demora, fault, falla de reloj e idle. El perfil ENABLE_LOW_POWER=0 no conserva soporte de depuración en Sleep; RM0008 indica DBG_SLEEP para ese caso. Como P3 es utilidad de banco sin requisito de bajo consumo, se sustituyen esas cuatro instrucciones por NOP/esperas activas. Evita entrar en Sleep incluso tras ciclo de alimentación y no depende de configurar un registro de depuración después de conectar. No cambian el framing, algoritmo de commissioning, TIM1/DMA, captura TIM2 ni los tiempos configurados. Mayor actividad del CPU en reposo, sin consumo medido. La relación causal con el fallo real sigue pendiente de contrastar con el ELF nuevo.
+
+**Validación:** CubeIDE clean build P3_Debug: cero errores/advertencias y seis objetos esperados; text=3772, data=92, bss=2316 bytes. Build portable con Werror también aprobado: text=3204, data=92, bss=2316. Ambos desensamblados revisados sin WFI/WFE; vectores de reset Thumb dentro de Flash configurada, SP=0x20005000 y mailbox=0x20000000. Evidencia y hashes en tests/results/p3-swd-awake-20261111.json. No se repiten pruebas nativas/Python del protocolo, porque esas fuentes no cambiaron. Primer intento de edición se abortó antes de escribir por esperar cinco WFI; se verificó el conteo real de cuatro y se aplicó la corrección acotada.
+
+**Guía y estado:** banco-p3 y README OpenOCD actualizados con alimentación única real desde 3,3 V del ST-Link y recuperación por BOOT0=1 para cargar ELF corregido, exigir matched y recién luego restaurar BOOT0=0 sin energía. No se aconseja ejecutar con F8 en arranque de memoria de sistema. Pendiente nueva carga, verificación, reconexión normal y lectura real g_p3. Drivers/24 V apagados durante el diagnóstico. Sin programación desde el asistente, borrado, cambio RDP, commit ni push.
+## 042 — 2026-11-11 — Comparación real de Flash aprobada en sesión de recuperación
+
+**Salida aportada por el usuario:** compare-sections .isr_vector devuelve matched en 0x08000000–0x0800010c; compare-sections .text devuelve matched en 0x0800010c–0x08000e9c. Las dos secciones de Flash comparadas coinciden con el ELF seleccionado en GDB. Es evidencia de verificación de vectores/código en target durante la sesión guiada con BOOT0=1; no acredita ejecución de main, inicialización de RAM, funcionamiento DALI ni reconexión con arranque normal. No se comparó aquí toda la imagen ni se recibió hash del ELF de la sesión.
+
+**Siguiente comprobación:** terminar debugger/BAT, quitar alimentación del ST-Link, devolver BOOT0=0 manteniendo BOOT1=0 y arrancar nuevamente el servidor. Si conecta, iniciar el mismo perfil P3_Debug, comprobar las secciones, F8, esperar un segundo y pausar en reposo sin emitir órdenes. Leer p3_status/g_p3; esperado magic=0x50334431, version=1, state=1, result=0, command=0, clock_hz=8000000, frames=0 y errores=0. Si el BAT vuelve a fallar, detener esa secuencia y conservar la salida; no atribuir recuperación definitiva. Drivers/fuente DALI siguen apagados.
+
+**Estado:** verificación real de las dos secciones aprobada por consola del usuario; arranque, reconexión y mailbox pendientes. Registrado sin nuevas modificaciones de firmware, acceso físico del asistente, suites repetidas, commit ni push.
+## 043 — 2026-11-11 — Falla persistente y comparación con código de Obligatorio
+
+**Resultado físico informado:** después de matched en la imagen sin WFI y retorno a BOOT0=0, el usuario aporta nuevamente init mode failed. Adaptador V2J46S7, tensión reportada 3.260226 V. Retirar reposo no resolvió la incidencia observada; no se concluye su causa. El usuario pidió revisar y comparar el código del otro repo.
+
+**Comparación en lectura:** C:\Dev\Obligatorio conserva su estado previo (preferencias IDE modificadas y raspberry/probar_uart.py sin seguimiento). Se revisaron instrucciones/contexto, main/HAL_MspInit, startup/system, linker, configuración de reloj y herramientas/perfiles. Startup y system coinciden normalizando saltos. Ambos usan los mismos ejecutables OpenOCD/GDB y st_scripts, ST-Link DAP/SWD/stm32f1x, perfil genérico IPv4, reset y comparaciones. Obligatorio usa HSI 8 MHz con habilitación explícita; P3 HSE 8 MHz. Su antigua sospecha de HSI físico fue descartada como conclusión por conexiones distintas en su registro; no se traslada aquí.
+
+**Diferencia y ajuste:** Obligatorio escribe full SWJ mediante __HAL_AFIO_REMAP_SWJ_ENABLE. P3 escribía JTAGDISABLE, que conserva SWD según el proveedor. Se elimina esa diferencia innecesaria: P3 escribe SWJ_CFG_RESET (JTAG+SWD). TIM2 partial remap 2 sigue en PB10/PB11, sin conflicto con JTAG PA15/PB3/PB4. No se afirma que antes estuviera todo SWD apagado ni que el cambio pruebe causa. HSE/tiempos/algoritmo se conservan para contrastar un cambio de configuración por vez.
+
+**Verificación:** clean build CubeIDE 0 errores/advertencias, seis objetos; portable con Werror aprobado. Ambos text/data/bss permanecen 3772/92/2316 y 3204/92/2316 respectivamente, pero hashes cambian. Desensamblado board_init: limpia campo SWJ 0x07000000 y remap 0x300, escribe remap 0x200 sin deshabilitar puertos. Ambos ELF sin WFI/WFE, mailbox 0x20000000. Evidencia tests/results/p3-swj-full-20261111.json y reporte docs/firmware/comparacion-arranque-obligatorio.md. No se repiten pruebas portables/Python cuyas fuentes no cambian.
+
+**Pendiente:** cargar/contrastar esta nueva imagen desde recuperación BOOT0=1; reconexión normal, main/mailbox y DALI siguen sin aprobar. Si persiste, observar ejecución bajo debugger antes de board_init y aislar relojes/MAPR, sin otra sustitución especulativa. Sin acciones físicas del asistente, cambios en Obligatorio, borrado/protecciones, commit ni push.
+## 044 — 2026-11-11 — Firmware de referencia funciona en la misma placa
+
+**Resultado informado:** el usuario cargó el código de su otro repositorio e informa que funciona todo correctamente. Esto aporta un contraste favorable con Obligatorio en el montaje actual y orienta el diagnóstico hacia el arranque/configuración de P3; no identifica por sí solo una instrucción causante ni constituye medición completa de alimentación/SWD. No se recibió nueva consola de identidad/hash de esa imagen.
+
+**Próximo intento guiado:** cargar la versión actual P3_Debug con full SWJ desde la conexión funcional, manteniendo BOOT0=0/BOOT1=0 para arranque normal, drivers y fuente DALI apagados. Conservar servidor/debugger conectados y detenido después del reset del perfil; comparar .isr_vector y .text del ELF nuevo. Antes de ejecutar, poner thbreak main y continuar: se busca detener al entrar en main, antes de board_init, sin emitir órdenes DALI ni reiniciar/desconectar para probar reconexión todavía. Solicitar salida de parada y p3_status; BOOT/state=0 y clock_hz=0 pueden ser normales en este punto anterior a board_init.
+
+**Estado:** referencia funcional según informe del usuario; nueva imagen P3 full SWJ todavía pendiente de verificación física. No se modificó código ni se repitieron suites por esta actualización. Sin acceso físico del asistente, commit ni push.
+## 045 — 2026-11-11 — Funcionamiento P3 informado; lectura inicial pendiente
+
+**Informe del usuario:** después de la indicación de cargar P3 con full SWJ y detener en main, informa que ahora funciona todo y pregunta cómo continuar con P3 cargado. Se registra recuperación/funcionamiento informado, sin atribuir una secuencia específica de reconexión, ejecución de board_init ni valores de mailbox todavía no aportados. La comparación con full SWJ es compatible con mejora, pero no prueba por sí sola causalidad ni valida DALI.
+
+**Siguiente paso:** mantener drivers y fuente DALI apagados. Si está detenido al entrar en main, continuar, esperar un segundo y pausar en reposo; ejecutar p3_status. Verificar firma 0x50334431, version=1, state=1 WAITING, result=0, command=0, clock_hz=8000000, frames=0 y errores=0 antes de conectar/energizar un solo driver y avanzar a scan/commissioning. P3 no transmite automáticamente; no emitir assign con dos equipos ni confundir carga/depuración con aceptación de commissioning.
+
+**Estado:** lectura real del mailbox, enlace DALI y asignación/persistencia siguen pendientes de evidencia. Sin nuevos cambios de código, pruebas de software repetidas, programación desde el asistente, commit ni push.
+## 046 — 2026-11-11 — Mailbox inicial real P3 aprobado; módulo todavía suelto
+
+**Datos del usuario:** p3_status devuelve magic=1345537073 (0x50334431), version=1, command=0, state=1 WAITING, result=0, clock_hz=8000000, frames/answers/verified/run_id=0 y dma_errors/rx_errors=0. Todos los demás campos de operación están en cero. Se confirma inicialización de RAM, entrada en espera y ausencia de operaciones registradas en esta lectura. No es todavía resultado de enlace DALI ni medición de reloj. Salida completa preservada en tests/results/p3-mailbox-20261111.json.
+
+**Identificación reportada:** device_id=268502036 (0x10010414; DEV_ID=0x414, REV_ID=0x1001), flash_kib=256. Se conservan como lecturas de registros, sin ampliar el linker de 64 KiB/20 KiB ni dar por confirmado el sufijo/memoria física del MCU. El contraste con la referencia no determina autenticidad ni modelo por sí solo.
+
+**Montaje actual confirmado:** al consultar si el módulo está insertado en la carrier o en la protoboard, el usuario aclara que ahora está al aire. Próximo paso: con debugger/BAT cerrados y toda alimentación retirada, montar módulo orientado/alineado conforme a U1, mantener única alimentación MCU por 3,3 V del ST-Link, J5 sin cable/JP7 abierto y potencia DALI/drivers apagada. Comprobar alimentación y reposo tras instalar antes de conectar/energizar un único driver. No unir dominios de masa ni conectar el driver directamente a GPIO.
+
+**Estado:** arranque/espera de P3 aprobados según lectura del usuario; instalación en carrier, ensayo DALI, asignación y persistencia pendientes. No se infiere una reconexión adicional no informada. Sin cambios de firmware, suites repetidas, acceso físico del asistente, commit ni push.
+## 047 — 2026-11-11 — Conexión intermitente al instalar módulo en carrier
+
+**Datos informados:** tras instalar la STM32 en la placa, el usuario indicó que OpenOCD dejó de funcionar y midió 3,3 V entre TP5 y TP6. Antes de recibir la nueva consola exacta y detalle de conexiones, informó que ahora sí funcionó con la placa. No atribuir la recuperación a una modificación de código o maniobra específica no informada. La lectura DC no excluye transitorios, contacto de sockets/cables, reset ni otras condiciones, pero ninguna de esas causas está demostrada.
+
+**Revisión de diseño:** netlist activa exportada mantiene RST/U1.37 sin conexión de carrier; SWD se toma del módulo, sin breakout SWD funcional en el footprint U1. No se identificó en el diseño una carga intencional de carrier sobre PA13/PA14. Esto describe fuentes, no certifica soldadura, orientación o contacto del montaje físico. No se cambiaron KiCad, BOM, firmware ni scripts.
+
+**Estado y siguiente comprobación:** OpenOCD conecta con carrier según informe del usuario. Mantener MCU alimentado únicamente por ST-Link y potencia DALI/drivers apagados; iniciar el perfil P3, continuar startup y pausar en reposo para p3_status ya instalado. Se espera WAITING, firma válida, reloj configurado 8 MHz y cero tramas/errores. Pendiente esa lectura y posterior prueba de un único driver; no asignación DALI ni conexión estable de larga duración aprobadas. Sin suite repetida, acceso físico del asistente, commit ni push.
+## 048 — 2026-11-11 — Espera P3 confirmada en carrier; preparación de scan sin LED
+
+**Lectura real del usuario:** p3_status $3 con STM32 instalada: firma 1345537073/0x50334431, version=1, state=1, command/result=0, clock_hz=8000000, frames/answers/run_id=0 y errores DMA/RX=0. Los demás campos de operación continúan en cero; device_id=268502036 y flash_kib=256 como antes. Evidencia completa tests/results/p3-mailbox-carrier-20261111.json, separada de la lectura previa del módulo suelto. Se aprueba inicialización/espera en este montaje, sin atribuir estabilidad prolongada ni medición de frecuencia.
+
+**Carga luminosa confirmada:** usuario informa LED desconectado del primer driver. Se prepara ensayo breve de comunicación, no térmico ni luminoso. Salida V+/V- debe permanecer protegida y sin conductores expuestos; la etiqueta y ficha del LCM-40DA indican hasta 110 V en vacío. No conectar LED ni cambiar DIP con energía. No se garantiza comportamiento de respuesta sin carga ni operación indefinida a partir de las protecciones. Ficha oficial LCM-40DA-SPEC 2026-02-09 consultada: entrada propia de red, DALI separado, 350 mA con DIP todos OFF y salida en vacío; no se sustituye entrada del driver por fuente 24 V.
+
+**Próxima operación guiada:** con todo apagado, fuente aislada 24 V + a J4.2 y - a J4.1; J6.1/DALI_A a DA+ y J6.2/DALI_B a DA- de un solo LCM. Segundo driver físicamente desconectado; no unir GND MCU/GND_DALI/DALI_B, PUSH y SYN sin uso. Reiniciar MCU y comprobar espera, luego energizar bus/entrada protegida del LCM, ejecutar p3_scan desde debugger pausado en reposo y esperar parada automática; p3_status para registrar resultado. Scan consulta 0-63, sin modificar direcciones; silencio puede indicar equipo sin dirección o problema de enlace, no ausencia física. Todavía no se indicó assign.
+
+**Estado:** ningún scan/respuesta/asignación aportado todavía. Sin cambios de código, pruebas de software repetidas, programación del asistente, commit ni push.
+## 049 — 2026-11-11 — Aclaración de depuración con potencia y significado de reposo
+
+**Consulta:** usuario pide aclarar si puede mantener ST-Link mientras alimenta bus/driver, qué significa proteger V+/V- y depurador pausado en reposo. Se explica el montaje previsto con dominio MCU separado de GND_DALI/DALI_B, conexión ST-Link exclusiva al MCU y potencia del driver independiente. No se certifica aislamiento físico por el esquema ni se considera Suspend un corte de potencia.
+
+**Guía ampliada:** V+/V- son salida LED, distintos de DA+/DA-. Sin LED, retirar cables libres o terminar cada extremo aisladamente con todo desenergizado y proteger los bornes contra contacto; nunca unir salidas entre sí o a masa. Ficha oficial LCM-40DA consultada para tensión máxima en vacío 110 V; no se infiere autorización de funcionamiento indefinido sin carga. Reposo: aplicación inicializada WAITING/state=1 y command=0, obtenida tras F8 y pausa inicial; no confundir con Reset_Handler o bajo consumo. p3_scan reanuda automáticamente y detiene al finalizar; no pausar BUSY, timers/DMA siguen activos durante debug halt.
+
+**Estado:** solo aclaración y mejora de docs/firmware/banco-p3.md. Sin nueva medición, energización confirmada, scan, trama o asignación aportados. Sin cambios de firmware, suite repetida, acceso físico del asistente, commit ni push.
+## 050 — 2026-11-11 — Primer scan físico abortado con BAD_REPLY
+
+**Salida del usuario:** p3_scan coloca breakpoint de hardware en p3_operation_finished y la consola informa SIGINT en ese hook. La lectura posterior da state=4 FAILED, result=3 BAD_REPLY, run_id=1, command=0, last_tx=401/0x0191, last_rx=256/0x100, frames=1, answers=0, rx_errors=1, dma_errors=0 y elapsed_ms=55. present_lo/hi=0; random_address=0x1000000, old_short/new_short=0x100, verified=0. Firma/reloj/identificación sin cambios. Evidencia completa tests/results/p3-scan-01-bad-reply-20261111.json.
+
+**Interpretación acotada:** falló en la primera consulta QUERY CONTROL GEAR PRESENT dirigida a dirección corta 0. No recorrió las 64 direcciones ni recibió un byte válido; last_rx=0x100 es centinela. El contador frames registra solicitudes al transporte, no forma de onda medida. No hay error DMA reportado ni programación de dirección. BAD_REPLY puede proceder de overcapture, primer flanco fuera de ventana o rechazo del decoder; no demuestra por sí mismo que el driver haya contestado ni permite culpar al hardware/parser. El mailbox terminal es coherente con salida manejada, no se infiere origen manual del SIGINT.
+
+**Respuesta inmediata a consulta de apagado:** apagar primero driver y luego fuente DALI 24 V, dejando STM32/ST-Link alimentados y debugger detenido para conservar captura. No reanudar, resetear ni regrabar por ahora. Siguiente lectura sin ejecución: p edge_count, p overrun, p captured. Los datos volátiles de RAM existentes permiten examinar flancos sin nueva exposición del banco. Todavía no se confirmó el apagado ni se recibieron esas variables.
+
+**Revisión:** se inspeccionaron target RX/TX, decoder, commissioning y pruebas actuales. No se encontró evidencia suficiente para un cambio correctivo concreto y no se relajaron tolerancias ni clasificación de errores. Las pruebas portables no simulan el periférico/senal real. Sin modificación de firmware, repetición de suite, nueva transacción del asistente, commit ni push.
+## 051 — 2026-11-11 — Captura vacía no explica el BAD_REPLY previo
+
+**Lecturas del usuario:** edge_count=0, overrun=false y captured con los 24 elementos us=0/high=0. Se preservan aparte en tests/results/p3-scan-01-capture-readback-20261111.json, sin reemplazar el mailbox del fallo. Todavía no se confirma si STM32 permaneció alimentada/pausada y en la misma sesión entre ambas lecturas; se consulta explícitamente.
+
+**Contraste con fuentes:** release desactiva collect pero no borra edge_count/captured/overrun. En el exchange actual, los caminos que clasifican CORRUPT requieren flancos registrados o indicador overrun. Por ello no se puede explicar el BAD_REPLY/rx_errors=1 previo a partir de estas variables vacías como si fueran una instantánea contrastada de la misma ejecución. No se concluye que físicamente no hubo flancos ni se culpa al decoder sin evidencia.
+
+**Revisión offline:** ELF CubeIDE conserva SHA-256 aa5fabad192ac55cc34017399c7748717697a97bc883f1ae12a1f313c9a04307, igual al informe full SWJ. Símbolos: g_p3=0x20000000, captured=0x200000f4, overrun=0x20000154, collect=0x20000155, edge_count=0x20000158. Lecturas realizadas sobre archivo, no target. Próximo paso pedir p3_status de nuevo, compare-sections .text e info address de captured/edge_count en la misma sesión, sin ejecutar ni resetear. Driver y fuente DALI deben seguir apagados; conservar MCU/depurador detenidos.
+
+**Estado:** causa pendiente. Sin corrección especulativa, nueva transmisión, cambio de tolerancias, firmware, suite repetida, acceso físico del asistente, commit ni push.
+## 052 — 2026-11-11 — Posible desconexión y repetición controlada del scan
+
+**Aclaración del usuario:** cree que se desconectó todo accidentalmente entre las lecturas y pide repetir el ensayo. Esto puede explicar una captura borrada por reinicio, pero no confirma qué alimentación/sesión se perdió. Se conservan tanto el BAD_REPLY del primer scan como las lecturas vacías posteriores; no se consideran una instantánea consistente de la misma ejecución ni se descarta el fallo original.
+
+**Repetición autorizada:** usar la versión actual P3, sin cambios de firmware/tolerancias. Empezar con driver y fuente DALI apagados, un solo LCM y salida LED desconectada/protegida; iniciar MCU/ST-Link y sesión P3, ejecutar startup y comprobar WAITING/state=1 con command=0. Después energizar bus y driver, p3_scan desde pausa de reposo y esperar parada final. Antes de resetear, desconectar, iniciar otra sesión o ejecutar otra operación, copiar juntos p3_status, p edge_count, p overrun y p captured. Conservar STM32 alimentada/pausada mientras se apagan driver y fuente del bus después de la lectura.
+
+**Estado:** repetición guiada todavía pendiente de resultado; no se atribuye número de run_id a una ejecución no recibida ni se presenta como aprobada. Sin nuevas pruebas de software, programación o control físico del asistente, commit ni push.
+## 053 — 2026-11-11 — Traza con tiempos duplicados y RX secuencial CH3
+
+**Repetición física del usuario:** mismo FAILED/BAD_REPLY en primera consulta 0x0191, frames=1, answers=0, rx_errors=1, dma_errors=0, elapsed_ms=55 y run_id=1. Esta vez edge_count=18, overrun=false y nueve pares high=1/0 con timestamps idénticos: 49593, 50440, 51292, 52145, 52997, 53850, 54702, 55555, 56407 us; seis elementos restantes cero. Saltos entre pares 847–853 us. Traza completa tests/results/p3-scan-02-duplicate-capture-20261111.json. No se acepta byte/respuesta ni se cambia dirección.
+
+**Diagnóstico:** la traza explica rechazo: primer nivel alto e intervalos de 0 us. Se revisó desensamblado del ISR anterior: lee CCR3 y CCR4 en offsets distintos correctos; al coincidir timestamps, la rama de empate publica primero bus HIGH y luego LOW. No se afirma igualdad física de flancos. Revisión ampliada de Obligatorio encontró antecedente explícito en Proyecto/drivers/us015/Src/port_us015.c: CCR3==CCR4 en esa placa y uso de captura secuencial CH3. Ese detalle no se había incorporado en la comparación previa centrada en arranque; se corrige ahora el diseño de captura de P3 con ese antecedente. Obligatorio permanece sin editar.
+
+**Cambio aplicado:** TIM2 CH3 directo sobre PB10, CH4/CC4IE deshabilitados. ISR lee timestamp CCR3 por hardware, deshabilita captura durante el cambio de CC3P, rearma polaridad contraria y conserva inversión RX. capture_arm limpia flags/pending y elige próximo flanco según nivel físico al iniciar y abrir ventana RX; se evita arrastrar eco TX. Se conservan TIM1/DMA, full SWJ, mailbox, tolerancias y commissioning. No se filtran duplicados ni se inventan semibits para convertirlos en éxito. Latencia de rearme y comportamiento eléctrico quedan por medir.
+
+**Pruebas:** tests/firmware-p3/test_capture.c incluye el ISR real con registros CMSIS simulados y acceso físico desviado; no ejecuta board_init/exchange/DMA. 57996 comprobaciones: todos los 256 bytes, tres semibits, wrap, inversión, polaridad, CCR iguales, flags CH4 residuales, no recolección fuera de ventana, buffer y overcapture. Decoder rechaza además la traza exacta recibida. El banco contra el ISR anterior conservado temporalmente falla deliberadamente en edge_count==i+1; versión corregida aprueba. Se conservó esa regresión negativa como evidencia, no como fallo pendiente. 3008 pruebas portables y 18 Python raíz aprobadas. tools/test_p3.py ahora ejecuta ambos bancos C y registra límites de simulación.
+
+**Builds:** CubeIDE clean P3_Debug 0 errores/advertencias y seis objetos esperados; portable con Werror aprobado. Informes y hashes actualizados en tests/results/p3-capture-sequential-20261111.json. Ambos ELF sin WFI/WFE y con mailbox 0x20000000. Se actualizó guía a captura secuencial, preservando resultados históricos. No se grabó desde el asistente; falta cargar y repetir scan real con un LCM. Sin nueva asignación, cambio de hardware, commit ni push.
+## 054 — 2026-11-11 — Primer scan completo exitoso; dirección existente 0
+
+**Resultado del usuario:** después de WAITING inicial, p3_scan se detiene en p3_operation_finished con state=3 DONE/result=1 OK, run_id=1, frames=64, answers=1, present_lo=1/present_hi=0, old_short=0, new_short=0x100, verified=0, elapsed_ms=3520 y dma_errors/rx_errors=0. last_tx=32657/0x7f91 (consulta final a 63), last_rx=0x100. Se confirma una respuesta válida dirigida a 0 en el banco guiado de un LCM. No se ejecutó programación de dirección ni se concluye unicidad física por una máscara. Datos íntegros tests/results/p3-scan-03-ok-20261111.json.
+
+**Captura:** edge_count=0, overrun=false; array conserva 18 registros alternados, de 41485 a 48736, con intervalos 417–435 us y seis elementos cero. Count y last_rx describen la última ventana silenciosa a dirección 63; el array no se borra entre consultas, por lo que su contenido retenido es anterior. Esto es coherente con una respuesta al principio del scan y silencio después, distinto de la inconsistencia del primer intento con posible reset. No se considera el array una captura válida de la última ventana ni medición externa del bus.
+
+**Depurador:** aparece Temporary breakpoint 1 en el hook y No breakpoint number 2. Aplicación publicó éxito y terminó sus 64 consultas. Se registra el mensaje sin confundirlo con error DALI ni atribuir su origen exacto a un comando UI no inspeccionado. No se cambió el perfil por ese texto.
+
+**Regresión positiva:** se añadieron los tiempos retenidos a tests/firmware-p3/test_capture.c; replay con quiet=2600 us supuesto explícitamente, no medido, decodifica 0xff. Suite: 57998 checks ISR/registros y 3008 protocolo/commissioning aprobados. No se recompiló firmware ni repitió Python por cambio exclusivo de fixture; ELF de placa conserva hash 22fd045ee2382797333244b426a11a9f04b5d3d879fbe4ac1a1c889413576977. Informes anteriores conservan sus conteos históricos.
+
+**Siguiente paso:** como ya existe dirección 0, verificar con p3_verify0 (diez consultas) sin reasignar, y después contrastar persistencia tras corte de energía controlado. Un scan exitoso no aprueba estabilidad prolongada, asignación, segundo driver ni iluminación/térmica. Se actualizó guía y evidencia. Sin acceso físico del asistente, commit ni push.
+## 055 — 2026-11-11 — Diez consultas a dirección 0 aprobadas
+
+**Resultado del usuario:** p3_status $8 después de p3_verify0: state=3 DONE, result=1 OK, run_id=2, frames=10, answers=10, verified=10, last_tx=401/0x0191, last_rx=255/0xff y elapsed_ms=9550. dma_errors=rx_errors=0; firma, reloj configurado e identificación sin cambios. Datos completos tests/results/p3-verify0-01-ok-20261111.json.
+
+**Interpretación:** diez respuestas válidas QUERY CONTROL GEAR PRESENT a dirección 0. Duración informada coherente con diez intercambios de 55 ms y nueve esperas de 1000 ms; no es cronometraje independiente ni medida de jitter. present_lo/hi=0 y old_short/new_short=0x100 son normales en verify: no hace scan ni programa. La dirección 0 era existente; no se atribuye su asignación a P3.
+
+**Siguiente prueba:** conservar STM32/ST-Link alimentados y debugger pausado; cortar driver y fuente del bus, dejar apagados 30 s sin manipular cableado y reenergizar primero fuente del bus y después driver. Ese intervalo se propone para el ensayo, no garantiza descarga ni autoriza tocar terminales. Repetir p3_verify0 y copiar p3_status para contrastar respuesta después de interrupción de potencia. Solo un driver y salida LED protegida. No seguir con segundo equipo hasta registrar este resultado.
+
+**Estado:** scan y verificación diez-de-diez aprobados en el banco informado; persistencia, asignación a otro equipo y validación luminosa/térmica pendientes. Sin cambios de código, tests repetidos, control físico del asistente, commit ni push.
+## 056 — 2026-11-11 — Aclaración: verify0 ya fue después de cortar alimentación
+
+**Aclaración del usuario:** indica que había desconectado alimentación antes de ejecutar el verify0 que produjo diez respuestas válidas. Se actualiza la interpretación del resultado 055: corresponde a verificación posterior al corte/reconexión informado, no solo a continuidad sin corte. No se inventan duración, fuentes exactas desconectadas ni descarga medida; el ciclo adicional de 30 s propuesto después no se presenta como ejecutado ni se exige repetirlo rutinariamente.
+
+**Resultado consolidado del primer LCM:** scan localizó dirección existente 0; verify0 posterior al corte informado terminó DONE/OK con verified=answers=10 y errores RX/DMA=0. Se puede identificar operativamente este equipo como A/dirección 0. No fue asignado por P3 y esta evidencia no equivale a certificación de memoria no volátil ni estabilidad prolongada.
+
+**Continuación guiada:** con todas las alimentaciones retiradas antes de cambiar cables, separar/etiquetar A y conectar solamente el segundo LCM B al mismo bus. Mantener salida LED protegida, segundo equipo fuera del bus y DIP todos OFF. Iniciar MCU/P3 en espera, energizar fuente del bus y luego B, realizar p3_scan y copiar p3_status. No asumir dirección 1: primero detectar estado existente; asignación B a 1 se hará según ese resultado. Sin resultados de B todavía.
+
+**Cambios:** aclaración en evidencia de verify0 y guía. Sin nuevo corte confirmado, scan, asignación, firmware, suite repetida, control físico del asistente, commit ni push.
+## 057 — 2026-11-11 — Segundo driver pospuesto; plan de ensayos con A
+
+**Indicación del usuario:** no tiene preparado cableado del segundo driver; lo deja para mañana y solicita qué pruebas puede hacer ahora con el actual. Se mantiene A en dirección 0 y LED desconectado; no se ejecuta cambio de equipo ni asignación por inferencia.
+
+**Revisión y propuesta:** P3 actual soporta scan, verify0/1 y assign0/1. Se documenta en banco-p3.md: (1) negativo p3_verify1 en dirección sin respuesta observada, esperando VERIFY_FAILED/verified=0, y recuperación p3_verify0 diez-de-diez sin reset; (2) osciloscopio TX/RX del lado MCU, TP7/TP8 con referencias exclusivamente TP6, semibit TX configurado 417 us y RX invertido; (3) commissioning temporal 0→1→0 con verificaciones/cortes por etapa, todavía sin ejecutar; (4) rechazo con bus realmente ausente y recuperación, registrando condiciones. No se infiere ausencia de gear por apagar solo su entrada de red.
+
+**Límites:** mediciones del timer aportadas no son osciloscopio ni certifican conformidad; no usar masas de sondas para unir dominios. Ensayos sin carga breves, V+/V- protegidos hasta 110 V en vacío según ficha LCM; no extenderlos a aceptación térmica. ON/dimming/fade no están disponibles como órdenes en P3 actual; para esos ensayos se requiere LED montado e implementación específica. Ficha oficial LCM-40DA consultada; no se agregó código ni comandos inexistentes.
+
+**Estado:** propuestas, no resultados ni nuevas autorizaciones de programación ejecutadas. Se recomienda comenzar por negativo de dirección 1 y recuperación porque no requiere cambiar cableado ni dirección. Scan/verify0 previos siguen aprobados. Sin pruebas nuevas, suites repetidas, acceso físico del asistente, commit ni push.
+## 058 — 2026-11-11 — Continuación: negativo de dirección y recuperación
+
+**Aclaración/indicación:** el usuario se refería a órdenes de encender/apagar el LED y decide continuar con las pruebas previstas. La carga sigue desconectada; no se agregan ni ejecutan órdenes de iluminación en esta etapa.
+
+**Próxima operación:** con el mismo único LCM que responde en 0, P3 inicializado y pausado, ejecutar p3_verify1. Según el scan previo sin respuesta en 1, se espera fallo controlado: state=4, result=6 VERIFY_FAILED, frames=1, answers=0, verified=0, last_rx=0x100 y errores RX/DMA=0 si el canal queda silencioso. No es una asignación ni modifica la dirección del equipo. Copiar p3_status antes de otra orden; después se probará recuperación con p3_verify0 sin reiniciar, esperando diez respuestas correctas. Un resultado distinto se registra antes de interpretarlo o continuar.
+
+**Estado:** ensayo negativo y recuperación todavía pendientes. Sin nueva transmisión desde el asistente, cambios de firmware, repetición de suite, commit ni push.
+## 059 — 2026-11-11 — Negativo de dirección 1 aprobado
+
+**Resultado del usuario:** p3_status $10: state=4, result=6 VERIFY_FAILED, run_id=3, last_tx=913/0x0391 (consulta dirigida a 1), last_rx=0x100, frames=1, answers=verified=0, elapsed_ms=55 y errores DMA/RX=0. Resto de identidad/firma/reloj sin cambios. Evidencia íntegra tests/results/p3-verify1-negative-20261111.json.
+
+**Clasificación:** prueba negativa deliberada APROBADA: P3 no convirtió el silencio en éxito y abortó la verificación tras la primera consulta sin respuesta válida. No es una regresión ni fallo inesperado del proyecto, tampoco prueba física absoluta de ausencia. No se cambió ninguna dirección ni se interpretó el centinela 0x100 como byte recibido.
+
+**Siguiente paso:** desde la misma parada, con montaje y alimentación conservados, ejecutar p3_verify0 sin reset, reflash ni nuevo corte, y copiar p3_status. Esperado DONE/OK, verified=answers=10, errores=0 y run_id=4 si no hay operaciones intermedias. Recuperación todavía pendiente de esa evidencia; no se presenta como realizada.
+
+**Estado:** negativo aprobado, sin modificaciones de código, suite repetida, acciones físicas del asistente, commit ni push.
+## 060 — 2026-11-11 — Recuperación después del negativo aprobada
+
+**Resultado del usuario:** p3_status $12 tras p3_verify0: state=3 DONE/result=1 OK, run_id=4, last_tx=0x0191, last_rx=0xff, frames=answers=verified=10, elapsed_ms=9550 y errores DMA/RX=0. Firma/reloj/identificación conservados. Evidencia íntegra tests/results/p3-verify0-recovery-ok-20261111.json.
+
+**Secuencia contrastada:** run_id=3 VERIFY_FAILED al consultar dirección 1, seguido por run_id=4 con diez respuestas válidas en 0 conforme a la indicación de no resetear ni cortar alimentación. Recuperación de aplicación aprobada en esta secuencia; no se atribuye un nuevo reset ni estabilidad prolongada. No se programó ninguna dirección.
+
+**Continuación:** según plan 057, siguiente medición independiente TX/RX con osciloscopio del lado MCU si está disponible. Se consulta disponibilidad/modelo para concretar ajuste y conexiones; masas solo TP6, señales TP7/TP8, sin unir dominios. No se conectan sondas ni se opera hardware desde el asistente. Alternativa posterior: commissioning 0→1→0 con verificación, todavía no ejecutado.
+
+**Estado:** detección de silencio esperado y recuperación aprobadas; medición externa, asignación y segundo driver pendientes. Sin cambios de firmware, suite repetida, commit ni push.
+## 061 — 2026-11-11 — Osciloscopio reservado al compañero; siguiente ensayo de asignación
+
+**Preferencia del usuario:** no desea realizar ahora la medición con osciloscopio y prefiere dejarla a su compañero. Se respeta; no se solicita disponibilidad/modelo otra vez ni se condiciona la continuación funcional a esa medición. La prueba sigue pendiente, no rechazada ni aprobada.
+
+**Finalidad aclarada:** contrastar semibits, flancos y forma de onda con instrumento independiente de los contadores STM32. Scan/verify exitosos validan intercambio funcional en los intentos observados, pero no sustituyen caracterización temporal/eléctrica o conformidad. No se envían mensajes a terceros ni se opera instrumental.
+
+**Continuación del plan autorizado:** probar commissioning con el único driver A presente, pasando temporalmente 0→1 y luego restituyendo 0. Primer paso guiado: montaje actual sin cambiar cableado, bus/driver energizados y P3 pausado; ejecutar p3_assign1, esperar parada automática sin F8/Suspend intermedios y copiar p3_status. Esta operación sí cambia la dirección. Esperado DONE/OK, new_short=1, verified=10 y errores=0. Antes de continuar, verificar resultado; después se prevén consulta en 1 tras corte y retorno a 0, aún no realizados. LED sigue desconectado/protegido, segundo driver fuera del bus.
+
+**Estado:** no se ejecutó assign1 ni se presume resultado. Sin cambios de firmware, suite repetida, control físico del asistente, commit ni push.
+## 062 — 2026-11-11 — Asignación real 0→1 aprobada; percepción temporal por contrastar
+
+**Resultado del usuario:** p3_assign1 llega al breakpoint temporal y p3_status $13 devuelve DONE/OK, run_id=5, frames=200, answers=24, old_short=0, new_short=1, random_address=14398947/0xDBB5E3, verified=10, last_tx=913/0x0391, last_rx=0xff, elapsed_ms=20150, errores RX/DMA=0. Evidencia completa tests/results/p3-assign1-01-ok-20261111.json. La utilidad ejecutó ruta de programación/readback y diez consultas correctas en 1 según estos diagnósticos. present_lo=1 conserva scan anterior en 0; no significa que la dirección final siga siendo 0.
+
+**Observación temporal del usuario:** las paradas automáticas le parecen casi instantáneas. Se registra como percepción relevante, sin duración externa aportada; no se descarta como simple UI ni se confirma falla de reloj. La aplicación informa 20150 ms, coherente aritméticamente con 200 intercambios de 55 ms, nueve esperas de 1000 ms y 150 ms tras RANDOMISE; esa coherencia interna no calibra el reloj ni acredita tiempo de pared. Los negativos de 55 ms sí son rápidos por diseño; las diez consultas deberían ocupar unos 9,55 s si la base temporal es correcta.
+
+**Siguiente comprobación:** sin cambiar código ni reloj, conservar A ahora en dirección 1 y cronometrar p3_verify1 con reloj/celular desde Enter hasta la parada terminal; copiar p3_status y tiempo observado. Resolver una discrepancia real si aparece. Después se prevé corte/reconexión para contrastar retención de la dirección recién escrita y retorno a 0; ninguno se presenta todavía como ejecutado. Osciloscopio sigue reservado al compañero.
+
+**Estado:** primera asignación física 0→1 informada con verificación aprobada. Persistencia nueva, restitución a 0 y cronometraje externo pendientes. Sin cambios de firmware, suites repetidas, control físico del asistente, commit ni push.
+## 063 — 2026-11-11 — Verify1 aprobado y duración externa aproximada coherente
+
+**Datos del usuario:** informa que verify1 demoró diez segundos. Consola para en p3_operation_finished; p3_status $14: DONE/OK, run_id=6, last_tx=0x0391, last_rx=0xff, frames=answers=verified=10, elapsed_ms=9550 y errores RX/DMA=0. Se preserva salida en tests/results/p3-verify1-timed-ok-20261111.json.
+
+**Interpretación:** verificación de la nueva dirección 1 aprobada; duración externa aproximada compatible con el total de 9,55 s del firmware. La impresión anterior de instantaneidad no se reprodujo en esta medición. No se calcula desvío porcentual ni calibración a partir de diez segundos redondeados; no valida jitter/semibits ni sustituye osciloscopio pendiente para compañero. No se modifica reloj.
+
+**Siguiente prueba:** cortar driver y fuente DALI, dejar ambos apagados 30 s sin manipular cables, conservando STM32/ST-Link alimentados y debugger pausado. Energizar bus y después driver, esperar arranque y repetir p3_verify1; copiar p3_status. Es retención de la dirección recién escrita, distinta de la verificación previa del estado original 0. El intervalo es de ensayo, no garantía de descarga para tocar bornes. Esperado run_id=7 si no hay operación/reset intermedio, DONE/OK y diez respuestas. Restituir después a 0, todavía pendiente.
+
+**Estado:** comunicación en 1 y tiempo total aproximado aprobados; corte para nueva dirección y retorno a 0 sin ejecutar aún. Sin cambios de firmware, suites repetidas, control físico del asistente, commit ni push.
+## 064 — 2026-11-11 — Dirección 1 conserva respuesta tras corte ensayado
+
+**Resultado del usuario:** confirma Listo tras secuencia solicitada de corte/reconexión y aporta p3_verify1 con p3_status $15: state=3 DONE, result=1 OK, run_id=7, last_tx=0x0391, last_rx=0xff, frames=answers=verified=10, elapsed_ms=9550 y errores DMA/RX=0. Evidencia íntegra tests/results/p3-verify1-powercycle-ok-20261111.json. Treinta segundos fue intervalo indicado, no medición independiente del asistente.
+
+**Aceptación acotada:** A sigue respondiendo en dirección 1 después del corte informado, sin reasignación en este verify. Se aprueba esta prueba de retención; no implica endurance, matriz de cortes ni certificación formal. El avance run_id 6→7 es coherente con conservar la sesión de MCU.
+
+**Siguiente paso:** restituir A a dirección 0 mediante p3_assign0 desde pausa actual, con único driver y alimentación existente, sin F8 manual. Esperar parada automática y copiar p3_status; se espera old_short=1, new_short=0, verified=10 y DONE/OK, errores=0. Después se verificará 0 tras corte antes de cerrar el ensayo; ambas acciones todavía pendientes. B queda para mañana según usuario.
+
+**Estado:** asignación a 1 y retención funcional aprobadas; retorno a 0 pendiente. Sin cambios de firmware, pruebas de software repetidas, control físico del asistente, commit ni push.
+## 065 — 2026-11-11 — Restitución de A de dirección 1 a 0 aprobada
+
+**Resultado del usuario:** p3_assign0 y p3_status $16: state=3 DONE, result=1 OK, run_id=8, old_short=1, new_short=0, verified=10, frames=200, answers=26, present_lo=2/present_hi=0, random_address=10728931, last_tx=0x0191, last_rx=0xff, elapsed_ms=20150 y errores RX/DMA=0. Datos completos tests/results/p3-assign0-restore-ok-20261111.json.
+
+**Interpretación:** programación de retorno a 0 y diez consultas posteriores correctas dentro de la misma sesión. present_lo=2 es máscara del scan previo en 1, no dirección final; número total de respuestas puede variar con búsquedas de dirección aleatoria. A está nuevamente en 0 según readback/verificación; no se afirma todavía retención tras este nuevo PROGRAM.
+
+**Última comprobación prevista:** conservar MCU/ST-Link alimentados y depurador pausado, cortar driver y fuente DALI, mantener apagados 30 s sin manipular cables, reenergizar bus y después driver, repetir p3_verify0 y copiar p3_status. Esperado run_id=9 sin operaciones intermedias, DONE/OK, verified=answers=10 y errores=0. El intervalo no acredita descarga segura para tocar bornes. Cierre de la prueba de asignación/retención queda pendiente de ese resultado.
+
+**Estado:** recorrido funcional 0→1→0 completado con verificación en sesión; retención final de 0 pendiente. Sin cambios de firmware, tests repetidos, control físico del asistente, commit ni push.
+## 066 — 2026-11-11 — Retención final de A en 0 aprobada e informe consolidado
+
+**Resultado del usuario:** confirma Listo tras corte final solicitado y aporta p3_verify0/p3_status $17: DONE/OK, run_id=9, last_tx=0x0191, last_rx=0xff, frames=answers=verified=10, elapsed_ms=9550 y errores RX/DMA=0. Datos completos tests/results/p3-verify0-final-powercycle-ok-20261111.json. El intervalo de corte sigue siendo informado, no medido por el asistente.
+
+**Aceptación:** A conserva dirección 0 después del corte ensayado. Cierra la prueba funcional con un LCM: scan, negativo de dirección 1, recuperación, programación 0→1, retención en 1, retorno 1→0 y retención en 0. No implica aceptación del segundo equipo, endurance, forma de onda ni iluminación. No se atribuye a PROGRAM la dirección 0 original; sí se verificaron las dos escrituras posteriores.
+
+**Consolidación documental:** tests/results/P3-UN-DRIVER-20261111.md reúne resultados, archivos de evidencia, fallos históricos y límites; guía P3 actualiza su estado vigente sin perder historia. Procedimiento T-LED-LCM40DA-01 revisión H distingue A verificado/B pendiente y conserva ausencia de aprobación térmica/eléctrica integral.
+
+**Continuación del plan:** queda ensayo funcional de pérdida/recuperación de alimentación del bus. Siguiente operación propuesta con MCU pausado/alimentado y un LCM: apagar únicamente fuente 24 V, sin tocar cables ni masas, comprobar ausencia de tensión en J6 con multímetro y ejecutar verify0; se espera IO_ERROR si el bus realmente queda ausente/PB10 alto, no éxito. Copiar resultado antes de restaurar y verificar recuperación. Esta prueba todavía no se ejecutó. Segundo driver queda para mañana y osciloscopio al compañero según preferencias.
+
+**Estado:** A en 0 con ensayo de asignación/retención aprobado. Sin cambios de firmware, suites repetidas, control físico del asistente, commit ni push.
+## 067 — 2026-11-11 — Negativo de bus sin alimentación aprobado
+
+**Resultado del usuario:** tras instrucción de apagar fuente 24 V, p3_verify0 y p3_status $18 muestran state=4 FAILED, result=4 IO_ERROR, run_id=10, last_tx=0x0191, last_rx=0x100, frames=1, answers=verified=0, elapsed_ms=50 y errores RX/DMA=0. Evidencia completa tests/results/p3-bus-off-negative-20261111.json. No se aportó lectura numérica de J6, por lo que no se registra tensión residual medida.
+
+**Interpretación acotada:** resultado esperado de la prueba negativa: venció la guarda de reposo/entrada RX a 50 ms y se rechazó la operación sin éxito inventado. frames=1 cuenta solicitud al transporte, no demuestra emisión física; last_tx es palabra intentada y last_rx es centinela. No hubo programación ni pérdida de dirección observada. Se interpreta en contexto del apagado guiado, sin afirmar medición externa de bus ausente.
+
+**Siguiente comprobación:** con MCU/ST-Link alimentados y depurador en la misma pausa, restaurar únicamente fuente del bus (driver conservando estado/alimentación del montaje), esperar estabilización y ejecutar p3_verify0; copiar p3_status. Esperado DONE/OK, answers=verified=10, errores=0, run_id=11 si no hay otra operación. No reiniciar/regrabar ni pulsar F8 manual. La recuperación todavía no se da por aprobada.
+
+**Estado:** detección negativa de bus no disponible aprobada; recuperación pendiente. Sin cambios de firmware, suites repetidas, control físico del asistente, commit ni push.
+## 068 — 2026-11-11 — Recuperación de bus aprobada; cierre de tanda con un driver
+
+**Resultado del usuario:** tras restaurar fuente del bus y ejecutar p3_verify0, p3_status $19 informa state=3 DONE, result=1 OK, run_id=11, last_tx=0x0191, last_rx=0xff, frames=answers=verified=10, elapsed_ms=9550 y dma_errors=rx_errors=0. Evidencia completa tests/results/p3-bus-recovery-ok-20261111.json.
+
+**Secuencia aceptada:** run_id=10 IO_ERROR a 50 ms con fuente de bus apagada según ensayo guiado, seguido de run_id=11 con diez respuestas en 0 al restaurarla, sin reset/reflash indicado. Recuperación funcional aprobada. No se atribuyen tensión residual ni forma de onda no aportadas; el indicador de éxito es el intercambio válido posterior y el avance de sesión.
+
+**Cierre acotado:** tanda prevista con un LCM completada: scan, silencio de dirección incorrecta, recuperación de ese negativo, asignación 0→1→0, retención tras cortes informados y pérdida/recuperación de alimentación del bus. A queda en dirección corta 0. Informe consolidado tests/results/P3-UN-DRIVER-20261111.md y estado de guía actualizados. Se conservan fallos históricos y negativos deliberados con su clasificación correcta.
+
+**Pendientes preservados:** B y coexistencia de dos drivers para cuando el usuario prepare conexiones; osciloscopio a cargo del compañero; LED/ON-OFF/dimming y térmica sin ejecutar. No se anuncia aceptación completa de producto, conformidad, endurance ni estabilidad prolongada. Fin de banco indicado: apagar driver, luego fuente 24 V y por último MCU/ST-Link, terminando antes las sesiones sin cambiar cableado energizado. No hay nuevas pruebas que exigir dentro de esta tanda.
+
+**Estado de archivos:** cambios locales documentados, sin commit/push en esta etapa. Sin cambios de firmware ni suite repetida por registrar el cierre; el asistente no controla hardware.
+## 069 — 2026-11-11 — Cierre documental y preparación de publicación solicitada
+
+**Pedido actual:** el usuario finaliza esta sesión y solicita generar documentación, actualizar lo necesario y subir a Git todo lo nuevo. Se trabaja en main del repo SmartHomeBridge-repo, remoto Proyecto-Integrador-3; fetch completado, main/origin/main sin divergencia al revisar. No se crea una rama ni se fusiona la rama ajena de firmware. Autor local ya configurado HenryNelson con el correo indicado anteriormente.
+
+**Documentación vigente:** docs/reports/cierre-sesion-20261111.md deja estado, entrega y próximos pasos; docs/firmware/banco-p3.md se consolida como guía actual de alimentación, CubeIDE/GDB, operaciones, B y diagnóstico. README, contexto maestro, hoja de ruta, entorno, procedimiento y README OpenOCD distinguen la prueba física de A de las preparaciones históricas. Se conserva el informe físico consolidado y cada JSON, fallos e inyecciones negativas. A queda verificado en 0, B y coexistencia pendientes, osciloscopio al compañero, iluminación/térmica y UART/B1 fuera de lo validado. No se presume apagado físico sin confirmación.
+
+**Verificación final:** 205 pruebas KNX y 18 Python raíz aprobadas. Builds CubeIDE P3_Debug y portable ARM aprobados, cero errores/advertencias; originales Debug/Release comparados estructuralmente e idénticos. Los ejecutables C previos se reejecutaron con hashes de todas sus fuentes coincidentes con el último reporte: 3008 checks portables y 57998 del ISR, aprobados. La última recompilación nativa no pudo arrancar por ausencia del ejecutable temporal; se verificó ZIP oficial previo, extracción nueva agotó espacio y se retiró exclusivamente esa carpeta temporal incompleta. No se borraron fuentes, evidencias, ZIP previo ni archivos del usuario. Conectividad: 55 componentes, 135 pads, cuatro hojas, OK; XML/JSON y enlaces de cierre revisados. Evidencia tests/results/p3-cierre-software-20261111.json. CI incorpora el banco C con compilador nativo; su ejecución remota no se presenta todavía como observada.
+
+**Alcance del commit:** fuentes y configuración compartida de P3, herramientas OpenOCD/compilación/operación, pruebas, evidencias y documentación de la sesión. Artefactos build/ELF/HEX/BIN, tool_paths, perfiles locales y SFR prefs quedan fuera por .gitignore. Preferencias personales ya modificadas se conservan sin publicar; language.settings compartido incorpora P3 sin nuevas huellas locales de entorno ni modificar ajustes originales. Sin cambios de KiCad, BOM, vendor, firmware PWM ni código KNX de transporte.
+
+**Publicación:** se prepara commit de cierre y push normal a origin/main según autorización explícita. El hash definitivo y resultado del push se contrastarán con Git y se informarán al usuario; no se usa force-push ni se publican mensajes a terceros. Esta entrada registra la preparación sin atribuir un push anterior a ejecutarlo.

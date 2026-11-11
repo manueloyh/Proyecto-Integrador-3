@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted p3_scan debugger stop followed by p3_status $3",
+  "operation": "p3_scan",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 3,
+    "last_tx": 401,
+    "last_rx": 256,
+    "frames": 1,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 55,
+    "dma_errors": 0,
+    "rx_errors": 1,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 1
+  },
+  "decoded": {
+    "state": "FAILED",
+    "result": "BAD_REPLY",
+    "last_tx": "0x0191: query control gear present at short address 0",
+    "last_rx": "0x100: sentinel, no valid decoded byte",
+    "old_short": "0x100: unknown",
+    "new_short": "0x100: no programming attempted",
+    "random_address": "0x1000000: unselected"
+  },
+  "interpretation": "Aborted on first query after reported 55 ms. No valid replies; receive path marked corrupt, DMA errors counter zero. Frames counts requested exchanges, not measured bus waveforms. No address assignment performed.",
+  "stop": "User console reports SIGINT at p3_operation_finished; terminal mailbox consistent with completed failure handling. No user confirmation of manual interrupt.",
+  "cause": "Unknown: edges, timing, overcapture, signal integrity or decode path require evidence. Not evidence that a valid driver reply was received.",
+  "next": "Power off driver then DALI supply; keep MCU powered and halted. Read existing edge_count, overrun and captured with GDB before reset/reflash/rerun.",
+  "not_executed_by_assistant": [
+    "hardware access",
+    "power switching",
+    "flash programming",
+    "new scan",
+    "address assignment"
+  ]
+}

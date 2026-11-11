@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted p3_verify1 stop and p3_status $14; user reports elapsed about 10 seconds",
+  "operation": "p3_verify1 timed externally after assign1",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 913,
+    "last_rx": 255,
+    "frames": 10,
+    "answers": 10,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 10,
+    "elapsed_ms": 9550,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 6
+  },
+  "reported_wall_time_seconds_approx": 10,
+  "interpretation": "Ten valid replies at newly assigned address 1, no RX/DMA errors. Approximate observed duration agrees with 9.55-second MCU total at the resolution reported.",
+  "limits": [
+    "No measured precision of manual timing; do not compute calibration error from rounded 10 s",
+    "Does not establish per-bit timing, oscillator accuracy or formal conformity",
+    "New address retention after power cut still pending"
+  ],
+  "next": "Keep STM32 halted and powered, switch off driver then DALI supply, keep off 30 s without changing wiring, power bus then driver, p3_verify1 and capture p3_status; restore address 0 afterward"
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-11",
+  "project": "firmware/stm32 (smarthouse_bridge)",
+  "configuration": "P3_Debug",
+  "configuration_id": "com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1505959491",
+  "ide": "STM32CubeIDE 1.19.0; GNU Tools for STM32 13.3.1",
+  "optimization": "-Og -g3, C11, -Wall -Wextra -Werror",
+  "build": "Imported and built by CubeIDE headless builder: 0 errors, 0 warnings",
+  "sources": {
+    "firmware/stm32/.project": "a2770f128c36241c17d3e46924dd01b09564d5d17e3caf07c4e14c2f7e1c5a32",
+    "firmware/stm32/.cproject": "c22398831c89e1b5c3b03ce20d3dd324d1ba5af32947e20e1f47867dbcc5fc7b",
+    "firmware/stm32/.settings/language.settings.xml": "9fd93e36e23942eef2887295f05567014819b01c832ab998fbd0bac8244ffd09",
+    "firmware/stm32/smarthouse_bridge P3 OpenOCD.launch": "4166022ced71b3782e31cb96f9d1e3f8a2157daed11549973e141581c56001c2",
+    "firmware/stm32/P3_OpenOCD.cfg": "1d6e1aec40da4756438b9de29b6716ad0b15eeee3654d96545b9ef7610367f80",
+    "firmware/bench/p3/p3.gdb": "f3226952abd3a0618276465e4140c434a250c006e5f9d4cf64eda23d32603a72",
+    "tools/check_p3_cubeide.py": "d461729979b4100a6d8fdd387ccd9f8a7881e87918a95ae24868e7a9195ad6fe",
+    "firmware/bench/p3/p3.h": "9ffeb785ae876009d8619f80ef358ea7579471045b54112e311a2988bc623c30",
+    "firmware/bench/p3/p3_commission.c": "d3c41636e2663d7c8c6f3f732ce99a906319304ae3528a2d063ddf142d02ee35",
+    "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+    "firmware/bench/p3/p3_runtime.c": "fddde5ddbaeb43477dfee72b445145af5ed2f7f38d9b749ee489a6ad42cbab1e",
+    "firmware/bench/p3/p3_target.c": "c0e11bc0ba99b6f9805a5e911d9abe1036306937cb5b53b8d48261de1b0eecc5",
+    "firmware/bench/p3/STM32F103C8-p3.ld": "648465cc37e8c5a79ef1c0e2a602e86695dc5a9bde9714b92989d2d8f2ffd7dc"
+  },
+  "elf_sha256": "8ab6519e2e14e3b22af7f0f161f6e39425d574e1e769b0808ad0e241dbd09f15",
+  "text_bytes": 3764,
+  "data_bytes": 92,
+  "bss_including_2048_stack_reservation": 2316,
+  "flash_load_bytes": 3856,
+  "ram_reserved_bytes": 2408,
+  "objects": [
+    "P3_Bench/p3_commission.o",
+    "P3_Bench/p3_protocol.o",
+    "P3_Bench/p3_runtime.o",
+    "P3_Bench/p3_target.o",
+    "P3_Common/startup_stm32f103c8tx.o",
+    "P3_Common/system_stm32f1xx.o"
+  ],
+  "openocd": "0.12.0+dev-00623-g0ba753ca7; native st-link DAP SWD, 1000 kHz, software reset",
+  "openocd_validation": "Configuration parsed and shutdown BEFORE init: no USB/target access",
+  "gdb_validation": "ELF/macros loaded without target; unready clock refused a request; no memory written to MCU",
+  "original_debug_release_configurations": "Structurally equal to HEAD; original C, startup, vendor and .ioc unchanged",
+  "portable_p3_c_sources": "Hashes unchanged relative to the earlier 3008-check native report",
+  "diagnostics_resolved": [
+    "CubeIDE option IDs need numeric suffixes; initial .p3 suffixes caused Unhandled option and were corrected.",
+    "Installed OpenOCD and legacy HLA swj script recursed during no-target config parsing; profile switched to supported native ST-Link DAP, without vendor-script changes."
+  ],
+  "pending": [
+    "Confirm actual MCU/HSE and probe firmware compatibility",
+    "Flash via CubeIDE/OpenOCD",
+    "Observe WAITING and idle PA8",
+    "P3 HIL and address persistence after power cycle"
+  ]
+}

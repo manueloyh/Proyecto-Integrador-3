@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-11",
+  "scope": "Final pre-publication checks, no hardware access",
+  "python": {
+    "root": 18,
+    "knxbridge": 205,
+    "version": "3.13.15"
+  },
+  "p3_native": {
+    "protocol_checks": 3008,
+    "capture_isr_checks": 57998,
+    "method": "Previously compiled native executables rerun; all source hashes verified against their successful compile report. C sources unchanged.",
+    "compile_report": {
+      "status": "native tests passed; no HIL",
+      "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 3008; fault positions: 200\n",
+      "capture_output": "P3 real target ISR/register doubles: 57998 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+      "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+      "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+      "sources": {
+        "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+        "firmware/bench/p3/p3_commission.c": "d3c41636e2663d7c8c6f3f732ce99a906319304ae3528a2d063ddf142d02ee35",
+        "tests/firmware-p3/test_p3.c": "0efb530922911119dc181a30b8c34e13f5ef6a764bc387a160dc618ce2ebf19c",
+        "tests/firmware-p3/test_capture.c": "7ba65c5fe780586d76adb3bbaa524a85fa68e61075092316a52764c879f175f5",
+        "firmware/bench/p3/p3_target.c": "aa342d52eab09451944003e707cbfeaa4bd67a8a93bc19d87e15d4b867874290",
+        "firmware/bench/p3/p3.h": "9ffeb785ae876009d8619f80ef358ea7579471045b54112e311a2988bc623c30",
+        "tools/test_p3.py": "6252f15385b9e0abd1ec852630ef0d8dd553d926ceec95e158cd5a2f285c24c7"
+      }
+    },
+    "executables": {
+      "test_p3.exe": "3ac2559050dc459d562292fbaf6c73205b6ab84ef69ed54ebf5801f4f232d2f9",
+      "test_capture.exe": "123abb98298f2cd41dd3d1edf0a5fb844b79f7c7907296a32d80ef756ec9587c"
+    }
+  },
+  "hardware_files": {
+    "components": 55,
+    "connected_pads": 135,
+    "sheets": 4,
+    "status": "OK; no new ERC/DRC or physical acceptance"
+  },
+  "cubeide": {
+    "status": "CubeIDE P3_Debug built; no hardware accessed",
+    "objects": [
+      "P3_Bench/p3_commission.o",
+      "P3_Bench/p3_protocol.o",
+      "P3_Bench/p3_runtime.o",
+      "P3_Bench/p3_target.o",
+      "P3_Common/startup_stm32f103c8tx.o",
+      "P3_Common/system_stm32f1xx.o"
+    ],
+    "configuration": "smarthouse_bridge/P3_Debug",
+    "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf"
+  },
+  "cubeide_errors": 0,
+  "cubeide_warnings": 0,
+  "portable_arm": "Fresh build with Wall/Wextra/Werror passed",
+  "validation_environment_note": "Final native recompile attempt could not start because temporary compiler executable was absent. Official cached archive checksum verified before extraction; new extraction ran out of space and was removed in full, preserving pre-existing ZIP. Final native source-hash check and existing test executables passed. No sources or user files removed.",
+  "project_configs": "Original Debug/Release identical structurally to HEAD before publication",
+  "evidence": "P3-UN-DRIVER-20261111.md and per-operation JSON, including failed attempts and deliberate negatives",
+  "artifacts": [
+    {
+      "path": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf",
+      "sha256": "22fd045ee2382797333244b426a11a9f04b5d3d879fbe4ac1a1c889413576977",
+      "memory_bytes": {
+        "text": 3764,
+        "data": 92,
+        "bss": 2316
+      }
+    },
+    {
+      "path": "build/p3/p3_bench.elf",
+      "sha256": "a7f3bbaed93405c35a8de9dccf025f4931f9d16dcc3405777a5f283168948f41",
+      "memory_bytes": {
+        "text": 3212,
+        "data": 92,
+        "bss": 2316
+      }
+    }
+  ]
+}

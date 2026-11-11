@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted GDB reads after first BAD_REPLY scan",
+  "reads": {
+    "edge_count": 0,
+    "overrun": false,
+    "captured": [
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      }
+    ]
+  },
+  "relation_to_previous_scan": "Unconfirmed until user confirms no reset/resume/new session between mailbox and capture reads",
+  "observation": "These readbacks do not explain the prior terminal BAD_REPLY and rx_errors=1 in the current source: corruption branches retain captured edges or overrun; release does not clear those fields.",
+  "offline_elf": {
+    "path": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf",
+    "sha256": "aa5fabad192ac55cc34017399c7748717697a97bc883f1ae12a1f313c9a04307",
+    "same_as_previous_full_swj_build": true,
+    "symbols": {
+      "g_p3": "0x20000000",
+      "captured": "0x200000f4",
+      "overrun": "0x20000154",
+      "collect": "0x20000155",
+      "edge_count": "0x20000158"
+    }
+  },
+  "next_reads": [
+    "p3_status",
+    "compare-sections .text",
+    "info address captured",
+    "info address edge_count"
+  ],
+  "limits": "No root cause, absence of electrical edges, valid response, or buffer failure inferred from the inconsistent snapshots. No hardware accessed or firmware changed."
+}

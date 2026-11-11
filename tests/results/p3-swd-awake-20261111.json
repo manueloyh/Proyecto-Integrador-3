@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-11",
+  "change": "P3 bench stays awake in idle, delays and fault paths; no WFI/WFE. Timer/DMA DALI timing and portable protocol/commissioning unchanged.",
+  "reason": "Possible SWD attach failure in F1 sleep without DBG_SLEEP; physical root cause still unconfirmed.",
+  "cubeide": "P3_Debug clean build; 0 errors, 0 warnings; exact six objects verified",
+  "software_checks": [
+    {
+      "elf": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf",
+      "sha256": "1afb5c8d428efe178ce213a20a5645d212adec5812d990a6a9fc2da1a8ec5fff",
+      "sleep_instructions": 0,
+      "mailbox": "0x20000000",
+      "initial_sp": "0x20005000",
+      "reset_vector": "0x8000dbd",
+      "memory_bytes": {
+        "text": 3772,
+        "data": 92,
+        "bss": 2316
+      }
+    },
+    {
+      "elf": "build/p3/p3_bench.elf",
+      "sha256": "249f55bf119a9be859835efce86cb68c83ec071be6012857f7fcdbc73f443a9b",
+      "sleep_instructions": 0,
+      "mailbox": "0x20000000",
+      "initial_sp": "0x20005000",
+      "reset_vector": "0x8000c19",
+      "memory_bytes": {
+        "text": 3204,
+        "data": 92,
+        "bss": 2316
+      }
+    }
+  ],
+  "hardware": "User reports load then attach failure again with BOOT0=0. No matched transcript yet; corrected image not flashed by assistant.",
+  "not_repeated": "Native protocol/commissioning and Python tests: their sources unchanged.",
+  "development_note": "First guarded edit aborted before writing because expected sleep-call count was five; actual four verified and edited."
+}

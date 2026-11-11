@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted p3_status $8 after requested p3_verify0",
+  "operation": "p3_verify0",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 401,
+    "last_rx": 255,
+    "frames": 10,
+    "answers": 10,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 10,
+    "elapsed_ms": 9550,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 2
+  },
+  "interpretation": {
+    "result": "DONE/OK, ten of ten valid replies to short address 0",
+    "last_tx": "0x0191: QUERY CONTROL GEAR PRESENT, address 0",
+    "last_rx": "0xff: YES",
+    "duration": "9550 ms reported by firmware, consistent with ten 55-ms exchanges plus nine 1000-ms waits; not independent measurement",
+    "address_fields": "old_short/new_short=0x100 and present masks zero are normal for verify path, which does not scan or program"
+  },
+  "programming": "No assignment or reprogramming performed",
+  "next": "Identify first gear operationally as A/address 0; isolate it and scan second gear B before deciding assignment to 1. No extra repeat of same power cycle requested.",
+  "limits": [
+    "Single run of ten queries, not long-duration reliability",
+    "No LED output or thermal validation",
+    "Response after user-reported power interruption established; interruption duration and exact supply domains not measured or specified; not a nonvolatile-retention certification"
+  ],
+  "user_clarification": "User subsequently clarified power had already been disconnected and restored before this verify0. Duration and exact switched supplies not specified."
+}

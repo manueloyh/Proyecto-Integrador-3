@@ -1,0 +1,172 @@
+#include "p3.h"
+/* Legacy 16-bit control-gear commands, common to the LCM-40DA profile.
+ * INITIALISE and RANDOMISE are adjacent identical pairs. No RESET, scene,
+ * fade, power-on-level or ON instruction is issued. */
+#define TERMINATE 0xa100u
+#define INITIALISE 0xa500u
+#define RANDOMISE 0xa700u
+#define COMPARE 0xa900u
+#define WITHDRAW 0xab00u
+
+typedef struct {
+    P3Port port;
+    volatile P3Mailbox *box;
+    uint32_t started;
+    P3Result error;
+    uint8_t answer;
+} Session;
+static bool alive(Session *s) {
+    if (s->port.millis(s->port.context) - s->started >= P3_DEADLINE_MS) {
+        s->error = P3_DEADLINE;
+        return false;
+    }
+    return true;
+}
+static bool delay(Session *s, uint32_t ms) {
+    if (!alive(s) || !s->port.wait_ms(s->port.context, ms)) {
+        if (s->error == P3_OK) s->error = P3_IO_ERROR;
+        return false;
+    }
+    return alive(s);
+}
+static P3Wire frame(Session *s, uint16_t word, bool response) {
+    if (!alive(s)) return P3_TRANSPORT_ERROR;
+    s->box->last_tx = word;
+    s->box->last_rx = 0x100u; /* Silence is never a numeric zero reply. */
+    ++s->box->frames;
+    P3Wire r = s->port.exchange(s->port.context, word, response, &s->answer);
+    if (!alive(s)) return P3_TRANSPORT_ERROR;
+    if (!response && r != P3_SILENT) {
+        s->error = P3_IO_ERROR;
+        return r;
+    }
+    if (r == P3_ANSWER) {
+        ++s->box->answers;
+        s->box->last_rx = s->answer;
+    } else if (r == P3_CORRUPT) s->error = P3_BAD_REPLY;
+    else if (r == P3_TRANSPORT_ERROR) s->error = P3_IO_ERROR;
+    else if (!response && r != P3_SILENT) s->error = P3_IO_ERROR;
+    return r;
+}
+static bool send(Session *s, uint16_t word) {
+    return frame(s, word, false) == P3_SILENT && s->error == P3_OK;
+}
+static int yes(Session *s, uint16_t word) {
+    P3Wire r = frame(s, word, true);
+    if (s->error != P3_OK) return -1;
+    if (r == P3_SILENT) return 0;
+    if (r == P3_ANSWER && s->answer == 0xff) return 1;
+    s->error = P3_BAD_REPLY;
+    return -1;
+}
+static bool search(Session *s, uint32_t address) {
+    return send(s, (uint16_t)(0xb100u | (address >> 16))) &&
+           send(s, (uint16_t)(0xb300u | ((address >> 8) & 255u))) &&
+           send(s, (uint16_t)(0xb500u | (address & 255u)));
+}
+static bool verify(Session *s, unsigned address) {
+    uint16_t query = (uint16_t)(((address * 2u + 1u) << 8) | 0x91u);
+    for (unsigned n = 0; n < 10; ++n) {
+        if (n && !delay(s, 1000)) return false;
+        if (yes(s, query) != 1) {
+            if (s->error == P3_OK) s->error = P3_VERIFY_FAILED;
+            return false;
+        }
+        ++s->box->verified;
+    }
+    return true;
+}
+P3Result p3_execute(P3Port port, volatile P3Mailbox *box, uint32_t operation) {
+    if (!box || !port.exchange || !port.millis || !port.wait_ms)
+        return P3_BAD_COMMAND;
+    Session s = {port, box, port.millis(port.context), P3_OK, 0};
+    bool initialised = false;
+    box->frames = box->answers = box->present_lo = box->present_hi = 0;
+    box->verified = box->elapsed_ms = 0;
+    box->random_address = 0x1000000u;
+    box->old_short = box->new_short = 0x100u;
+    if (operation < 1 || operation > 5) return P3_BAD_COMMAND;
+    if (operation >= 4) {
+        (void)verify(&s, operation - 4);
+        goto finish;
+    }
+    /* Read existing addresses before changing anything. With physical one-gear
+     * isolation a reply identifies its old address, without guessing silence. */
+    unsigned found = 0;
+    for (unsigned a = 0; a < 64; ++a) {
+        int present = yes(&s, (uint16_t)(((a * 2u + 1u) << 8) | 0x91u));
+        if (present < 0) goto finish;
+        if (present) {
+            if (a < 32) box->present_lo |= 1u << a;
+            else box->present_hi |= 1u << (a - 32);
+            box->old_short = a;
+            ++found;
+        }
+    }
+    if (operation == 1) goto finish; /* Scan success does not assert a gear exists. */
+    if (found > 1) { s.error = P3_MULTIPLE; goto finish; }
+    /* Best-effort lamp OFF is not a power-on guarantee. */
+    if (!send(&s, 0xff00u) || !send(&s, TERMINATE)) goto finish;
+    initialised = true; /* Cleanup also attempted if the pair fails midway. */
+    if (!send(&s, INITIALISE) || !send(&s, INITIALISE) ||
+        !send(&s, RANDOMISE) || !send(&s, RANDOMISE) || !delay(&s, 150))
+        goto finish;
+    if (!search(&s, 0xffffffu)) goto finish;
+    int present = yes(&s, COMPARE);
+    if (present != 1) {
+        if (s.error == P3_OK) s.error = P3_NO_REPLY;
+        goto finish;
+    }
+    uint32_t low = 0, high = 0xffffffu;
+    while (low < high) {
+        uint32_t mid = low + (high - low) / 2;
+        if (!search(&s, mid)) goto finish;
+        int match = yes(&s, COMPARE);
+        if (match < 0) goto finish;
+        if (match) high = mid; else low = mid + 1;
+    }
+    box->random_address = low;
+    if (!search(&s, low) || yes(&s, COMPARE) != 1) {
+        if (s.error == P3_OK) s.error = P3_VERIFY_FAILED;
+        goto finish;
+    }
+    /* Preflight: withdraw this random address and reject another responder
+     * before programming a short address. Re-INITIALISE restores participation
+     * without RANDOMISE, preserving the address just found. Physical isolation
+     * remains mandatory: equal random addresses cannot be distinguished. */
+    if (!send(&s, WITHDRAW) || !search(&s, 0xffffffu)) goto finish;
+    present = yes(&s, COMPARE);
+    if (present < 0) goto finish;
+    if (present) { s.error = P3_MULTIPLE; goto finish; }
+    if (!send(&s, TERMINATE) || !send(&s, INITIALISE) || !send(&s, INITIALISE) ||
+        !search(&s, low)) goto finish;
+    if (yes(&s, COMPARE) != 1) {
+        if (s.error == P3_OK) s.error = P3_VERIFY_FAILED;
+        goto finish;
+    }
+    unsigned address = operation - 2;
+    uint8_t encoded = (uint8_t)(address * 2u + 1u);
+    if (!send(&s, (uint16_t)(0xb700u | encoded))) goto finish;
+    box->new_short = address; /* Write attempted; success still requires replies. */
+    if (yes(&s, (uint16_t)(0xb900u | encoded)) != 1) {
+        if (s.error == P3_OK) s.error = P3_VERIFY_FAILED;
+        goto finish;
+    }
+    if (frame(&s, 0xbb00u, true) != P3_ANSWER || s.answer != encoded) {
+        if (s.error == P3_OK) s.error = P3_VERIFY_FAILED;
+        goto finish;
+    }
+    if (!send(&s, TERMINATE)) goto finish;
+    initialised = false;
+    (void)verify(&s, address);
+finish:
+    if (initialised) {
+        /* One bounded cleanup attempt, including on an expired session. Keep
+         * the original failure even if cleanup itself succeeds or fails. */
+        uint8_t ignored = 0;
+        P3Wire cleanup = port.exchange(port.context, TERMINATE, false, &ignored);
+        if (s.error == P3_OK && cleanup != P3_SILENT) s.error = P3_IO_ERROR;
+    }
+    box->elapsed_ms = port.millis(port.context) - s.started;
+    return s.error;
+}

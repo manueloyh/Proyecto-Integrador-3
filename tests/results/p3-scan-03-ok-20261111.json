@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted initial WAITING, p3_scan console, terminal p3_status and capture variables",
+  "operation": "p3_scan after loading sequential CH3 capture",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 32657,
+    "last_rx": 256,
+    "frames": 64,
+    "answers": 1,
+    "present_lo": 1,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 0,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 3520,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 1
+  },
+  "edge_count": 0,
+  "overrun": false,
+  "captured": [
+    {
+      "us": 41485,
+      "high": 0
+    },
+    {
+      "us": 41916,
+      "high": 1
+    },
+    {
+      "us": 42333,
+      "high": 0
+    },
+    {
+      "us": 42767,
+      "high": 1
+    },
+    {
+      "us": 43185,
+      "high": 0
+    },
+    {
+      "us": 43620,
+      "high": 1
+    },
+    {
+      "us": 44038,
+      "high": 0
+    },
+    {
+      "us": 44473,
+      "high": 1
+    },
+    {
+      "us": 44890,
+      "high": 0
+    },
+    {
+      "us": 45325,
+      "high": 1
+    },
+    {
+      "us": 45743,
+      "high": 0
+    },
+    {
+      "us": 46178,
+      "high": 1
+    },
+    {
+      "us": 46596,
+      "high": 0
+    },
+    {
+      "us": 47031,
+      "high": 1
+    },
+    {
+      "us": 47448,
+      "high": 0
+    },
+    {
+      "us": 47883,
+      "high": 1
+    },
+    {
+      "us": 48301,
+      "high": 0
+    },
+    {
+      "us": 48736,
+      "high": 1
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    },
+    {
+      "us": 0,
+      "high": 0
+    }
+  ],
+  "interpretation": {
+    "state": "DONE",
+    "result": "OK",
+    "scan": "All 64 addressed queries completed, one valid reply at short address 0",
+    "last_tx": "0x7f91: last query addressed to 63",
+    "last_rx": "0x100: no valid byte for last query, consistent with one earlier answer",
+    "edge_count": "Zero for last receive window (address 63); buffer elements retain earlier capture because resetting count does not clear array",
+    "programming": "None; new_short=0x100 and verified=0",
+    "duration": "Firmware reported 3520 ms; not independent wall-clock measurement",
+    "retained_intervals_us": [
+      431,
+      417,
+      434,
+      418,
+      435,
+      418,
+      435,
+      417,
+      435,
+      418,
+      435,
+      418,
+      435,
+      417,
+      435,
+      418,
+      435
+    ]
+  },
+  "debugger": "Temporary stop at p3_operation_finished, followed by No breakpoint number 2. Terminal mailbox is successful; precise debugger cleanup origin not independently inspected.",
+  "current_elf_sha256": "22fd045ee2382797333244b426a11a9f04b5d3d879fbe4ac1a1c889413576977",
+  "native_replay": {
+    "output": "P3 real target ISR/register doubles: 57998 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "expected_byte": "0xff",
+    "quiet_time_us": 2600,
+    "quiet_time_note": "Chosen for software replay; not included in user capture and not claimed measured."
+  },
+  "next": "p3_verify0, ten presence queries without reassignment; then controlled power-cycle verification to document persistence",
+  "limits": [
+    "One successful scan does not establish long-term reliability or full commissioning",
+    "Single physical driver remains required; one address bit is not proof of one physical device",
+    "No short-address programming, persistence, LED output or thermal validation yet"
+  ]
+}

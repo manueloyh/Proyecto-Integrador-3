@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-11",
+  "scope": "software only; no MCU/driver programmed or measured",
+  "target": "STM32F103x8, 64 KiB Flash / 20 KiB RAM, HSE 8 MHz required",
+  "arm_compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614",
+  "host_compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+  "flash_load_bytes": 3288,
+  "data_bytes": 92,
+  "bss_including_2048_stack_reservation": 2316,
+  "ram_reserved_bytes": 2408,
+  "vector_stack_pointer": "0x20005000",
+  "vector_reset_handler": "0x8000c11",
+  "mailbox": "0x20000000, 88 bytes",
+  "native_checks": 3008,
+  "fault_injection_positions": 200,
+  "fault_types": [
+    "transport error",
+    "corrupt frame",
+    "unexpected numeric YES reply"
+  ],
+  "python_unit_tests": {
+    "passed": 18,
+    "new_p3_tests": 12,
+    "existing_kvt_tests": 6
+  },
+  "hardware_files_verification": "55 components, 135 connected pads, 4 sheets, OK; not HIL/ERC rerun",
+  "artifacts": {
+    "p3_bench.elf": "1053b3cbda224b2fa9fee744ebe4f76b54853c8bc788895b49278c3bd694a7b4",
+    "p3_bench.bin": "4312718818bc0ecdd318a2887843aab01bb66e065ae3c2b8886411a35e3cac32",
+    "p3_bench.hex": "c00f14aa269a043d6a6407b3ffc690d5d8d901bccb57a0c9ca3a816c6184c67f"
+  },
+  "sources": {
+    "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+    "firmware/bench/p3/p3_commission.c": "d3c41636e2663d7c8c6f3f732ce99a906319304ae3528a2d063ddf142d02ee35",
+    "firmware/bench/p3/p3_target.c": "c0e11bc0ba99b6f9805a5e911d9abe1036306937cb5b53b8d48261de1b0eecc5",
+    "firmware/bench/p3/p3_runtime.c": "fddde5ddbaeb43477dfee72b445145af5ed2f7f38d9b749ee489a6ad42cbab1e",
+    "firmware/stm32/Core/Src/system_stm32f1xx.c": "6f13b57054f33b4dcb8f3f23fa05b2942d9dca8abd9a2a08ecde6f99693505a5",
+    "firmware/stm32/Core/Startup/startup_stm32f103c8tx.s": "a9a5fc7ed5ff617527dd98b3092830f4d17ed4bf57c99eac2c53bdb514ce138c",
+    "firmware/bench/p3/p3.h": "9ffeb785ae876009d8619f80ef358ea7579471045b54112e311a2988bc623c30",
+    "firmware/bench/p3/STM32F103C8-p3.ld": "648465cc37e8c5a79ef1c0e2a602e86695dc5a9bde9714b92989d2d8f2ffd7dc",
+    "tools/build_p3.py": "3571ac6188f9bb8aa1132c3177a8aa3c2135001c19385aa4562861d65bbc6d79",
+    "tests/firmware-p3/test_p3.c": "0efb530922911119dc181a30b8c34e13f5ef6a764bc387a160dc618ce2ebf19c",
+    "tools/test_p3.py": "527c21f79642745c343eadfe42feccdff1bfa89539ba5e81705967cbb52e9399",
+    "tools/p3_bench.py": "45221e829852ed0fa0d91597179f915c5d536a8640d789ae0de25ed188e5fb17",
+    "tests/unit/test_p3_bench.py": "b11e4fb448e0d79febfc16ec402c43748d8cb6ca2456dd54d003551bd2697687"
+  },
+  "development_diagnostics_resolved": [
+    "Initial native compile: assert optimized away caused unused reply parameter; replaced by explicit fixture validation.",
+    "Initial ARM build: hosted CRT pulled unsupported syscall stubs; C-only bench runtime and -nostartfiles remove dependency; final build has no warnings.",
+    "Initial helper test: No versus no ST-Link diagnostic mismatch; case-sensitive expected text corrected."
+  ],
+  "pending": [
+    "Confirm actual MCU and HSE",
+    "Back up prior firmware",
+    "Flash and inspect idle",
+    "Scope TX/RX and verify replies on one LCM",
+    "Verify address persistence after power cycle"
+  ]
+}

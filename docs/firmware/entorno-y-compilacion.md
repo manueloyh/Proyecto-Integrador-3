@@ -2,6 +2,10 @@
 
 > Para implementar el gateway, usar la [arquitectura V1](../architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md). Este documento describe el build de la prueba PWM recibida; agregar FreeRTOS y fuentes nuevas requiere actualizar y verificar el build portable.
 
+## Prueba P3 en CubeIDE
+
+El proyecto existente firmware/stm32 (smarthouse_bridge) incorpora P3_Debug. tools/openocd detecta herramientas, inicia el servidor externo y genera el perfil local smarthouse_bridge P3 OpenOCD de tipo GDB Hardware Debugging, conectado a 127.0.0.1:3333. Seleccionar P3_Debug para este banco; el entrypoint está en P3_Bench/p3_target.c. Importar el proyecto en su ubicación del repo y seguir la [guía P3](banco-p3.md). Debug y Release conservan el ensayo PWM recibido. No regenerar el .ioc para compilar P3.
+
 ## Fuente recibida
 
 `firmware/stm32` conserva Core, Drivers, `.ioc`, linker y metadatos CubeIDE. CubeMX 6.15.0 y STM32Cube FW_F1 V1.8.7 figuran en el `.ioc`. No se regeneró código ni se agregaron tareas FreeRTOS. Los makefiles Debug originales tienen rutas personales y quedan en los materiales históricos excluidos, no en el build compartido.
@@ -26,6 +30,6 @@ También se puede importar `firmware/stm32` en STM32CubeIDE como proyecto existe
 
 Abrir la raíz `Proyecto Integrador 3`. Seleccionar intérprete Python 3.11+ (la tarea usa `python.defaultInterpreterPath`) y configurar ARM_GCC_BIN en el entorno que hereda VS Code. Extensiones recomendadas en `.vscode/extensions.json`; las tareas permiten verificar y compilar. No se fija un `launch.json` hasta comprobar la conexión real de ST-Link y alimentación. La depuración de esta aplicación se hace por SWD en el módulo Bluepill; J5 no sirve como enlace de programación/datos.
 
-## Banco pendiente
+## Alcance histórico del build PWM
 
-Programar por ST-Link/SWD exige coordinar alimentación/JP7, identificar MCU real y usar el procedimiento de banco. Esta etapa sólo compiló: no conectó/programó una placa ni verificó su frecuencia eléctricamente. No se ejecutan esas acciones desde CI.
+Programar por ST-Link/SWD exige coordinar alimentación/JP7, identificar MCU real y usar el procedimiento de banco. La etapa inicial del PWM sólo compiló: no conectó/programó una placa ni verificó su frecuencia eléctricamente. El banco P3 posterior sí fue cargado y ensayado por el usuario con un LCM; ver [cierre de sesión](../reports/cierre-sesion-20261111.md). No se ejecutan esas acciones desde CI.

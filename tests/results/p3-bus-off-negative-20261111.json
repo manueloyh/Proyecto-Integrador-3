@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted p3_verify0 stop and p3_status $18 in requested bus-supply-off test",
+  "operation": "p3_verify0 with bus supply switched off per guided procedure",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 4,
+    "last_tx": 401,
+    "last_rx": 256,
+    "frames": 1,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 50,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 10
+  },
+  "test_result": "PASS: deliberate bus-unavailable test returns FAILED/IO_ERROR, no successful verification",
+  "interpretation": "50-ms idle-line guard expired, no valid replies and no RX/DMA error counters incremented. Frames=1 is requested exchange count; not proof a forward frame was emitted. last_rx=0x100 is sentinel.",
+  "measurement_limits": "User did not include J6 voltage reading; exact residual voltage not recorded. Hardware cause is interpreted in context of instructed supply-off test, not independently measured by assistant.",
+  "next": "Restore only bus supply without reset/reflash or MCU power cycle, wait for settled bus, p3_verify0 and p3_status; expect ten valid replies and run_id 11 if no intermediate operation",
+  "limits": [
+    "Recovery not yet demonstrated",
+    "No actual driver loss or bus voltage measured in this report",
+    "Address remains 0; no programming commands issued"
+  ]
+}

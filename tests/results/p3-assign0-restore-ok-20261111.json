@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-11",
+  "origin": "User-pasted p3_assign0 console and p3_status $16",
+  "operation": "p3_assign0, restoring A from 1 to 0",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 401,
+    "last_rx": 255,
+    "frames": 200,
+    "answers": 26,
+    "present_lo": 2,
+    "present_hi": 0,
+    "random_address": 10728931,
+    "old_short": 1,
+    "new_short": 0,
+    "verified": 10,
+    "elapsed_ms": 20150,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 8
+  },
+  "test_result": "PASS: DONE/OK, old address 1, new address 0, ten subsequent valid replies at 0, no RX/DMA errors",
+  "interpretation": {
+    "last_tx": "0x0191: query at restored address 0",
+    "last_rx": "0xff: YES",
+    "present_lo": "2: pre-assignment scan found address 1; not final map",
+    "random_address": "0xa3b5e3",
+    "answers": "26 total over this commissioning session; search replies may differ from previous random address"
+  },
+  "next": "Final controlled driver/bus power interruption, keep MCU powered/halted, restore bus then driver, p3_verify0 and p3_status",
+  "limits": [
+    "Restored address 0 verified in-session; retention of this new write after interruption pending",
+    "No second-driver, light, thermal or external waveform test"
+  ]
+}
