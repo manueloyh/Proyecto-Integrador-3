@@ -2,6 +2,8 @@
 
 Prototipo académico de Ingeniería en Electrónica y Telecomunicaciones, Universidad ORT Uruguay.
 
+Para retomar el trabajo o dar contexto a otro Codex: **[CONTINUAR.md](CONTINUAR.md)** (actualizado el 12/11/2026), con decisiones, resultados reales, incidencias y próximos pasos.
+
 SmartHome Bridge combina **control local** (contactos, reóstatos y analógicas acondicionadas) con un **gateway lógico KNX↔DALI**. La STM32 interpreta KNX y realiza el mapeo; el PC transporta/adapta mensajes y presenta estados. El bus DALI y su fuente/PHY son reales; KNX TP1 físico y certificación quedan fuera del alcance.
 
 ```mermaid

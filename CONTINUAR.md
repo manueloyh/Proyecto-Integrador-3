@@ -1,0 +1,108 @@
+# Continuidad para el equipo y Codex
+
+Actualizado: **12/11/2026**. Este documento resume la conversación y el trabajo integrado; no es una transcripción. Leerlo al retomar y contrastar Git y las últimas entradas de la bitácora antes de editar. La entrega P3 del 11/11 está publicada en main en **4e90a8bec54a8844ea87366dd75953046e3522bf**.
+
+## 1. Leer y sincronizar
+
+1. Leer [instrucciones del repo](AGENTS.md), este archivo y el [cierre de sesión](docs/reports/cierre-sesion-20261111.md).
+2. Revisar git status, rama y remoto. Actualizar referencias; si el checkout está limpio y corresponde trabajar en main, git pull --ff-only. Si hay trabajo local, conservarlo y revisar antes de actualizar: no reset --hard, git clean ni descartar preferencias para sincronizar.
+3. Para arquitectura, manda [SHBRIDGE V1](docs/architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md) y [ADR 0004](docs/decisions/0004-arquitectura-firmware-v1.md). Antes de hardware/firmware, leer [esquemáticos](docs/hardware/lectura-esquematicos.md), [ADR 0001](docs/decisions/0001-revision-de-trabajo.md) y [verificación inicial](docs/reports/verificacion-inicial.md).
+4. Para KNXBridge, leer sus [instrucciones](KNXBridge/AGENTS.md), [contexto maestro](KNXBridge/SmartHomeBridge_Contexto_Completo.md) y [bitácora](KNXBridge/BITACORA.md). La bitácora 028–069 contiene la jornada de banco y su preparación; 068 cierra los ensayos y 069 documenta publicación preparada.
+
+Repositorio de equipo: **manueloyh/Proyecto-Integrador-3**. Esta entrega y el resumen se publican en main por pedido del usuario. Las configuraciones locales, adjuntos de Downloads y el checkout de referencia Obligatorio no se trasladan automáticamente a otra PC. Las fuentes y guías necesarias de P3 sí están en este repo. Publicaciones o cambios futuros deben responder a la tarea autorizada de esa sesión.
+
+## 2. Qué construimos y qué sigue separado
+
+SmartHome Bridge es un prototipo KNX↔DALI con entradas locales. **PC/Python transporta y adapta KNX; STM32 interpreta telegramas, DPT/GAs, arbitraje y mapeo a DALI.** No trasladar esa lógica de aplicación a Python.
+
+| Área | Estado real |
+|---|---|
+| KNX Virtual/ETS/Python | Transporte KVT/TP implementado, regresión y pruebas manuales RX/TX registradas |
+| Firmware V1 | Arquitectura definida; integración productiva UART/READY/B1 y gateway completo pendientes |
+| Banco P3 STM32↔DALI | Implementado y ensayado con un LCM; utilidad independiente sin RTOS ni KNX |
+| Driver A | Quedó en dirección corta **0**, verificado tras los cortes ensayados |
+| Driver B / ambos juntos | Sin ensayo todavía; no asumir que B tenga 1 o esté sin dirección |
+| LED / ON-OFF / dimming / térmica | LED desconectado durante P3; no probados, P3 no ofrece esas órdenes de iluminación |
+| Osciloscopio | Pendiente para el compañero; el usuario decidió no hacer esa parte en esta sesión |
+
+P3 no valida el firmware gateway completo. No fusionar por inferencia origin/firmware/v1-integracion-banco: se revisó en 0249502 durante la jornada, sin fusionarlo. Ese hash es una referencia histórica; consultar su estado remoto antes de trabajar allí.
+
+## 3. KNX y contrato host conservados
+
+- KVT v1: A5 5A, versión 01, TYPE, SEQ, longitud uint16 LE, payload y CRC-16/CCITT-FALSE LE. RX_IND/TX_REQ contienen **KNX TP lógico completo con check byte**, no JSON, booleano ni cEMI entero.
+- Implementados: conversión/validación en knx_tp.py, correlación de TX con L_Data.con, parser incremental, límites/resincronización, enlace host en memoria, polling, sesiones/reset y TX ocupado. [README KNX](KNXBridge/README.md).
+- HostSession y su compuerta READY optativa funcionan en simulación/composición en memoria. [Guía](KNXBridge/HOST_SESSION.md). **No hay contrato binario READY/ERROR interoperable ni UART física acreditados**: B1 sigue abierto.
+- XKNX fijado en 3.20.0; no actualizar APIs/parches sin revisar sus pruebas. Scripts históricos con monkey patches no deben mezclarse en un proceso con el adaptador actual.
+- Topología manual conservada: D4 1.0.1, CH4, **0/0/2 orden ON/OFF**, **0/0/3 feedback**. D7 CH2 se desvinculó: que no actuara durante esos ensayos no fue una falla.
+- KNX Virtual usa 127.0.0.1:3671, interfaz D20 1.0.255 en el banco documentado. Hubo recuperación de ETS/descargas; conservar proyecto y datos reales, no deducir configuración actual sin revisarla.
+- Se registraron RX ON/OFF, ocho tramas sin errores y TX feedback con confirmación positiva/efecto visual D4. L_Data.con es confirmación local de enlace, **no evidencia de actuación DALI**. Ver bitácora 017–027 y KNXBridge/validation/.
+
+## 4. Firmware P3 y herramientas que deben usarse
+
+- Importar **el proyecto CubeIDE existente** firmware/stm32, smarthouse_bridge, sin Copy projects into workspace. Seleccionar **P3_Debug**. Debug/Release conservan el PWM original y no son el banco DALI.
+- Fuentes enlazadas en firmware/bench/p3; main en p3_target.c, no en Core/Src/main.c. No regenerar el .ioc para esta utilidad.
+- El usuario usa **STM32CubeIDE + OpenOCD externo + GDB Hardware Debugging**. No sustituirlo por otra entrega basada solo en .hex/CubeProgrammer ni crear otro proyecto por defecto.
+- tools/openocd/find_cubeide_tools.bat detecta herramientas y genera perfil/rutas locales; start_openocd.bat sí conecta/resetea el target. CubeIDE usa smarthouse_bridge P3 OpenOCD, 127.0.0.1:3333, imagen/símbolos P3_Debug/smarthouse_bridge_p3.elf. Mantener un único servidor.
+- El perfil compara .isr_vector/.text: exigir matched. Queda detenido en reset/SystemInit: **F8 una vez para inicializar**, esperar, pausar en reposo y leer p3_status. No asumir que estar en SystemInit equivale a aplicación lista.
+- Espera inicial: magic=0x50334431, state=1, command=0, clock_hz=8000000, run_id=0 y errores=0. Después, desde pausa, p3_scan / p3_verify0 / p3_verify1 / p3_assign0 / p3_assign1 **reanudan y paran solos**; no F8 ni Suspend durante BUSY.
+- Assign sí modifica dirección persistente: un solo driver físico, resultado DONE/OK y verified=10, luego verificación tras corte. Scan y verify no reasignan. Un centinela o contador de envío no demuestra actuación.
+- Firmware configurado C8/64 KiB Flash/20 KiB RAM y HSE 8 MHz. Se leyó device_id=0x10010414, flash_kib=256: no ampliar memoria ni asegurar modelo físico sin identificar marcado/placa.
+- ELF ensayado: SHA-256 **22fd045ee2382797333244b426a11a9f04b5d3d879fbe4ac1a1c889413576977**. Se genera localmente; no está en Git. [Guía completa](docs/firmware/banco-p3.md).
+
+## 5. Montaje físico informado y cuidados que afectan al ensayo
+
+- Módulo STM32 colocado en la carrier. Alimentación ensayada: únicamente salida rotulada **3,3 V del ST-Link mini → 3V3**, más GND/SWDIO/SWCLK; el usuario no tenía cable USB-C. No desconectar esa alimentación esperando otra inexistente ni añadir dos fuentes.
+- Pinout de la carcasa de ese adaptador: 2 SWDIO, 6 SWCLK, 3/4 GND, 7/8 3,3 V, 9/10 5 V. RST no verificado. No extrapolar pinout/capacidad de corriente de otro ST-Link.
+- BOOT0=0/BOOT1=0 para ejecución normal; J5 sin cable, JP7 abierto en el montaje de banco. **TP5–TP6=3,3 V fue medido por el usuario**; capacidad de corriente del adaptador no caracterizada.
+- Fuente aislada de 24 V a **J4.2 positivo / J4.1 negativo**. **J6.1 DALI_A → DA+**, **J6.2 DALI_B → DA−** del LCM. El driver tiene su propia entrada de red según etiqueta; los 24 V no sustituyen esa alimentación.
+- **GND MCU, GND_DALI y DALI_B separados.** No puentearlos con masas de instrumentos. Osciloscopio del lado MCU: TP7 TX y TP8 RX respecto de TP6; medir el dominio DALI requiere método revisado.
+- DIP todos OFF, 350 mA para el banco inicial; no confundir selección de corriente con dirección. LED desconectado, V+/V− protegidos, PUSH/SYN sin uso. Cambiar conexiones solo sin energía.
+- La aclaración sobre **110 V en vacío** procede de la ficha LCM-40DA, página 2, fila OPEN CIRCUIT VOLTAGE (max.), para la configuración 350 mA propuesta, y la etiqueta Vmax=110V. **Es máximo especificado, no tensión medida ni un valor constante garantizado en cada estado.** [Ficha oficial](https://www.meanwell.com/Upload/PDF/LCM-40DA/LCM-40DA-SPEC.PDF#page=2). No conectar/desconectar LED con energía.
+- El usuario dispone de dos LEDs Edison y confirmó **24 W**; datos aportados ~700 mA/~35 V. Dos chapas 20×20 cm, 3,1/3,6 mm, TIM y tornillos; separación con tabla corregida a **25 mm**, no 2 mm. No son aceptación térmica ni potencia medidas. Multímetro, osciloscopio y pistola IR disponibles; falta confirmar medición de contacto/Ts y hoja exacta del LED. La IR sobre aluminio brillante no acredita Ts/Tj.
+
+## 6. Ensayos completados el 11/11/2026
+
+[Informe completo y JSON originales](tests/results/P3-UN-DRIVER-20261111.md):
+
+| run_id | Ensayo | Resultado |
+|---:|---|---|
+| 1 | Scan 64 direcciones | Una respuesta válida en 0, DONE/OK |
+| 2 | Verify0 después de corte previo aclarado por usuario | 10/10, sin errores |
+| 3 | Verify1 con A en 0 | VERIFY_FAILED esperado, cero respuestas: **negativo aprobado** |
+| 4 | Verify0 sin reset tras negativo | 10/10, recuperación aprobada |
+| 5 | Assign1 | old_short=0, new_short=1, verified=10 |
+| 6 | Verify1 cronometrado | 10/10, unos 10 s externos frente a 9550 ms del firmware |
+| 7 | Verify1 después del corte indicado | 10/10, retención en 1 aprobada para ese ensayo |
+| 8 | Assign0 | old_short=1, new_short=0, verified=10 |
+| 9 | Verify0 después del corte indicado | 10/10, A restaurado en 0 y retenido |
+| 10 | Fuente del bus apagada | IO_ERROR esperado a 50 ms, cero respuestas: **negativo aprobado** |
+| 11 | Fuente restaurada, sin reset indicado | 10/10 en 0, recuperación aprobada |
+
+Errores RX/DMA finales: cero. No se inventan voltajes de J6, duración instrumental del corte, oscilogramas ni pruebas con dos equipos. Una tanda funcional no certifica endurance ni conformidad IEC.
+
+## 7. Incidencias y correcciones para no retroceder
+
+- Hubo firmware anterior desconocido y perfiles/ELF mezclados, error de ruta de servidor y fallas SWD al arrancar. Se adoptó el flujo GDB genérico del repo Obligatorio, leído como referencia. Preservar full SWJ y la configuración actual; no afirmar que cada incidencia quedó aislada a una única causa.
+- WFI se retiró por riesgo de acceso debug en Sleep. Ese cambio por sí solo no resolvió la conexión informada; no presentarlo como arreglo demostrado de todo.
+- BOOT0=1/BOOT1=0 permitió recuperación por ROM. Mover shunts solo sin energía. Reset con BOOT0=1 no ejecuta P3; restaurar 0 para ejecución normal. No borrar Flash, retirar RDP o cambiar firmware del adaptador por inferencia.
+- **Captura dual CH3/CH4 produjo nueve pares de tiempos idénticos** y BAD_REPLY. El antecedente CCR3==CCR4 estaba en el port_us015 de Obligatorio. P3 usa ahora **TIM2 CH3 único, alternando polaridad en ISR**, con timestamps por hardware y CH4 deshabilitado. No volver a captura dual sin una investigación y pruebas nuevas; no fabricar medios bits para aceptar duplicados.
+- RX invertido: PA8 LOW activa TX y HIGH libera bus; PB10 LOW representa bus HIGH. Tiempos nominales y tolerancias constan en la guía, no se confunden con medidas del osciloscopio.
+- Una captura vacía inicial no pudo relacionarse al fallo previo porque el usuario informó posible desconexión/reset. Mantener esa incertidumbre.
+- Ante fallo, conservar STM32 alimentada/pausada y copiar p3_status, edge_count, overrun y captured **antes** de reset/reflash/otra orden. Array residual no es trama actual si edge_count=0. last_rx=0x100 es centinela, no byte recibido. Frames cuenta solicitudes, no forma de onda emitida.
+- Las paradas negativas de 50–55 ms son intencionalmente rápidas; verify normal ronda 9,55 s y assign 20–25 s. La percepción de instantaneidad se contrastó con aproximadamente diez segundos en verify; no se calibró reloj ni se cambió por intuición.
+
+## 8. Pruebas de software y alcance de publicación
+
+205 pruebas KNX, 18 Python raíz, 3008 C portables y 57998 del ISR real con registros simulados. Builds P3 CubeIDE/ARM portable aprobados. Ver [evidencia final](tests/results/p3-cierre-software-20261111.json): en el cierre los binarios nativos previos se reejecutaron con hashes de fuentes coincidentes; una restauración del compilador temporal agotó espacio y se retiró solo esa extracción. No confundir esa incidencia de herramientas con falla del firmware ni borrar archivos del equipo para repetirla.
+
+Perfiles/rutas de herramientas, binarios y preferencias personales no se publican. Cada PC genera su perfil. El checkout de Henry conservó cambios locales de language.settings.xml y stm32cubeide.project.prefs fuera del commit; no deben copiarse a ciegas ni descartarse para actualizar. CI tiene el banco C, pero el cierre no afirmó haber observado su ejecución remota.
+
+## 9. Próximo trabajo acordado
+
+1. **B:** preparar su cableado con todo apagado, A fuera del bus. Scan B antes de asumir dirección; asignar/verificar 1 según estado y repetir verify1 tras corte. Mantener A en 0.
+2. **Dos equipos:** conectar ambos solo después de verificar cada uno; demostrar consultas individuales a 0 y 1 sin respuestas simultáneas broadcast. No declarar coexistencia ya probada.
+3. **Compañero:** medir TX/RX con osciloscopio y documentar modelo, referencias y capturas.
+4. **LED:** usuario quiso probar órdenes reales de prender/apagar, pero eligió terminar antes los ensayos previstos. Preparar carga/disipación y órdenes de iluminación en un incremento específico; no fingir que las queries de presencia validan luz.
+5. **Gateway V1:** después y según tarea: B1 binario, UART física/retorno y composición con firmware, sin romper el contrato Python/STM32.
+
+El estado físico actual de energización/conexiones debe confirmarse al retomar: se indicó cierre seguro, pero no se recibió confirmación de apagado. El resumen de conversación no autoriza encender, regrabar, reasignar ni publicar trabajo futuro fuera del pedido vigente.

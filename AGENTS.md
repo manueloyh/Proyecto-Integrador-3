@@ -1,5 +1,7 @@
 # Instrucciones del proyecto
 
+- Al retomar, leer primero [CONTINUAR.md](CONTINUAR.md) y el último estado de [BITACORA.md](KNXBridge/BITACORA.md). El resumen enlaza arquitectura, resultados, límites y próximo ensayo; las entradas antiguas conservan su alcance histórico.
+
 - Trabajar en español y explicar cambios y validación con claridad.
 - Leer `docs/hardware/lectura-esquematicos.md`, ADR 0001 y el estado de verificación antes de modificar hardware o firmware.
 - Mantener separados: presente/implementado, propuesto, medido y pendiente. Ningún cálculo nominal se presenta como medición.

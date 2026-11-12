@@ -32,3 +32,8 @@ Pruebas portables P3: 3008; ISR con registros simulados: 57998; Python raíz: 18
 No continuar por inercia con UART/B1, integración KNX completa o la rama productiva: son trabajos pendientes independientes. No hay publicación ni cambio de hardware autorizado por la mera existencia de un archivo; el commit/push de este cierre sí fue solicitado explícitamente.
 
 Para cerrar físicamente: driver apagado, fuente DALI apagada, terminar debugger/BAT y retirar alimentación MCU/ST-Link; nunca cambiar cableado energizado. No se ejecutaron estas acciones desde el asistente.
+
+
+## Resumen para otra sesión
+
+La entrega de este cierre fue publicada en main en 4e90a8bec54a8844ea87366dd75953046e3522bf. El [resumen general para equipo/Codex](../../CONTINUAR.md), actualizado el 12/11/2026, reúne también el contexto KNX anterior, las correcciones, preferencias y la aclaración de los 110 V como máximo especificado en circuito abierto, no como medición del banco.

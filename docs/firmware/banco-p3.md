@@ -120,3 +120,6 @@ python -B tools/check_p3_cubeide.py --ide $env:CUBEIDE_CLI
 Definir esas variables con las herramientas locales. Para Zig, agregar --cc-arg cc. No se instalan compiladores ni se conecta hardware al ejecutar estos bancos. Pruebas: 3008 comprobaciones portables, 57998 del ISR real con registros dobles y 18 Python raíz. KNX conserva 205 pruebas. Los registros dobles no simulan señal analógica, latencia ni todos los efectos del periférico. Los reportes históricos conservan sus hashes y conteos; [último informe físico](../../tests/results/P3-UN-DRIVER-20261111.md).
 
 Pendientes: segundo LCM, osciloscopio a cargo del compañero, identificación física MCU/MPN, LED/ON-OFF/dimming y aceptación térmica. P3 no implementa órdenes de iluminación. El cierre actual no valida firmware V1 productivo, UART/B1, KNX→DALI completo ni resistencia de memoria/endurance.
+
+
+Aclaración registrada al retomar el 12/11: los 110 V proceden de OPEN CIRCUIT VOLTAGE (max.) de la ficha LCM-40DA, página 2, para 350 mA, y de la etiqueta Vmax=110V. Es un máximo especificado; no se midieron 110 V en este banco ni se asegura ese valor constante en cada estado. [Fuente oficial](https://www.meanwell.com/Upload/PDF/LCM-40DA/LCM-40DA-SPEC.PDF#page=2). [Resumen para otra sesión](../../CONTINUAR.md).
