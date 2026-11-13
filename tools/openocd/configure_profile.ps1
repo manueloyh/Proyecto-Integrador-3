@@ -1,3 +1,4 @@
+param([ValidateSet('P3_Debug','Local_Debug')][string]$Configuration = 'P3_Debug')
 # Generate a LOCAL GDB Hardware Debugging profile; do not connect to a target.
 $ErrorActionPreference = 'Stop'
 $p3RepoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
@@ -14,12 +15,15 @@ foreach ($p3Key in @('OPENOCD_EXE', 'ST_SCRIPTS', 'GDB_EXE')) {
     }
 }
 [xml]$p3Project = [System.IO.File]::ReadAllText((Join-Path $p3ProjectRoot '.cproject'))
-$p3Config = $p3Project.SelectSingleNode("/cproject/storageModule[@moduleId='org.eclipse.cdt.core.settings']/cconfiguration[storageModule[@name='P3_Debug']]")
-if ($null -eq $p3Config) { throw 'No existe P3_Debug en el proyecto CubeIDE.' }
+$p3Config = $p3Project.SelectSingleNode("/cproject/storageModule[@moduleId='org.eclipse.cdt.core.settings']/cconfiguration[storageModule[@name='$Configuration']]")
+if ($null -eq $p3Config) { throw "No existe $Configuration en el proyecto CubeIDE." }
 [xml]$p3Profile = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot 'SmartHomeBridge_P3.launch.example'))
 $p3Profile.SelectSingleNode("/launchConfiguration/stringAttribute[@key='org.eclipse.cdt.dsf.gdb.DEBUG_NAME']").SetAttribute('value', $p3Paths['GDB_EXE'])
 $p3Profile.SelectSingleNode("/launchConfiguration/stringAttribute[@key='org.eclipse.cdt.launch.PROJECT_BUILD_CONFIG_ID_ATTR']").SetAttribute('value', $p3Config.GetAttribute('id'))
-$p3LocalProfile = Join-Path $p3ProjectRoot 'smarthouse_bridge P3 OpenOCD.launch'
+$p3ProfileName = if ($Configuration -eq 'Local_Debug') { 'smarthouse_bridge Local OpenOCD.launch' } else { 'smarthouse_bridge P3 OpenOCD.launch' }
+$p3Elf = if ($Configuration -eq 'Local_Debug') { 'Local_Debug/smarthouse_bridge_local.elf' } else { 'P3_Debug/smarthouse_bridge_p3.elf' }
+$p3Profile.SelectSingleNode("/launchConfiguration/stringAttribute[@key='org.eclipse.cdt.launch.PROGRAM_NAME']").SetAttribute('value', $p3Elf)
+$p3LocalProfile = Join-Path $p3ProjectRoot $p3ProfileName
 if (Test-Path -LiteralPath $p3LocalProfile) {
     $p3BackupDir = Join-Path $p3RepoRoot 'build\p3-debug-profile-backups'
     [System.IO.Directory]::CreateDirectory($p3BackupDir) | Out-Null
@@ -32,6 +36,6 @@ $p3WriterSettings.Indent = $true
 $p3WriterSettings.Encoding = New-Object System.Text.UTF8Encoding($false)
 $p3Writer = [System.Xml.XmlWriter]::Create($p3LocalProfile, $p3WriterSettings)
 try { $p3Profile.Save($p3Writer) } finally { $p3Writer.Dispose() }
-Write-Output 'Perfil local creado: smarthouse_bridge P3 OpenOCD (GDB Hardware Debugging).'
-Write-Output 'Destino: 127.0.0.1:3333. Compilacion: P3_Debug.'
+Write-Output "Perfil local creado: $p3ProfileName (GDB Hardware Debugging)."
+Write-Output "Destino: 127.0.0.1:3333. Compilacion: $Configuration."
 Write-Output 'No se inicio OpenOCD ni se conecto/grabo ninguna placa.'

@@ -1,5 +1,6 @@
 #include "p3.h"
 #include "stm32f1xx.h"
+#include "p3_local.h"
 /* Standalone STM32F103x8 bench target, HSE 8 MHz. No RTOS, UART or KNX.
  * TIM1_UP -> DMA1 channel 5 -> GPIOA BSRR, 38 normal-mode transfers.
  * DMA completes all stop levels even during a CPU debug halt (timer unfrozen).
@@ -17,7 +18,18 @@ static volatile unsigned edge_count;
 static volatile bool collect, overrun;
 static volatile P3Edge captured[24];
 static uint32_t tx_words[P3_FRAME_HALVES];
-void SysTick_Handler(void) { ++milliseconds; }
+#ifdef P3_LOCAL_APP
+/* Switch-only build: J1/PA0, external board pull-up R1 via JP1 1-2. */
+static volatile bool local_sampling;
+#endif
+void SysTick_Handler(void) {
+    ++milliseconds;
+#ifdef P3_LOCAL_APP
+    if (local_sampling && milliseconds%5u==0) {
+        p3_local_sample(&g_p3_local,milliseconds,(GPIOA->IDR&1u)==0);
+    }
+#endif
+}
 static uint32_t now_ms(void *context) { (void)context; return milliseconds; }
 static uint16_t now_us(void) { return (uint16_t)TIM2->CNT; }
 static bool wait_ms(void *context, uint32_t duration) {
@@ -203,6 +215,31 @@ done:
 }
 /* Debugger breakpoint hook: called only after release and terminal state. */
 __attribute__((noinline)) void p3_operation_finished(void) { __NOP(); }
+#ifdef P3_LOCAL_APP
+static void run_local(P3Port port) {
+    p3_local_init(&g_p3_local,milliseconds);
+    g_p3.state=P3_BUSY; /* exclusive local ownership; GDB bench requests blocked */
+    /* PA0 floating input: R1 is the existing external pull-up; no extra one.
+     * Other input pins and ADC are not configured by this application. */
+    GPIOA->CRL=(GPIOA->CRL&~15u)|4u;
+    local_sampling=true;
+    bool stopped_hook=false;
+    for (;;) {
+        p3_local_step(&g_p3_local,port,&g_p3);
+        g_p3.result=g_p3_local.last_result;
+        g_p3.command=0;
+        release();
+        if (g_p3_local.phase==LOCAL_STOPPED && !stopped_hook) {
+            stopped_hook=true;
+            p3_operation_finished();
+        }
+        bool lit=g_p3_local.phase==LOCAL_ACTIVE &&
+            g_p3_local.actual>0 && g_p3_local.actual<255;
+        if (lit) GPIOC->BRR=1u<<13; else GPIOC->BSRR=1u<<13;
+        __NOP();
+    }
+}
+#endif
 int main(void) {
     if (!board_init()) {
         GPIOA->BSRR = 1u << 8;
@@ -210,8 +247,12 @@ int main(void) {
         g_p3.result = P3_IO_ERROR;
         for (;;) __NOP();
     }
-    g_p3.state = P3_WAITING;
     P3Port port = {0, exchange, now_ms, wait_ms};
+#ifdef P3_LOCAL_APP
+    run_local(port);
+#else
+    g_p3.state = P3_WAITING;
+#endif
     for (;;) {
         uint32_t command = g_p3.command;
         if (command) {

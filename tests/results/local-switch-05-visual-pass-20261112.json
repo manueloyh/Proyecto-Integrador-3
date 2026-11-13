@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-12",
+  "source": "User: Anduvo perfecto el switch, prende y apaga",
+  "result": "PASS: user-observed functional ON/OFF with maintained switch",
+  "reported_damage_correction": "User explicitly confirms J1 input was fine; no damage established.",
+  "input_connector": "J1 / PA0",
+  "connector_status": "User explicitly confirmed successful test used J1/PA0; provisional J2 migration reverted before publication",
+  "mailbox": null,
+  "limits": [
+    "Visual user report, no new local_status or waveform supplied",
+    "No exact dimming or thermal acceptance",
+    "No verified binary hash of flashed image in this success report"
+  ],
+  "user_explanation": "Input was fine; program had been in a strange state. Exact state/root cause not captured in a post-success dump."
+}

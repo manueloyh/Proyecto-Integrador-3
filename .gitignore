@@ -41,3 +41,6 @@ Thumbs.db
 /tools/openocd/tool_paths.txt
 /firmware/stm32/*.launch
 /firmware/stm32/.settings/com.st.stm32cube.ide.mcu.sfrview.prefs
+
+# Local bench application output
+/firmware/stm32/Local_Debug/

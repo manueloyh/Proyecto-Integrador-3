@@ -11,6 +11,10 @@ typedef struct {
     uint16_t pending;
     unsigned fail_at, corrupt_at, bad_at, per_frame_ms;
     bool verify_bad, readback_bad, stop_wait, no_compare;
+    unsigned minimum, maximum, actual, level_writes, off_writes;
+    bool wrong_level, ignore_off;
+    unsigned status, fade;
+    uint16_t trace[256];
 } Fake;
 static uint32_t ms(void *ctx) { return ((Fake *)ctx)->ms; }
 static bool wait(void *ctx, uint32_t n) {
@@ -21,6 +25,7 @@ static P3Wire transact(void *ctx, uint16_t word, bool reply, uint8_t *out) {
     uint32_t started = f->ms;
     f->ms += f->per_frame_ms ? f->per_frame_ms : 55;
     ++f->frames;
+    if (f->frames <= 256) f->trace[f->frames-1] = word;
     if (f->frames == f->fail_at) return P3_TRANSPORT_ERROR;
     if (f->frames == f->corrupt_at) return P3_CORRUPT;
     if (f->frames == f->bad_at) { *out=0; return P3_ANSWER; }
@@ -68,7 +73,22 @@ static P3Wire transact(void *ctx, uint16_t word, bool reply, uint8_t *out) {
             } else { *out=f->readback_bad ? 255 : (uint8_t)(g->address*2+1); return P3_ANSWER; }
         }
         return P3_SILENT;
-    } else if (word == 0xff00) { /* OFF allowed, never ON. */ }
+    } else if (word == 0x0100) {
+        ++f->off_writes;
+        if (!f->ignore_off) f->actual=0;
+    } else if (command==0 && data>0 && data<255) {
+        ++f->level_writes;
+        f->actual=data<f->minimum ? f->minimum : data>f->maximum ? f->maximum : data;
+    } else if (command==1 && (data==0xa0 || data==0xa1 || data==0xa2 || data==0xa5 || data==0x90)) {
+        if (!f->count || f->gears[0].address!=0) return P3_SILENT;
+        *out=(uint8_t)(data==0xa0 ? (f->wrong_level ? 42 : f->actual) :
+                       data==0xa1 ? f->maximum : data==0xa2 ? f->minimum :
+                       data==0xa5 ? f->fade : f->status);
+        return P3_ANSWER;
+    } else if (word == 0xff91) {
+        if (f->count) { *out=255; return P3_ANSWER; }
+        return P3_SILENT;
+    } else if (word == 0xff00) { /* Commissioning OFF only. */ }
     else if (command<128 && (command&1) && data==0x91) {
         if (f->last_verify) {
             uint32_t delta=started-f->last_verify;
@@ -85,7 +105,7 @@ static P3Wire transact(void *ctx, uint16_t word, bool reply, uint8_t *out) {
 }
 static Fake one(uint32_t random, unsigned address) {
     Fake f={0}; f.count=1; f.gears[0].random=random; f.gears[0].address=address;
-    f.min_verify_gap=0xffffffffu; return f;
+    f.min_verify_gap=0xffffffffu; f.minimum=1; f.maximum=254; return f;
 }
 static P3Result run(Fake *f, P3Mailbox *b, unsigned op) {
     P3Port p={f,transact,ms,wait}; return p3_execute(p,b,op);
@@ -167,7 +187,99 @@ int main(void) {
     CHECK(f.min_verify_gap>=1000);
     CHECK(run(&f,&box,5)==P3_VERIFY_FAILED && box.verified==0);
     CHECK(run(&f,&box,0)==P3_BAD_COMMAND);
-    CHECK(run(&f,&box,6)==P3_BAD_COMMAND);
+    CHECK(run(&f,&box,11)==P3_BAD_COMMAND);
+    /* Light commands target address 0, use actual-level queries (zero is a
+     * valid byte), and always attempt OFF after an admitted operation. */
+    f=one(0,0); f.actual=180;
+    CHECK(run(&f,&box,6)==P3_OK && f.actual==0 && g_p3_light.off_level==0);
+    CHECK(f.trace[0]==0x0100 && f.trace[1]==0x01a0 && box.answers==1);
+    for (unsigned level=1;level<=200;++level) {
+        f=one(0,0); f.minimum=151;
+        CHECK(run(&f,&box,(level<<8)|7)==P3_OK);
+        CHECK(g_p3_light.requested==level && g_p3_light.observed==(level<151 ? 151 : level));
+        CHECK(g_p3_light.off_level==0 && f.actual==0 && f.level_writes==1);
+        CHECK(f.writes==0 && f.initialise_pairs==0 && f.ms>=2000);
+        CHECK(f.trace[5]==level && f.trace[f.frames-2]==0x0100);
+    }
+    f=one(0,0); f.maximum=170;
+    CHECK(run(&f,&box,(200u<<8)|7)==P3_OK && g_p3_light.observed==170);
+    const unsigned invalid_ops[]={7,11,0x10006,0xc907,0xff07,0x10007};
+    for (unsigned i=0;i<sizeof invalid_ops/sizeof invalid_ops[0];++i) {
+        f=one(0,0);
+        CHECK(run(&f,&box,invalid_ops[i])==P3_BAD_COMMAND && f.frames==0);
+    }
+    /* Missing/wrong gear cannot receive a level, but OFF is still attempted. */
+    f=one(0,1);
+    CHECK(run(&f,&box,0xa007)==P3_NO_REPLY && f.level_writes==0 && g_p3_light.off_attempted==1);
+    f=one(0,0); f.minimum=201;
+    CHECK(run(&f,&box,0xa007)==P3_VERIFY_FAILED && f.level_writes==0 && f.off_writes==1);
+    f=one(0,0); f.minimum=0;
+    CHECK(run(&f,&box,0xa007)==P3_VERIFY_FAILED && f.level_writes==0);
+    f=one(0,0); f.minimum=180; f.maximum=170;
+    CHECK(run(&f,&box,0xa007)==P3_VERIFY_FAILED && f.level_writes==0);
+    f=one(0,0); f.maximum=255;
+    CHECK(run(&f,&box,0xa007)==P3_VERIFY_FAILED && f.level_writes==0);
+    f=one(0,0); f.wrong_level=true;
+    CHECK(run(&f,&box,0xa007)==P3_VERIFY_FAILED && f.level_writes==0 && f.off_writes==2);
+    f=one(0,0); f.actual=100; f.ignore_off=true;
+    CHECK(run(&f,&box,6)==P3_VERIFY_FAILED && g_p3_light.off_level==100);
+    /* Baseline 9 frames: present, min/max, OFF/query, DAPC/query, OFF/query. */
+    for (unsigned n=1;n<=9;++n) {
+        f=one(0,0); f.fail_at=n;
+        CHECK(run(&f,&box,0xa007)!=P3_OK && g_p3_light.off_attempted>=1);
+        if (n<=7) CHECK(f.actual==0); /* Successful cleanup after injected fault. */
+        f=one(0,0); f.corrupt_at=n;
+        CHECK(run(&f,&box,0xa007)!=P3_OK && g_p3_light.off_attempted>=1);
+    }
+    f=one(0,0); f.stop_wait=true;
+    CHECK(run(&f,&box,0xa007)==P3_IO_ERROR && f.actual==0 && f.off_writes==2);
+    f=one(0,0); f.bad_at=7;
+    CHECK(run(&f,&box,0xa007)==P3_VERIFY_FAILED && f.actual==0 && g_p3_light.observed==0);
+
+    /* Broadcast probe finds a single gear at any short address, including
+     * unaddressed sentinel. It never changes light or address/configuration. */
+    for (unsigned address=0;address<=64;++address) {
+        f=one(0,address==64 ? 255 : address); f.actual=177;
+        CHECK(run(&f,&box,8)==P3_OK);
+        CHECK(box.frames==1 && box.answers==1 && box.last_tx==0xff91 && box.last_rx==255);
+        CHECK(f.actual==177 && f.level_writes==0 && f.off_writes==0 && f.writes==0);
+        CHECK(f.gears[0].address==(address==64 ? 255 : address) && f.initialise_pairs==0);
+    }
+    f=(Fake){0};
+    CHECK(run(&f,&box,8)==P3_NO_REPLY && box.answers==0 && box.last_rx==256);
+    f=one(0,0); f.bad_at=1;
+    CHECK(run(&f,&box,8)==P3_BAD_REPLY);
+    f=one(0,0); f.corrupt_at=1;
+    CHECK(run(&f,&box,8)==P3_BAD_REPLY);
+    f=one(0,0); f.fail_at=1;
+    CHECK(run(&f,&box,8)==P3_IO_ERROR);
+    f=one(0,0); f.per_frame_ms=150000;
+    CHECK(run(&f,&box,8)==P3_DEADLINE);
+    /* Profile is read-only; local output checks communication and OFF,
+     * while exact dimming remains a separate timed-pulse verification. */
+    f=one(0,0); f.status=0x14; f.fade=0x47; f.actual=176;
+    CHECK(run(&f,&box,9)==P3_OK && box.frames==6 && f.level_writes==0 && f.off_writes==0);
+    CHECK(g_p3_driver.minimum==1 && g_p3_driver.maximum==254 &&
+          g_p3_driver.fade_time_rate==0x47 && g_p3_driver.gear_status==0x14 &&
+          g_p3_driver.actual_level==176);
+    CHECK(run(&f,&box,10)==P3_OK && box.frames==2 && g_p3_driver.actual_level==176);
+    for (unsigned n=1;n<=6;++n) {
+        f=one(0,0); f.fail_at=n;
+        CHECK(run(&f,&box,9)!=P3_OK && f.level_writes==0 && f.off_writes==0);
+        f=one(0,0); f.corrupt_at=n;
+        CHECK(run(&f,&box,9)!=P3_OK);
+    }
+    f=one(0,0); f.actual=255;
+    CHECK(run(&f,&box,9)==P3_BAD_REPLY);
+    f=one(0,0); f.wrong_level=true;
+    P3Port port={&f,transact,ms,wait};
+    CHECK(p3_set_output(port,&box,180)==P3_OK && g_p3_driver.actual_level==42);
+    CHECK(f.level_writes==1 && f.off_writes==0); /* does not auto-OFF */
+    f.wrong_level=false;
+    CHECK(p3_set_output(port,&box,0)==P3_OK && g_p3_driver.actual_level==0);
+    CHECK(p3_set_output(port,&box,201)==P3_BAD_COMMAND);
+    f=one(0,0); f.actual=100; f.ignore_off=true; port.context=&f;
+    CHECK(p3_set_output(port,&box,0)==P3_VERIFY_FAILED);
     puts("P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK");
     printf("Checks: %u; fault positions: %u\n",checks,baseline);
     return 0;

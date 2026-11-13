@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-13",
+  "scope": "Publication of session 2026-11-12: maintained switch J1/PA0 and P3 manual illumination diagnostics",
+  "final_input": {
+    "connector": "J1.1 GND MCU to J1.2 through dry maintained switch",
+    "gpio": "PA0 active low",
+    "pull_up": "JP1 1-2, existing R1 10k",
+    "filter": "JP2 open",
+    "J2_change": "withdrawn before publication; user confirmed J1 worked and no damage"
+  },
+  "physical_result": {
+    "classification": "PASS: ON/OFF visually observed by user using J1",
+    "evidence": "tests/results/local-switch-05-visual-pass-20261112.json",
+    "post_success_mailbox": null,
+    "flashed_image_hash": null,
+    "limits": "No exact dimming, thermal acceptance or sustained endurance validation; strange software state not uniquely diagnosed"
+  },
+  "native": {
+    "local_output": "Local maintained switch: 61 checks OK; debounce, persistent ON, readback, recovery and wrap\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4337; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 57998 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "c5bbbf7147ec5c130658a16656fd8f8bd1abc1da5669ed6e25449a547dbc5a00",
+      "tests/firmware-p3/test_p3.c": "da10dbb493ce49955bc163b80fc2a0b2e3b7e99d55c692271bba39d0b2f4d0a4",
+      "tests/firmware-p3/test_capture.c": "7ba65c5fe780586d76adb3bbaa524a85fa68e61075092316a52764c879f175f5",
+      "tests/firmware-p3/test_local.c": "6cc3a9a5a21ed21aeb2d78483044ee36e80026ff29d01355e85992a755af9363",
+      "firmware/bench/p3/p3_local.c": "211389ae08daba51c17a378df248a8e069dfc73e796fd39e58d5ea03f03fa945",
+      "firmware/bench/p3/p3_local.h": "ac2ec6b294d9062472ddf01338ddd7ca521d4d31820bc5e53b34fd48af3f582c",
+      "firmware/bench/p3/p3_target.c": "52bfc55906475b1c7b328e672dae43e8ec45595a99ac1e93263e0c87a6887c53",
+      "firmware/bench/p3/p3.h": "779a4b21ae13bf1b49ed77f034cfbcf0226f3ab5223e99d18c5d4e8e3909d12a",
+      "tools/test_p3.py": "70a24f6e69d97a9fa075c7782cd86809f49277a24248f5a8d41b6b64a1b91c1d"
+    }
+  },
+  "python_root": {
+    "tests": 18,
+    "status": "passed",
+    "last_run": "2026-11-12"
+  },
+  "python_knx": {
+    "tests": 205,
+    "status": "passed",
+    "last_run": "2026-11-12"
+  },
+  "hardware_files": {
+    "components": 55,
+    "connected_pads": 135,
+    "sheets": 4,
+    "status": "passed",
+    "limits": "Source/export consistency; not new ERC/DRC or electrical measurement"
+  },
+  "cubeide_local": {
+    "status": "CubeIDE Local_Debug built; no hardware accessed",
+    "objects": [
+      "P3_Bench/p3_commission.o",
+      "P3_Bench/p3_local.o",
+      "P3_Bench/p3_protocol.o",
+      "P3_Bench/p3_runtime.o",
+      "P3_Bench/p3_target.o",
+      "P3_Common/startup_stm32f103c8tx.o",
+      "P3_Common/system_stm32f1xx.o"
+    ],
+    "configuration": "smarthouse_bridge/Local_Debug",
+    "artifact": "firmware/stm32/Local_Debug/smarthouse_bridge_local.elf"
+  },
+  "cubeide_local_result": "0 errors, 0 warnings; final J1/PA0 sources",
+  "cubeide_local_memory": {
+    "text": 5912,
+    "data": 444,
+    "bss": 2316
+  },
+  "local_elf_sha256": "4a4e55124959f3faf203ab6e278ba8f93f515ad38b7963a587392edd91cfa64d",
+  "assistant_hardware_actions": "No MCU connection, programming or OpenOCD launch",
+  "pending": [
+    "Cause/current status of lamp diagnostic bit1",
+    "Exact dimming difference and fade evolution",
+    "Thermal validation, second gear, potentiometer and V1 gateway"
+  ],
+  "git": {
+    "target": "main",
+    "strategy": "direct commit on existing main; no intermediate branch or synthetic merge",
+    "authorization": "User explicitly requested documentation, commit, push and merge with main",
+    "excluded": "Personal IDE preferences, ignored profiles/tool paths and generated binaries"
+  },
+  "cubeide_p3": {
+    "status": "CubeIDE P3_Debug built; no hardware accessed",
+    "objects": [
+      "P3_Bench/p3_commission.o",
+      "P3_Bench/p3_local.o",
+      "P3_Bench/p3_protocol.o",
+      "P3_Bench/p3_runtime.o",
+      "P3_Bench/p3_target.o",
+      "P3_Common/startup_stm32f103c8tx.o",
+      "P3_Common/system_stm32f1xx.o"
+    ],
+    "configuration": "smarthouse_bridge/P3_Debug",
+    "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf"
+  },
+  "cubeide_p3_result": "0 errors, 0 warnings; final source tree",
+  "p3_elf_sha256": "cc213c90ebf0f92880a8a068f0028453ea0a19d13892c3677d78e0921cbf5376"
+}

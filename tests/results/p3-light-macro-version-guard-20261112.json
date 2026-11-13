@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-12",
+  "source": "User-pasted GDB macro response to p3_off0",
+  "output": "Illumination extension absent. Rebuild/load P3_Debug.",
+  "interpretation": "Macro checks g_p3_light.version == 1 before p3_request. Message means this comparison failed; OFF was not requested by this invocation. It does not by itself establish missing firmware extension, wrong ELF, startup incomplete or corruption.",
+  "local_review": {
+    "definition": "p3_commission.c initializes g_p3_light.version=1",
+    "local_P3_Debug_symbol_address": "0x20000058",
+    "mailbox_address": "0x20000000",
+    "startup": "Vendor startup copies entire .data before main; shared profile loads image/symbols then resets and sources macros",
+    "hardware_access": "No target connection or programming by assistant"
+  },
+  "next": "Read p3_status, p3_light_status and symbol address, compare flash .text with current ELF before deciding reset/reload. Do not force version marker or bypass guard; do not infer board failure from macro refusal."
+}

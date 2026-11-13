@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-12",
+  "source": "User-pasted broadcast probe and report that carrier board was replaced",
+  "operation": "p3_probe after board replacement",
+  "operator_report": "Se hab\u00eda roto la placa; cambiamos la placa y medimos todo perfecto",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 65425,
+    "last_rx": 255,
+    "frames": 1,
+    "answers": 1,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 55,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 2
+  },
+  "test_result": "PASS: one valid 0xFF response to broadcast presence query after board replacement",
+  "interpretation": "Communication recovered in reported replacement-board condition; at least one responding gear in intended one-gear bench. Broadcast does not identify short address, prove physical LED actuation or isolate failed component on old board.",
+  "limits": [
+    "Replacement board identification and component-level fault not supplied",
+    "No waveform, cursor timing, voltage values or probe method supplied with report medimos todo perfecto",
+    "No confirmation of LED reconnection after no-load comparison",
+    "No updated confirmation of scope PE or measured input/reference connection",
+    "Short address 0 not reverified in current board condition"
+  ],
+  "next": "With existing P3 initialized and one driver/bus powered, run p3_verify0 and p3_status without assigning. If PASS, execute p3_off0/readback and observe light only if LED connected. Pulse ON remains gated by confirmed setup and OFF. No need to change firmware based on this successful probe."
+}

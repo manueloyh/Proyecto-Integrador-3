@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-12",
+  "source": "User-pasted p3_level0 180 results and statement that commands function",
+  "operation": "p3_level0 180",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 6,
+    "last_tx": 416,
+    "last_rx": 0,
+    "frames": 9,
+    "answers": 6,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 2495,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 6
+  },
+  "light_status": {
+    "version": 1,
+    "requested": 180,
+    "minimum": 149,
+    "maximum": 254,
+    "expected": 180,
+    "observed": 176,
+    "off_level": 0,
+    "off_attempted": 2
+  },
+  "test_result": "Functional commands acknowledged by user; strict exact-level check FAIL (180 expected, 176 reported), final OFF readback zero",
+  "comparison": "Previous pulse 160 reported 159. Offset is not constant one-code difference. Six replies and zero RX/DMA errors in each supplied run.",
+  "interpretation": "VERIFY_FAILED comes from s->observed != expected after fixed 2000-ms wait, not communication failure or spontaneous shutdown. Current evidence supports ON/OFF actuation and final OFF readback but not exact settled dim level. FADE timing or gear-level reporting/quantization remain hypotheses. No fault component or required tolerance demonstrated.",
+  "next": "If exact-level validation is pursued, obtain read-only fade/status and time-resolved level information before changing comparison/tolerance, setting fade or prolonging illumination. No further repetitive level sweep or NVM write prescribed in this response."
+}

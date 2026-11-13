@@ -35,10 +35,21 @@ def main():
     print(capture_result.stdout,end='')
     if capture_result.stderr: print(capture_result.stderr,end='')
     capture_result.check_returncode()
-    report={'status':'native tests passed; no HIL','output':result.stdout,
+    local_source=ROOT/'tests/firmware-p3/test_local.c'
+    local_impl=ROOT/'firmware/bench/p3/p3_local.c'
+    local_exe=out/('test_local.exe' if os.name=='nt' else 'test_local')
+    local_command=[a.cc,*a.cc_arg,'-std=c11','-O2','-Wall','-Wextra','-Werror','-Wpedantic',
+        '-I',str(ROOT/'firmware/bench/p3'),*map(str,sources[:2]),str(local_impl),
+        str(local_source),'-o',str(local_exe)]
+    subprocess.run(local_command,check=True)
+    local_result=subprocess.run([str(local_exe)],text=True,capture_output=True,timeout=30)
+    print(local_result.stdout,end='')
+    if local_result.stderr: print(local_result.stderr,end='')
+    local_result.check_returncode()
+    report={'local_output':local_result.stdout,'status':'native tests passed; no HIL','output':result.stdout,
             'capture_output':capture_result.stdout,
             'capture_limits':'Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation',
             'compiler':subprocess.check_output([a.cc,*a.cc_arg,'--version'],text=True).splitlines()[0],
-            'sources':{p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in [*sources,capture_source,ROOT/'firmware/bench/p3/p3_target.c',ROOT/'firmware/bench/p3/p3.h',Path(__file__)]}}
+            'sources':{p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in [*sources,capture_source,local_source,local_impl,ROOT/'firmware/bench/p3/p3_local.h',ROOT/'firmware/bench/p3/p3_target.c',ROOT/'firmware/bench/p3/p3.h',Path(__file__)]}}
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 if __name__=='__main__': main()

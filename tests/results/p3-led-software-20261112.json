@@ -1,0 +1,64 @@
+{
+  "status": "native tests passed; no HIL",
+  "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4051; fault positions: 200\n",
+  "capture_output": "P3 real target ISR/register doubles: 57998 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+  "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+  "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+  "sources": {
+    "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+    "firmware/bench/p3/p3_commission.c": "7ee704c2034f5cb4c65ca87ba17817d422a6db01e5a04f782f3c9d19553551d3",
+    "tests/firmware-p3/test_p3.c": "a3eb8ee4902d9ee305a6e44b11b2c4471247bb64a5b2397af1a6a7da37f47216",
+    "tests/firmware-p3/test_capture.c": "7ba65c5fe780586d76adb3bbaa524a85fa68e61075092316a52764c879f175f5",
+    "firmware/bench/p3/p3_target.c": "aa342d52eab09451944003e707cbfeaa4bd67a8a93bc19d87e15d4b867874290",
+    "firmware/bench/p3/p3.h": "2c5b51d982ae48b673722b4245af560336d2c3ba7161e2570df6a0bdb2d1a49f",
+    "tools/test_p3.py": "6252f15385b9e0abd1ec852630ef0d8dd553d926ceec95e158cd5a2f285c24c7"
+  },
+  "date": "2026-11-12",
+  "scope": "P3 driver-0 OFF and bounded level pulse; software validation only",
+  "python_tests": "18 passed",
+  "gdb_checks": "Macros sourced without target; absent argument, levels 0/201/1.5 rejected; sizeof(g_p3)=88, sizeof(g_p3_light)=32",
+  "cubeide": {
+    "status": "CubeIDE P3_Debug built; no hardware accessed",
+    "objects": [
+      "P3_Bench/p3_commission.o",
+      "P3_Bench/p3_protocol.o",
+      "P3_Bench/p3_runtime.o",
+      "P3_Bench/p3_target.o",
+      "P3_Common/startup_stm32f103c8tx.o",
+      "P3_Common/system_stm32f1xx.o"
+    ],
+    "configuration": "smarthouse_bridge/P3_Debug",
+    "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf"
+  },
+  "portable_build": {
+    "target": "STM32F103x8, 64 KiB Flash / 20 KiB RAM, HSE 8 MHz required",
+    "mailbox": "0x20000000",
+    "status": "compiled; NOT flashed or HIL validated",
+    "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614",
+    "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   3628\t    124\t   2316\t   6068\t   17b4\tC:\\Users\\herna\\Documents\\SmartHomeBridge-repo\\build\\p3\\p3_bench.elf\n",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "7ee704c2034f5cb4c65ca87ba17817d422a6db01e5a04f782f3c9d19553551d3",
+      "firmware/bench/p3/p3_target.c": "aa342d52eab09451944003e707cbfeaa4bd67a8a93bc19d87e15d4b867874290",
+      "firmware/bench/p3/p3_runtime.c": "fddde5ddbaeb43477dfee72b445145af5ed2f7f38d9b749ee489a6ad42cbab1e",
+      "firmware/stm32/Core/Src/system_stm32f1xx.c": "6f13b57054f33b4dcb8f3f23fa05b2942d9dca8abd9a2a08ecde6f99693505a5",
+      "firmware/stm32/Core/Startup/startup_stm32f103c8tx.s": "a9a5fc7ed5ff617527dd98b3092830f4d17ed4bf57c99eac2c53bdb514ce138c",
+      "firmware/bench/p3/p3.h": "2c5b51d982ae48b673722b4245af560336d2c3ba7161e2570df6a0bdb2d1a49f",
+      "firmware/bench/p3/STM32F103C8-p3.ld": "648465cc37e8c5a79ef1c0e2a602e86695dc5a9bde9714b92989d2d8f2ffd7dc",
+      "tools/build_p3.py": "3571ac6188f9bb8aa1132c3177a8aa3c2135001c19385aa4562861d65bbc6d79"
+    },
+    "artifacts": {
+      "p3_bench.elf": "971de3d12103f346143182116dea3296f1a9c2a9156e7bf3b64e4531fdd465cf",
+      "p3_bench.bin": "ee6299300ff72e0f1706026fb3968eafa040988153af6efdd7338cf65045d610",
+      "p3_bench.hex": "8c2fecf51cefee0c64d665cffd2e4ff88708a101d8ecf449d4d0f2aa3f1cae30"
+    }
+  },
+  "hardware": "Not connected, programmed or controlled by assistant; physical illumination pending",
+  "operator_report": {
+    "single_gear_short_address": 0,
+    "dip_mA": 350,
+    "led_connected": true,
+    "led_mounted_with_TIM": true
+  },
+  "cubeide_elf_sha256": "82c0c45950d5914ae8fec5e4f7dedc5aaac2f3a2d2d89ffa0d0aaa76496fc585"
+}

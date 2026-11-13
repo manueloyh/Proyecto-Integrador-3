@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-12",
+  "source": "User GDB transcript: GPIOA.IDR bit0 reads 1, 0, 1; Ahora sí",
+  "command": "p ((*(unsigned int *)0x40010808) & 1)",
+  "values": [
+    1,
+    0,
+    1
+  ],
+  "interpretation": "Input PA0 changes consistently with requested open-closed-open sequence. Active-low contact: corresponding closed flags are 0,1,0.",
+  "scope": "Physical digital input change demonstrated; no new local_status, DALI status, or observed lamp actuation supplied. Full local switch application not yet validated.",
+  "pending": [
+    "Confirm whether LED remains connected",
+    "Resume application briefly with switch open, then pause and read local_status to see whether prior STATUS=2 inhibition persists"
+  ],
+  "firmware_changed": false,
+  "target_programmed": false
+}

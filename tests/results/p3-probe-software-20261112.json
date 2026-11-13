@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-12",
+  "scope": "Read-only single-gear broadcast presence probe; physical test pending",
+  "native": {
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4316; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 57998 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "4736ec32a039381fe7ca03c526db4948a02a0eb42e81c5b4cb63cf95d62b4308",
+      "tests/firmware-p3/test_p3.c": "de3432fb54b761da4d723dac16f83a1c2012a830a0b161d7bc7a89ac4c502b4d",
+      "tests/firmware-p3/test_capture.c": "7ba65c5fe780586d76adb3bbaa524a85fa68e61075092316a52764c879f175f5",
+      "firmware/bench/p3/p3_target.c": "aa342d52eab09451944003e707cbfeaa4bd67a8a93bc19d87e15d4b867874290",
+      "firmware/bench/p3/p3.h": "2c5b51d982ae48b673722b4245af560336d2c3ba7161e2570df6a0bdb2d1a49f",
+      "tools/test_p3.py": "6252f15385b9e0abd1ec852630ef0d8dd553d926ceec95e158cd5a2f285c24c7"
+    }
+  },
+  "python": "18 tests passed",
+  "gdb_macro_test": "Redefine command \"p3_request\"? (y or n) [answered Y; input not from terminal]\nRead-only broadcast presence query. ONE physical gear must be connected.\nREQUEST_TEST=c0de0008\n",
+  "gdb_limits": "p3_request replaced with print double; no target or SWD access",
+  "cubeide": {
+    "status": "CubeIDE P3_Debug built; no hardware accessed",
+    "objects": [
+      "P3_Bench/p3_commission.o",
+      "P3_Bench/p3_protocol.o",
+      "P3_Bench/p3_runtime.o",
+      "P3_Bench/p3_target.o",
+      "P3_Common/startup_stm32f103c8tx.o",
+      "P3_Common/system_stm32f1xx.o"
+    ],
+    "configuration": "smarthouse_bridge/P3_Debug",
+    "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf"
+  },
+  "portable": {
+    "target": "STM32F103x8, 64 KiB Flash / 20 KiB RAM, HSE 8 MHz required",
+    "mailbox": "0x20000000",
+    "status": "compiled; NOT flashed or HIL validated",
+    "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614",
+    "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   3660\t    124\t   2316\t   6100\t   17d4\tC:\\Users\\herna\\Documents\\SmartHomeBridge-repo\\build\\p3\\p3_bench.elf\n",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "4736ec32a039381fe7ca03c526db4948a02a0eb42e81c5b4cb63cf95d62b4308",
+      "firmware/bench/p3/p3_target.c": "aa342d52eab09451944003e707cbfeaa4bd67a8a93bc19d87e15d4b867874290",
+      "firmware/bench/p3/p3_runtime.c": "fddde5ddbaeb43477dfee72b445145af5ed2f7f38d9b749ee489a6ad42cbab1e",
+      "firmware/stm32/Core/Src/system_stm32f1xx.c": "6f13b57054f33b4dcb8f3f23fa05b2942d9dca8abd9a2a08ecde6f99693505a5",
+      "firmware/stm32/Core/Startup/startup_stm32f103c8tx.s": "a9a5fc7ed5ff617527dd98b3092830f4d17ed4bf57c99eac2c53bdb514ce138c",
+      "firmware/bench/p3/p3.h": "2c5b51d982ae48b673722b4245af560336d2c3ba7161e2570df6a0bdb2d1a49f",
+      "firmware/bench/p3/STM32F103C8-p3.ld": "648465cc37e8c5a79ef1c0e2a602e86695dc5a9bde9714b92989d2d8f2ffd7dc",
+      "tools/build_p3.py": "3571ac6188f9bb8aa1132c3177a8aa3c2135001c19385aa4562861d65bbc6d79"
+    },
+    "artifacts": {
+      "p3_bench.elf": "56f7ef3116aae616c710f184648df6ebbc44e3c56cb789bff9b2d4bb96d6938a",
+      "p3_bench.bin": "16c1379578b0832509921206cfe054a4beeab6882acdbbdcb02b377bbe0370a9",
+      "p3_bench.hex": "a810a5eebef259e4826332dd10512d048f8de3e3ccdee98f9cea1b474bee120d"
+    }
+  },
+  "cubeide_elf_sha256": "98cdc74e208c14c09ebd3e613aab00de7a0331fcc065f7ccf6c3d5cb73f3e38c",
+  "hardware": "No hardware accessed, programmed or validated by assistant"
+}

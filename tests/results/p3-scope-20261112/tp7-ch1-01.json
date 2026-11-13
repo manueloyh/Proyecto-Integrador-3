@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-12",
+  "source": "User supplied oscilloscope photograph and confirmed Se tomo en tp7",
+  "instrument": "Tektronix TBS1042",
+  "active_channel": "CH1 only; same channel can be reused sequentially",
+  "probe_tip": "TP7 / PA8 confirmed by user",
+  "ground_reference": "TP6 prescribed; user has not explicitly reconfirmed it in photo follow-up",
+  "physical_probe_attenuation": "Not explicitly confirmed; channel probe-menu attenuation not visible",
+  "operation": "p3_probe was requested in preceding instructions; exact command/status associated with photograph not pasted in this message",
+  "image": "tests/results/p3-scope-20261112/tp7-ch1-01.jpeg",
+  "sha256": "4ab4e4dd81ae9f57b0330f15933d493a01cfa0091c14c4430d4e6b8a14d91ebd",
+  "screen_readings": {
+    "acquisition": "Acq Complete",
+    "vertical_scale": "CH1 1.00 V/div displayed",
+    "horizontal_scale": "M 2.50 ms/div displayed",
+    "trigger": "CH1 falling, displayed level 1.52 V",
+    "trigger_holdoff": "500.0 ns displayed",
+    "scope_clock": "Photo displays 12-Nov-26 15:51; not used as a verified bench timestamp"
+  },
+  "observation": "Single visible train of pulses on confirmed TP7, idle HIGH before and HIGH again after. Qualitative physical evidence of TX activity.",
+  "limits": [
+    "No raw waveform/CSV or cursor timing provided",
+    "Do not declare bit-perfect 0xFF91, conformance or driver receipt from photograph",
+    "Absolute voltage not accepted until physical and menu attenuation match verified",
+    "Only TX measured; RX, bus waveform and backward reply not yet observed"
+  ],
+  "next": "Power down driver/bus/MCU before moving probe. Reuse CH1 tip at TP8 and ground only TP6. Set 5 ms/div, trigger CH1 Edge/Rising at about 1.5 V with trigger left of display and Single. Reinitialize MCU as necessary, power bus/driver, capture one p3_probe and mailbox. RX idle LOW; expect possible HIGH pulses echoing forward bus LOW; inspect later backward separately. No probe ground to DA/GND_DALI/DALI_B.",
+  "later_setup_clarification": {
+    "protective_earth": "User later confirmed receptacle has no PE",
+    "effect": "Prior waveform retained as observed, but measurement setup not accepted; stop instrument use until corrected. Missing PE is not equivalent to isolated input."
+  }
+}

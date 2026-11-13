@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-12",
+  "source": "User supplied result in follow-up to planned no-LED comparison",
+  "condition": "No LED per ongoing comparison; wiring/removal/power sequence not independently observed",
+  "operation": "p3_probe",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 2,
+    "last_tx": 65425,
+    "last_rx": 256,
+    "frames": 1,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 55,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 1
+  },
+  "capture": {
+    "edge_count": 0,
+    "overrun": false,
+    "captured": [
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      }
+    ]
+  },
+  "test_result": "FAIL: no presence response to 0xFF91 in no-LED comparison",
+  "comparison": "Same visible result as probe with LED: NO_REPLY, 55 ms, one request, no RX edges/errors. Removing LED did not recover communication in this observed comparison.",
+  "limits": [
+    "No current J6 voltage supplied with this result",
+    "No oscilloscope waveform; valid TX delivery is unproven",
+    "Capture only collects response window, not forward TX echo",
+    "No proof of driver damage or confirmed short",
+    "An additional short-address assignment cannot be inferred as a remedy"
+  ],
+  "next": "Stop repeated scans/probes and keep no-load Vo terminals protected. Companion performs single-shot MCU-side TP7/TP8 capture relative to TP6; use documented isolated-domain constraints. No ON/assign or firmware change until evidence narrows cause."
+}

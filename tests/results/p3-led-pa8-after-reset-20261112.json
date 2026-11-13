@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-12",
+  "source": "User reports MCU had been reset before register reads",
+  "condition": "After MCU reset; initialization state/mailbox not supplied in this message",
+  "pa8_odr_bit8": 1,
+  "pa8_idr_bit8": 1,
+  "gdb_outputs": [
+    "$2 = 1",
+    "$3 = 1"
+  ],
+  "interpretation": "PA8 output latch and sampled pin are HIGH after reset. These readings cannot establish release state after preceding failed scan/OFF; previous capture may have been lost. No proof of firmware or hardware root cause.",
+  "next": "One bounded OFF reproduction only if P3 initialized idle and bus stable around prior 18 V with driver powered; retain target paused after automatic terminal stop, read mailbox/PA8 ODR+IDR/PB10 and measure J6 without reset or another command. Stop powered test if bus not stable before request; no ON/assign/repeated scan."
+}

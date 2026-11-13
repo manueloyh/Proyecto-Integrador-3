@@ -2,7 +2,11 @@
 
 Estado al cierre del 11/11/2026: **tanda funcional con un LCM-40DA aprobada; A queda en dirección corta 0 y el LED estuvo desconectado**. Se verificaron scan, negativos, recuperación y asignación 0→1→0 con respuesta tras los cortes informados. [Resultados y límites](../../tests/results/P3-UN-DRIVER-20261111.md) · [Cierre y próximo paso](../reports/cierre-sesion-20261111.md).
 
-P3 es una utilidad de banco independiente. No implementa el gateway V1, KNX/UART, entradas locales, órdenes de iluminación, FreeRTOS ni UI. No se fusionó la rama firmware/v1-integracion-banco. Las configuraciones Debug/Release originales conservan el ensayo PWM; para DALI usar **P3_Debug**.
+**Incremento 12/11/2026:** se agregan OFF y pulsos de nivel para el único driver 0, con readback y apagado posterior. Usuario informa LED montado y conectado, 350 mA; ensayo físico de iluminación pendiente. Seguir [primera prueba con LED](ensayo-led-p3.md) antes de usar las macros nuevas. El montaje sin LED descrito abajo corresponde a la tanda del 11/11.
+
+P3 es una utilidad de banco independiente. No implementa el gateway V1, KNX/UART, entradas locales, FreeRTOS ni UI. No se fusionó la rama firmware/v1-integracion-banco. Las configuraciones Debug/Release originales conservan el ensayo PWM; para DALI usar **P3_Debug**.
+
+**Control con switch (nuevo):** [Local_Debug, J1/PA0](control-switch.md) es una aplicación distinta dentro del mismo proyecto. Mantiene ON hasta abrir el switch; P3_Debug conserva sus pulsos de dos segundos. No usar macros manuales P3 mientras Local_Debug posee el bus.
 
 ## Proyecto y fuentes
 
@@ -68,8 +72,13 @@ Primero dejar P3 inicializado y pausado en reposo, como arriba. Energizar despu�
 |---|---|
 | p3_status | Leer mailbox, no transmitir |
 | p3_scan | Consultar direcciones 0–63 sin cambiarlas |
+| p3_probe | Una consulta de presencia broadcast de solo lectura; único equipo físico, nuevo ELF requerido |
+| p3_diagnose0 / p3_driver_status | Consultas de límites/fade/estado/nivel de 0 y lectura de diagnóstico, sin configuración persistente |
 | p3_assign0 / p3_assign1 | Cambiar deliberadamente la dirección del único equipo y verificarla |
 | p3_verify0 / p3_verify1 | Diez consultas de presencia a 0 o 1, sin reasignar |
+| p3_off0 | OFF al equipo 0 y lectura de nivel cero |
+| p3_on0 / p3_level0 N | Pulso de unos 2 s al código 160 / N (1–200), seguido de OFF; seguir guía LED |
+| p3_light_status | Diagnóstico separado del último ensayo LED |
 
 Esperar la parada automática; **no pausar ni avanzar paso a paso durante BUSY/state=2**. Después leer p3_status. Estados: 0 BOOT, 1 WAITING, 2 BUSY, 3 DONE, 4 FAILED, 5 CLOCK_FAULT. Resultados: 0 NOT_RUN, 1 OK, 2 NO_REPLY, 3 BAD_REPLY, 4 IO_ERROR, 5 DEADLINE, 6 VERIFY_FAILED, 7 MULTIPLE, 8 BAD_COMMAND.
 
@@ -119,7 +128,7 @@ python -B tools/check_p3_cubeide.py --ide $env:CUBEIDE_CLI
 
 Definir esas variables con las herramientas locales. Para Zig, agregar --cc-arg cc. No se instalan compiladores ni se conecta hardware al ejecutar estos bancos. Pruebas: 3008 comprobaciones portables, 57998 del ISR real con registros dobles y 18 Python raíz. KNX conserva 205 pruebas. Los registros dobles no simulan señal analógica, latencia ni todos los efectos del periférico. Los reportes históricos conservan sus hashes y conteos; [último informe físico](../../tests/results/P3-UN-DRIVER-20261111.md).
 
-Pendientes: segundo LCM, osciloscopio a cargo del compañero, identificación física MCU/MPN, LED/ON-OFF/dimming y aceptación térmica. P3 no implementa órdenes de iluminación. El cierre actual no valida firmware V1 productivo, UART/B1, KNX→DALI completo ni resistencia de memoria/endurance.
+Pendientes: segundo LCM, osciloscopio a cargo del compañero, identificación física MCU/MPN, LED/ON-OFF/dimming y aceptación térmica. Órdenes de iluminación incorporadas el 12/11; validación física pendiente en la guía LED. El cierre actual no valida firmware V1 productivo, UART/B1, KNX→DALI completo ni resistencia de memoria/endurance.
 
 
 Aclaración registrada al retomar el 12/11: los 110 V proceden de OPEN CIRCUIT VOLTAGE (max.) de la ficha LCM-40DA, página 2, para 350 mA, y de la etiqueta Vmax=110V. Es un máximo especificado; no se midieron 110 V en este banco ni se asegura ese valor constante en cada estado. [Fuente oficial](https://www.meanwell.com/Upload/PDF/LCM-40DA/LCM-40DA-SPEC.PDF#page=2). [Resumen para otra sesión](../../CONTINUAR.md).

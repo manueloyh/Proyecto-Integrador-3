@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-12",
+  "source": "User suspects optocouplers damaged and clarifies direct bus probing",
+  "operator_hypothesis": "Suspected burned isolators; no individual U3/U4 measurements supplied",
+  "direct_measurement_report": "Passive probe tip and reference clip were connected to opposite bus terminals; user reports scope still works but no signal captured on command",
+  "scope": "Tektronix TBS1042; prior report supply receptacle lacks protective earth; no correction reported",
+  "unknowns": [
+    "Which J6 terminal received reference clip",
+    "Grounds/USB/PSU interconnections and 24-V PSU model",
+    "Vertical scale, attenuation, coupling and trigger for direct-bus attempt",
+    "Single still armed versus completed flat trace",
+    "Idle DC level/polarity on screen",
+    "Correct 16-bit TX waveform and U3 input current/output behavior",
+    "Any individual isolator or Q4 test proving damage"
+  ],
+  "interpretation": "No captured waveform with unspecified trigger/reference does not prove bus never switched or U3/U4 damaged. A 1.5-V logic trigger may not cross measured bus waveform; reversed reference can invert DC polarity. Do not infer damage or safety from scope remaining operational. U4 could show no transitions because no bus modulation reaches it; both isolators not confirmed faulty.",
+  "next": "Deenergize before removing passive probe from bus; preserve existing screen without repeating setup. Ask which terminal held reference and whether acquisition completed. Review TX chain (3V3/U3/R17 and U3 output/R15/R16/Q4/D3), supplies, wiring and instrument method before replacing parts. No firmware or BOM changes.",
+  "trigger_followup": {
+    "source": "User: Tenes razon, teniamos mal el trig, ahora probamos de vuelta",
+    "finding": "User confirms prior trigger configuration was wrong",
+    "interpretation": "Previous no-capture report cannot confirm absent bus modulation or burned isolators. New capture/result still pending.",
+    "instrumentation_status": "No PE correction or differential/reference method confirmed; repeated direct passive-probe bus measurement not instructed.",
+    "next": "Resolve proper TBS1042 PE and reviewed method before energized direct-bus capture; preserve revised scope settings/photo/status. No component replacement based on prior no-capture."
+  }
+}

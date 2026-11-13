@@ -1,6 +1,18 @@
 # Continuidad para el equipo y Codex
 
-Actualizado: **12/11/2026**. Este documento resume la conversación y el trabajo integrado; no es una transcripción. Leerlo al retomar y contrastar Git y las últimas entradas de la bitácora antes de editar. La entrega P3 del 11/11 está publicada en main en **4e90a8bec54a8844ea87366dd75953046e3522bf**.
+> **Cierre confirmado (103):** ON/OFF por switch funciona en **J1/PA0**, según el usuario. No se quemó la entrada; el cambio provisional a J2 fue retirado. Leer [cierre de la sesión del12/11](docs/reports/cierre-sesion-20261112.md), actualizado el13/11 para publicación autorizada en main. J1/JP1 1–2/JP2 abierto es la configuración final.
+
+Actualizado: **13/11/2026**, cierre del ensayo del12/11.  Incremento LED: [guía de ensayo](docs/firmware/ensayo-led-p3.md); OFF/pulsos observados físicamente; aplicación local: PA0 responde (100), política de diagnóstico corregida (101) y ON/OFF por switch en J1 confirmado por usuario (103). El usuario confirmó A=0, LED fijado con pasta térmica y conectado, DIP 350 mA. Este documento resume la conversación y el trabajo integrado; no es una transcripción. Leerlo al retomar y contrastar Git y las últimas entradas de la bitácora antes de editar. La entrega P3 del 11/11 está publicada en main en **4e90a8bec54a8844ea87366dd75953046e3522bf**.
+
+> **Estado final del ensayo del12/11 (103):** ON/OFF manual del LED funcionan con placa de reemplazo; dimming exacto 160→159/180→176 sigue pendiente. Nuevo programa **Local_Debug de solo switch J1/PA0**, sin ADC/potenciómetro por última instrucción del usuario: cerrado mantiene ON, abierto OFF, sin temporizador de dos segundos. [Guía de conexión/carga](docs/firmware/control-switch.md), [evidencia software](tests/results/local-switch-software-20261112.json). Primer ensayo físico falló por STATUS=2; corrección 101 permite pedido deliberado ON conservando aviso y bloqueo por bit0/transporte. 61 checks locales y CubeIDE Local_Debug OK; usuario confirma ON/OFF funcional en J1/PA0. No se recibió dump posterior que acredite limpieza de STATUS=2. [Evidencia actual](tests/results/local-switch-lamp-diagnostic-fix-20261112.json). Arrancar con switch abierto; JP1 1–2 usa R1=10 kΩ existente, JP2 abierto. No agregar otro pull-up.
+
+> **Instrumentación pendiente:** usuario informa TP8 sin señal y confirma toma sin tierra de protección para TBS1042 (088). Detener uso de ese scope hasta contar con PE verificada y cable correcto; ausencia de PE no significa entrada aislada. No medir bus con pinza pasiva. No se informó corrección PE ni captura instrumental de reemplazo. La respuesta DALI posterior con otra placa no valida por sí sola el montaje de instrumentación.
+
+> **Antecedente de avería (090–092):** sospecha de U3/U4 no confirmada por componente; trigger previo también fue incorrecto. El usuario reemplazó la placa y recuperó respuesta broadcast. Conservar la placa anterior identificada para diagnóstico posterior; no atribuir qué componente falló ni cómo se dañó sin evidencia.
+
+> **Última comprobación (094):** tras aviso 093, usuario lee P3 WAITING, clock=8 MHz, g_p3_light.version=1, símbolo 0x20000058 y .text matched. Guarda actual coherente: repetir solo OFF sin regrabar y registrar readback/observación. Valores iniciales de off_level no cuentan como apagado observado. Ver avance 095: actuación visible observada, verificación exacta de nivel pendiente.
+
+> **Historial Local_Debug (098–103):** primer intento sin respuesta; se detectó bloqueo de perfil por STATUS=2 y se corrigió la política. Posteriormente usuario confirma ON/OFF funcional en J1/PA0. Su descripción de «estado raro» no tiene causa exacta acreditada; no se declara daño de entrada. Ver [reporte](tests/results/local-switch-01-no-response-20261112.json).
 
 ## 1. Leer y sincronizar
 
@@ -22,8 +34,8 @@ SmartHome Bridge es un prototipo KNX↔DALI con entradas locales. **PC/Python tr
 | Banco P3 STM32↔DALI | Implementado y ensayado con un LCM; utilidad independiente sin RTOS ni KNX |
 | Driver A | Quedó en dirección corta **0**, verificado tras los cortes ensayados |
 | Driver B / ambos juntos | Sin ensayo todavía; no asumir que B tenga 1 o esté sin dirección |
-| LED / ON-OFF / dimming / térmica | LED desconectado durante P3; no probados, P3 no ofrece esas órdenes de iluminación |
-| Osciloscopio | Pendiente para el compañero; el usuario decidió no hacer esa parte en esta sesión |
+| LED / ON-OFF / dimming / térmica | ON/OFF manual observado; dimming exacto y térmica pendientes. ON/OFF por switch J1/PA0 confirmado por usuario (103); dimming exacto y térmica pendientes |
+| Osciloscopio | Usuario aportó captura TX TP7; captura/método DA/RX y corrección PE pendientes de evidencia |
 
 P3 no valida el firmware gateway completo. No fusionar por inferencia origin/firmware/v1-integracion-banco: se revisó en 0249502 durante la jornada, sin fusionarlo. Ese hash es una referencia histórica; consultar su estado remoto antes de trabajar allí.
 
@@ -102,7 +114,15 @@ Perfiles/rutas de herramientas, binarios y preferencias personales no se publica
 1. **B:** preparar su cableado con todo apagado, A fuera del bus. Scan B antes de asumir dirección; asignar/verificar 1 según estado y repetir verify1 tras corte. Mantener A en 0.
 2. **Dos equipos:** conectar ambos solo después de verificar cada uno; demostrar consultas individuales a 0 y 1 sin respuestas simultáneas broadcast. No declarar coexistencia ya probada.
 3. **Compañero:** medir TX/RX con osciloscopio y documentar modelo, referencias y capturas.
-4. **LED:** usuario quiso probar órdenes reales de prender/apagar, pero eligió terminar antes los ensayos previstos. Preparar carga/disipación y órdenes de iluminación en un incremento específico; no fingir que las queries de presencia validan luz.
+4. **LED:** usuario quiso probar órdenes reales de prender/apagar, pero eligió terminar antes los ensayos previstos. Incremento 12/11 implementa OFF y pulso de nivel a 0: seguir guía LED y registrar readback más observación visual. La CPU debe correr para ejecutar OFF; no es corte de seguridad. No fingir que presencia valida luz.
 5. **Gateway V1:** después y según tarea: B1 binario, UART física/retorno y composición con firmware, sin romper el contrato Python/STM32.
 
 El estado físico actual de energización/conexiones debe confirmarse al retomar: se indicó cierre seguro, pero no se recibió confirmación de apagado. El resumen de conversación no autoriza encender, regrabar, reasignar ni publicar trabajo futuro fuera del pedido vigente.
+
+### Estado final de control local (103)
+
+Se conserva **J1/PA0**, contacto seco J1.1↔J1.2, JP1 1–2 (R1=10 kΩ existente), JP2 abierto. El usuario retiró la sospecha de daño y confirmó que el LED prende/apaga con el switch en J1. El cambio preparado a J2/PA1 se retiró antes de publicar. No atribuir el «estado raro» del programa a una causa única sin nuevo registro. [Evidencia visual informada](tests/results/local-switch-05-visual-pass-20261112.json).
+
+Firmware: Local_Debug/smarthouse_bridge_local.elf y perfil smarthouse_bridge Local OpenOCD; banco manual separado P3_Debug. Arranque OFF, apertura inicial requerida, antirrebote30 ms, ON160 acotado y OFF al abrir, sin temporizador de dos segundos. Bit1 de STATUS conserva aviso de lámpara sin bloquear por sí solo una solicitud deliberada ON; bit0 de equipo y transporte siguen inhibiendo. last_result=OK no certifica lámpara sana. MIN149/MAX254/FADE89 se leyeron antes; el aviso y las diferencias 160→159/180→176 siguen sin cierre exacto. Sin cambios de fade/NVM/dirección ni gateway V1.
+
+Validación: 4337 comprobaciones de protocolo,57998 de ISR con registros dobles,61 de switch,18 Python raíz,205 KNX y verificación de archivos hardware aprobadas. CubeIDE Local_Debug y P3_Debug compilan sin errores/advertencias; fuentes Debug/Release conservadas. La confirmación física es reporte visual del usuario, sin hash nuevo de imagen cargada ni mailbox posterior. [Cierre](docs/reports/cierre-sesion-20261112.md). Publicación autorizada directamente en main; consultar git log para identificar el commit de entrega, sin rama intermedia ni merge artificial. Preferencias personales del IDE y productos generados se conservan locales.

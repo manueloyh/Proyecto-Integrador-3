@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-12",
+  "source": "User-pasted GDB scan result and report of bus falling again",
+  "operation": "p3_scan after OFF NO_REPLY",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 3,
+    "last_tx": 23441,
+    "last_rx": 256,
+    "frames": 46,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 2530,
+    "dma_errors": 0,
+    "rx_errors": 1,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 2
+  },
+  "visual_electrical_report": "User reports bus fell again; no numeric voltage, timing, temperature or short location supplied in this message",
+  "interpretation": "Scan aborted BAD_REPLY on attempted presence query 0x5B91 (short address 45); 46 requested frames, zero valid answers, one RX error. Does not identify a gear at 45 or establish absence of all gear. Earlier reported short remains relevant but recurrence/root cause is unproven.",
+  "test_result": "FAIL: scan incomplete; bus stability and communication not demonstrated",
+  "next": "Stop driver and 24-V bus supply without changing wires. Retain MCU powered and paused to capture edge_count, overrun, captured and PA8 ODR bit8. Then deenergize MCU before wiring inspection. Identify location and repair of original short before staged electrical isolation; no ON/assign/scan repeats or guard bypass.",
+  "operator_clarification_short_unconfirmed": {
+    "source": "User clarification: not sure there was a short; same bus behavior before and after, bus falls on sending a command",
+    "confirmed_short": false,
+    "symptom": "Bus falls on command transmission according to user",
+    "persistence_after_terminal_halt": "Not yet clarified; async question pending",
+    "interpretation": "Withdraw short-circuit diagnosis/repair assumption. Prior numerical measurements and GDB results remain valid reports, but exact causal timing of early readings is uncertain. A transient bus low is part of signaling; persistent low after terminal halt needs isolation. Neither is established as a root cause by this clarification.",
+    "code_review": "p3_target.c exchange/done and main terminal path invoke release(): TIM1 DIER=0/CR1=0, DMA1 channel5 CCR=0, PA8 BSRR bit8 set. Intended software idle is HIGH, but register intent is not physical measurement. No source change made.",
+    "next": "No repeat commands/reset/reflash. Read PA8 ODR and IDR while target remains paused; keep driver/bus supplies off during extended analysis and retain MCU for diagnostics. Clarify whether bus stays low after terminal halt before deciding next powered measurement."
+  }
+}

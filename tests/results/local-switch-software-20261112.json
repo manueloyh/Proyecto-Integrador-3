@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-12",
+  "scope": "Switch-only local bench and read-only DALI profile/status; potentiometer explicitly deferred by user",
+  "native": {
+    "local_output": "Local maintained switch: 46 checks OK; debounce, persistent ON, readback, recovery and wrap\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4337; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 57998 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "c5bbbf7147ec5c130658a16656fd8f8bd1abc1da5669ed6e25449a547dbc5a00",
+      "tests/firmware-p3/test_p3.c": "da10dbb493ce49955bc163b80fc2a0b2e3b7e99d55c692271bba39d0b2f4d0a4",
+      "tests/firmware-p3/test_capture.c": "7ba65c5fe780586d76adb3bbaa524a85fa68e61075092316a52764c879f175f5",
+      "tests/firmware-p3/test_local.c": "3af18a7d5c27b5f1622078909666e168b70a23bc5dc823b787d5b4448d0290a7",
+      "firmware/bench/p3/p3_local.c": "ebf821f9cb5db2be0a762f5a087e24b80571c5d00e9f2192a2785e4411939ac0",
+      "firmware/bench/p3/p3_local.h": "ac2ec6b294d9062472ddf01338ddd7ca521d4d31820bc5e53b34fd48af3f582c",
+      "firmware/bench/p3/p3_target.c": "8734cc0fcc94e52fbcc248740037582a61fcd9a28a17ff559bfd33a87b2d15f5",
+      "firmware/bench/p3/p3.h": "779a4b21ae13bf1b49ed77f034cfbcf0226f3ab5223e99d18c5d4e8e3909d12a",
+      "tools/test_p3.py": "70a24f6e69d97a9fa075c7782cd86809f49277a24248f5a8d41b6b64a1b91c1d"
+    }
+  },
+  "python_tests": "18 passed",
+  "hardware_source_check": "55 components, 135 connected pads, 4 active sheets; source/export check only",
+  "preserved_configs": [
+    "Debug",
+    "Release",
+    "P3_Debug"
+  ],
+  "cubeide_local": {
+    "status": "CubeIDE Local_Debug built; no hardware accessed",
+    "objects": [
+      "P3_Bench/p3_commission.o",
+      "P3_Bench/p3_local.o",
+      "P3_Bench/p3_protocol.o",
+      "P3_Bench/p3_runtime.o",
+      "P3_Bench/p3_target.o",
+      "P3_Common/startup_stm32f103c8tx.o",
+      "P3_Common/system_stm32f1xx.o"
+    ],
+    "configuration": "smarthouse_bridge/Local_Debug",
+    "artifact": "firmware/stm32/Local_Debug/smarthouse_bridge_local.elf"
+  },
+  "cubeide_p3": {
+    "status": "CubeIDE P3_Debug built; no hardware accessed",
+    "objects": [
+      "P3_Bench/p3_commission.o",
+      "P3_Bench/p3_local.o",
+      "P3_Bench/p3_protocol.o",
+      "P3_Bench/p3_runtime.o",
+      "P3_Bench/p3_target.o",
+      "P3_Common/startup_stm32f103c8tx.o",
+      "P3_Common/system_stm32f1xx.o"
+    ],
+    "configuration": "smarthouse_bridge/P3_Debug",
+    "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf"
+  },
+  "portable_local": {
+    "target": "STM32F103x8, 64 KiB Flash / 20 KiB RAM, HSE 8 MHz required",
+    "mailbox": "0x20000000",
+    "status": "compiled; NOT flashed or HIL validated",
+    "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614",
+    "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5064\t    444\t   2316\t   7824\t   1e90\tC:\\Users\\herna\\Documents\\SmartHomeBridge-repo\\build\\local\\p3_bench.elf\n",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "c5bbbf7147ec5c130658a16656fd8f8bd1abc1da5669ed6e25449a547dbc5a00",
+      "firmware/bench/p3/p3_target.c": "8734cc0fcc94e52fbcc248740037582a61fcd9a28a17ff559bfd33a87b2d15f5",
+      "firmware/bench/p3/p3_runtime.c": "fddde5ddbaeb43477dfee72b445145af5ed2f7f38d9b749ee489a6ad42cbab1e",
+      "firmware/bench/p3/p3_local.c": "ebf821f9cb5db2be0a762f5a087e24b80571c5d00e9f2192a2785e4411939ac0",
+      "firmware/stm32/Core/Src/system_stm32f1xx.c": "6f13b57054f33b4dcb8f3f23fa05b2942d9dca8abd9a2a08ecde6f99693505a5",
+      "firmware/stm32/Core/Startup/startup_stm32f103c8tx.s": "a9a5fc7ed5ff617527dd98b3092830f4d17ed4bf57c99eac2c53bdb514ce138c",
+      "firmware/bench/p3/p3.h": "779a4b21ae13bf1b49ed77f034cfbcf0226f3ab5223e99d18c5d4e8e3909d12a",
+      "firmware/bench/p3/p3_local.h": "ac2ec6b294d9062472ddf01338ddd7ca521d4d31820bc5e53b34fd48af3f582c",
+      "firmware/bench/p3/STM32F103C8-p3.ld": "648465cc37e8c5a79ef1c0e2a602e86695dc5a9bde9714b92989d2d8f2ffd7dc",
+      "tools/build_p3.py": "b1489bd80c37fa09e7ff211daeccd3e3ae268d3ebe8d26475505d3deec08188f"
+    },
+    "artifacts": {
+      "p3_bench.elf": "bd0667ffb4be325ce30f7e9a7569aa54b597f0816221c9902f1b8a10cc9d5a2b",
+      "p3_bench.bin": "801fcdcad9e03826dc6b787f8198a58af7ba3560f79b67fa87d060e0accb3a51",
+      "p3_bench.hex": "d389b93436eee127792797717e07d7c0160d144c093474019611833a552424cb"
+    }
+  },
+  "gdb_offline": "Redefine command \"p3_request\"? (y or n) [answered Y; input not from terminal]\nRead-only status, fade, limits and actual level of gear 0.\nREQUEST_TEST=c0de0009\nRead-only broadcast presence query. ONE physical gear must be connected.\nREQUEST_TEST=c0de0008\nUser command \"local_stop\":\n  if g_p3_local.version != 1 || g_p3.clock_hz != 8000000 || g_p3.state != 2\n    echo Local application is not ready; no request written.\\n\n  else\n    if g_p3_local.phase == 4\n      echo Local application is already stopped.\\n\n    else\n      thbreak p3_operation_finished\n      set variable g_p3_local.stop = 1\n      continue\n    end\n  end\n\n$1 = 88\n$2 = 296\n",
+  "gdb_limits": "Request sender mocked with print; local_stop definition loaded, not executed on hardware",
+  "elf_sha256": {
+    "Local_Debug": "6d24ed0e2d01d9f1837f093f8b5cbc9dc0a7f1e93e873c8143a75d1d52bf1d01",
+    "P3_Debug": "cc213c90ebf0f92880a8a068f0028453ea0a19d13892c3677d78e0921cbf5376"
+  },
+  "wiring": {
+    "switch": "J1.1 GND to J1.2 via dry maintained contact",
+    "JP1": "1-2, existing R1=10k",
+    "JP2": "open for software-debounce test",
+    "MCU": "PA0 / U1.25",
+    "internal_pull_up": "not enabled",
+    "ADC": "not configured"
+  },
+  "physical_status": "No new firmware programmed and no local-switch/diagnostic fade result observed by assistant; manual ON/OFF evidence from older bench remains historical",
+  "limits": [
+    "Not V1 RTOS/KNX gateway",
+    "No continuous thermal acceptance",
+    "Exact dimming discrepancy unresolved; no tolerance/fade/NVM change",
+    "Physical switch and live error recovery pending user test"
+  ],
+  "sources": {
+    "firmware/stm32/.cproject": "0027ee52afca4bcc7ac1417aaa45a1baf1f2d5590472b680acc286e2168db4ec",
+    "tools/openocd/configure_profile.ps1": "691559908171812037399e05dcddd438300a2620f26b4e3829cfd835ca265ea5",
+    "tools/check_p3_cubeide.py": "6abf0fb6305b2f726fb061879ae1b8354c74d6be30adfc181f6d16bee17c7e0f",
+    "tools/build_p3.py": "b1489bd80c37fa09e7ff211daeccd3e3ae268d3ebe8d26475505d3deec08188f",
+    "firmware/bench/p3/p3.gdb": "818c1790153ee0696e67ac70f77ca3ff6141bcc2f26a320e826d7ae37ce60e1d"
+  },
+  "configuration_note": "Post-build trailing-whitespace-only edit; configuration structure checked unchanged",
+  "final_fix": "Retry deadline applies only in START_OFF; ACTIVE remains responsive after 2^31 ms. Covered by local test.",
+  "cubeide_local_memory": {
+    "text": 5912,
+    "data": 444,
+    "bss": 2316
+  }
+}

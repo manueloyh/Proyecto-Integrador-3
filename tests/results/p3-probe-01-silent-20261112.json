@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-12",
+  "source": "User-pasted broadcast probe result and receive capture",
+  "operation": "p3_probe",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 2,
+    "last_tx": 65425,
+    "last_rx": 256,
+    "frames": 1,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 55,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 1
+  },
+  "capture": {
+    "edge_count": 0,
+    "overrun": false,
+    "captured": [
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      }
+    ]
+  },
+  "classification": "FAIL: no valid response to read-only broadcast presence query 0xFF91",
+  "interpretation": "Short address differing from 0 is not a sufficient explanation alone. No capture edges during receive window; cannot identify whether forward waveform reached gear, backward reply absent or RX path failed. No proof of driver damage.",
+  "debugger_note": "Repeated No breakpoint number 2 after terminal stop retained; no evidence of causality for DALI silence. matched compare output not supplied.",
+  "operator_next_plan": "User chooses to disconnect LED and test driver response without load, before physical TX/RX scope work reserved for colleague.",
+  "test_conditions": "Same firmware, DIP 350 mA, one gear and unchanged DA wiring; remove LED only with driver deenergized and output discharged. Keep Vo terminals separate and protected. No live load reconnection.",
+  "next": "Brief no-load p3_probe with gear and bus powered and MCU initialized, then p3_status/capture and J6 voltage; no ON/assign. If prior state retained no reset/reflash needed. If driver responds without LED, demonstrates load-associated difference in these attempts, not root cause. No response would leave PHY/power/wiring/gear causes open."
+}

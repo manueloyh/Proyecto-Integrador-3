@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-12",
+  "source": "User: No medimos nada en tp8; later confirms El enchufe tomacorriente no tiene tierra",
+  "instrument": "Tektronix TBS1042",
+  "tp8_observation": "No signal measured per user; no photograph, voltage, trigger state, macro/status, attenuation or capture settings supplied for TP8",
+  "protective_earth": "User confirms supply receptacle has no earth connection",
+  "interpretation": "TBS1042 is Class I earth-referenced instrument, not isolated by missing PE. Safe instrument use requires specified cord and verified PE. Do not continue scope measurements or connect common passive probe directly across DALI.",
+  "diagnostic_limits": "No TP8 waveform not yet distinguishable from waiting trigger, wrong setup/reference or actual lack of transitions. Prior TP7 photo remains qualitative observation, with missing PE now recorded as setup deficiency; no normative electrical acceptance.",
+  "next": "Switch off driver and bus supply; power scope off before changing connections. Arrange verified PE and proper cord or properly rated isolated/differential measurement equipment/method. Do not improvise earth via board, lift earth or connect passive probe common to floating bus. Once instrument setup corrected, inspect TP8 trigger/rising/settings before further diagnosis."
+}

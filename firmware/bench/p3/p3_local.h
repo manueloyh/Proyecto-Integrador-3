@@ -1,0 +1,26 @@
+#ifndef SHB_P3_LOCAL_H
+#define SHB_P3_LOCAL_H
+#include "p3.h"
+#define P3_LOCAL_DEBOUNCE_MS 30u
+#define P3_LOCAL_UPDATE_MS 500u
+#define P3_LOCAL_POLL_MS 1000u
+#define P3_LOCAL_HISTORY 8u
+/* Independent single-switch bench application, not the V1 RTOS gateway. */
+typedef enum { LOCAL_START_OFF, LOCAL_PROFILE, LOCAL_WAIT_RELEASE,
+               LOCAL_ACTIVE, LOCAL_STOPPED } P3LocalPhase;
+typedef struct { uint32_t ms, requested, sent, actual, status, result; } P3LocalReading;
+typedef struct {
+    uint32_t version, phase, stop;
+    uint32_t raw_closed, stable_closed, candidate_closed, candidate_since_ms, released, samples;
+    uint32_t minimum, maximum, on_level, requested, sent, actual, output_matches;
+    uint32_t gear_status, fade_time_rate, last_result, updates, polls, faults;
+    uint32_t last_io_ms, next_io_ms, history_count, history_next;
+    P3LocalReading history[P3_LOCAL_HISTORY];
+} P3Local;
+extern volatile P3Local g_p3_local;
+void p3_local_init(volatile P3Local *, uint32_t now);
+/* At 5-ms cadence from SysTick; no bus waits or GPIO writes. */
+void p3_local_sample(volatile P3Local *, uint32_t now, bool closed);
+/* Only the foreground owns the DALI exchanges. */
+void p3_local_step(volatile P3Local *, P3Port, volatile P3Mailbox *);
+#endif

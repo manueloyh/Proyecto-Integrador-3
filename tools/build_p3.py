@@ -1,4 +1,4 @@
-"""Build the standalone P3 bench, not the production gateway. Never flashes a target."""
+"""Build the P3 bench or local switch app, not the production gateway. Never flashes a target."""
 import argparse
 import hashlib
 import json
@@ -15,7 +15,10 @@ OUT = ROOT / 'build/p3'
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--arm-bin', default=os.environ.get('ARM_GCC_BIN'))
+    parser.add_argument('--local', action='store_true', help='Build maintained-switch app, not SWD pulse bench')
     args = parser.parse_args()
+    global OUT
+    if args.local: OUT = ROOT / 'build/local'
     suffix = '.exe' if os.name == 'nt' else ''
     cc = Path(args.arm_bin) / ('arm-none-eabi-gcc'+suffix) if args.arm_bin else shutil.which('arm-none-eabi-gcc')
     if not cc or not Path(cc).is_file():
@@ -24,7 +27,8 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     flags=['-mcpu=cortex-m3','-mthumb','-mfloat-abi=soft','-Os','-g3',
            '-ffunction-sections','-fdata-sections','--specs=nano.specs']
-    sources=[BENCH / n for n in ('p3_protocol.c','p3_commission.c','p3_target.c','p3_runtime.c')]
+    if args.local: flags += ['-DP3_LOCAL_APP=1']
+    sources=[BENCH / n for n in ('p3_protocol.c','p3_commission.c','p3_target.c','p3_runtime.c','p3_local.c')]
     sources += [VENDOR/'Core/Src/system_stm32f1xx.c',VENDOR/'Core/Startup/startup_stm32f103c8tx.s']
     includes=[BENCH,VENDOR/'Drivers/CMSIS/Include',VENDOR/'Drivers/CMSIS/Device/ST/STM32F1xx/Include']
     objects=[]
@@ -57,6 +61,7 @@ def main():
             'artifacts':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [elf,OUT/'p3_bench.bin',OUT/'p3_bench.hex']}}
     (OUT/'build-report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(memory)
-    print('P3 build OK: starts idle, explicit SWD command required. No target programmed.')
+    print('Local app built; starts OFF and waits for switch release. No target programmed.' if args.local else
+          'P3 build OK: starts idle, explicit SWD command required. No target programmed.')
 if __name__=='__main__':
     main()

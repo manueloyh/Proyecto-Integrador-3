@@ -37,3 +37,7 @@ Actualización: con BOOT0=1/BOOT1=0 el usuario informa conexión; con BOOT0=0 vu
 ## Estado al cierre
 
 El usuario completó carga y ensayos funcionales con un LCM en la imagen con full SWJ, sin WFI y RX secuencial CH3. A queda en 0. Los párrafos anteriores registran etapas del diagnóstico, no fallas pendientes que obliguen a recuperar por ROM cada vez. Usar la [guía actual](../../docs/firmware/banco-p3.md) y el [cierre](../../docs/reports/cierre-sesion-20261111.md). Osciloscopio, B y actuación LED siguen pendientes.
+
+## Aplicación de switch mantenido
+
+El mismo proyecto tiene **Local_Debug**, imagen Local_Debug/smarthouse_bridge_local.elf. Generar un perfil aparte con `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/openocd/configure_profile.ps1 -Configuration Local_Debug`. Se usa el mismo servidor externo, nunca dos a la vez. El perfil es **smarthouse_bridge Local OpenOCD** (GDB Hardware Debugging), conserva reset/compare/source y no arranca solo. F8 inicializa; después la CPU debe correr para leer J1/PA0. [Montaje, funcionamiento y diagnóstico](../../docs/firmware/control-switch.md). No se regenera CubeMX ni se reemplazan Debug/Release originales. P3_Debug sigue siendo el banco de comandos temporizados.

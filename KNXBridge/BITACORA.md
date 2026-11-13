@@ -1124,3 +1124,290 @@ Invocación de pruebas (el ejecutable local se seleccionó con ruta explícita):
 **Descubrimiento:** AGENTS.md y README enlazan el resumen como entrada al retomar; cierre y guía P3 lo referencian. La fuente de contratos V1/ADRs no cambia y la bitácora/evidencias siguen conservadas. A queda documentado en 0, B/ambos y actuación LED/térmica no se presentan como probados. No se afirma apagado físico ni se hereda autorización para acciones futuras ajenas a la tarea vigente.
 
 **Verificación y publicación:** cambios exclusivamente documentales; se revisarán enlaces locales, formato y diff, sin repetir suites/compilar ni acceder a hardware. Se prepara commit y push normal a main según pedido explícito; el resultado se verificará contra el remoto y se comunicará. Sin modificaciones de firmware, KiCad, preferencias ni perfiles locales.
+## 071 — 2026-11-12 — Preparación de órdenes LED en P3_Debug
+
+**Pedido y montaje confirmado:** usuario quiere enviar órdenes al LCM y observar el LED. Confirma un solo driver en 0, LED montado con pasta térmica y conectado, DIP 350 mA. Ensayos anteriores del 11/11 fueron sin LED; no se atribuye luz observada a sus queries.
+
+**Implementación:** firmware/bench/p3/p3_commission.c y p3.h agregan OFF a 0 y pulso DAPC de 2000 ms, niveles enteros 1–200. Consulta presencia, mínimo/máximo, comprueba OFF previo, compara ACTUAL LEVEL después del pulso y manda/consulta OFF final. Errores conservan primera causa y ejecutan intento acotado de OFF, también desde fallo. No se reasignan equipos ni escriben escenas/fade/POWER ON/SYSTEM FAILURE. p3.gdb agrega p3_off0, p3_on0 (código 160), p3_level0 y p3_light_status. Diagnóstico separado g_p3_light de 32 bytes mantiene mailbox anterior de 88 bytes/v1 sin romper helper Python. Códigos son DALI logarítmicos, no porcentajes; mínimo informado limita expected. Mínimo mayor que el tope del banco se rechaza.
+
+**Verificación de software:** 4051 checks C portables (200 niveles, límites/clamping, readback cero válido, dirección ausente, lecturas incoherentes, fallas/corrupción en cada posición y limpieza), 57998 checks del ISR real con registros dobles y 18 Python aprobados. Compilador Zig local restaurado parcialmente desde ZIP previo, sin nueva descarga; ARM GCC portable y CubeIDE P3_Debug compilados, cero errores/advertencias. CubeIDE text=4224/data=124/bss=2316. GDB sin target carga macros y rechaza argumento ausente/0/201/1.5; tamaños de símbolos correctos. Evidencia tests/results/p3-led-software-20261112.json; ELF CubeIDE SHA-256 82c0c45950d5914ae8fec5e4f7dedc5aaac2f3a2d2d89ffa0d0aaa76496fc585. No se inició OpenOCD ni se grabó hardware.
+
+**Documentación y límites:** docs/firmware/ensayo-led-p3.md define carga, OFF primero, pulso después y registro separado de readback/observación. Guía P3, campaña y CONTINUAR enlazan el incremento; B/coexistencia, osciloscopio al compañero, térmica y KNX→DALI completo siguen pendientes. El autoapagado depende de CPU/bus: un halt no es corte de seguridad y energizar el LCM puede encender por su configuración anterior. Sin ensayo físico de luz aprobado todavía. Cambios locales preparados; sin commit/push solicitado en este incremento. Preferencias personales del IDE conservadas.
+
+## 072 — 2026-11-12 — Primer OFF con LED: bloqueo previo a transmisión
+
+**Salida del usuario:** p3_off0 para en p3_operation_finished. Mailbox $3: FAILED/IO_ERROR (state=4/result=4), last_tx=0x0100, last_rx=0x100, frames=1, answers=0, elapsed_ms=50, errores DMA/RX=0 y run_id=2. g_p3_light $4: requested=0, off_attempted=1, todos los niveles no observados=0x100. El usuario confirma que el LED no se apagó. p3_lightstatus fue un nombre mal escrito; p3_light_status funcionó. Evidencia completa tests/results/p3-led-off-01-io-error-20261112.json. No se conocen datos del run_id=1 de esta sesión.
+
+**Revisión de código:** coincide con retorno por la guarda previa a TX en exchange: requiere PB10 bajo y 12 ms sin flancos; vence a 50 ms. No llegó al arranque de DMA en este intercambio. frames cuenta solicitudes y last_tx palabra intentada; no acreditan OFF recibido. Esto no demuestra dirección perdida ni rechazo del comando por el LCM. No hay lectura actual de PB10/J6 para distinguir bus no disponible, bajo persistente o actividad. Se conserva el fallo como ensayo físico no aprobado.
+
+**Continuación:** no enviar ON ni repetir grabación/reset por inferencia. Indicar cortar alimentación del driver para no dejar LED encendido durante diagnóstico, conservando MCU y fuente del bus si son independientes. Mantener CPU pausada y obtener nivel PB10 y tensión diferencial J6 con multímetro, sin mover cables ni unir dominios. Driver apagado no implica bus apagado. No se controla hardware desde el asistente; apagado/lecturas aún pendientes de confirmación. Sin cambios de firmware ni nuevas suites por registrar este resultado.
+
+## 073 — 2026-11-12 — Bus en reposo observado después del fallo de OFF
+
+**Datos aportados:** lectura GDB de GPIOB.IDR bit10 devuelve $5=0; usuario informa 18 V entre bornes J6 con multímetro. Son nivel digital y tensión diferencial puntuales, coherentes con bus alto y RX invertido. La instrucción previa era apagar driver conservando fuente 24 V y MCU; el usuario no volvió a explicitar el estado del driver junto a estas lecturas. Se agrega seguimiento a tests/results/p3-led-off-01-io-error-20261112.json.
+
+**Interpretación:** bus disponible al medir, sin atribuir causa al fallo anterior ni demostrar ausencia de flancos por 12 ms. No se da por ejecutado OFF ni aprobado encendido. Siguiente paso guiado: alimentar nuevamente driver si estaba apagado, esperar arranque, leer PB10 y, solo si sigue en 0, repetir OFF y copiar p3_status/p3_light_status más observación visual. Si pasa a 1, conservar estado y medir J6 con driver alimentado antes de intentar otra orden. Sin reset/regrabación/cambio de código ni ensayo ON indicado.
+
+## 074 — 2026-11-12 — RX cambia a alto al alimentar el driver
+
+**Dato del usuario:** al conectar/alimentar el driver siguiendo el paso anterior, GPIOB.IDR bit10 devuelve $6=1. Contrasta con PB10=0 y 18 V en J6 del estado previo. No hay todavía medida de J6 con driver alimentado ni nueva orden OFF informada. Se conserva en el seguimiento de tests/results/p3-led-off-01-io-error-20261112.json.
+
+**Interpretación acotada:** RX dejó de indicar bus alto al muestrear; esta condición es compatible con bloqueo previo a TX, pero una muestra no identifica causa ni confirma caída física de tensión. No se cambia código, polaridad, dirección ni tiempos para forzar transmisión.
+
+**Paso indicado:** no enviar ON/OFF. Medir tensión continua diferencial entre J6.1/J6.2 con driver alimentado, sin mover cables ni unir dominios, y apagar después el driver para no dejar LED encendido durante diagnóstico. Conservar MCU/depurador y fuente independiente del bus. Según esa lectura se distinguirá si revisar carga/cableado del bus o receptor. Medición y apagado aún no informados.
+
+## 075 — 2026-11-12 — Tensión de bus cae a 0 V con driver conectado
+
+**Medición informada:** usuario midió 0 V entre bornes J6 con driver conectado en la condición guiada de alimentación. Junto con PB10=1, confirma ausencia de nivel alto del bus en esa condición; antes informó 18 V y PB10=0. No se aportan corriente, oscilograma ni inspección de conexiones. Evidencia actualizada en tests/results/p3-led-off-01-io-error-20261112.json.
+
+**Diagnóstico alcanzado:** la guarda previa a TX bloqueó coherentemente porque el bus no estaba en reposo alto. No es evidencia de rechazo de OFF ni motivo para reasignar, invertir RX o eliminar la guarda. Causa raíz aún abierta: cableado/corto, carga, fuente/limitador/interfaz o driver no aislados.
+
+**Continuación segura:** apagar driver, fuente 24 V y MCU antes de inspección. Comprobar que el par de J6 termina únicamente en DA+/DA− del LCM y el LED en Vo+/Vo−; PUSH, red y SYN no son bornes DALI. Pedir identificación clara de extremos/foto de borneras. No puentear limitador, DALI_B con GND_DALI ni dominios de masa; no hacer continuidad con alimentación aplicada ni reconectar LED energizado. Sin cambios de firmware ni nuevas órdenes indicadas. Apagado e inspección aún pendientes de confirmación del usuario.
+
+## 076 — 2026-11-12 — Cortocircuito informado; reinicio del ensayo OFF
+
+**Información del usuario:** «Habia un corto, vamos de vuelta». Hallazgo coherente con 18→0 V de bus al conectar driver, PB10=1 e IO_ERROR previo a TX. No se informó ubicación, reparación detallada ni medidas posteriores; no se declara recuperación ni ausencia de daño. Evidencia anterior conserva el fallo y agrega seguimiento, sin reclasificarlo como prueba negativa deliberada.
+
+**Continuación:** corrección/revisión del corto con todo desenergizado, un solo LCM en 0 y DIP 350 mA, LED montado. Con MCU inicializada/pausada, alimentar bus y driver; comprobar PB10=0 y tensión J6 con driver alimentado antes de repetir p3_off0. Leer p3_status/p3_light_status y confirmar apagado visual. Si bus vuelve a bajo, cortar driver sin insistir. No indicar ON hasta OFF aprobado ni reasignar/regrabar por este hallazgo. Sin cambios de firmware ni pruebas físicas ejecutadas por el asistente.
+
+## 077 — 2026-11-12 — OFF tras corto: bus a 18 V, consulta sin respuesta
+
+**Resultado del usuario:** LED no se apagó; bus informado a 18 V. p3_status $3: FAILED/NO_REPLY (state=4/result=2), last_tx=416 (0x01A0), last_rx=0x100, frames=2, answers=0, elapsed_ms=110, errores DMA/RX=0, run_id=1. p3_light_status $4 conserva niveles centinela y off_attempted=1. Evidencia tests/results/p3-led-off-02-no-reply-20261112.json. Se conserva aviso «No breakpoint number 2» tras parada temporal en hook terminal; no se atribuye el silencio DALI a ese aviso.
+
+**Interpretación:** a diferencia del IO_ERROR previo, se superó la guarda y terminaron los dos intercambios software: OFF 0x0100 y QUERY ACTUAL LEVEL 0x01A0 a dirección 0, sin respuesta válida en esta última. OFF por sí mismo no tiene confirmación backward. No se demuestra forma de onda, recepción ni nivel de luz; 18 V es medida continua, no caracterización TX/RX. Causa aún abierta: dirección/identidad actual, conexiones/PHY o equipo no aislados. No reasignar por inferencia ni declarar daño por el corto.
+
+**Próxima comprobación:** p3_scan de solo consulta, seguido de p3_status, para revisar respuestas en 0–63 sin escribir direcciones ni encender. Sin ON, assign, reset/regrabación ni modificación de firmware. Conservar observaciones y apagar driver entre tandas de diagnóstico para no prolongar iluminación sin aceptación térmica. No se ejecutó scan todavía desde este resultado.
+
+## 078 — 2026-11-12 — Scan interrumpido por BAD_REPLY y nueva caída de bus
+
+**Resultado informado:** p3_scan termina en hook, mailbox $5 state=4/result=3 BAD_REPLY, last_tx=23441 (0x5B91: consulta de presencia a 45), last_rx=0x100, frames=46, answers=0, máscaras=0, elapsed_ms=2530, dma_errors=0/rx_errors=1, run_id=2. Usuario informa que el bus volvió a caer, sin valor numérico ni momento exacto. Evidencia íntegra tests/results/p3-led-scan-01-bus-fall-20261112.json.
+
+**Interpretación:** scan no completó 64 direcciones y no detectó respuesta válida; dirección 45 es la consultada al fallar, no equipo encontrado. RX inválido no demuestra respuesta real del LCM ni motivo para relajar decodificador. Caída repetida requiere diagnóstico eléctrico; corto previo informado no acredita su localización ni reparación definitiva, y no se afirma causa raíz, daño o sobretemperatura.
+
+**Detención indicada:** apagar driver y fuente 24 V sin manipular conexiones, conservando MCU alimentada/pausada para guardar edge_count, overrun, captured y PA8 ODR bit8 antes de reset/reflash/otra operación. Luego retirar también alimentación MCU antes de inspección. Solicitar ubicación exacta del corto original y cómo se corrigió. No insistir con scan/OFF/ON ni assign; no puentear limitador/masas ni modificar guardas/temporización por este síntoma. Capturas, apagado e inspección todavía pendientes de información del usuario.
+
+## 079 — 2026-11-12 — Corrección: corto no confirmado; caída asociada al envío
+
+**Aclaración del usuario:** ya no está seguro de que hubiera un corto; comportamiento fue igual antes/después y el bus cae al enviar una orden. **Se retira la suposición de corto localizado/corregido** de la continuación 076–078. Esas entradas conservan cronología del reporte, no una causa demostrada. Tensiones y resultados GDB se conservan, pero el momento causal exacto de las primeras lecturas no está aislado. Los tres JSON de esta tanda agregan esta corrección.
+
+**Revisión de código actual:** exchange/done y main antes de p3_operation_finished llaman release, que deshabilita DIER/CR1 de TIM1, CCR de DMA1 canal5 y escribe PA8 HIGH en BSRR. Eso es intención del programa, no prueba física de liberación. No se identificó una causa suficiente para cambiar fuentes, bajar guardas o relajar el receptor. Las pruebas existentes del ISR no acreditan todos los efectos eléctricos de TX/DMA.
+
+**Diagnóstico solicitado:** distinguir lectura baja durante tráfico (el bus conmuta por diseño) de nivel persistente cerca de cero después de la parada terminal; pregunta pendiente al usuario. Leer PA8 ODR e IDR en la pausa actual antes de reset/reflash, sin repetir órdenes. Mantener driver/fuente bus apagados durante análisis prolongado, MCU alimentada para conservar evidencia. Si ODR y pin están altos, seguir aislamiento de interfaz/driver/fuente sin afirmar que toda temporización firmware quedó validada. Sin prueba nueva ejecutada ni código modificado.
+
+## 080 — 2026-11-12 — PA8 alto después de reinicio, no captura del fallo
+
+**Aclaración y lecturas:** usuario había reiniciado STM32 antes de leer GPIOA. ODR bit8 devuelve $2=1 e IDR bit8 devuelve $3=1. Se guarda tests/results/p3-led-pa8-after-reset-20261112.json. No aportó estado mailbox/clock en este mensaje ni confirmó duración de caída después de parada terminal.
+
+**Alcance:** PA8 alto coincide con reposo después del reset, pero no acredita liberación posterior a OFF/scan anteriores; no se descarta problema de TX/PHY/fuente/driver. La captura previa puede haber sido reiniciada y no debe presentarse como preservada. Sin motivo demostrado para regrabar/cambiar firmware.
+
+**Próximo ensayo acotado:** con P3 inicializado en reposo y bus estable cercano a 18 V con driver alimentado, una sola orden p3_off0. Esperar parada automática y, sin reset/F8/otra orden, leer p3_status, PA8 ODR/IDR y PB10, además de medir J6 después de la parada. Si bus no está alto antes, no enviar. No indicar ON, assign ni scan repetitivo. Apagar driver/fuente después de recoger datos para no prolongar ensayo. Resultado de esta reproducción aún pendiente.
+
+## 081 — 2026-11-12 — OFF sin efecto, bus y pines vuelven a reposo en esta reproducción
+
+**Datos del usuario:** p3_off0 termina FAILED/NO_REPLY, mailbox $4 last_tx=0x01A0, last_rx=0x100, frames=2, answers=0, elapsed_ms=110, errores DMA/RX=0 y run_id=1. LED sigue encendido; J6 quedó en 18 V después del comando. Seguimiento en la misma conversación: PA8 ODR $5=1, PA8 IDR $6=1 y PB10 IDR $7=0, sin nuevo reset informado entre operación y lecturas. Evidencia tests/results/p3-led-off-03-idle-no-reply-20261112.json. Aviso de breakpoint repetido conservado sin atribuirle causalidad.
+
+**Conclusión acotada:** bus alto y PA8 liberado al final de este intento; caída persistente no reproducida aquí. Esto no verifica forma de onda TX ni recepción por el LCM. El problema observable sigue siendo OFF sin efecto visual y consulta ACTUAL LEVEL a 0 sin respuesta. Corto no confirmado; no se da por reparado nada ni por validada toda la capa eléctrica.
+
+**Siguiente prueba:** consulta de presencia p3_verify0, que funcionó el 11/11, con driver y bus alimentados. Capturar p3_status, edge_count, overrun y captured antes de reset/otra operación. Si responde, distinguir presencia de lectura de nivel; si no, continuar diagnóstico de dirección/PHY sin reasignar por inferencia. Sin ON, cambio de firmware o nuevas pruebas ejecutadas por el asistente.
+
+## 082 — 2026-11-12 — Verify0 sin flancos; diagnóstico broadcast de solo lectura
+
+**Resultado físico aportado:** p3_verify0 falla VERIFY_FAILED (state=4/result=6), last_tx=0x0191, last_rx=0x100, frames=1, answers=verified=0, elapsed_ms=55, errores DMA/RX=0 y run_id=2. Captura edge_count=0, overrun=false y 24 entradas cero. Evidencia tests/results/p3-led-verify0-01-silent-20261112.json. Es silencio de esa ventana, no respuesta corrupta ni prueba de ausencia/dirección cambiada. No se confunde con BAD_REPLY del scan anterior.
+
+**Incremento diagnóstico:** p3_commission.c incorpora operación 8, QUERY CONTROL GEAR PRESENT broadcast 0xFF91; p3.gdb agrega p3_probe. Requiere un único equipo físico (confirmado en este banco). Una sola consulta sin iluminación, readdressing, commissioning o escritura persistente. Respuesta 0xFF produce OK, silencio NO_REPLY y corrupción BAD_REPLY. No determina dirección ni cantidad de equipos. Macros nuevas con ELF previo no bastan; requiere recompilar/cargar P3_Debug. Se preservan mailbox de 88 bytes/v1 y temporización/PHY/RX actuales; no se altera una guarda para forzar respuesta.
+
+**Software:** 4316 checks C portables, 57998 del ISR y 18 Python aprobados. Nuevo probe probado en las 64 direcciones y equipo sin dirección, silencio/byte inválido/corrupción/error/deadline; conserva nivel/dirección y no emite OFF/DAPC ni inicialización. ARM portable y CubeIDE P3_Debug compilados sin errores/advertencias. GDB sin target ejecuta p3_probe con p3_request sustituido por impresión y produce exactamente c0de0008. Evidencia tests/results/p3-probe-software-20261112.json. ELF CubeIDE SHA-256: 98cdc74e208c14c09ebd3e613aab00de7a0331fcc065f7ccf6c3d5cb73f3e38c. No se inició OpenOCD ni se grabó MCU desde el asistente.
+
+**Documentación y continuación:** guía LED, tabla P3 y CONTINUAR actualizados. Con driver/fuente apagados, cargar nuevo ELF por flujo CubeIDE/OpenOCD ya establecido; iniciar y pausar en reposo. Después alimentar bus/único driver y enviar solo p3_probe, leer status/captura y tensión posterior antes de reset. Si tampoco responde, revisión física TX/RX con compañero sigue pendiente; no deducir falla de dirección ni reasignar. Validación de iluminación aún no aprobada; sin ON indicado. Cambios locales sin commit/push nuevo solicitado.
+
+## 083 — 2026-11-12 — Probe broadcast silencioso; usuario elige comparación sin LED
+
+**Resultado físico del usuario:** p3_probe transmite consulta intentada 0xFF91 (last_tx=65425) y termina FAILED/NO_REPLY, frames=1, answers=0, last_rx=0x100, elapsed_ms=55, errores DMA/RX=0 y run_id=1. Captura edge_count=0, overrun=false y array de 24 elementos cero. Evidencia tests/results/p3-probe-01-silent-20261112.json. Aviso de breakpoint repetido no se interpreta como causa. No se aportó aquí salida matched ni nueva medición de J6.
+
+**Alcance:** una dirección corta distinta de 0 no explica por sí sola el silencio broadcast. Sigue sin observarse actividad en la ventana RX; eso no acredita emisión física válida, recepción por el LCM, ausencia de respuesta eléctrica o salud de toda la ruta RX. No se afirma driver averiado. Siguiente aislamiento de TX/RX con instrumento puede hacerlo el compañero según preferencia previa; todavía sin captura instrumental.
+
+**Nueva decisión del usuario:** probar sin LED antes de continuar. Se prioriza esta comparación sobre preparar otra prueba de osciloscopio. Desconectar carga únicamente con driver desenergizado y salida descargada; retirar fuente del bus antes de manipular cableado y conservar MCU para diagnóstico si no se modifica su conexión. Vo+/Vo− separados/protegidos, sin cortocircuitar. Mismo firmware, DIP 350 mA, único driver y par DA sin cambios. Repetir solo p3_probe, capturar status/RX y J6, sin ON ni assign. Prueba breve de comunicación sin carga, no operación indefinida o ensayo de luz. Si vuelve respuesta, indica diferencia asociada a carga en esos intentos sin aislar aún EMI/alimentación/cableado u otra causa. Si no, mantener diagnóstico abierto. Desconexión/resultados sin LED aún pendientes.
+
+## 084 — 2026-11-12 — Probe sin LED también silencioso; siguiente aislamiento instrumental
+
+**Resultado del usuario en comparación sin LED:** p3_probe termina FAILED/NO_REPLY (state=4/result=2), last_tx=0xFF91, last_rx=0x100, frames=1, answers=0, elapsed_ms=55, dma_errors=rx_errors=0 y run_id=1. edge_count=0, overrun=false y captured con 24 entradas cero. Evidencia tests/results/p3-probe-02-no-led-silent-20261112.json. No se aporta nueva tensión de J6 ni oscilograma en este mensaje.
+
+**Conclusión:** desconectar el LED no recuperó comunicación en los intentos comparados; no atribuir causa exclusivamente a carga, dirección o supuesto corto. El contador de captura cubre ventana backward; puede haber eco durante TX que el firmware descarta. No prueba emisión física ni daño del LCM. No corresponde repetir barridos o reasignar sin nueva evidencia.
+
+**Entrega para compañero:** docs/firmware/diagnostico-p3-tx-rx.md prepara captura única de p3_probe en TP7/PA8 y TP8/PB10, referencias solo TP6. Escalas/trigger propuestos sujetos al modelo/manual; registra formas TX/eco/backward y separa intención de software de medición. Masas GND/GND_DALI/DALI_B no se unen; DA/LED/red quedan fuera de la captura con sondas comunes. Documento no es ensayo ejecutado. Se respeta preferencia de dejar osciloscopio al compañero; no se lo exige al usuario ni se envían mensajes a terceros.
+
+**Estado:** sin cambios nuevos de firmware, build o suites por este resultado documental. Bus/driver se apagan al finalizar lectura para conservar terminales sin carga protegidos. Próximo trabajo depende de evidencia física TX/RX; no se propone ON/assign. Corto no confirmado, aceptación de iluminación pendiente y fallos preservados.
+
+## 085 — 2026-11-12 — Usuario dispone de Tektronix TBS1042; preparación de captura
+
+**Cambio de preferencia/contexto:** usuario informa que ahora tiene el osciloscopio y solicita guía para medir; confirma modelo Tektronix TBS1042. Se continúa esa tarea, sin mantener como bloqueo la preferencia anterior de dejar la medición al compañero. Cantidad/tipo/atenuación de sondas aún no respondidos.
+
+**Preparación:** se revisaron testpoints en lectura-esquematicos y manual oficial TBS1000 077-0760-00 (incluye TBS1042). Guía diagnostico-p3-tx-rx agrega menú de canales DC/atenuación coincidente, ACQUIRE Sample, 1 V/div, 5 ms/div, trigger Edge/CH1/Falling/Normal/DC a ~1,5 V y SINGLE. Trigger desplazado a izquierda para registrar TX y posible backward. Modelo tiene 2500 puntos; se retira expectativa genérica de 1 MS/s a 50 ms de ventana. La tasa real queda por registrar y una ampliación no crea muestras nuevas.
+
+**Conexiones indicadas:** con todo apagado, CH1 TP7/PA8, CH2 TP8/PB10, ambas referencias TP6/GND MCU. No medir J6/DA/salida LED/red con masas comunes ni unir GND_DALI/DALI_B. Una sonda permite empezar solo por TX, dejando limitación explícita. LED desconectado, 350 mA y un solo driver, firmware probe actual, sin ON/assign. Captura única p3_probe después de inicialización y armado Single. No se operó scope ni target desde el asistente; sondas conectadas, capturas y voltajes aún no informados. No se ejecutan suites/build por actualización documental.
+
+## 086 — 2026-11-12 — Primera foto instrumental en TP7; medición secuencial con CH1
+
+**Datos del usuario:** informa «Tengo solo chanel 1», aporta foto TBS1042 y confirma después «Se tomo en tp7». Se guarda foto original sin alterar en tests/results/p3-scope-20261112/tp7-ch1-01.jpeg y lectura/límites/hash en JSON contiguo. Pantalla muestra Acq Complete, CH1=1 V/div, tiempo=2,5 ms/div y trigger descendente CH1 a 1,52 V; holdoff=500 ns. Se ve tren de pulsos con reposo alto antes y después. No se recibió nuevo p3_status, menú de atenuación ni confirmación explícita del factor físico de sonda/masa junto con foto.
+
+**Conclusión acotada:** actividad física de TX en TP7 observada. No afirmar que la palabra sea exactamente 0xFF91, tiempos dentro de tolerancia, tensión absoluta correcta o llegada al driver; faltan cursores/CSV y atenuaciones verificadas. RX no se midió simultáneamente y edge_count anterior corresponde solo ventana posterior a TX.
+
+**Continuación con un canal:** conservar foto TX; apagar driver/fuente/MCU antes de mover punta a TP8. CH1 permanece como canal del instrumento aunque mida RX; masa solo TP6. Ajustar 5 ms/div para incluir respuesta posterior, trigger Edge/Rising (RX invertido), ~1,5 V, marca T a izquierda y SINGLE. Restaurar inicialización P3/reposo al reenergizar y ejecutar solo p3_probe, sin F8/Suspend durante operación. Guardar foto completa y p3_status. Se busca eco y posible backward para aislar ruta física, sin declarar dos capturas simultáneas. No se midió RX todavía ni se modificó firmware.
+
+## 087 — 2026-11-12 — Consulta sobre medición directa del bus
+
+**Pregunta del usuario:** si puede medir directamente el bus con el osciloscopio. Equipo confirmado TBS1042 y uso actual de una sonda/canal; no se informó sonda diferencial ni entrada aislada.
+
+**Respuesta y límite:** no indicar conectar una sonda pasiva común directamente entre J6. La pinza de referencia del osciloscopio de banco se referencia a tierra y puede unir dominios o crear retorno indebido según conexiones reales; GND MCU, GND_DALI y DALI_B no son intercambiables, ni el bus puede tratarse como SELV por su tensión continua medida. No levantar tierra del instrumento ni anular limitador. Una medición directa requiere sonda diferencial/instrumento aislado con rangos de modo común/diferencial y categoría adecuados y revisión del montaje. El multímetro diferencial en J6 ya usado es otra medición; no valida forma de onda.
+
+**Paso vigente:** seguir secuencialmente con CH1 en TP8 y referencia TP6, sondas movidas con alimentación retirada, para observar eco/retorno del lado MCU. No se prohíbe conceptualmente medir DA; se evita aplicar el método de masa común actual a ese dominio sin equipo/método revisados. Sin medición directa ni nuevas capturas recibidas.
+
+## 088 — 2026-11-12 — TP8 sin señal informada y tomacorriente sin tierra confirmado
+
+**Datos nuevos:** usuario informa «No medimos nada en tp8» y cuestiona por qué no medir bus porque el osciloscopio «no tiene tierra». A pregunta aclaratoria responde «El enchufe tomacorriente no tiene tierra». No aportó foto RX, estado de trigger/armado, tensión plana ni comandos de esa captura. Evidencia tests/results/p3-scope-20261112/tp8-no-signal-pe-missing.json; foto TP7 previa conserva observación e incorpora esta condición de montaje posterior, sin descartarla ni validarla como aceptación eléctrica.
+
+**Manual contrastado:** TBS1000 077-0760-00, General Safety Summary y Safety Class: TBS1042 es Clase I, referencia a tierra y requiere conductor PE conectado; retirar o carecer de tierra no crea aislamiento de entradas. Sonda común/chasis/BNC no son una medición diferencial flotante. El dominio DALI y su limitador no se referencian a GND MCU por inferencia.
+
+**Detención de instrumentación:** indicar apagar driver/fuente bus y apagar scope antes de cambiar conexiones; no continuar capturas con toma sin PE ni conectar pinza pasiva al bus. Usar alimentación/tierra verificadas y cable apropiado; no sustituir protección por pinza a placa ni un adaptador. Alternativa de medida diferencial/aislada requiere equipo y método con rangos/categoría adecuados, sin autorizar operar este scope sin su PE. Causa de silencio DALI aún abierta. Una vez corregida alimentación del instrumento, revisar configuración RX/trigger y capturar TP8; no se deduce fallo del receptor de un «no medimos nada» sin detalles. Sin cambios de firmware, nueva compilación ni operación física del asistente.
+
+## 089 — 2026-11-12 — Métodos para observar DA y aclaración de tierra de protección
+
+**Pedido:** usuario quiere ver la señal real del bus, señala TX observado y sostiene que suele usar el scope sin tierra. Se reconoce que medir DA es técnicamente posible; no se confunde limitación del montaje/equipo actual con imposibilidad general. TX en TP7 muestra pulsos, sin aceptación aún de todos sus bits/tiempos ni entrega al LCM.
+
+**Contraste de fabricante:** Tektronix, Floating Oscilloscope Measurements and Operator Protection (51W_10640_1), indica no anular protección mediante cable sin tierra o aislamiento de alimentación del scope. FAQ de Tektronix permite medición pseudo-diferencial con dos sondas y resta, referencias compartidas correctamente elegidas y límites de entrada respetados; no crea aislamiento ni reemplaza PE. Ficha LCM-40DA especifica ensayo I/P-DA 1,5 kVAC y O/P-DA 1,5 kVAC, que por sí solo no acredita SELV/aislamiento seguro de toda la instalación ni referencia común adecuada. No se atribuye conexión galvánica directa de DA a red por su rótulo primary-side.
+
+**Alternativas delimitadas:** sonda diferencial con rangos/categoría adecuados permite observar A−B con un canal, manteniendo PE del TBS1042. Dos sondas/resta puede ser alternativa tras revisar fuente de 24 V y referencias; no se dan todavía puntos de masa para implementarla porque fuente/otras conexiones y protección actual no están verificadas. DALI_B es retorno del limitador, no GND_DALI, y conectar referencias por inferencia puede alterar el circuito. Falta marca/modelo fuente 24 V y disponibilidad de segunda sonda: se preguntan sin pedir permisos ni operar hardware. No se reanuda uso del TBS1042 sin su PE por el historial de uso referido.
+
+**Estado:** sin cambios de código ni nuevo ensayo. Mediciones/documentación preservadas; no se afirma causa raíz ni receptor averiado a partir de TP8 sin señal. Se continúa revisión de método al recibir datos, con driver/bus apagados mientras se cambian conexiones.
+
+## 090 — 2026-11-12 — Hipótesis de aisladores dañados y medición directa de bus aclarada
+
+**Información del usuario:** sospecha que se quemaron los optoacopladores porque ve TX STM32 y no captura señal en el bus. Aclara que conectaron punta y pinza de la sonda a los bornes del bus y el osciloscopio sigue operativo, pero no capturaron señal al enviar. No identifica U3/U4 averiado, mediciones por componente, referencia exacta ni estado de trigger. Evidencia tests/results/p3-scope-20261112/suspected-isolator-direct-bus-attempt.json. Toma sin PE era condición previa confirmada; no se informó corrección.
+
+**Alcance y revisión:** se conserva como hipótesis, no daño confirmado. Cadena TX prevista 3,3 V/U3/R17/PA8 y salida U3→R15/R16→Q4→bus por D3; una falla de alimentación, soldadura, resistor, Q4, D3 o medición puede producir la observación. U4 RX sin actividad no prueba daño propio si el bus no conmuta. La foto TP7 acredita pulsos, no palabra/timing validados ni corriente de entrada a U3. TI identifica ISOM8110 como opto-emulador; no se diagnostica como quemado solo por continuidad/diodo o ausencia de respuesta global. MPN realmente montado sigue por identificar si se repara.
+
+**Instrumentación y próxima aclaración:** preguntar en cuál borne estaba pinza, si Single quedó Ready/Armed o Acq Complete y tensión plana/polaridad. Un trigger de 1,5 V configurado para lógica 3,3 V puede no cruzar la forma de onda real del bus; ausencia de disparo no es ausencia de señal. Referencia invertida altera signo. Se indica apagar alimentaciones antes de retirar sonda y conservar pantalla, sin repetir conexión ni tomar funcionamiento posterior del scope como validación del método. No se dan nuevas medidas energizadas con toma sin PE, ni puentes de aislamiento/limitador.
+
+**Estado:** sin reemplazo de componentes, cambios BOM/KiCad/firmware, nuevas suites o pruebas físicas del asistente. Diagnóstico de causa raíz y daño siguen abiertos; respuesta a aclaración pendiente.
+
+## 091 — 2026-11-12 — Usuario confirma trigger incorrecto; nueva captura pendiente
+
+**Aclaración:** usuario reconoce que tenían mal el trigger y propone probar de nuevo. Se incorpora al seguimiento de suspected-isolator-direct-bus-attempt.json. La falta de captura anterior no se usa para declarar ausencia de modulación o U3/U4 quemados. No se informó aún nueva forma de onda, bornes de referencia ni ajuste usado.
+
+**Condición pendiente independiente:** no se recibió confirmación de PE corregida en TBS1042 ni método diferencial/referencias revisado para medir DA. El ajuste de trigger no sustituye esa condición; no se indica repetir la conexión pasiva directa entre bornes con el montaje previo. Fuente/banco apagados mientras se ajustan conexiones. Una vez preparado el método apropiado, guardar una captura única con escala, trigger y estado P3, sin cambiar piezas/firmware por el diagnóstico anterior. Sin nueva medición ejecutada desde el asistente.
+
+## 092 — 2026-11-12 — Respuesta DALI recuperada con placa de reemplazo
+
+**Datos del usuario:** informa que la placa se había roto y que la cambiaron; «medimos todo perfecto». p3_probe para en hook y p3_status $2 muestra DONE/OK (state=3/result=1), last_tx=0xFF91, last_rx=0xFF, frames=answers=1, elapsed_ms=55, errores DMA/RX=0 y run_id=2. Evidencia tests/results/p3-probe-03-replacement-board-ok-20261112.json.
+
+**Aceptación acotada:** una respuesta válida de presencia broadcast con placa de reemplazo; se recuperó comunicación en esa condición. Se conserva reporte de falla de placa anterior sin afirmar U3/U4 quemados ni componente aislado. Broadcast no acredita dirección corta 0 ni LED encendido/apagado. «Todo perfecto» se registra como valoración del usuario, sin inventar oscilogramas, amplitudes, tiempos, identidad de la placa, condición PE corregida ni prueba formal de aislamiento.
+
+**Continuación:** mismo firmware P3, sin reasignar. Verificar dirección 0 con p3_verify0 y copiar p3_status. Después OFF/readback si responde; reanudar pulso de LED solo con montaje de carga confirmado y OFF aprobado. LED quedó desconectado en comparación anterior y reconexión actual no fue informada. No se pide regrabar ni repetir instrumentación para este paso lógico. Estado/ubicación de placa averiada se documentará al identificar componente, no por inferencia.
+
+## 093 — 2026-11-12 — Macro OFF rechazada por versión de diagnóstico
+
+**Salida del usuario:** p3_off0 informa «Illumination extension absent. Rebuild/load P3_Debug.». Se conserva tests/results/p3-light-macro-version-guard-20261112.json. Esa rama ocurre si g_p3_light.version no compara igual a 1; no se ejecuta p3_request y no se solicita OFF en esa invocación. No se aportaron aún valor real de g_p3_light, estado P3 ni comparación Flash/ELF.
+
+**Revisión local:** p3_commission inicializa .version=1, mapa P3_Debug ubica g_p3_light en 0x20000058 y mailbox en 0x20000000; startup copia .data antes de main. Perfil compartido carga imagen/símbolos, resetea y carga macros; no se observaron ni operaron ajustes de sesión actual del usuario. Verificación de fuente/perfil no demuestra contenido real de su Flash/RAM.
+
+**Siguiente diagnóstico de solo lectura:** p3_status, p3_light_status, p/x &g_p3_light y compare-sections .text con target pausado; decidir carga/inicialización solo después de esos datos. No alterar marcador de versión ni saltar guarda para encender. Recuperación broadcast en placa de reemplazo se conserva; este aviso todavía no identifica otra avería ni prueba que falte la extensión. Sin cambios de firmware/macros ni regrabación/suites por registrar error.
+
+## 094 — 2026-11-12 — Guarda de iluminación coherente y código comparado matched
+
+**Lecturas del usuario:** p3_status $2 WAITING/state=1, command=0, result=0, run_id=frames=0, clock_hz=8000000, errores cero. g_p3_light $3 version=1 y demás campos cero. Símbolo $4=0x20000058. compare-sections .text informa matched en 0x0800010C–0x08001080. Datos completos tests/results/p3-light-guard-ready-20261112.json.
+
+**Interpretación:** condición actual inicializada coherente con la guarda; código .text coincide con ELF del depurador. No se explica retrospectivamente el rechazo 093 sin su lectura simultánea ni se atribuye a una causa inventada. off_level=0 con off_attempted=0 es valor inicial, no OFF observado. No se declara iluminación aprobada.
+
+**Continuación:** repetir solo p3_off0 desde pausa actual, dejar que macro reanude/pare y leer p3_status/p3_light_status. Esperado DONE/OK, off_level=0 y off_attempted=1; verificar observación de LED si conectado. Sin reset/F8 manual/regrabación/asignación innecesaria. Resultado OFF posterior aún pendiente, sin cambios de código o suites nuevas.
+
+## 095 — 2026-11-12 — Actuación visible LED; pulso temporizado y diferencia 160→159
+
+**Salida del usuario:** ejecuta p3_off0 y p3_on0, informa que pudo apagar/prender y que luego de un par de segundos se apagó. Estado posterior a ON: FAILED/VERIFY_FAILED (state=4/result=6), last_tx=0x01A0, last_rx=0, frames=9, answers=6, elapsed_ms=2495, errores RX/DMA=0 y run_id=2. g_p3_light requested=160, min=149, max=254, expected=160, observed=159, off_level=0, off_attempted=2. Evidencia tests/results/p3-led-pulse160-observed159-20261112.json. No se aportó mailbox separado del primer OFF; se conserva observación visual sin inventar sus contadores.
+
+**Interpretación:** apagado posterior es el comportamiento diseñado de p3_on0: mantiene 2000 ms y manda OFF, incluido cleanup. Nueve intercambios nominales de 55 ms más 2000 ms son coherentes con 2495 ms informado. Se observó actuación real de luz y readback final cero, pero la operación no pasa la comprobación exacta porque driver informó 159 frente a 160 solicitado. No se declara protección térmica/disparo espontáneo ni se atribuye la diferencia a una causa aislada. Cuantización/reporte o transición pendiente son hipótesis, no diagnósticos. No se cambia tolerancia ni configuración persistente para esconder el fallo.
+
+**Continuación propuesta:** una prueba p3_level0 180 en las mismas condiciones, esperar autoapagado/parada y copiar p3_status/p3_light_status. Comparar requested/expected/observed y final OFF para determinar si la diferencia de un código se repite; no encendido continuo ni fade/NVM nuevos. No se acredita aceptación térmica, potencia medida, endurance ni gateway KNX por esta actuación. Sin modificación de código/suite por registrar la medición.
+
+## 096 — 2026-11-12 — Comandos funcionales; discrepancia de nivel 180→176
+
+**Datos del usuario:** p3_level0 180 termina FAILED/VERIFY_FAILED, last_tx=0x01A0, last_rx=0, frames=9, answers=6, elapsed_ms=2495, errores RX/DMA=0 y run_id=6. Diagnóstico requested=expected=180, min=149, max=254, observed=176, off_level=0 y off_attempted=2. Usuario remarca «Los comandos funcionan» y pregunta qué está pasando. Evidencia tests/results/p3-led-pulse180-observed176-20261112.json. No se inventan operaciones run_id=3–5 no aportadas.
+
+**Conclusión vigente:** encendido/apagado funcional observado y reconocido por usuario; el indicador de fallo actual corresponde a igualdad estricta de ACTUAL LEVEL a los 2000 ms, no a ausencia de respuesta ni fallo ON/OFF. Se recibieron seis respuestas y el apagado final informa 0. Diferencia 180→176 es cuatro códigos y no respalda aceptar genéricamente ±1. Se mantiene la evidencia del fallo específico sin degradar todo el resultado funcional a «no funciona» ni declarar dimming exacto aprobado.
+
+**Hipótesis y alcance:** transición fade todavía en curso o representación/cuantización del LCM no están distinguidas. Contraste primario Microchip/Beckhoff: QUERY FADE TIME/FADE RATE 0xA5 es de lectura; ACTUAL LEVEL 0xA0 puede representar una transición mientras DAPC alcanza el objetivo según fade. No se atribuye esa causa al banco sin lectura. Si se continúa esa investigación, obtener fade/status/evolución temporal antes de cambiar tolerancia o parámetros persistentes. No se modificó firmware ni se indicó otra tanda de niveles/encendido prolongado para responder esta consulta. Resultado global: ON/OFF comprobado; lectura de nivel exacto/aceptación térmica pendientes.
+
+## 097 — 2026-11-12 — Revisión de dimming y programa local de solo switch
+
+**Pedido y alcance final:** usuario autoriza revisar lo necesario y preparar control con switch. Añade inicialmente potenciómetro, informa valor 1 kΩ y pide entradas del esquema; luego restringe expresamente «solo el switch por ahora» y pregunta por el pull-up. Se respeta la corrección: la entrega final no configura ADC ni depende de potenciómetro; el prototipo intermedio con ADC se retiró de fuentes finales antes de esta entrega, sin cargarlo en placa.
+
+**Esquema contrastado:** 01_Inputs y netlist/PCB coinciden: J1.1=GND MCU, J1.2=IN_RAW1→R3=1 kΩ→PA0/U1.25. R1=10 kΩ y R2=1 kΩ ya montadas son alternativas seleccionadas por JP1: pines 1–2 eligen R1 y 2–3 R2. No se agrega resistencia externa ni pull-up interno por inferencia. JP2/C1 opcional queda abierto para antirrebote software. Para el reóstato futuro, J2/PA1 y JP3 2–3 seleccionarían R5=1 kΩ; 1 kΩ de reóstato daría ~0–1,65 V nominal. Eso es explicación del esquema, no medición física ni parte del programa final.
+
+**Revisión implementada:** p3_commission/p3.h agregan consultas de solo lectura de MIN/MAX, FADE TIME/RATE, ACTUAL LEVEL y STATUS (operación9/p3_diagnose0; operación10 para observación). P3 mantiene comparación exacta de los pulsos de dos segundos y los resultados 160→159/180→176; no se cambia tolerancia ni se escribe fade/NVM para ocultarlos. Causa física de esa representación o transición aún pendiente. Nuevo p3_set_output permite aplicar nivel a equipo0 sin auto-OFF y consultar nivel/status; su éxito describe comunicación y OFF verifica cero. Estado deseado/enviado/observado se conserva separado; la semántica binaria local no declara validada exactitud de dimming.
+
+**Programa CubeIDE:** nueva configuración **Local_Debug** dentro de smarthouse_bridge, ELF Local_Debug/smarthouse_bridge_local.elf. p3_local.c/h implementan switch mantenido activo bajo, muestreo5 ms/antirrebote30 ms, arranque OFF, apertura inicial requerida, ON al código160 acotado al MIN/MAX del driver y techo200, OFF al abrir. No se apaga a los dos segundos. Solo el primer plano transmite; SysTick solo observa/filtra contacto. No reenvía ON continuamente, consulta estado/nivel cada segundo y ante fallo recupera mediante OFF a ritmo acotado, sin reencender un switch mantenido cerrado hasta liberarlo. Guarda ocho muestras de nivel/status/tiempo para investigar fade durante la siguiente prueba. local_status/local_history y local_stop documentados; local_stop intenta OFF y para en hook, sin garantía física si falla bus/CPU. Local posee el bus con g_p3.state=BUSY y bloquea macros manuales P3.
+
+**Integración y herramientas:** p3_target conserva TIM1/DMA y captura TIM2; el modo local solo añade lectura digital PA0 con resistencia externa, sin ADC ni WFI. No se regeneró .ioc ni se tocó vendor, hardware/BOM o KNX. Generador de perfil admite -Configuration Local_Debug y creó perfil local **smarthouse_bridge Local OpenOCD**, categoría GDB Hardware Debugging, mismo servidor externo. No se inició OpenOCD ni se programó target. Debug, Release y P3_Debug comparados estructuralmente con HEAD y preservados. Productos Local_Debug y perfiles siguen ignorados. Preferencias personales ya modificadas se conservan sin descartar/publicar.
+
+**Verificación ejecutada:** 4337 checks C de protocolo/commissioning/perfil/output, 57998 del ISR real con registros dobles, 46 de aplicación local (arranque cerrado, rebotes, ON persistente >2s, OFF, diferencias de nivel sin falso error de transporte, lectura cero durante fade sin reenvío continuo, recuperación/bus tardío, límites/fallos, ring y wrap) aprobados. 18 Python raíz aprobados. Verificación de archivos hardware55 componentes/135 pads/cuatro hojas OK. Builds ARM portable P3/Local y CubeIDE P3_Debug/Local_Debug: cero errores/advertencias. Local CubeIDE text=5912/data=444/bss=2316 (incluye reserva de stack, no uso máximo medido). GDB sin target carga macros y, con emisor sustituido por impresión, genera op9 y op8 correctos; local_stop se cargó/inspeccionó, no se ejecutó contra placa. Evidencia tests/results/local-switch-software-20261112.json; Local ELF SHA-256 **6d24ed0e2d01d9f1837f093f8b5cbc9dc0a7f1e93e873c8143a75d1d52bf1d01**.
+
+**Documentación y próximo paso:** docs/firmware/control-switch.md reúne bornes/jumpers, estados, carga del perfil, F8 para dejar aplicación corriendo, ciclo breve de switch y lectura con luz apagada. Guía P3, OpenOCD y CONTINUAR enlazan modos. Ensayo físico Local_Debug, diagnósticos de fade del equipo real, temperaturas y calibración instrumental siguen pendientes. No se publica ni comitea por inferencia; cambios locales preparados para revisión, sin prometer HIL ni gateway completo.
+
+**Revisión final de 097:** guarda de reintento limitada a START_OFF, sin bloquear ACTIVE al superar 2^31 ms. Caso añadido, 46 comprobaciones locales aprobadas; se recompilaron P3 y Local con ARM/CubeIDE, cero errores/advertencias, y se actualizaron hashes/evidencia. Sin nueva intervención física.
+
+## 098 — 2026-11-12 — Primer intento local: OFF inicial observado, switch sin respuesta
+
+**Reporte físico:** usuario informa que al iniciar se apaga el LED, pero no responde a la entrada. No aportó local_status, registros GPIO, estado de CPU ni comparaciones de ELF en este mensaje. Evidencia tests/results/local-switch-01-no-response-20261112.json. Se registra fallo del control local observado, no éxito por las pruebas PC.
+
+**Revisión actual:** secuencia START_OFF→PROFILE→WAIT_RELEASE→ACTIVE; puede detener habilitación por perfil/estado del driver, espera de apertura inicial, stop o falta de cambio GPIO. SysTick muestrea PA0 cada5 ms solo con CPU corriendo, y configuración usa resistencia externa existente seleccionada por JP1 1–2. No se elige causa ni se pide regrabar por inferencia.
+
+**Diagnóstico indicado:** switch abierto, dejar CPU correr unos2 s y pausar; leer local_status y p3_status. Con CPU pausada, leer GPIOA.IDR bit0 en abierto y cerrado (esperado1→0), volver a abierto. Esto permite comparar entrada física sin activar salida mientras se cambia el contacto; las variables de antirrebote no cambian durante pausa. Conservar estado y no modificar banderas para forzar ON. Según phase/result se distinguirá validación de perfil de problema de cableado/entrada. Datos pendientes.
+
+## 099 — 2026-11-12 — Perfil bloqueado por fallo de lámpara; interpretar contacto activo bajo
+
+**Datos recibidos:** local phase=0, raw_closed=stable_closed=candidate_closed=0, released=1, samples=494, updates=2, polls=0, faults=2, last_result=6. Historial muestra dos OFF correctos (nivel0/status2) seguidos por fallo de perfil y recuperación. g_p3_driver: MIN149/MAX254, FADE89, STATUS2, ACTUAL0. Mailbox BUSY/result6, last_tx400=0x0190, last_rx2, frames=answers=6, 330 ms, errores RX/DMA0, run_id4. Valores íntegros en tests/results/local-switch-02-profile-lamp-fault-20261112.json; no se inventan lecturas GPIO ni transiciones cerradas.
+
+**Causa software comprobada:** guardia gear_status & 3 rechaza bit1 de fallo de lámpara durante PROFILE; no se llega a ACTIVE. Hay respuesta DALI válida y OFF con nivel0, no silencio de transporte en esta operación. failed() reemplaza diagnóstico local por sentinelas256, mientras g_p3_driver conserva status2. No se modifica la guarda ni se fuerza ON ante un aviso cuya causa física sigue sin aclarar.
+
+**Corrección de interpretación:** comentario inicial del asistente atribuyó PA0 bajo a raw_closed=0; se corrigió explícitamente al revisar inversión activa baja. Cero en raw_closed/stable_closed significa contacto abierto. released=1 confirma una apertura filtrada. stable_closed arranca deliberadamente en1 hasta validación del antirrebote. Reporte «al aire» aún no distingue contacto retirado con JP1 colocado de entrada sin pull-up, ni qué variable se observó. Por estos datos no se acredita entrada errática ni avería de PA0.
+
+**Siguiente contraste:** preguntar configuración actual de JP1 y LED; comparar GPIOA.IDR bit0 abierto/cerrado con CPU pausada (1/0) y CRL nibble0=4, sin esperar actualizaciones de RAM durante pausa. Sin selección de pull-up, entrada flotante no tiene valor definido. Revisar aviso de lámpara por separado. Byte fade89=0x59, código5 de tiempo nominal2,828 s según Beckhoff: compatible con transición pendiente en pulsos previos de2 s, no prueba concluyente de aquella discrepancia. Fuentes: https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142757387.html y https://download.beckhoff.com/download/Document/automation/twincat2/TwinCAT_2_PLC_Lib_TcDALI_EN.pdf.
+
+**Actualizado:** guía de switch y continuidad con resultado físico fallido y distinción GPIO/contacto. Sin cambio de firmware, compilación innecesaria para este registro; evidencia JSON y diff revisados. Sin programación de placa, commit ni push.
+
+## 100 — 2026-11-12 — PA0 responde abierto/cerrado/abierto
+
+**Medición aportada:** tres lecturas de GPIOA.IDR bit0 mediante p ((*(unsigned int *)0x40010808) & 1) producen 1 → 0 → 1. Usuario confirma «Ahora sí» tras la comparación solicitada. Evidencia tests/results/local-switch-03-gpio-open-closed-open-20261112.json.
+
+**Resultado:** se comprueba cambio físico de entrada coherente con abierto/cerrado/abierto; representación activa baja raw_closed sería 0/1/0 al muestrear. No se recibió todavía actuación de LED por switch ni un nuevo local_status. El último perfil informado sigue siendo el de 099 con STATUS=2 y bloqueo por fallo de lámpara; no se presume que el aviso se haya limpiado por cambiar el contacto.
+
+**Continuación:** confirmar LED conectado y leer nuevo local_status tras reanudar brevemente con switch abierto. Separar validación de entrada de habilitación/actuación DALI. Sin cambio de firmware, programación, commit ni push. JSON y diff revisados; no hacen falta nuevas pruebas de compilación para este registro.
+
+## 101 — 2026-11-12 — Perfil reintentado con LED conectado; corrección del bloqueo por diagnóstico de lámpara
+
+**Datos físicos recibidos:** local phase=1, raw_closed=stable_closed=0, released=1, samples=1586, sent=actual=0, output_matches=1, gear_status=2, last_result=1, updates=6, polls=0, faults=5. Historial alterna OFF OK/status2 y perfil VERIFY_FAILED. Última observación OFF en7640 ms. g_p3_driver STATUS256 durante consulta PROFILE en curso no es una respuesta medida ni acredita silencio. Usuario confirma LED conectado a driver y montado con pasta térmica. Captura íntegra en tests/results/local-switch-04-profile-retries-led-connected-20261112.json. No se recibió actuación por switch.
+
+**Decisión e implementación:** tras confirmar entrada física operativa (100) y LED conectado, se revisa la política original &3 de 097/099. p3_local.c ahora inhibe por bit0 de fallo de equipo; bit1 de fallo de lámpara se conserva visible en gear_status/history y permite un pedido deliberado ON tras apertura inicial. No se declara falso el aviso, lámpara reparada ni luz confirmada por P3_OK. requested/sent/actual/output_matches conservan diferencias y, con actual0 ante pedido ON, output_matches sigue0. No se reenvía ON continuamente ni se fuerza RAM por GDB. Transporte, validación de límites, apertura inicial, techo200, OFF y recuperación siguen vigentes. No se escriben fade/NVM/direcciones ni se cambia prueba manual de dimming exacto. Esta política de diagnóstico del banco sustituye la inhibición por bit1 de las entradas históricas anteriores.
+
+**Regresiones:** 61 checks de aplicación local, incluidos aviso2 al arrancar cerrado, espera de apertura, ON explícito, aviso persistente sin bucle de recuperación, conservación en historial, limpieza observada del aviso, OFF, lectura cero sin falso ON y bloqueo por bit0 en perfil/envío/polling. También4337 checks portables de protocolo/commission y57998 del ISR real con registros dobles aprobados. Compilación CubeIDE Local_Debug cero errores/advertencias; text5912/data444/bss2316, con reserva de stack, no pico medido. Reporte tests/results/local-switch-lamp-diagnostic-fix-20261112.json y SHA del ELF: 4a4e55124959f3faf203ab6e278ba8f93f515ad38b7963a587392edd91cfa64d. Hashes nativos contrastados con fuentes finales; diff revisado.
+
+**Entrega y límites:** guía y CONTINUAR actualizados. ELF Local_Debug/smarthouse_bridge_local.elf listo para cargar por perfil GDB Hardware Debugging smarthouse_bridge Local OpenOCD y servidor externo habitual. No se conectó/programó placa ni inició OpenOCD. Siguiente ensayo: carga/verificación matched, switch abierto/F8, cierre y apertura breves, observar LED y copiar local_status con luz apagada. Causa del aviso de lámpara sigue pendiente; éxito físico de corrección no acreditado. Sin commit/push.
+
+## 102 — 2026-11-12 — Cambio J2 preparado, sospecha de daño retirada y ON/OFF por switch informado
+
+**Secuencia del usuario:** pidió reconfigurar a J2 por sospecha de daño al juntar cocodrilos; luego corrigió expresamente «no quemamos nada». Posteriormente informa «Anduvo perfecto el switch, prende y apaga» y autoriza documentación, commit, push e integración en main. No registrar J1/PA0 como averiados. Resultado visual guardado en tests/results/local-switch-05-visual-pass-20261112.json. Conector de esa prueba pendiente de confirmación J1/PA0 frente a J2/PA1; no asignar una validación física a una imagen por inferencia.
+
+**Preparación realizada:** p3_target configura PA1 como entrada flotante externa y muestrea IDR bit1 para el switch en J2. Netlist contrastada: J2.1 GND, J2.2 IN_RAW2→R6→PA1/U1.26, JP3 1–2 selecciona R4=10 kΩ, JP4/C2 abierto para debounce software. Se conservan corrección de diagnóstico de lámpara, límites y transporte. No se carga en la placa ni se modifica KiCad. Guía de switch y README preparados para J2; confirmar si conservar o revertir esta migración antes de publicar la configuración final.
+
+**Verificación de entrega hasta aquí:** 4337 checks protocolo,57998 ISR y61 de aplicación local aprobados;18 pruebas raíz y205 KNX aprobadas;55 componentes/135 pads/cuatro hojas comprobados. CubeIDE Local_Debug y P3_Debug compilan sin errores/advertencias. JSON de evidencia parseados y diff revisado. Debug/Release/P3_Debug preservados estructuralmente en .cproject. Preferencias personales de IDE permanecen fuera del alcance de publicación.
+
+**Git:** main local coincide con origin/main tras fetch. La autorización incluye publicar directamente en main; no hace falta crear rama ni merge artificial. Commit/push todavía pendientes de cerrar la selección del conector probado, con pregunta enviada al usuario. No se descartan cambios locales ni se ejecuta reset/clean.
+
+## 103 — 2026-11-13 — Cierre del ensayo del12/11: J1 confirmado, ON/OFF funcional y entrega a main
+
+**Confirmación del usuario:** «A J1, estaba perfecta la entrada, simplemente se había quedado el programa en un estado raro». Se atribuye el ON/OFF visual exitoso a J1/PA0 y se retira migración provisional a J2 de firmware y guía antes de publicar. No hay daño acreditado ni causa exacta del estado extraño comprobada. Registro tests/results/local-switch-05-visual-pass-20261112.json actualizado con conector real, sin inventar mailbox posterior o hash de imagen cargada.
+
+**Configuración final:** switch seco entre J1.1 GND y J1.2; JP1 1–2/R1=10 kΩ existente, JP2 abierto, PA0 flotante con pull-up externo, activo bajo. Sin ADC/potenciómetro. Se conserva política de diagnóstico de101 y el control mantenido con apertura inicial. README, guía, CONTINUAR y nuevo docs/reports/cierre-sesion-20261112.md reflejan estado final y límites. Entradas anteriores conservan su contexto histórico.
+
+**Entrega autorizada:** usuario solicita documentación, commit, push e integración en main. Ya se está en main, sin rama intermedia, por lo que corresponde commit directo y push normal tras verificar remoto. Preferencias personales IDE quedan locales; no se publican binarios ni perfiles con rutas de esta PC. Evidencia final de software/builds en tests/results/entrega-control-local-20261113.json. Resultado de Git se verificará por hashes local/remoto; no se declara publicado antes de comprobarlo.
+
+**Comprobación final de103:** fuentes J1/PA0 restauradas, regresión nativa final4337/57998/61 aprobada; Local_Debug y P3_Debug recompilados con cero errores/advertencias. Verificación general18 Python,205 KNX y archivos hardware ya aprobada en la preparación. Reporte final incorpora hashes de ambos ELF, sin publicarlos como binarios ni atribuir esos hashes al target físico del usuario. Git remoto revisado: main sin divergencia antes de integrar.

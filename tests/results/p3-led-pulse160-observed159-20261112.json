@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-12",
+  "source": "User reports LED switched off/on and then off after a couple seconds; pastes off/on macro traces and statuses after on",
+  "operations": [
+    "p3_off0",
+    "p3_on0"
+  ],
+  "mailbox_after_on": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 6,
+    "last_tx": 416,
+    "last_rx": 0,
+    "frames": 9,
+    "answers": 6,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 2495,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 2
+  },
+  "light_status": {
+    "version": 1,
+    "requested": 160,
+    "minimum": 149,
+    "maximum": 254,
+    "expected": 160,
+    "observed": 159,
+    "off_level": 0,
+    "off_attempted": 2
+  },
+  "visual": "User observed OFF and ON; ON ended after a couple seconds",
+  "classification": "Physical illumination actuation observed; strict requested-level verification FAIL (160 requested/expected, 159 reported); final OFF readback zero succeeded",
+  "interpretation": "Auto-OFF is designed behavior of two-second pulse, not proof of protection trip or spontaneous failure. 2000 ms hold plus nine exchanges at 55 ms is consistent with elapsed_ms=2495. Valid responses and zero RX/DMA errors observed; numerical mismatch remains unexplained, possible settling or gear reporting/quantization not established. No tolerance changed.",
+  "limits": [
+    "No standalone mailbox saved after first OFF; its visual result is operator reported",
+    "No new numeric thermal/current/voltage waveform measurements",
+    "No claim of persistent ON, sustained thermal acceptance or fully passing light operation"
+  ],
+  "next": "One p3_level0 180 pulse with same setup, then both statuses, to inspect whether one-code mismatch repeats at another level. Preserve strict check; no continuous ON or NVM/fade changes."
+}

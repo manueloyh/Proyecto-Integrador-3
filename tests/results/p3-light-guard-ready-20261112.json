@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-12",
+  "source": "User-pasted GDB reads after illumination macro refusal",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 1,
+    "result": 0,
+    "last_tx": 0,
+    "last_rx": 0,
+    "frames": 0,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 0,
+    "old_short": 0,
+    "new_short": 0,
+    "verified": 0,
+    "elapsed_ms": 0,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 0
+  },
+  "light_status": {
+    "version": 1,
+    "requested": 0,
+    "minimum": 0,
+    "maximum": 0,
+    "expected": 0,
+    "observed": 0,
+    "off_level": 0,
+    "off_attempted": 0
+  },
+  "light_symbol_address": "0x20000058",
+  "flash_comparison": {
+    "section": ".text",
+    "start": "0x0800010c",
+    "end": "0x08001080",
+    "result": "matched"
+  },
+  "interpretation": "Current state is initialized WAITING at 8 MHz, no pending request or operations, light version 1 and expected symbol address; text matches current debugger ELF. Earlier refusal cause not proven retrospectively. Initial off_level zero with off_attempted zero is initialization, not an observed OFF readback.",
+  "next": "Retry only p3_off0 from this paused state and inspect both statuses; no reload or address change justified by these reads. Expected successful OFF: DONE/OK, off_level=0, off_attempted=1; obtain LED connection/visual state before pulse."
+}

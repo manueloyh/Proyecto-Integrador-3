@@ -1,4 +1,4 @@
-"""Validate P3_Debug with CubeIDE's own headless builder. No debugger/MCU access."""
+"""Validate a bench configuration with CubeIDE's own headless builder. No debugger/MCU access."""
 import argparse
 import json
 from pathlib import Path
@@ -11,28 +11,29 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--ide',required=True,help='Installed stm32cubeidec executable')
     p.add_argument('--workspace',default=str(ROOT/'build/cubeide-p3-check'))
+    p.add_argument('--configuration', choices=['P3_Debug','Local_Debug'], default='P3_Debug')
     a=p.parse_args()
-    out=ROOT/'build/p3-cubeide';out.mkdir(parents=True,exist_ok=True)
+    out=ROOT/('build/p3-cubeide' if a.configuration=='P3_Debug' else 'build/local-cubeide');out.mkdir(parents=True,exist_ok=True)
     started=time.time()
     command=[a.ide,'--launcher.suppressErrors','-nosplash','-application',
              'org.eclipse.cdt.managedbuilder.core.headlessbuild','-data',a.workspace,
-             '-import',str(ROOT/'firmware/stm32'),'-cleanBuild','smarthouse_bridge/P3_Debug','-no-indexer']
+             '-import',str(ROOT/'firmware/stm32'),'-cleanBuild','smarthouse_bridge/'+a.configuration,'-no-indexer']
     result=subprocess.run(command,capture_output=True,text=True,errors='replace',timeout=240)
     log=result.stdout+'\n'+result.stderr
     (out/'headless-build.log').write_text(log,encoding='utf-8')
     errors=[line for line in log.splitlines() if re.search(r'\berror:|Unhandled option|Build Failed',line,re.I)]
-    elf=ROOT/'firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf'
+    elf=ROOT/'firmware/stm32'/a.configuration/('smarthouse_bridge_p3.elf' if a.configuration=='P3_Debug' else 'smarthouse_bridge_local.elf')
     for line in log.splitlines():
         if any(s in line for s in ['Build Finished','Build Failed','Finished building target','text\t','error:','Unhandled option']):print(line)
     if result.returncode or errors or not elf.is_file() or elf.stat().st_mtime<started-2:
         print('CubeIDE check failed. Full log: build/p3-cubeide/headless-build.log')
         raise SystemExit(1)
     objects={(line.strip().strip(chr(34))).removeprefix('./') for line in (elf.parent/'objects.list').read_text().splitlines() if line.strip()}
-    expected={'P3_Bench/p3_commission.o','P3_Bench/p3_protocol.o','P3_Bench/p3_runtime.o',
+    expected={'P3_Bench/p3_local.o','P3_Bench/p3_commission.o','P3_Bench/p3_protocol.o','P3_Bench/p3_runtime.o',
               'P3_Bench/p3_target.o','P3_Common/system_stm32f1xx.o','P3_Common/startup_stm32f103c8tx.o'}
     if objects!=expected:
         raise SystemExit('Unexpected source/object set in P3_Debug; do not flash this build')
-    (out/'report.json').write_text(json.dumps({'status':'CubeIDE P3_Debug built; no hardware accessed',
-        'objects':sorted(objects),'configuration':'smarthouse_bridge/P3_Debug','artifact':elf.relative_to(ROOT).as_posix()},indent=2)+'\n',encoding='utf-8')
+    (out/'report.json').write_text(json.dumps({'status':'CubeIDE '+a.configuration+' built; no hardware accessed',
+        'objects':sorted(objects),'configuration':'smarthouse_bridge/'+a.configuration,'artifact':elf.relative_to(ROOT).as_posix()},indent=2)+'\n',encoding='utf-8')
     print('CubeIDE import/build OK. No target connected or programmed.')
 if __name__=='__main__':main()

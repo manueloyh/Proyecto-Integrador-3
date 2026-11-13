@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-12",
+  "source": "User-pasted verify0 and capture values after last failed OFF",
+  "operation": "p3_verify0",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 6,
+    "last_tx": 401,
+    "last_rx": 256,
+    "frames": 1,
+    "answers": 0,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 55,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 2
+  },
+  "capture": {
+    "edge_count": 0,
+    "overrun": false,
+    "captured": [
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      },
+      {
+        "us": 0,
+        "high": 0
+      }
+    ]
+  },
+  "classification": "FAIL: no presence verification at short address 0; silence, not corrupt decoded reply",
+  "interpretation": "No edge collected inside this receive window. Does not prove gear absent or short address changed; delivery, receiver path and address remain unisolated.",
+  "next": "Prepare single-gear broadcast QUERY CONTROL GEAR PRESENT diagnostic 0xFF91, no illumination or configuration write; physical result pending."
+}

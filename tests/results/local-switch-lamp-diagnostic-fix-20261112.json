@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-12",
+  "change": "Local switch: keep lamp failure bit1 visible without inhibiting deliberate ON; gear failure bit0 and transport errors still inhibit. No NVM writes or dimming tolerance changes.",
+  "native": {
+    "local_output": "Local maintained switch: 61 checks OK; debounce, persistent ON, readback, recovery and wrap\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4337; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 57998 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "c5bbbf7147ec5c130658a16656fd8f8bd1abc1da5669ed6e25449a547dbc5a00",
+      "tests/firmware-p3/test_p3.c": "da10dbb493ce49955bc163b80fc2a0b2e3b7e99d55c692271bba39d0b2f4d0a4",
+      "tests/firmware-p3/test_capture.c": "7ba65c5fe780586d76adb3bbaa524a85fa68e61075092316a52764c879f175f5",
+      "tests/firmware-p3/test_local.c": "6cc3a9a5a21ed21aeb2d78483044ee36e80026ff29d01355e85992a755af9363",
+      "firmware/bench/p3/p3_local.c": "211389ae08daba51c17a378df248a8e069dfc73e796fd39e58d5ea03f03fa945",
+      "firmware/bench/p3/p3_local.h": "ac2ec6b294d9062472ddf01338ddd7ca521d4d31820bc5e53b34fd48af3f582c",
+      "firmware/bench/p3/p3_target.c": "8734cc0fcc94e52fbcc248740037582a61fcd9a28a17ff559bfd33a87b2d15f5",
+      "firmware/bench/p3/p3.h": "779a4b21ae13bf1b49ed77f034cfbcf0226f3ab5223e99d18c5d4e8e3909d12a",
+      "tools/test_p3.py": "70a24f6e69d97a9fa075c7782cd86809f49277a24248f5a8d41b6b64a1b91c1d"
+    }
+  },
+  "cubeide_local": {
+    "status": "CubeIDE Local_Debug built; no hardware accessed",
+    "objects": [
+      "P3_Bench/p3_commission.o",
+      "P3_Bench/p3_local.o",
+      "P3_Bench/p3_protocol.o",
+      "P3_Bench/p3_runtime.o",
+      "P3_Bench/p3_target.o",
+      "P3_Common/startup_stm32f103c8tx.o",
+      "P3_Common/system_stm32f1xx.o"
+    ],
+    "configuration": "smarthouse_bridge/Local_Debug",
+    "artifact": "firmware/stm32/Local_Debug/smarthouse_bridge_local.elf"
+  },
+  "cubeide_build": "0 errors, 0 warnings",
+  "memory": {
+    "text": 5912,
+    "data": 444,
+    "bss": 2316,
+    "limits": "Includes stack reservation; not measured peak usage"
+  },
+  "elf_sha256": "4a4e55124959f3faf203ab6e278ba8f93f515ad38b7963a587392edd91cfa64d",
+  "hardware_status": "NOT programmed or HIL validated. User previously verified PA0 1-0-1 and LED connected; old image loops on lamp bit1.",
+  "regressions": "61 switch checks include boot-held with status2, deliberate ON, persistent status warning/history, warning cleared, OFF, zero actual not falsely confirmed, no repeated ON, and bit0 inhibition at profile/output/poll. Existing 4337 portable protocol checks and 57998 ISR checks pass."
+}

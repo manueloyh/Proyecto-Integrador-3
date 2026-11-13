@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-12",
+  "source": "User local_status and explicit confirmation LED connected and mounted with TIM",
+  "local": {
+    "version": 1,
+    "phase": 1,
+    "stop": 0,
+    "raw_closed": 0,
+    "stable_closed": 0,
+    "candidate_closed": 0,
+    "candidate_since_ms": 5,
+    "released": 1,
+    "samples": 1586,
+    "minimum": 149,
+    "maximum": 200,
+    "on_level": 160,
+    "requested": 0,
+    "sent": 0,
+    "actual": 0,
+    "output_matches": 1,
+    "gear_status": 2,
+    "fade_time_rate": 89,
+    "last_result": 1,
+    "updates": 6,
+    "polls": 0,
+    "faults": 5,
+    "last_io_ms": 7640,
+    "next_io_ms": 7475,
+    "history_count": 8,
+    "history_next": 3,
+    "history": [
+      {
+        "ms": 6145,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 2,
+        "result": 1
+      },
+      {
+        "ms": 6475,
+        "requested": 0,
+        "sent": 256,
+        "actual": 256,
+        "status": 256,
+        "result": 6
+      },
+      {
+        "ms": 7640,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 2,
+        "result": 1
+      },
+      {
+        "ms": 1990,
+        "requested": 0,
+        "sent": 256,
+        "actual": 256,
+        "status": 256,
+        "result": 6
+      },
+      {
+        "ms": 3155,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 2,
+        "result": 1
+      },
+      {
+        "ms": 3485,
+        "requested": 0,
+        "sent": 256,
+        "actual": 256,
+        "status": 256,
+        "result": 6
+      },
+      {
+        "ms": 4650,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 2,
+        "result": 1
+      },
+      {
+        "ms": 4980,
+        "requested": 0,
+        "sent": 256,
+        "actual": 256,
+        "status": 256,
+        "result": 6
+      }
+    ]
+  },
+  "driver": {
+    "version": 1,
+    "minimum": 149,
+    "maximum": 254,
+    "fade_time_rate": 89,
+    "gear_status": 256,
+    "actual_level": 0
+  },
+  "physical_led": "connected to driver, mounted on heat-spreading plate with TIM; user confirmed",
+  "classification": "Old Local_Debug repeatedly confirms OFF then rejects profile on lamp diagnostic bit1. CPU paused during another profile query; 256 is unknown/incomplete, not a measured status byte.",
+  "input": "PA0 open-closed-open 1-0-1 demonstrated in preceding report",
+  "limits": [
+    "No switch ON actuation yet",
+    "No physical cause of lamp failure bit determined",
+    "No new firmware programmed by assistant"
+  ]
+}

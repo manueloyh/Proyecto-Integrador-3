@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-12",
+  "source": "User: No respondio al switch, al inciar el programa el led se apaga solo pero luego no responde al input",
+  "operation": "First reported Local_Debug physical switch attempt",
+  "visual": "LED switches off at startup; moving switch does not produce response per user",
+  "classification": "FAIL: local switch behavior not yet demonstrated; startup OFF observed",
+  "unknowns": [
+    "Current ELF/config and mailbox",
+    "CPU running versus debugger paused while moving contact",
+    "Raw PA0 change in open/closed positions",
+    "Local phase, released/stable flags, profile query result and gear status",
+    "Actual JP1/J1 connections in current replacement board"
+  ],
+  "review": "Local application sends OFF first, then requires successful read-only profile/status and a debounced open state before ACTIVE. Stop flag or failed profile can also prevent ON. PA0 uses board external R1 via JP1 1-2; no internal pull-up. No cause selected without state.",
+  "next": "Run briefly with switch open, pause and read local_status/p3_status. While paused, read GPIOA IDR bit0 once open and once closed, then return switch open. Expected raw pin 1 open,0 closed. RAM debounce state remains frozen while halted; do not expect local logic to react during that comparison. No reflash or forced ready flags."
+}

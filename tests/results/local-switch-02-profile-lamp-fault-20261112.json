@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-12",
+  "source": "User GDB transcript and report of input initially 1 then constantly 0 while disconnected",
+  "local": {
+    "version": 1,
+    "phase": 0,
+    "stop": 0,
+    "raw_closed": 0,
+    "stable_closed": 0,
+    "candidate_closed": 0,
+    "candidate_since_ms": 5,
+    "released": 1,
+    "samples": 494,
+    "minimum": 149,
+    "maximum": 200,
+    "on_level": 160,
+    "requested": 0,
+    "sent": 256,
+    "actual": 256,
+    "output_matches": 256,
+    "gear_status": 256,
+    "fade_time_rate": 89,
+    "last_result": 6,
+    "updates": 2,
+    "polls": 0,
+    "faults": 2,
+    "last_io_ms": 1660,
+    "next_io_ms": 2990,
+    "history_count": 4,
+    "history_next": 4,
+    "history": [
+      {
+        "ms": 165,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 2,
+        "result": 1
+      },
+      {
+        "ms": 495,
+        "requested": 0,
+        "sent": 256,
+        "actual": 256,
+        "status": 256,
+        "result": 6
+      },
+      {
+        "ms": 1660,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 2,
+        "result": 1
+      },
+      {
+        "ms": 1990,
+        "requested": 0,
+        "sent": 256,
+        "actual": 256,
+        "status": 256,
+        "result": 6
+      },
+      {
+        "ms": 0,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 0,
+        "result": 0
+      },
+      {
+        "ms": 0,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 0,
+        "result": 0
+      },
+      {
+        "ms": 0,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 0,
+        "result": 0
+      },
+      {
+        "ms": 0,
+        "requested": 0,
+        "sent": 0,
+        "actual": 0,
+        "status": 0,
+        "result": 0
+      }
+    ]
+  },
+  "driver": {
+    "version": 1,
+    "minimum": 149,
+    "maximum": 254,
+    "fade_time_rate": 89,
+    "gear_status": 2,
+    "actual_level": 0
+  },
+  "p3": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 2,
+    "result": 6,
+    "last_tx": 400,
+    "last_rx": 2,
+    "frames": 6,
+    "answers": 6,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 330,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 4
+  },
+  "findings": [
+    "raw_closed/stable_closed=0 means open, not low GPIO; sampling uses inverted PA0. No raw GPIO register reading supplied in this message.",
+    "Local START_OFF successfully reads zero, then PROFILE fails VERIFY_FAILED because QUERY STATUS=2 and gear_status & 3 blocks lamp/gear failures.",
+    "All six profile queries answered; no DMA/RX errors in this operation. Local unknown values 256 are assigned by failed(), not a silent driver in this trace.",
+    "released=1 shows debounced open detected; no proof of input malfunction or physical closed transition yet.",
+    "Fade byte 89=0x59, upper nibble 5 corresponds to nominal 2.828 s fade. Consistent with prior two-second pulse reading during transition, not a conclusive reproduction."
+  ],
+  "unknowns": [
+    "Whether al aire removes only switch or also JP1 pull-up selector",
+    "Whether input value refers to raw_closed/stable_closed or actual GPIO IDR",
+    "Open/closed GPIOA.IDR bit0 and GPIOA.CRL nibble0",
+    "Current physical LED connection and reason for lamp failure flag"
+  ],
+  "decision": "Preserve lamp/gear fault inhibition pending diagnosis; do not force ready flags or mask status to make ON pass. No firmware change or programming performed.",
+  "next": "With CPU halted, compare PA0 IDR open/closed (1/0), CRL nibble0 expected 4. Keep external JP1 1-2 in place; open input without selected pull-up floats. Return switch open before resume. Investigate driver lamp fault separately.",
+  "references": {
+    "status": "https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142757387.html",
+    "fade": "https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142757387.html"
+  }
+}
