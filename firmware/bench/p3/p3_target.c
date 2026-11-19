@@ -125,7 +125,8 @@ void TIM2_IRQHandler(void) {
     uint32_t status = TIM2->SR;
     if (status & TIM_SR_CC3OF) {
         overrun = true;
-        TIM2->SR = ~TIM_SR_CC3OF;
+        /* SR is 32-bit; CMSIS UL masks are 64-bit on an LP64 test host. */
+        TIM2->SR = ~(uint32_t)TIM_SR_CC3OF;
     }
     if (!(status & TIM_SR_CC3IF)) return;
     uint16_t stamp = (uint16_t)TIM2->CCR3; /* Read acknowledges capture flag. */

@@ -128,6 +128,13 @@ int main(void) {
     inject((P3Edge){100,0},TIM_SR_CC3IF|TIM_SR_CC3OF);
     CHECK(overrun && edge_count==1);
     reset_capture(false);
+    test_tim2.SR = TIM_SR_CC3OF | TIM_SR_CC4IF;
+    TIM2_IRQHandler();
+    CHECK(overrun && edge_count==0);
+    /* Register doubles retain the raw write: clear only CC3OF (rc_w0),
+     * writing ones to every other SR bit, including another pending flag. */
+    CHECK(test_tim2.SR == (UINT32_MAX ^ (uint32_t)TIM_SR_CC3OF));
+    reset_capture(false);
     for (unsigned i=0;i<25;++i)
         inject((P3Edge){(uint16_t)(i*417),(uint8_t)(i&1)},TIM_SR_CC3IF);
     CHECK(edge_count==24 && overrun);
