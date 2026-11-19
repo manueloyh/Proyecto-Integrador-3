@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-16",
+  "operation": "p3_on0",
+  "setup": "A=0 y B=1 conectados al bus compartido según la secuencia del ensayo",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 4,
+    "result": 6,
+    "last_tx": 416,
+    "last_rx": 0,
+    "frames": 9,
+    "answers": 6,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 0,
+    "elapsed_ms": 2495,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 1
+  },
+  "light_status": {
+    "version": 1,
+    "requested": 160,
+    "minimum": 149,
+    "maximum": 254,
+    "expected": 160,
+    "observed": 159,
+    "off_level": 0,
+    "off_attempted": 2
+  },
+  "user_observation": "El LED A prendió y apagó. B quedó encendido.",
+  "outcome": "Actuación selectiva de A observada con B conectado. La comprobación exacta de nivel falló por 160 solicitado frente a 159 leído. OFF final de A leído como 0.",
+  "pending": "Probar actuación selectiva de B mediante una orden dirigida a 1 y observar A durante toda la prueba. Causa de la discrepancia exacta de nivel sin confirmar."
+}

@@ -69,4 +69,4 @@ El proyecto CubeIDE existente firmware/stm32 (smarthouse_bridge) incorpora P3_De
 
 Estado y continuidad: [cierre del 11/11](docs/reports/cierre-sesion-20261111.md) y [resultados con un LCM](tests/results/P3-UN-DRIVER-20261111.md). A permanece en 0; B y coexistencia quedan pendientes, osciloscopio a cargo del compañero y LED/térmica sin ejecutar.
 
-Control local de banco con switch mantenido: [Local_Debug — J1/PA0](docs/firmware/control-switch.md). Programa de solo switch, sin autoapagado de dos segundos; ON/OFF físico confirmado por el usuario en J1/PA0. P3_Debug conserva sus comandos de diagnóstico y pulsos. [Cierre del 12/11](docs/reports/cierre-sesion-20261112.md).
+Control local de banco con dos switches mantenidos. J1/PA0 controla A (0) y J2/PA1 controla B (1). El usuario confirmó el funcionamiento de los dos switches en placa. [Guía de Local_Debug](docs/firmware/control-switch.md).

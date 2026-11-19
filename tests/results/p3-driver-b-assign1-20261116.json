@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-16",
+  "operation": "p3_assign1",
+  "driver": "Equipo elegido como B",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 913,
+    "last_rx": 255,
+    "frames": 200,
+    "answers": 28,
+    "present_lo": 1,
+    "present_hi": 0,
+    "random_address": 6409991,
+    "old_short": 0,
+    "new_short": 1,
+    "verified": 10,
+    "elapsed_ms": 20150,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 2
+  },
+  "result": "Asignación de 0 a 1 y diez verificaciones en la misma sesión",
+  "pending": "Verificar 1 después de un corte de alimentación con B solo; luego verificar A por separado."
+}

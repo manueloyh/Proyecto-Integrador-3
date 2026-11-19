@@ -1,4 +1,6 @@
-# Banco P3 — STM32CubeIDE y un driver DALI por vez
+# Banco P3 — STM32CubeIDE y drivers DALI
+
+**Actualización del19/11/2026:** se verificaron A=0 y B=1 con ambos conectados. P3_Debug permite OFF, pulsos de nivel y pulsos al MAX LEVEL de cada equipo. Local_Debug usa J1/PA0 para A y J2/PA1 para B, cuyo funcionamiento fue confirmado por el usuario. Las operaciones de asignación conservan su requisito de un solo equipo físico. Los apartados fechados11/11 conservan el contexto de las primeras pruebas. [Estado de continuidad](../../CONTINUAR.md).
 
 Estado al cierre del 11/11/2026: **tanda funcional con un LCM-40DA aprobada; A queda en dirección corta 0 y el LED estuvo desconectado**. Se verificaron scan, negativos, recuperación y asignación 0→1→0 con respuesta tras los cortes informados. [Resultados y límites](../../tests/results/P3-UN-DRIVER-20261111.md) · [Cierre y próximo paso](../reports/cierre-sesion-20261111.md).
 
@@ -6,7 +8,7 @@ Estado al cierre del 11/11/2026: **tanda funcional con un LCM-40DA aprobada; A q
 
 P3 es una utilidad de banco independiente. No implementa el gateway V1, KNX/UART, entradas locales, FreeRTOS ni UI. No se fusionó la rama firmware/v1-integracion-banco. Las configuraciones Debug/Release originales conservan el ensayo PWM; para DALI usar **P3_Debug**.
 
-**Control con switch (nuevo):** [Local_Debug, J1/PA0](control-switch.md) es una aplicación distinta dentro del mismo proyecto. Mantiene ON hasta abrir el switch; P3_Debug conserva sus pulsos de dos segundos. No usar macros manuales P3 mientras Local_Debug posee el bus.
+**Control con dos switches:** Local_Debug mantiene cada LED encendido mientras su contacto está cerrado. J1 controla A y J2 controla B. [Conexión y operación](control-switch.md).
 
 ## Proyecto y fuentes
 
@@ -66,7 +68,7 @@ Esperado inicialmente: magic=0x50334431, version=1, state=1, result=0, command=0
 
 ## Ejecutar una operación
 
-Primero dejar P3 inicializado y pausado en reposo, como arriba. Energizar después la fuente del bus y luego el único driver; esperar arranque. **No pulsar F8 otra vez para enviar una orden**: las macros colocan un breakpoint temporal en p3_operation_finished, publican la orden y reanudan automáticamente.
+Primero dejar P3 inicializado y pausado en reposo, como arriba. Energizar después la fuente del bus y los drivers del ensayo. Esperar el arranque. **No pulsar F8 otra vez para enviar una orden**: las macros colocan un breakpoint temporal en p3_operation_finished, publican la orden y reanudan automáticamente.
 
 | Macro GDB | Operación |
 |---|---|
@@ -78,7 +80,10 @@ Primero dejar P3 inicializado y pausado en reposo, como arriba. Energizar despu�
 | p3_verify0 / p3_verify1 | Diez consultas de presencia a 0 o 1, sin reasignar |
 | p3_off0 | OFF al equipo 0 y lectura de nivel cero |
 | p3_on0 / p3_level0 N | Pulso de unos 2 s al código 160 / N (1–200), seguido de OFF; seguir guía LED |
-| p3_light_status | Diagnóstico separado del último ensayo LED |
+| p3_off1 | OFF al equipo 1 y lectura de nivel cero |
+| p3_on1 / p3_level1 N | Pulso de unos 2 s al equipo 1 con código 160 / N (1–200), seguido de OFF |
+| p3_max0 / p3_max1 | Pulso de 2 s al MAX LEVEL del driver elegido, con OFF automático |
+| p3_light_status | Diagnóstico separado de la última orden de iluminación |
 
 Esperar la parada automática; **no pausar ni avanzar paso a paso durante BUSY/state=2**. Después leer p3_status. Estados: 0 BOOT, 1 WAITING, 2 BUSY, 3 DONE, 4 FAILED, 5 CLOCK_FAULT. Resultados: 0 NOT_RUN, 1 OK, 2 NO_REPLY, 3 BAD_REPLY, 4 IO_ERROR, 5 DEADLINE, 6 VERIFY_FAILED, 7 MULTIPLE, 8 BAD_COMMAND.
 

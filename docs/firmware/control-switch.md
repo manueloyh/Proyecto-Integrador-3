@@ -1,40 +1,30 @@
-# Control local de un LED con switch mantenido
+# Control local DALI con dos switches mantenidos
 
-Entrega de banco del 12/11/2026. **ON/OFF por switch en J1/PA0 observado y confirmado por el usuario (103). La sospecha de daño fue retirada; se conserva J1. Exactitud de dimming, aviso de lámpara y aceptación térmica siguen pendientes.** Usa la placa de reemplazo con la que el usuario ya encendió/apagó por comandos P3. No es el gateway V1 ni requiere KNX/UART/FreeRTOS.
+La compilación Local_Debug asigna J1 a A y J2 a B. Los dos drivers comparten el bus DALI, con A en la dirección corta 0 y B en la 1. El usuario confirmó en placa que el control con ambos switches funcionó (117). No se recibieron capturas de local_status de esa prueba.
 
-El usuario restringió esta entrega a **solo switch**. El potenciómetro de 1 kΩ queda para otra etapa: esta imagen no usa ADC; J1 se utiliza únicamente como entrada digital del switch.
+## Conexión de los switches
 
-## Conexión comprobada en esquema, netlist y PCB
+Con el banco desenergizado, conectar cada contacto seco entre los dos pines de su bornera. Cada pin 1 es GND MCU y cada pin 2 es la entrada correspondiente.
 
-| Elemento | Conexión/configuración |
-|---|---|
-| Switch mantenido, contacto seco | Entre **J1.1 GND MCU** y **J1.2 IN_RAW1** |
-| Pull-up existente | **JP1 pines 1–2**, selecciona **R1=10 kΩ** |
-| Otra opción del selector | JP1 2–3 seleccionaría **R2=1 kΩ**; no es la elegida para esta prueba |
-| Filtro físico opcional | **JP2 abierto** para esta tanda; C1=1 µF queda desconectado |
-| Serie ya montada | R3=1 kΩ entre IN_RAW1 e IN_MCU1 |
-| Entrada MCU | **PA0**, pad U1.25 |
+| Switch | Driver | Pin STM32 | Pull-up de 10 kΩ de la placa | Filtro |
+|---|---|---|---|---|
+| J1.1 ↔ J1.2 | A, dirección 0 | PA0 | JP1 en 1–2 (R1) | JP2 abierto |
+| J2.1 ↔ J2.2 | B, dirección 1 | PA1 | JP3 en 1–2 (R4) | JP4 abierto |
 
-**No agregar otra resistencia:** R1 y R2 ya están en la placa. El firmware pone PA0 como entrada digital flotante y usa la resistencia externa seleccionada, sin habilitar un pull-up interno adicional. Guiarse por numeración del conector, no izquierda/derecha: el pin 1 es el que figura como 1 en el PCB/netlist. No cambiar shunts ni conexiones energizados.
-
-```text
-J1.1 (GND MCU) ─── switch ─── J1.2 (IN_RAW1 → R3 → PA0)
-```
-
-Abierto: el pull-up lleva la entrada a alto. Cerrado: contacto a GND, entrada baja. Si el switch tiene tres patillas, usar su común y uno de los contactos que produzca abierto/cerrado; la otra no interviene. Son contactos secos de baja tensión, no el interruptor de red del driver. No aplicar 24 V/red a J1.
+El contacto abierto lee alto y el cerrado lee bajo. La resistencia de pull-up ya está en la placa y se selecciona con el jumper. Guiarse por la numeración del conector. [Esquema de entradas](../hardware/lectura-esquematicos.md).
 
 ## Comportamiento implementado
 
-- **Arranque:** solicita OFF y exige lectura de nivel cero, luego consulta presencia/límites/fade/status. Si el driver aún no está alimentado, reintenta OFF a intervalos de un segundo, sin iniciar luz ni reasignar.
-- **Liberación inicial:** un switch cerrado al arrancar no enciende automáticamente. Abrir al menos 30 ms y después cerrar para iniciar el control.
+- **Arranque:** cada canal solicita OFF a su driver y comprueba nivel cero antes de leer su perfil. Si el driver aún no está alimentado, reintenta OFF a intervalos de un segundo, sin iniciar luz ni reasignar.
+- **Liberación inicial:** cada canal requiere observar su propio switch abierto al menos 30 ms antes de aceptar un cierre.
 - **Cerrado:** solicita código DALI **160**, limitado al rango MIN/MAX informado por el equipo y al techo de banco 200. Es el mismo código de la primera prueba de luz, no 160 % ni brillo máximo.
 - **Abierto:** manda OFF y verifica cero. **No hay autoapagado a los dos segundos** en esta aplicación: permanece ON mientras el switch esté cerrado, salvo fallo o parada explícita.
 - Antirrebote de **30 ms**, muestreo cada **5 ms** desde SysTick. El tick solo lee contacto/filtra; los semibits DALI siguen generados por TIM1/DMA como en P3.
-- Un único propietario en primer plano transmite. No reenvía ON continuamente mientras el contacto está mantenido. Consulta nivel/status cada segundo cuando no hay cambios. OFF tiene prioridad sobre la limitación de frecuencia de ON.
-- Ante fallo de comunicación o fallo de equipo (STATUS bit0): estado observado pasa a desconocido y se intenta recuperación mediante OFF a ritmo acotado. No vuelve a encender con switch mantenido cerrado: exige una nueva liberación/apertura. OFF es un comando, no un corte físico garantizado si se pierde bus/CPU.
+- El bucle principal atiende ambos canales por turno y envía una transacción DALI a la vez. No reenvía ON continuamente mientras el contacto está mantenido. Consulta nivel/status cada segundo cuando no hay cambios. OFF tiene prioridad sobre la limitación de frecuencia de ON.
+- Ante fallo de comunicación o fallo de equipo (STATUS bit0): estado observado pasa a desconocido y se intenta recuperar el canal afectado mediante OFF con reintentos espaciados. El otro canal sigue procesando su switch. No vuelve a encender con switch mantenido cerrado: exige una nueva liberación/apertura. OFF es un comando, no un corte físico garantizado si se pierde bus/CPU.
 - STATUS bit1 (fallo de lámpara) queda visible en gear_status/history, pero **no bloquea por sí solo** el pedido explícito ON del switch. last_result=OK describe el intercambio; no certifica lámpara sana ni emisión de luz. Si actual=0 mientras requested/sent>0, output_matches=0 conserva la discrepancia. La aplicación no reenvía ON continuamente ni borra el aviso/configuración del driver. Esta es una política explícita del banco corregida en 101, no una conclusión de que el aviso sea falso.
 
-El driver puede encender por su configuración propia al recibir red antes de que la MCU logre enviar OFF; esta aplicación no escribe POWER ON LEVEL ni SYSTEM FAILURE LEVEL. El montaje de banco conserva DIP **350 mA**, LED de 24 W ya montado en chapa con TIM y un único equipo en **dirección 0**. No implica aceptación térmica continua: empezar con ensayos breves supervisados y registrar temperatura real si se mide.
+El driver puede encender por su configuración propia al recibir red antes de que la MCU logre enviar OFF; esta aplicación no escribe POWER ON LEVEL ni SYSTEM FAILURE LEVEL. El ensayo de banco usa los drivers individuales **0 y 1**. No implica aceptación térmica continua: empezar con ensayos breves supervisados y registrar temperatura real si se mide.
 
 ## Cargar en el proyecto CubeIDE existente
 
@@ -50,29 +40,31 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/openocd/configure_
 Necesita tool_paths.txt ya detectado por el flujo OpenOCD anterior. El perfil generado se llama **smarthouse_bridge Local OpenOCD**, categoría **GDB Hardware Debugging**, localhost:3333. El P3 anterior conserva su perfil/ELF propio. El generador solo crea configuración, no conecta ni programa.
 
 5. Ejecutar un solo servidor tools/openocd/start_openocd.bat y abrir Debug con **smarthouse_bridge Local OpenOCD**. Iniciar esa sesión sí reemplaza la imagen de Flash por Local_Debug. Confirmar matched para .isr_vector y .text; el perfil queda detenido en reset/SystemInit.
-6. Dejar switch abierto. Pulsar **F8 una vez** para iniciar la aplicación; esta debe **seguir corriendo** para leer el switch. Después alimentar bus y driver. No usar las macros p3_on0/p3_off0 para este modo.
-7. Cerrar el switch para encender y abrir para apagar. Probar primero un ciclo de 3–5 s. Registrar que permanezca ON más de dos segundos y que se apague al abrir. No se declara ese resultado hasta observarlo en placa.
+6. Dejar los dos switches abiertos. Pulsar **F8 una vez** y dejar la CPU corriendo para leer los contactos. Alimentar el bus y los drivers. Comprobar que ambos LED queden apagados tras el arranque.
+7. Cerrar J1 y comprobar que solo A encienda. Mantener J1 cerrado y cerrar J2 para comprobar que encienda B. Abrir J1 y verificar que B siga encendido. Abrir J2 y verificar que se apague. Mantener ambos cerrados más de dos segundos durante el ensayo confirma si el control es sostenido.
+8. Con ambos apagados, pausar y copiar las dos secciones de local_status de la macro GDB actualizada.
 
 ## Leer estado y detener
 
-**Antes de pausar el debugger, abrir el switch y comprobar apagado.** Una pausa de CPU no corta potencia y puede interferir una transacción en curso. Con la aplicación pausada se puede leer:
+**Antes de pausar el debugger, abrir los dos switches y comprobar apagado.** Una pausa de CPU no corta potencia y puede interferir una transacción en curso. Con la aplicación pausada se puede leer:
 
 ```gdb
 local_status
 local_history
 ```
 
-Para mandar un OFF de parada y detenerse automáticamente en el hook:
+Para solicitar OFF a los dos drivers y detenerse al finalizar ambas operaciones:
 
 ```gdb
 local_stop
 local_status
 ```
 
-local_stop se invoca desde pausa, reanuda y termina en el hook con phase=4 STOPPED. Revisar last_result y actual: una parada solicitada no garantiza apagado si el intercambio falla. Para volver a usar el switch después de STOPPED, reiniciar la aplicación con el flujo normal y switch abierto. Al finalizar, apagar driver/fuente del bus antes de manipular conexiones.
+local_stop se invoca desde pausa, reanuda y termina cuando los dos canales llegan a phase=4 STOPPED. Revisar last_result y actual de cada canal: una parada solicitada no garantiza apagado si el intercambio falla. Para volver a usar el switch después de STOPPED, reiniciar la aplicación con los dos switches abiertos. Al finalizar, apagar driver/fuente del bus antes de manipular conexiones.
 
 | Campo | Significado |
 |---|---|
+| address | Dirección DALI del canal. 0 es J1 y 1 es J2 |
 | phase | 0 START_OFF, 1 PROFILE, 2 WAIT_RELEASE, 3 ACTIVE, 4 STOPPED |
 | raw_closed / stable_closed | Contacto leído / contacto con antirrebote; 1 significa cerrado |
 | on_level / requested / sent | Código ON configurado / deseado actual / último enviado sin error de comunicación |
@@ -93,7 +85,7 @@ Se agregó **p3_diagnose0 / p3_driver_status** al banco P3_Debug, que consulta p
 
 El control local ON/OFF usa semántica binaria: un readback no cero puede confirmar ON aunque no sea exactamente 160. desired/sent/actual se conservan separados y output_matches muestra si la lectura actual confirma el estado binario. Esta decisión no declara validada la precisión de dimming ni mide luz/corriente.
 
-Referencias técnicas: [Microchip: consultas DALI](https://onlinedocs.microchip.com/oxy/GUID-0CDBB4BA-5972-4F58-98B2-3F0408F3E10B-en-US-1/GUID-DA5EBBA5-6A56-4135-AF78-FB1F780EF475.html), [Beckhoff: estado/variables](https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142757387.html), [esquemáticos](../hardware/lectura-esquematicos.md). V1/KNX, potenciómetro, aceptación térmica y segundo driver quedan fuera de esta entrega.
+Referencias técnicas: [Microchip: consultas DALI](https://onlinedocs.microchip.com/oxy/GUID-0CDBB4BA-5972-4F58-98B2-3F0408F3E10B-en-US-1/GUID-DA5EBBA5-6A56-4135-AF78-FB1F780EF475.html), [Beckhoff: estado/variables](https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142757387.html), [esquemáticos](../hardware/lectura-esquematicos.md). El potenciómetro, la aceptación térmica y la integración KNX se tratarán en etapas posteriores.
 
 Verificación original de entrega 097: [reporte software](../../tests/results/local-switch-software-20261112.json): 4337 checks portables, 57998 de captura/ISR, 46 de switch y 18 Python; builds ARM/CubeIDE P3 y Local aprobados. Ninguno acredita ejecución física de Local_Debug.
 
@@ -133,11 +125,11 @@ Cargar el ELF recién compilado **Local_Debug/smarthouse_bridge_local.elf** con 
 Verificación de corrección 101: [reporte](../../tests/results/local-switch-lamp-diagnostic-fix-20261112.json), 61 checks locales, 4337 portables y 57998 ISR aprobados; CubeIDE Local_Debug sin errores/advertencias. ELF SHA-256: 4a4e55124959f3faf203ab6e278ba8f93f515ad38b7963a587392edd91cfa64d. Sin carga ni validación física de la corrección.
 
 
-## Resultado final y configuración conservada (103)
+## Resultado histórico de J1/PA0 con un solo switch (103)
 
 El usuario confirma: «Anduvo perfecto el switch, prende y apaga», y aclara que fue con **J1/PA0**, que la entrada estaba bien y que el programa había quedado en un «estado raro». Se conserva esa descripción como observación; no hay un dump posterior que permita diagnosticar exactamente ese estado ni verificar que el aviso de lámpara se haya limpiado. No se registra daño de J1/PA0. El cambio provisional a J2 se retiró de fuentes e instrucciones antes de publicar.
 
-Configuración final: **J1.1 GND MCU ↔ switch ↔ J1.2**, **JP1 1–2/R1=10 kΩ**, **JP2 abierto**, PA0 entrada digital externa. Mismo ELF Local_Debug/smarthouse_bridge_local.elf y perfil smarthouse_bridge Local OpenOCD. P3_Debug mantiene los comandos manuales temporizados. No conectar el switch a J2 con esta imagen.
+Configuración final: **J1.1 GND MCU ↔ switch ↔ J1.2**, **JP1 1–2/R1=10 kΩ**, **JP2 abierto**, PA0 entrada digital externa. Mismo ELF Local_Debug/smarthouse_bridge_local.elf y perfil smarthouse_bridge Local OpenOCD. P3_Debug mantiene los comandos manuales temporizados. Ese ELF histórico de un solo switch leía únicamente J1.
 
 Lectura de diagnóstico de la entrada final, con CPU pausada:
 

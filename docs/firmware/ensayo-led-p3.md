@@ -1,6 +1,6 @@
 # Ensayo breve de LED con el banco P3
 
-Preparación del 12/11/2026. **Software implementado y compilado; iluminación física pendiente.** El usuario confirmó un solo LCM-40DA en dirección 0, DIP a 350 mA y LED conectado, atornillado a la chapa con pasta térmica. El ensayo previo fue sin LED. Esta prueba no acredita el gateway KNX ni aceptación térmica.
+Procedimiento iniciado el12/11/2026 y actualizado para ambos drivers. A=0 y B=1 se verificaron en el bus compartido. El usuario confirmó ON/OFF por comandos y el control de ambos switches. La coincidencia exacta de nivel y la aceptación térmica siguen pendientes. El pulso al máximo está implementado y compilado, con verificación física pendiente. Los registros históricos conservan el montaje de cada tanda.
 
 ## Montaje
 
@@ -40,6 +40,23 @@ p3_light_status
 Solicita **código DALI 160** durante unos dos segundos, consulta el nivel y manda OFF al finalizar. Debe verse luz breve y luego apagado. Comprueba OFF antes del pulso y vuelve a comprobarlo al final. Esperado requested=160, observed=expected, off_level=0, off_attempted=2 y DONE/OK. La duración configurada es 2000 ms más intercambios y guardas; no es medición externa. observed conserva el readback del pulso aunque last_rx termine en cero por la consulta final.
 
 Revisada esa primera evidencia, pueden hacerse pulsos separados con p3_level0 180 y p3_level0 200. Leer ambos estados y observar luz/apagado después de **cada** macro. No ejecutar toda la tanda antes de revisar resultados.
+
+## Pulso dirigido a B con ambos drivers en el bus
+
+Esta extensión usa las direcciones verificadas A=0 y B=1. Recompilar y cargar P3_Debug, comprobar .text matched y usar el p3.gdb actualizado. Véase la [verificación de ambas direcciones](../../tests/results/p3-two-drivers-verify-20261116.json).
+
+1. Dejar A apagado. Con ambos conectados, ejecutar p3_off1. Tras la parada, leer p3_status y p3_light_status. Observar que B se apague y comprobar off_level=0.
+2. Ejecutar p3_on1. B debe encender brevemente y apagarse. A debe permanecer apagado durante toda la operación. Dejar correr hasta la parada automática.
+3. Leer p3_status y p3_light_status. Registrar lo observado en ambos LED, el nivel informado durante el pulso y off_level. La comparación exacta puede devolver VERIFY_FAILED si observed difiere de expected. Esto se registra junto con lo observado físicamente.
+4. Para elegir otro nivel, usar p3_level1 N con un código entero de 1 a 200. p3_on1 equivale a p3_level1 160.
+
+El OFF usa 0x0300, el nivel directo 0x02NN y las consultas a B usan 0x03 como byte alto. La maniobra incluye OFF comprobado antes y después del pulso. Si una trama falla, el intento de apagado también se dirige a B.
+
+## Pulso al máximo configurado
+
+Cargar el P3_Debug recompilado y el p3.gdb actualizado. Ejecutar **p3_max0** para A o **p3_max1** para B. La rutina consulta el máximo del equipo seleccionado, comprueba OFF previo y envía RECALL MAX LEVEL por dirección individual. Esta orden aplica el máximo sin la rampa de DAPC. Tras dos segundos comprueba el nivel y envía OFF al mismo driver. Consultar p3_status y p3_light_status tras la parada automática.
+
+En A, p3_diagnose0 informó maximum=254 y actual_level=254. Con esa configuración, p3_max0 debe informar requested=expected=254. Para B se usa el máximo que responda a su propia consulta. Los comandos p3_level0 y p3_level1 mantienen su tope de 200. [Referencia DALI de Tridonic](https://resources.tridonic.com/PDB/Ressource/Web_TR/brochures/es/DALI-manual.pdf).
 
 ## Semántica y límites
 

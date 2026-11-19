@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-16",
+  "operation": "p3_verify1",
+  "driver": "B",
+  "mailbox": {
+    "magic": 1345537073,
+    "version": 1,
+    "command": 0,
+    "state": 3,
+    "result": 1,
+    "last_tx": 913,
+    "last_rx": 255,
+    "frames": 10,
+    "answers": 10,
+    "present_lo": 0,
+    "present_hi": 0,
+    "random_address": 16777216,
+    "old_short": 256,
+    "new_short": 256,
+    "verified": 10,
+    "elapsed_ms": 9550,
+    "dma_errors": 0,
+    "rx_errors": 0,
+    "clock_hz": 8000000,
+    "device_id": 268502036,
+    "flash_kib": 256,
+    "run_id": 3
+  },
+  "result": "Diez respuestas válidas en la dirección 1, sin errores RX/DMA.",
+  "power_cycle": "La captura se recibió tras indicar un corte de alimentación. El usuario no explicitó si realizó el corte.",
+  "next_step": "Escanear A con B fuera del bus y verificar o asignar 0 según corresponda."
+}

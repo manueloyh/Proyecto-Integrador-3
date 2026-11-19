@@ -86,45 +86,54 @@ static bool query_level(Session *s, uint16_t word, volatile uint32_t *destinatio
     *destination = s->answer;
     return true;
 }
-static void light_off(Session *s) {
+static void light_off(Session *s, uint16_t addressed_command) {
     /* Cleanup has its own bounded transport calls; preserve the first error.
      * An OFF attempt cannot guarantee darkness after a bus/CPU failure. */
     P3Result earlier = s->error;
     Session cleanup = {s->port, s->box, s->port.millis(s->port.context), P3_OK, 0};
     ++g_p3_light.off_attempted;
-    if (send(&cleanup, 0x0100u) &&
-        query_level(&cleanup, 0x01a0u, &g_p3_light.off_level) && g_p3_light.off_level != 0)
+    if (send(&cleanup, addressed_command) &&
+        query_level(&cleanup, (uint16_t)(addressed_command | 0xa0u), &g_p3_light.off_level) && g_p3_light.off_level != 0)
         cleanup.error = P3_VERIFY_FAILED;
     s->error = earlier != P3_OK ? earlier : cleanup.error;
 }
-static void light(Session *s, unsigned requested) {
-    g_p3_light = (P3LightStatus){1, requested, 0x100u, 0x100u,
+static void light(Session *s, unsigned address, unsigned requested, bool use_maximum) {
+    uint16_t direct_arc = (uint16_t)(address << 9);
+    uint16_t addressed_command = (uint16_t)(direct_arc | 0x0100u);
+    g_p3_light = (P3LightStatus){1, use_maximum ? 0x100u : requested, 0x100u, 0x100u,
                                0x100u, 0x100u, 0x100u, 0};
-    if (requested) {
-        if (yes(s, 0x0191u) != 1) {
+    if (requested || use_maximum) {
+        if (yes(s, (uint16_t)(addressed_command | 0x91u)) != 1) {
             if (s->error == P3_OK) s->error = P3_NO_REPLY;
             goto cleanup;
         }
-        if (!query_level(s, 0x01a2u, &g_p3_light.minimum) ||
-            !query_level(s, 0x01a1u, &g_p3_light.maximum)) goto cleanup;
+        if (!query_level(s, (uint16_t)(addressed_command | 0xa2u), &g_p3_light.minimum) ||
+            !query_level(s, (uint16_t)(addressed_command | 0xa1u), &g_p3_light.maximum)) goto cleanup;
         if (!g_p3_light.minimum || g_p3_light.maximum > 254u ||
             g_p3_light.minimum > g_p3_light.maximum ||
-            g_p3_light.minimum > P3_LIGHT_MAX) {
+            (!use_maximum && g_p3_light.minimum > P3_LIGHT_MAX)) {
             s->error = P3_VERIFY_FAILED;
             goto cleanup;
+        }
+        if (use_maximum) {
+            requested = g_p3_light.maximum;
+            g_p3_light.requested = requested;
         }
         unsigned expected = requested < g_p3_light.minimum ? g_p3_light.minimum : requested;
         if (expected > g_p3_light.maximum) expected = g_p3_light.maximum;
         g_p3_light.expected = expected;
-        light_off(s); /* Start from OFF, checked before applying a level. */
+        light_off(s, addressed_command); /* Start from OFF, checked before applying a level. */
         if (s->error != P3_OK) goto cleanup;
         g_p3_light.off_level = 0x100u; /* Final OFF readback still pending. */
-        if (!send(s, (uint16_t)requested) || !delay(s, P3_LIGHT_MS)) goto cleanup;
-        if (query_level(s, 0x01a0u, &g_p3_light.observed) &&
+        /* RECALL MAX LEVEL bypasses the configured fade time for this pulse. */
+        uint16_t light_word = use_maximum ? (uint16_t)(addressed_command | 0x05u) :
+                                           (uint16_t)(direct_arc | requested);
+        if (!send(s, light_word) || !delay(s, P3_LIGHT_MS)) goto cleanup;
+        if (query_level(s, (uint16_t)(addressed_command | 0xa0u), &g_p3_light.observed) &&
             g_p3_light.observed != expected) s->error = P3_VERIFY_FAILED;
     }
 cleanup:
-    light_off(s);
+    light_off(s, addressed_command);
 }
 static void reset_result(volatile P3Mailbox *box) {
     box->frames = box->answers = box->present_lo = box->present_hi = 0;
@@ -132,55 +141,79 @@ static void reset_result(volatile P3Mailbox *box) {
     box->random_address = 0x1000000u;
     box->old_short = box->new_short = 0x100u;
 }
-static bool read_actual(Session *s) {
-    if (!query_level(s, 0x01a0u, &g_p3_driver.actual_level) ||
-        !query_level(s, 0x0190u, &g_p3_driver.gear_status)) return false;
+static uint16_t gear_command(unsigned address) {
+    return (uint16_t)((address * 2u + 1u) << 8);
+}
+static bool read_actual(Session *s, uint16_t command) {
+    if (!query_level(s, (uint16_t)(command | 0xa0u), &g_p3_driver.actual_level) ||
+        !query_level(s, (uint16_t)(command | 0x90u), &g_p3_driver.gear_status)) return false;
     if (g_p3_driver.actual_level > 254u) { s->error=P3_BAD_REPLY; return false; }
     return true;
 }
-P3Result p3_set_output(P3Port port, volatile P3Mailbox *box, unsigned level) {
-    if (!box || !port.exchange || !port.millis || !port.wait_ms || level > P3_LIGHT_MAX)
+P3Result p3_set_output(P3Port port, volatile P3Mailbox *box, unsigned address, unsigned level) {
+    if (!box || !port.exchange || !port.millis || !port.wait_ms ||
+        address > 63u || level > P3_LIGHT_MAX)
         return P3_BAD_COMMAND;
     Session s = {port, box, port.millis(port.context), P3_OK, 0};
     reset_result(box);
     g_p3_driver.actual_level = g_p3_driver.gear_status = 0x100u;
-    if (send(&s, level ? (uint16_t)level : 0x0100u) && read_actual(&s)) {
-        if (g_p3_driver.actual_level > 254u) s.error = P3_BAD_REPLY;
-        else if (!level && g_p3_driver.actual_level != 0) s.error = P3_VERIFY_FAILED;
+    uint16_t command = gear_command(address);
+    uint16_t output = level ? (uint16_t)((address << 9) | level) : command;
+    if (send(&s, output) && read_actual(&s, command) &&
+        !level && g_p3_driver.actual_level != 0)
+        s.error = P3_VERIFY_FAILED;
+    box->elapsed_ms = port.millis(port.context) - s.started;
+    return s.error;
+}
+P3Result p3_query_driver(P3Port port, volatile P3Mailbox *box, unsigned address, bool profile) {
+    if (!box || !port.exchange || !port.millis || !port.wait_ms || address > 63u)
+        return P3_BAD_COMMAND;
+    Session s = {port, box, port.millis(port.context), P3_OK, 0};
+    reset_result(box);
+    uint16_t command = gear_command(address);
+    if (profile) {
+        g_p3_driver = (P3DriverStatus){1,0x100u,0x100u,0x100u,0x100u,0x100u};
+        if (yes(&s, (uint16_t)(command | 0x91u)) != 1) {
+            if (s.error == P3_OK) s.error = P3_NO_REPLY;
+        } else if (query_level(&s, (uint16_t)(command | 0xa2u), &g_p3_driver.minimum) &&
+                   query_level(&s, (uint16_t)(command | 0xa1u), &g_p3_driver.maximum) &&
+                   query_level(&s, (uint16_t)(command | 0xa5u), &g_p3_driver.fade_time_rate))
+            (void)read_actual(&s, command);
+    } else {
+        g_p3_driver.actual_level = g_p3_driver.gear_status = 0x100u;
+        (void)read_actual(&s, command);
     }
     box->elapsed_ms = port.millis(port.context) - s.started;
     return s.error;
 }
 P3Result p3_execute(P3Port port, volatile P3Mailbox *box, uint32_t operation) {
+    if (operation == 9 || operation == 10)
+        return p3_query_driver(port, box, 0, operation == 9);
     if (!box || !port.exchange || !port.millis || !port.wait_ms)
         return P3_BAD_COMMAND;
     Session s = {port, box, port.millis(port.context), P3_OK, 0};
     bool initialised = false;
     reset_result(box);
-    if (operation == 9) {
-        g_p3_driver = (P3DriverStatus){1,0x100u,0x100u,0x100u,0x100u,0x100u};
-        if (yes(&s,0x0191u) != 1) {
-            if (s.error == P3_OK) s.error = P3_NO_REPLY;
-        } else if (query_level(&s,0x01a2u,&g_p3_driver.minimum) &&
-                   query_level(&s,0x01a1u,&g_p3_driver.maximum) &&
-                   query_level(&s,0x01a5u,&g_p3_driver.fade_time_rate))
-            (void)read_actual(&s);
-        goto finish;
-    }
-    if (operation == 10) {
-        g_p3_driver.actual_level = g_p3_driver.gear_status = 0x100u;
-        if (read_actual(&s) && g_p3_driver.actual_level > 254u) s.error = P3_BAD_REPLY;
-        goto finish;
-    }
     if (operation == 8) {
         /* Single physical gear bench only: independent of short address.
          * Read-only presence query, never commissioning or illumination. */
         if (yes(&s, 0xff91u) != 1 && s.error == P3_OK) s.error = P3_NO_REPLY;
         goto finish;
     }
-    if (operation == 6 || ((operation & 255u) == 7 &&
-        (operation >> 8) >= 1 && (operation >> 8) <= P3_LIGHT_MAX)) {
-        light(&s, operation == 6 ? 0 : operation >> 8);
+    /* Preserve the driver-0 mailbox operations. Driver 1 uses op12 for OFF
+     * and op13 with an 8-bit level in the upper byte for a timed pulse. */
+    unsigned opcode = operation & 255u;
+    unsigned level = operation >> 8;
+    if (operation == 6 || operation == 12) {
+        light(&s, operation == 12, 0, false);
+        goto finish;
+    }
+    if ((opcode == 7 || opcode == 13) && level >= 1 && level <= P3_LIGHT_MAX) {
+        light(&s, opcode == 13, level, false);
+        goto finish;
+    }
+    if (operation == 14 || operation == 15) {
+        light(&s, operation - 14, 0, true);
         goto finish;
     }
     if (operation < 1 || operation > 5) return P3_BAD_COMMAND;

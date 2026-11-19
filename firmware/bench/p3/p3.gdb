@@ -53,7 +53,7 @@ define p3_verify1
   p3_request 0xc0de0005
 end
 
-# Explicit driver-0 illumination; no broadcast, readdressing or NVM writes.
+# Addressed illumination for drivers 0 and 1.
 # Must run without manual halt: cleanup is software, not a safety interlock.
 define p3_off0
   if g_p3_light.version == 1
@@ -69,17 +69,55 @@ end
 
 define p3_level0
   if $argc != 1
-    echo Usage: p3_level0 LEVEL (integer 1..200, DALI code, not percent).\n
+    echo Usage: p3_level0 LEVEL (integer 1..200, DALI code).\n
   else
-    if $arg0 < 1 || $arg0 > 200 || $arg0 != (unsigned int)$arg0
-      echo Level rejected; allowed integers: 1..200. No request written.\n
+    p3_light_pulse 0 7 $arg0
+  end
+end
+
+define p3_off1
+  p3_request 0xc0de000c
+end
+
+define p3_on1
+  p3_level1 160
+end
+
+define p3_level1
+  if $argc != 1
+    echo Usage: p3_level1 LEVEL (integer 1..200, DALI code).\n
+  else
+    p3_light_pulse 1 13 $arg0
+  end
+end
+
+define p3_max0
+  echo Pulsing driver 0 at its configured MAX LEVEL for two seconds, then OFF. Do not halt CPU.\n
+  p3_request 0xc0de000e
+end
+
+define p3_max1
+  echo Pulsing driver 1 at its configured MAX LEVEL for two seconds, then OFF. Do not halt CPU.\n
+  p3_request 0xc0de000f
+end
+
+define p3_light_pulse
+  if $argc != 3
+    echo Use p3_level0 LEVEL or p3_level1 LEVEL.\n
+  else
+    if ($arg0 != 0 || $arg1 != 7) && ($arg0 != 1 || $arg1 != 13)
+      echo Unsupported driver or operation. No request written.\n
     else
-      if g_p3_light.version == 1
-        echo Driver 0: two-second level test followed by OFF. Do not halt CPU.\n
-        set $p3_light_command = (0xc0de0007 | ((unsigned int)$arg0 << 8))
-        p3_request $p3_light_command
+      if $arg2 < 1 || $arg2 > 200 || $arg2 != (unsigned int)$arg2
+        echo Level rejected; allowed integers: 1..200. No request written.\n
       else
-        echo Illumination extension absent. Rebuild/load P3_Debug.\n
+        if g_p3_light.version == 1
+          printf "Driver %u: two-second level test followed by OFF. Do not halt CPU.\n", (unsigned int)$arg0
+          set $p3_light_command = (0xc0de0000 | $arg1 | ((unsigned int)$arg2 << 8))
+          p3_request $p3_light_command
+        else
+          echo Illumination extension absent. Rebuild/load P3_Debug.\n
+        end
       end
     end
   end
@@ -101,24 +139,30 @@ define p3_driver_status
 end
 
 define local_status
-  print g_p3_local
-  print g_p3_driver
+  echo J1 / driver 0 (A)\n
+  print g_p3_local[0]
+  echo J2 / driver 1 (B)\n
+  print g_p3_local[1]
 end
 
 define local_stop
-  if g_p3_local.version != 1 || g_p3.clock_hz != 8000000 || g_p3.state != 2
-    echo Local application is not ready; no request written.\n
+  if g_p3_local[0].version != 1 || g_p3_local[1].version != 1 || g_p3.clock_hz != 8000000 || g_p3.state != 2
+    echo Local application is not ready.\n
   else
-    if g_p3_local.phase == 4
-      echo Local application is already stopped.\n
+    if g_p3_local[0].phase == 4 && g_p3_local[1].phase == 4
+      echo Both channels are already stopped.\n
     else
       thbreak p3_operation_finished
-      set variable g_p3_local.stop = 1
+      set variable g_p3_local[0].stop = 1
+      set variable g_p3_local[1].stop = 1
       continue
     end
   end
 end
 
 define local_history
-  print g_p3_local.history
+  echo J1 / driver 0 (A)\n
+  print g_p3_local[0].history
+  echo J2 / driver 1 (B)\n
+  print g_p3_local[1].history
 end

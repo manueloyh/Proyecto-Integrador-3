@@ -49,5 +49,7 @@ extern volatile P3DriverStatus g_p3_driver;
 P3Result p3_execute(P3Port, volatile P3Mailbox *, uint32_t operation);
 /* Local control: apply one level (0=OFF), query actual/status, no timed OFF.
  * Success means communication, never exact dimming or measured light output. */
-P3Result p3_set_output(P3Port, volatile P3Mailbox *, unsigned level);
+P3Result p3_set_output(P3Port, volatile P3Mailbox *, unsigned address, unsigned level);
+/* Profile includes presence and limits. Otherwise query actual level and status. */
+P3Result p3_query_driver(P3Port, volatile P3Mailbox *, unsigned address, bool profile);
 #endif

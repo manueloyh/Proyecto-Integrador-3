@@ -19,14 +19,16 @@ static volatile bool collect, overrun;
 static volatile P3Edge captured[24];
 static uint32_t tx_words[P3_FRAME_HALVES];
 #ifdef P3_LOCAL_APP
-/* Switch-only build: J1/PA0, external board pull-up R1 via JP1 1-2. */
+/* External pull-ups on J1/PA0 and J2/PA1 via JP1 and JP3. */
 static volatile bool local_sampling;
 #endif
 void SysTick_Handler(void) {
     ++milliseconds;
 #ifdef P3_LOCAL_APP
     if (local_sampling && milliseconds%5u==0) {
-        p3_local_sample(&g_p3_local,milliseconds,(GPIOA->IDR&1u)==0);
+        uint32_t pins = GPIOA->IDR;
+        p3_local_sample(&g_p3_local[0], milliseconds, (pins & (1u << 0)) == 0);
+        p3_local_sample(&g_p3_local[1], milliseconds, (pins & (1u << 1)) == 0);
     }
 #endif
 }
@@ -218,25 +220,31 @@ done:
 __attribute__((noinline)) void p3_operation_finished(void) { __NOP(); }
 #ifdef P3_LOCAL_APP
 static void run_local(P3Port port) {
-    p3_local_init(&g_p3_local,milliseconds);
+    for (unsigned i=0; i<P3_LOCAL_CHANNELS; ++i)
+        p3_local_init(&g_p3_local[i], milliseconds, i);
     g_p3.state=P3_BUSY; /* exclusive local ownership; GDB bench requests blocked */
-    /* PA0 floating input: R1 is the existing external pull-up; no extra one.
-     * Other input pins and ADC are not configured by this application. */
-    GPIOA->CRL=(GPIOA->CRL&~15u)|4u;
+    /* PA0/PA1 are floating inputs with the board pull-ups selected by JP1/JP3. */
+    GPIOA->CRL = (GPIOA->CRL & ~0xffu) | 0x44u;
     local_sampling=true;
     bool stopped_hook=false;
     for (;;) {
-        p3_local_step(&g_p3_local,port,&g_p3);
-        g_p3.result=g_p3_local.last_result;
+        p3_local_service(g_p3_local, port, &g_p3);
+        g_p3.result=P3_OK;
+        bool all_stopped=true;
+        bool lit=false;
+        for (unsigned i=0; i<P3_LOCAL_CHANNELS; ++i) {
+            volatile P3Local *channel=&g_p3_local[i];
+            if (channel->last_result!=P3_OK) g_p3.result=channel->last_result;
+            all_stopped=all_stopped && channel->phase==LOCAL_STOPPED;
+            lit=lit || (channel->phase==LOCAL_ACTIVE && channel->actual>0 && channel->actual<255);
+        }
         g_p3.command=0;
         release();
-        if (g_p3_local.phase==LOCAL_STOPPED && !stopped_hook) {
+        if (lit) GPIOC->BRR=1u<<13; else GPIOC->BSRR=1u<<13;
+        if (all_stopped && !stopped_hook) {
             stopped_hook=true;
             p3_operation_finished();
         }
-        bool lit=g_p3_local.phase==LOCAL_ACTIVE &&
-            g_p3_local.actual>0 && g_p3_local.actual<255;
-        if (lit) GPIOC->BRR=1u<<13; else GPIOC->BSRR=1u<<13;
         __NOP();
     }
 }

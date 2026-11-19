@@ -1,8 +1,8 @@
 # Continuidad para el equipo y Codex
 
-> **Cierre confirmado (103):** ON/OFF por switch funciona en **J1/PA0**, según el usuario. No se quemó la entrada; el cambio provisional a J2 fue retirado. Leer [cierre de la sesión del12/11](docs/reports/cierre-sesion-20261112.md), actualizado el13/11 para publicación autorizada en main. J1/JP1 1–2/JP2 abierto es la configuración final.
+> **Estado actual (118, 19/11/2026):** A=0 y B=1 verificados en el mismo bus. Comandos de iluminación para ambos drivers y pulsos al máximo configurado incorporados en P3_Debug. El usuario confirmó el funcionamiento de los dos switches de Local_Debug, J1/PA0→A y J2/PA1→B (117). El siguiente trabajo propuesto es el potenciómetro.
 
-Actualizado: **13/11/2026**, cierre del ensayo del12/11.  Incremento LED: [guía de ensayo](docs/firmware/ensayo-led-p3.md); OFF/pulsos observados físicamente; aplicación local: PA0 responde (100), política de diagnóstico corregida (101) y ON/OFF por switch en J1 confirmado por usuario (103). El usuario confirmó A=0, LED fijado con pasta térmica y conectado, DIP 350 mA. Este documento resume la conversación y el trabajo integrado; no es una transcripción. Leerlo al retomar y contrastar Git y las últimas entradas de la bitácora antes de editar. La entrega P3 del 11/11 está publicada en main en **4e90a8bec54a8844ea87366dd75953046e3522bf**.
+Actualizado: **19/11/2026**. Esta entrega reúne las pruebas con dos drivers del16/11 y la confirmación de ambos switches del17/11. Las capturas están en tests/results y las entradas104–117 de la bitácora. La publicación anterior de banco y switch en J1 fue ed44bec. Antes de publicar esta entrega se incorporaron los commits remotos98fab79 (informe LaTeX) y6e624c5 (corrección TIM2/CI). El historial Git identifica el commit final.
 
 > **Estado final del ensayo del12/11 (103):** ON/OFF manual del LED funcionan con placa de reemplazo; dimming exacto 160→159/180→176 sigue pendiente. Nuevo programa **Local_Debug de solo switch J1/PA0**, sin ADC/potenciómetro por última instrucción del usuario: cerrado mantiene ON, abierto OFF, sin temporizador de dos segundos. [Guía de conexión/carga](docs/firmware/control-switch.md), [evidencia software](tests/results/local-switch-software-20261112.json). Primer ensayo físico falló por STATUS=2; corrección 101 permite pedido deliberado ON conservando aviso y bloqueo por bit0/transporte. 61 checks locales y CubeIDE Local_Debug OK; usuario confirma ON/OFF funcional en J1/PA0. No se recibió dump posterior que acredite limpieza de STATUS=2. [Evidencia actual](tests/results/local-switch-lamp-diagnostic-fix-20261112.json). Arrancar con switch abierto; JP1 1–2 usa R1=10 kΩ existente, JP2 abierto. No agregar otro pull-up.
 
@@ -31,10 +31,10 @@ SmartHome Bridge es un prototipo KNX↔DALI con entradas locales. **PC/Python tr
 |---|---|
 | KNX Virtual/ETS/Python | Transporte KVT/TP implementado, regresión y pruebas manuales RX/TX registradas |
 | Firmware V1 | Arquitectura definida; integración productiva UART/READY/B1 y gateway completo pendientes |
-| Banco P3 STM32↔DALI | Implementado y ensayado con un LCM; utilidad independiente sin RTOS ni KNX |
+| Banco P3 STM32↔DALI | Direcciones0 y1 verificadas en bus compartido. Control manual para ambos y pulso de máximo configurado |
 | Driver A | Quedó en dirección corta **0**, verificado tras los cortes ensayados |
-| Driver B / ambos juntos | Sin ensayo todavía; no asumir que B tenga 1 o esté sin dirección |
-| LED / ON-OFF / dimming / térmica | ON/OFF manual observado; dimming exacto y térmica pendientes. ON/OFF por switch J1/PA0 confirmado por usuario (103); dimming exacto y térmica pendientes |
+| Driver B / ambos juntos | A=0 y B=1 verificados con ambos conectados, 10/10 por dirección (111). El pulso dirigido a A mantuvo B encendido (112). Control de B confirmado visualmente por el usuario (114) |
+| LED / ON-OFF / dimming / térmica | ON/OFF manual y con ambos switches confirmado por usuario (117). Dimming exacto y térmica pendientes |
 | Osciloscopio | Usuario aportó captura TX TP7; captura/método DA/RX y corrección PE pendientes de evidencia |
 
 P3 no valida el firmware gateway completo. No fusionar por inferencia origin/firmware/v1-integracion-banco: se revisó en 0249502 durante la jornada, sin fusionarlo. Ese hash es una referencia histórica; consultar su estado remoto antes de trabajar allí.
@@ -111,15 +111,16 @@ Perfiles/rutas de herramientas, binarios y preferencias personales no se publica
 
 ## 9. Próximo trabajo acordado
 
-1. **B:** preparar su cableado con todo apagado, A fuera del bus. Scan B antes de asumir dirección; asignar/verificar 1 según estado y repetir verify1 tras corte. Mantener A en 0.
-2. **Dos equipos:** conectar ambos solo después de verificar cada uno; demostrar consultas individuales a 0 y 1 sin respuestas simultáneas broadcast. No declarar coexistencia ya probada.
+1. **Comunicación con dos drivers (16/11):** A=0 y B=1 detectados y verificados en el bus compartido. [Capturas de verificación](tests/results/p3-two-drivers-verify-20261116.json).
+2. **Actuación independiente (16/11):** con ambos conectados, p3_on0 encendió y apagó A mientras B siguió encendido. OFF final de A confirmado por lectura cero. Persistió la diferencia exacta 160→159. El usuario confirmó que el control de B funciona (114). Quedan pendientes los mailboxes de esa prueba. El usuario observó más brillo al energizar que al código 200, que es el tope de banco y está por debajo del máximo DALI de 254. A reportó nivel actual y máximo 254. p3_max0 y p3_max1 prueban el máximo de cada driver en un pulso de dos segundos. [Captura y observación](tests/results/p3-two-drivers-pulse-a-20261116.json).
 3. **Compañero:** medir TX/RX con osciloscopio y documentar modelo, referencias y capturas.
 4. **LED:** usuario quiso probar órdenes reales de prender/apagar, pero eligió terminar antes los ensayos previstos. Incremento 12/11 implementa OFF y pulso de nivel a 0: seguir guía LED y registrar readback más observación visual. La CPU debe correr para ejecutar OFF; no es corte de seguridad. No fingir que presencia valida luz.
-5. **Gateway V1:** después y según tarea: B1 binario, UART física/retorno y composición con firmware, sin romper el contrato Python/STM32.
+5. **Entradas locales:** Local_Debug usa J1/PA0→A=0 y J2/PA1→B=1. El usuario confirmó el funcionamiento de ambos switches en placa (117). El próximo paso propuesto es preparar por software el potenciómetro compartido por ambos canales. [Montaje y prueba](docs/firmware/control-switch.md).
+6. **Gateway V1:** después y según tarea: B1 binario, UART física/retorno y composición con firmware, sin romper el contrato Python/STM32.
 
 El estado físico actual de energización/conexiones debe confirmarse al retomar: se indicó cierre seguro, pero no se recibió confirmación de apagado. El resumen de conversación no autoriza encender, regrabar, reasignar ni publicar trabajo futuro fuera del pedido vigente.
 
-### Estado final de control local (103)
+### Ensayo histórico de control local con J1 (103)
 
 Se conserva **J1/PA0**, contacto seco J1.1↔J1.2, JP1 1–2 (R1=10 kΩ existente), JP2 abierto. El usuario retiró la sospecha de daño y confirmó que el LED prende/apaga con el switch en J1. El cambio preparado a J2/PA1 se retiró antes de publicar. No atribuir el «estado raro» del programa a una causa única sin nuevo registro. [Evidencia visual informada](tests/results/local-switch-05-visual-pass-20261112.json).
 

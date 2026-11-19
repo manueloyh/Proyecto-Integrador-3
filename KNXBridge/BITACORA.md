@@ -1411,3 +1411,105 @@ Invocación de pruebas (el ejecutable local se seleccionó con ruta explícita):
 **Entrega autorizada:** usuario solicita documentación, commit, push e integración en main. Ya se está en main, sin rama intermedia, por lo que corresponde commit directo y push normal tras verificar remoto. Preferencias personales IDE quedan locales; no se publican binarios ni perfiles con rutas de esta PC. Evidencia final de software/builds en tests/results/entrega-control-local-20261113.json. Resultado de Git se verificará por hashes local/remoto; no se declara publicado antes de comprobarlo.
 
 **Comprobación final de103:** fuentes J1/PA0 restauradas, regresión nativa final4337/57998/61 aprobada; Local_Debug y P3_Debug recompilados con cero errores/advertencias. Verificación general18 Python,205 KNX y archivos hardware ya aprobada en la preparación. Reporte final incorpora hashes de ambos ELF, sin publicarlos como binarios ni atribuir esos hashes al target físico del usuario. Git remoto revisado: main sin divergencia antes de integrar.
+
+## 104 — 2026-11-16 — Primer escaneo con dos drivers conectados
+
+El usuario ejecutó `p3_scan` con ambos equipos en el bus. El resultado fue DONE/OK en 3520 ms, 64 consultas, una respuesta, máscaras `present_lo=1` y `present_hi=0`, y cero errores RX/DMA. Solo se detectó la dirección 0. Esto no determina si B carece de dirección, comparte la 0 o no responde. `last_rx=256` indica silencio en la última consulta del recorrido y no invalida la respuesta anterior. Se conserva el [mailbox completo](../tests/results/p3-two-drivers-scan-01-20261116.json).
+
+Siguiente paso del banco: con el montaje desenergizado, aislar A del par DALI y escanear B solo. Decidir si requiere asignación después de ese resultado. El escaneo informado no modificó direcciones.
+
+## 105 — 2026-11-16 — Escaneo previo a la asignación del driver elegido como B
+
+El usuario perdió la referencia física de cuál driver se había configurado y decidió elegir uno como B. La captura enviada tras ese paso informa DONE/OK, 64 consultas, una respuesta en la dirección 0 y cero errores RX/DMA. La máscara coincide con la captura conjunta anterior. El aislamiento físico debe comprobarse antes de escribir la dirección. Se guarda el [mailbox](../tests/results/p3-driver-b-scan-before-assign-20261116.json).
+
+Siguiente paso: con B como único driver conectado al par DALI, ejecutar p3_assign1 y guardar p3_status. Verificar la dirección 1 nuevamente tras un corte de alimentación antes de reunir los dos equipos.
+
+## 106 — 2026-11-16 — Asignación del driver B a la dirección 1
+
+El usuario ejecutó p3_assign1 para el equipo elegido como B. Terminó DONE/OK en 20,150 s con old_short=0, new_short=1, verified=10, 200 tramas, 28 respuestas y cero errores RX/DMA. present_lo=1 corresponde al escaneo previo a la asignación. Se conserva el [mailbox completo](../tests/results/p3-driver-b-assign1-20261116.json).
+
+Falta verificar persistencia con p3_verify1 después de apagar y volver a alimentar B, todavía como único driver en el bus. Luego corresponde escanear A por separado antes de comprobar la coexistencia de 0 y 1.
+
+## 107 — 2026-11-16 — Verificación del driver B en la dirección 1
+
+El usuario aportó p3_verify1 con DONE/OK, 10 tramas y 10 respuestas, verified=10, 9550 ms y cero errores RX/DMA. Las máscaras quedan en cero porque la operación consulta una sola dirección y no escanea el bus. La salida se recibió tras indicar un corte de alimentación, cuya ejecución no consta explícitamente en el mensaje. Se guarda el [mailbox completo](../tests/results/p3-driver-b-verify1-20261116.json).
+
+Siguiente paso: separar B, escanear A solo y dejarlo verificado en 0 antes de comprobar ambas direcciones en el bus compartido.
+
+## 108 — 2026-11-16 — Escaneo de A en la dirección 0
+
+El usuario envió el escaneo correspondiente al paso de A por separado. Terminó DONE/OK en 3520 ms, con 64 consultas, una respuesta en 0 y cero errores RX/DMA. GDB rechazó p3_verify por ambigüedad entre p3_verify0 y p3_verify1. No se ejecutó la verificación y el mailbox sigue mostrando el escaneo. Se guarda el [mailbox completo](../tests/results/p3-driver-a-scan-20261116.json).
+
+Siguiente paso: ejecutar p3_verify0 con A solo, sin reasignar. Si responde diez veces, reunir A y B con el banco desenergizado y escanear el bus compartido. Esperar present_lo=3 y present_hi=0.
+
+## 109 — 2026-11-16 — Verificación del driver A en la dirección 0
+
+El usuario ejecutó p3_verify0 durante la prueba individual de A. Terminó DONE/OK con 10 consultas, 10 respuestas, verified=10, 9550 ms y cero errores RX/DMA. Las máscaras de presencia quedan en cero porque la verificación consulta una sola dirección. Se conserva el [mailbox completo](../tests/results/p3-driver-a-verify0-20261116.json).
+
+A respondió en 0 y B en 1 en sus respectivas pruebas individuales. El próximo ensayo es volver a conectar ambos con el banco desenergizado y ejecutar p3_scan. Se espera present_lo=3 y present_hi=0. La coexistencia se comprobará con p3_verify0 y p3_verify1 en el bus compartido.
+
+## 110 — 2026-11-16 — Direcciones 0 y 1 detectadas en el bus compartido
+
+El escaneo conjunto terminó DONE/OK en 3520 ms. La máscara present_lo=3 y present_hi=0 identifica las direcciones 0 y 1. Hubo dos respuestas en 64 consultas y cero errores RX/DMA. Se alcanzó el hook de finalización y el mensaje de breakpoint de GDB no afectó el resultado. verified=0 es esperable en el escaneo. Se guarda el [mailbox completo](../tests/results/p3-two-drivers-scan-02-20261116.json).
+
+Con ambos drivers conectados, ejecutar p3_verify0 y p3_verify1 y registrar el estado después de cada operación. Queda pendiente comprobar actuación independiente de cada lámpara.
+
+## 111 — 2026-11-16 — Direcciones 0 y 1 verificadas con ambos drivers conectados
+
+El usuario ejecutó p3_verify0 y p3_verify1 con los dos drivers en el bus compartido. Ambas operaciones terminaron DONE/OK con 10 consultas, 10 respuestas, verified=10, 9550 ms y cero errores RX/DMA. last_tx fue 401 (0x0191) para 0 y 913 (0x0391) para 1. Las máscaras quedan en cero en las verificaciones por dirección. Se guardan los [dos mailboxes](../tests/results/p3-two-drivers-verify-20261116.json).
+
+Queda verificada la comunicación individual en el bus compartido. El próximo ensayo es p3_on0 con ambos conectados y observación simultánea de ambas lámparas. La prueba inversa requiere una orden de iluminación dirigida a 1.
+
+## 112 — 2026-11-16 — Pulso dirigido a A con ambos drivers conectados
+
+El usuario ejecutó p3_on0. El LED A encendió y apagó, mientras B quedó encendido. El ensayo acredita actuación selectiva hacia 0 en este ciclo. El mailbox indica FAILED/VERIFY_FAILED, 9 tramas, 6 respuestas, 2495 ms y cero errores RX/DMA. La comparación exacta volvió a dar 160 esperado y 159 observado. El OFF final de A registró nivel 0. Se guardaron [ambas capturas y la observación](../tests/results/p3-two-drivers-pulse-a-20261116.json).
+
+Queda pendiente el pulso inverso hacia la dirección 1, comprobando que A conserve su estado. La diferencia exacta de nivel se mantiene registrada aparte de la prueba funcional de encendido y apagado.
+
+## 113 — 2026-11-16 — Comandos de iluminación para el driver B
+
+Se agregaron p3_off1, p3_on1 y p3_level1 N para B en la dirección 1. p3_off1 envía OFF y consulta el nivel. p3_on1 usa el código 160 durante dos segundos y termina con OFF. p3_level1 admite códigos enteros de 1 a 200. Presencia, límites, nivel directo, lectura y apagado apuntan a 1. Se conserva la comprobación exacta del nivel y el formato anterior del mailbox. Los opcodes de A siguen siendo 6 y 7. B usa 12 y 13.
+
+Validación en PC: 4423 comprobaciones nativas de protocolo y control, 57998 de captura y 61 de control local. La regresión con dos equipos verifica las tramas de B y que A conserve su nivel, también con fallos de transporte inyectados. Se verificaron en GDB las solicitudes de A y B y el rechazo de niveles inválidos, con el envío sustituido por impresión. CubeIDE P3_Debug compiló sin errores ni advertencias. SHA-256 del ELF generado: 55beab6a0b8dbc72f134e3b6879c76f208f96542ee49a9af075158e50895c221.
+
+Falta cargar el ELF y observar la maniobra física con ambos drivers conectados. Empezar con A apagado, ejecutar p3_off1, comprobar off_level=0 y luego ejecutar p3_on1. Guardar p3_status, p3_light_status y la observación de ambos LED. La [guía del ensayo](../docs/firmware/ensayo-led-p3.md#pulso-dirigido-a-b-con-ambos-drivers-en-el-bus) incluye la secuencia. Los switches y el potenciómetro quedan para la próxima etapa.
+
+## 114 — 2026-11-16 — Control de B informado como funcional y límite de nivel del banco
+
+El usuario informó que los comandos de B funcionan y observó que ambos LED se ven más brillantes al energizar que con p3_level al código 200. El reporte es visual. No se recibieron mailboxes del pulso de B ni una lectura del nivel de arranque.
+
+P3_LIGHT_MAX=200 es el tope de la aplicación de banco. El rango DALI normal llega a 254 y el máximo configurado por cada driver se consulta como MAX LEVEL. El nivel al energizar puede depender de POWER ON LEVEL. El valor exacto al arranque y la curva aplicada por cada equipo no se comprobaron en esta prueba. Se conserva el tope actual. Para la etapa de potenciómetro queda pendiente definir el techo útil y el mapeo a niveles DALI.
+
+## 115 — 2026-11-16 — Nivel 254 observado en A y comandos de pulso al máximo
+
+El usuario ejecutó p3_diagnose0. El estado del driver informó version=1, minimum=149, maximum=254, fade_time_rate=89, gear_status=4 y actual_level=254. Esto confirma que en esa lectura A estaba al máximo configurado. El usuario pidió poder aplicar ese máximo por comando.
+
+Se agregaron p3_max0 y p3_max1. Cada uno consulta los límites y comprueba OFF antes de emitir RECALL MAX LEVEL (0x05) dirigido a su equipo. El comando de máximo aplica el nivel sin la rampa de DAPC. A los dos segundos se compara el nivel informado con el máximo consultado y se intenta OFF al mismo driver. Se conserva el límite 200 de p3_level y el formato del mailbox. Referencia: https://resources.tridonic.com/PDB/Ressource/Web_TR/brochures/es/DALI-manual.pdf.
+
+Validación en PC: 4434 comprobaciones nativas, 57998 de captura y 61 de control local. Se verificaron 254 y un máximo configurado menor, direccionamiento, rechazo de límites inválidos y apagado ante error. GDB emitió las solicitudes esperadas para 0 y 1 con el envío sustituido por impresión. CubeIDE P3_Debug compiló con cero errores y advertencias. SHA-256 del ELF: 6ecc6de87822a725211a65952cece21b4410439c1a076a84af14bbb865ca30ef. Falta cargar esta compilación y comprobar el pulso en placa.
+
+## 116 — 2026-11-16 — Control local de A y B desde J1 y J2
+
+Local_Debug asigna J1/PA0 a A (0) y J2/PA1 a B (1). Con contacto seco en cada bornera, JP1 y JP3 en 1–2 seleccionan los pull-up de 10 kΩ de la placa. JP2 y JP4 quedan abiertos. Ambas entradas se muestrean cada 5 ms, con antirrebote de 30 ms y apertura inicial por canal. Cada cierre pide ON sostenido al código 160, limitado por el perfil de su driver y el tope de banco. Abrir pide OFF a ese driver. El transporte atiende ambos canales por turno. La recuperación, las consultas y el historial son por dirección. local_status muestra ambos canales y local_stop intenta OFF de ambos antes de detenerse. El potenciómetro queda para una etapa posterior.
+
+Validación de software: 4434 comprobaciones nativas de protocolo/control, 57998 del ISR con registros dobles y 78 de la aplicación local. Las pruebas con dos switches cubren cierre inicial, actuación individual y simultánea, continuidad de A durante la falta de respuesta de B, recuperación de B y OFF de ambos. CubeIDE compiló Local_Debug y P3_Debug con cero errores y advertencias. GDB reconoce el símbolo de dos canales y las macros sin conectar hardware. SHA-256 del ELF Local_Debug: b1d45bae2502220ca94eaf172a45af966bdfc79eea3b452b9d422cbf7bda4dae.
+
+Próximo paso: cargar Local_Debug/smarthouse_bridge_local.elf mediante el perfil Local OpenOCD y realizar la secuencia física de la [guía de los dos switches](../docs/firmware/control-switch.md). Se verifica en placa que cada switch afecte a un solo LED y que ambos puedan permanecer encendidos a la vez.
+
+## 117 — 2026-11-17 — Funcionamiento de los dos switches confirmado por el usuario
+
+El usuario informó que el control local con los dos switches funcionó correctamente. La confirmación es funcional y no incluye capturas de local_status, mediciones ni un detalle de cada transición.
+
+Sin equipo disponible, se propone preparar la regulación con el potenciómetro en simulación. En el banco, J1 y J2 ya se usan como switches. El canal libre J3/PA4 es el candidato para el ADC del banco. La arquitectura V1 documenta otra asignación de entradas. El comportamiento propuesto es un ajuste común de brillo para los canales encendidos, con encendido y apagado por los switches. Se propone probar la normalización, las tres bandas, el filtrado de ruido y las actualizaciones por dirección con lecturas ADC simuladas. Calibrar los extremos con la placa cuando esté disponible.
+
+## 118 — 2026-11-19 — Integración y publicación del control de ambos drivers
+
+El usuario solicita commit y push a main antes de continuar con el potenciómetro. La entrega reúne las capturas104–112, comandos de B, pulsos al MAX LEVEL de cada driver y control local de J1/PA0 hacia A=0 y J2/PA1 hacia B=1. Se incluye la confirmación funcional de ambos switches del17/11 y el estado propuesto para la siguiente etapa. La regulación por potenciómetro permanece propuesta.
+
+Se incorporaron por avance directo los commits remotos98fab79 (informe LaTeX) y6e624c5 (máscara TIM2 de 32 bits y regresión Linux). Los cambios locales se recuperaron desde un respaldo temporal y se comprobaron los archivos de preferencias personales. README conserva la sección del informe. La corrección de TIM2 se mantiene en la fuente integrada.
+
+Verificación de las fuentes finales:4434 comprobaciones de protocolo/control,58000 de ISR/captura y78 de control local aprobadas. También18 pruebas Python generales,205 KNX y comprobación de55 componentes/135 pads/cuatro hojas de hardware. CubeIDE Local_Debug y P3_Debug compilados con cero errores/advertencias. JSON de evidencia y diff revisados. Estos builds verifican la integración de software. Las pruebas físicas corresponden a las capturas y confirmaciones del usuario de las entradas previas.
+
+SHA-256 de los ELF generados en esta revisión: Local_Debug=602700041f2657c7baeaa858c46ec2948e22b4549beef7070fd40a5bc3ba181c; P3_Debug=c0c131d9e252744e6bd545bc740a2554d70f9ccd9d9bc6aab2bd4bbaeba9e663.
+
+La publicación autorizada se realiza con un commit directo en main sobre6e624c5 y un push normal. Los identificadores definitivos se consultan en el historial Git. Las preferencias personales del IDE y los productos generados se conservan locales.

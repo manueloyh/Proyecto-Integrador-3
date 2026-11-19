@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-16",
+  "setup": "Ambos drivers conectados según la secuencia del ensayo",
+  "checks": [
+    {
+      "operation": "p3_verify0",
+      "address": 0,
+      "mailbox": {
+        "magic": 1345537073,
+        "version": 1,
+        "command": 0,
+        "state": 3,
+        "result": 1,
+        "last_rx": 255,
+        "frames": 10,
+        "answers": 10,
+        "present_lo": 0,
+        "present_hi": 0,
+        "random_address": 16777216,
+        "old_short": 256,
+        "new_short": 256,
+        "verified": 10,
+        "elapsed_ms": 9550,
+        "dma_errors": 0,
+        "rx_errors": 0,
+        "clock_hz": 8000000,
+        "device_id": 268502036,
+        "flash_kib": 256,
+        "last_tx": 401,
+        "run_id": 2
+      }
+    },
+    {
+      "operation": "p3_verify1",
+      "address": 1,
+      "mailbox": {
+        "magic": 1345537073,
+        "version": 1,
+        "command": 0,
+        "state": 3,
+        "result": 1,
+        "last_rx": 255,
+        "frames": 10,
+        "answers": 10,
+        "present_lo": 0,
+        "present_hi": 0,
+        "random_address": 16777216,
+        "old_short": 256,
+        "new_short": 256,
+        "verified": 10,
+        "elapsed_ms": 9550,
+        "dma_errors": 0,
+        "rx_errors": 0,
+        "clock_hz": 8000000,
+        "device_id": 268502036,
+        "flash_kib": 256,
+        "last_tx": 913,
+        "run_id": 3
+      }
+    }
+  ],
+  "outcome": "Comunicación individual verificada con ambos drivers conectados.",
+  "pending": "Observar actuación independiente de los dos LED."
+}

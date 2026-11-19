@@ -3,9 +3,9 @@
  * it in gear_status/history, but allow a deliberate switch ON to be attempted.
  * A successful exchange does not certify a healthy lamp or visible light. */
 #define LOCAL_GEAR_FAILURE 0x01u
-volatile P3Local g_p3_local = {.version=1};
-void p3_local_init(volatile P3Local *s, uint32_t now) {
-    *s = (P3Local){.version=1, .phase=LOCAL_START_OFF, .stable_closed=1,
+volatile P3Local g_p3_local[P3_LOCAL_CHANNELS];
+void p3_local_init(volatile P3Local *s, uint32_t now, unsigned address) {
+    *s = (P3Local){.version=1, .address=address, .phase=LOCAL_START_OFF, .stable_closed=1,
         .candidate_since_ms=now, .on_level=160, .sent=0x100u, .actual=0x100u,
         .output_matches=0x100u, .gear_status=0x100u, .fade_time_rate=0x100u,
         .last_result=P3_NOT_RUN, .next_io_ms=now};
@@ -49,7 +49,7 @@ void p3_local_step(volatile P3Local *s, P3Port port, volatile P3Mailbox *box) {
     uint32_t now=port.millis(port.context);
     if (s->stop) {
         ++box->run_id;
-        P3Result result=p3_set_output(port,box,0);
+        P3Result result=p3_set_output(port,box,s->address,0);
         s->requested=0; s->last_result=result;
         s->sent=result==P3_OK ? 0 : 0x100u;
         observed(s); ++s->updates;
@@ -60,7 +60,7 @@ void p3_local_step(volatile P3Local *s, P3Port port, volatile P3Mailbox *box) {
     if (s->phase==LOCAL_START_OFF && (int32_t)(now-s->next_io_ms)<0) return;
     if (s->phase==LOCAL_START_OFF) {
         ++box->run_id;
-        P3Result result=p3_set_output(port,box,0);
+        P3Result result=p3_set_output(port,box,s->address,0);
         now=port.millis(port.context);
         if (result!=P3_OK) { failed(s,result,now); return; }
         observed(s); s->sent=0; s->last_result=P3_OK; ++s->updates;
@@ -70,7 +70,7 @@ void p3_local_step(volatile P3Local *s, P3Port port, volatile P3Mailbox *box) {
     }
     if (s->phase==LOCAL_PROFILE) {
         ++box->run_id;
-        P3Result result=p3_execute(port,box,9);
+        P3Result result=p3_query_driver(port,box,s->address,true);
         now=port.millis(port.context);
         if (result!=P3_OK) { failed(s,result,now); return; }
         s->minimum=g_p3_driver.minimum;
@@ -100,7 +100,7 @@ void p3_local_step(volatile P3Local *s, P3Port port, volatile P3Mailbox *box) {
     bool change=s->sent==0x100u || desired!=s->sent || (!desired && s->actual!=0);
     if (change && (!desired || now-s->last_io_ms>=P3_LOCAL_UPDATE_MS)) {
         ++box->run_id;
-        P3Result result=p3_set_output(port,box,desired);
+        P3Result result=p3_set_output(port,box,s->address,desired);
         now=port.millis(port.context);
         if (result!=P3_OK) { failed(s,result,now); return; }
         observed(s);
@@ -109,11 +109,17 @@ void p3_local_step(volatile P3Local *s, P3Port port, volatile P3Mailbox *box) {
         record(s,now);
     } else if (now-s->last_io_ms>=P3_LOCAL_POLL_MS) {
         ++box->run_id;
-        P3Result result=p3_execute(port,box,10);
+        P3Result result=p3_query_driver(port,box,s->address,false);
         now=port.millis(port.context);
         if (result!=P3_OK) { failed(s,result,now); return; }
         observed(s); ++s->polls; s->last_io_ms=now; s->last_result=P3_OK;
         if (s->gear_status&LOCAL_GEAR_FAILURE) failed(s,P3_VERIFY_FAILED,now);
         else record(s,now);
     }
+}
+
+void p3_local_service(volatile P3Local channels[P3_LOCAL_CHANNELS], P3Port port,
+                      volatile P3Mailbox *box) {
+    for (unsigned i=0; i<P3_LOCAL_CHANNELS; ++i)
+        p3_local_step(&channels[i], port, box);
 }
