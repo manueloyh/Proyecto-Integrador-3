@@ -1,0 +1,95 @@
+# Informe de SmartHome Bridge
+
+Proyecto LaTeX del informe de Proyecto Integrador 3. El documento principal
+es `main.tex`; el formato A4, los márgenes y el estilo bibliográfico IEEE son
+una base de trabajo, pendiente de contrastar con la pauta institucional.
+
+## Abrir y compilar en esta PC
+
+1. Abrir `informe.code-workspace` con VS Code. Mantiene la configuración del
+   informe separada de las tareas de firmware del repositorio.
+2. Abrir `main.tex` o un capítulo. **Ctrl+Alt+B** compila con LaTeX Workshop;
+   **Ctrl+Alt+V** abre el PDF en una pestaña del editor. Al guardar un `.tex`
+   se vuelve a compilar. **Ctrl+Shift+B** ejecuta la tarea equivalente.
+3. El PDF queda en `build/main.pdf`; los logs y SyncTeX también quedan en
+   `build/`. Los productos generados se excluyen de Git.
+
+Compilación por terminal PowerShell, desde esta carpeta:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1
+```
+
+Se necesita [Tectonic](https://tectonic-typesetting.github.io/), disponible
+en esta PC, y la extensión `james-yu.latex-workshop`, ya instalada. La primera
+compilación puede descargar paquetes y necesita Internet; las siguientes
+usan su caché. No se requiere instalar una distribución TeX adicional.
+
+Si otra terminal o VS Code no encuentra Tectonic, agregarlo al PATH o definir
+`TECTONIC_BIN` con la ruta al ejecutable **antes de abrir VS Code**. El script
+también acepta `-TectonicPath <ruta>`. No guardar rutas personales en el Git.
+En Linux/macOS se puede crear `build/` y ejecutar directamente:
+
+```sh
+tectonic --synctex --keep-logs --keep-intermediates --outdir build main.tex
+```
+
+## Organización
+
+| Ruta | Contenido |
+| --- | --- |
+| `configuracion/datos.tex` | Título, integrantes, tutores, fecha y revisión documental. |
+| `configuracion/preambulo.tex` | Paquetes, tipografía y formato compartido. |
+| `preliminares/` | Portada, resumen y siglas. |
+| `capitulos/` | Un archivo por capítulo, numerado en orden de lectura. |
+| `figuras/` | Diagramas editables y figuras utilizadas. |
+| `bibliografia/referencias.bib` | Bibliografía compartida. |
+| `anexos/` | Documentación de apoyo y reproducción. |
+
+Los nombres de integrantes y tutores se recuperaron del anteproyecto; revisar
+los metadatos antes de entregar. La revisión documental inicial es main
+`ed44bec`, no una declaración de firmware cargado o de hardware validado.
+
+## Dónde empezar a escribir
+
+El primer borrador desarrollado es
+`capitulos/05_diseno_electronico.tex`: dominios, fuente del bus, limitación,
+TX/RX, entradas, conectores y testpoints. Se basa en
+`../docs/hardware/lectura-esquematicos.md` y en la revisión SHBRIDGE1.0
+seleccionada por el ADR 0001. Incluye un diagrama vectorial y cálculos
+nominales explícitamente separados de las mediciones pendientes.
+
+El resto contiene el índice y consignas visibles **Por completar**, no
+capítulos terminados. Orden sugerido para continuar:
+
+1. Confirmar los objetivos originales en el capítulo 1 y completar la matriz
+   de requisitos del capítulo 3.
+2. Revisar el capítulo 5 contra los componentes instalados; agregar fichas
+   primarias, tolerancias, PCB y justificaciones de dimensionamiento.
+3. Completar arquitectura y software desde sus fuentes actuales, separando
+   P3, Local_Debug y V1. Mantener pendiente el contrato binario READY/ERROR.
+4. Poblar validación con evidencias existentes; dejar dos drivers, integración
+   completa, dimming exacto y aceptación térmica pendientes hasta ensayarlos.
+5. Cerrar discusión, conclusiones y resumen después de evaluar los objetivos.
+
+## Cómo editar y ampliar
+
+- Escribir en el archivo del capítulo correspondiente. Los comentarios
+  `% !TeX root = ../main.tex` permiten compilar desde archivos incluidos.
+- Para agregar un capítulo, crear su `.tex` y agregar `\input{...}` en
+  `main.tex`. Para apartados del mismo capítulo usar `\section` y `\subsection`.
+- Dar una etiqueta con `\label{...}` a figuras/tablas y referenciarlas con
+  `\ref{...}`. Guardar la figura en `figuras/` y citar su procedencia.
+- Agregar referencias en el `.bib` y usar `\cite{clave}`; Tectonic ejecuta
+  las pasadas y BibTeX necesarias. Las referencias actuales son internas:
+  completar fuentes primarias y normas al redactar los fundamentos.
+- Usar `\pendiente{...}` para faltantes explícitos. Antes de entregar,
+  buscar todos esos marcadores y resolverlos; no basta con ocultarlos.
+- Mantener circuito y cálculos en el capítulo 5, montaje en el 8, mediciones
+  en el 9 e interpretación en el 10. No duplicar la misma evidencia.
+- Cada ensayo debe indicar fecha, revisión, configuración, método, criterio
+  y archivo de resultados. Una prueba de software no acredita una medición
+  eléctrica ni la integración física completa.
+
+Los esquemas y logs originales siguen en sus carpetas del repositorio.
+El informe referencia esas fuentes; no mantiene copias editables paralelas.

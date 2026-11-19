@@ -16,6 +16,13 @@ flowchart LR
   P --> V[UI de estados prevista]
 ```
 
+## Escribir el informe
+
+El proyecto LaTeX está en [informe/](informe/README.md). Abrir
+`informe/informe.code-workspace` en VS Code para editar capítulos y compilar
+el PDF con Tectonic. Incluye el índice de trabajo y un primer borrador de
+diseño electrónico; los apartados pendientes están señalados explícitamente.
+
 ## Empezar el firmware
 
 Leer [SHBRIDGE V1 — Arquitectura y contrato de implementación STM32](docs/architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md): documento de entrega del 2026-11-09 con módulos, tareas, eventos, arbitraje, protocolos, memoria, fases y pruebas. [ADR 0004](docs/decisions/0004-arquitectura-firmware-v1.md) fija su precedencia y los datos de integración que deben completarse. Debug/Release conservan la prueba PWM; P3_Debug contiene la utilidad de banco DALI validada con un equipo. El documento describe el gateway V1, separado de ese banco.
@@ -49,6 +56,7 @@ Leer [SHBRIDGE V1 — Arquitectura y contrato de implementación STM32](docs/arc
 | `KNXBridge/` | Interfaz Python, pruebas y bitácora; ver instrucciones de ejecución |
 | `software/` | Referencia al puente Python y alcance de la UI prevista |
 | `docs/` | Arquitectura, decisiones, esquemáticos, planificación y resultados |
+| `informe/` | Fuentes LaTeX del informe, bibliografía y configuración de edición |
 | `tests/` | Vectores, procedimientos y futuras pruebas ejecutables |
 | `resources/archive/` | Manifiestos y revisiones históricas seleccionadas |
 | `tools/` | Build portable y verificación de conectividad |

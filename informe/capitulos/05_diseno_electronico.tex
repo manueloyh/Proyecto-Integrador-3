@@ -1,0 +1,293 @@
+% !TeX root = ../main.tex
+\chapter{Diseño electrónico y dimensionamiento}
+\label{cap:electronica}
+
+\section{Criterios de diseño y revisión utilizada}
+La placa SHBRIDGE1.0 reúne un módulo Bluepill, tres entradas locales,
+la interfaz física DALI y una fuente propia para el bus. Este capítulo
+describe el circuito de las cuatro hojas activas: \texttt{01\_Inputs},
+\texttt{02\_MCU}, \texttt{03\_DALI\_Interface} y \texttt{04\_POWER}.
+La selección corresponde a la revisión recuperada del 7 de septiembre
+de 2026; una hoja histórica denominada \texttt{04\_DALI\_PSU} no integra
+esa jerarquía~\cite{lectura_esquematicos}.
+
+El análisis documental cotejó esquema, netlist y PCB: encontró
+55 componentes de esquema y 135 pads conectados con correspondencia de
+redes y valores~\cite{verificacion_inicial}. Este cotejo permite vincular
+los cálculos con una revisión concreta, pero no identifica por sí solo
+todos los componentes efectivamente soldados ni sus prestaciones medidas.
+
+La separación de alimentaciones organiza el diseño: la lógica trabaja
+a 3,3 V y el bus se alimenta desde una fuente externa de 24 V.
+U3 y U4 transfieren las señales entre ambos dominios. La
+figura~\ref{fig:dominios} resume esta distribución; los siguientes
+apartados desarrollan los caminos de energía y de señal.
+
+\begin{figure}[htbp]
+\centering
+\input{figuras/dominios_electricos}
+\caption{Dominios eléctricos de SHBRIDGE1.0. Las flechas de alimentación
+indican el camino positivo; el retorno del bus atraviesa Q3 y R14.
+El bloque U3/U4 representa el cruce de señales entre dominios.}
+\label{fig:dominios}
+\end{figure}
+
+\section{Alimentación del microcontrolador y dominios eléctricos}
+En el circuito previsto, J5 recibe 5 V por Micro-USB y JP7 conecta esa
+tensión al pin de 5 V del módulo Bluepill. La regulación a 3,3 V pertenece
+al módulo, representado como U1 en la carrier. Las líneas D+, D$-$ e ID
+de J5 no están conectadas; por ello, ese conector no implementa un enlace
+de datos con el PC.
+
+La alimentación del bus ingresa por J4.2, positivo de 24 V, y J4.1,
+\texttt{GND\_DALI}. No existe un camino de alimentación desde esos
+24 V hacia la lógica. A su vez, \texttt{DALI\_B} es el retorno del bus
+a través del limitador y no coincide con \texttt{GND\_DALI}.
+Unir estas redes modificaría el circuito y evitaría la limitación
+descripta en la sección~\ref{sec:limitador}.
+
+Esta descripción corresponde al diseño. La alimentación efectivamente
+utilizada en banco, la posición de JP7 y la coordinación con el
+programador se documentarán en el capítulo~\ref{cap:montaje}.
+La presencia de componentes de aislamiento tampoco constituye, por sí
+sola, una evaluación de seguridad eléctrica del montaje completo.
+
+\section{Fuente de alimentación del bus DALI}
+\label{sec:fuente_dali}
+El camino positivo parte de J4.2, atraviesa D2 y el filtrado C4/C5/C6,
+y llega a U2, un regulador ajustable LM317. La salida se conecta a
+\texttt{DALI\_A}. C7/C8/C9 filtran esa salida respecto de
+\texttt{GND\_DALI}. El ajuste utiliza R11 de 240 $\Omega$ entre OUT y
+ADJ, y R10 de 3,3 k$\Omega$ entre ADJ y el retorno de alimentación.
+
+Con el modelo nominal del regulador, la tensión de salida se aproxima por
+\begin{equation}
+ V_{A/G}=V_{\mathrm{ref}}\left(1+\frac{R10}{R11}\right)
+          + I_{\mathrm{ADJ}}R10.
+ \label{eq:lm317}
+\end{equation}
+Usando $V_{\mathrm{ref}}=1{,}25$ V, el primer término vale
+$1{,}25(1+3300/240)=18{,}4375$ V. El término de corriente de ajuste
+se suma a este resultado; la lectura técnica del circuito sitúa el valor
+orientativo alrededor de 18,5--18,6 V~\cite{lectura_esquematicos}.
+Las tolerancias y las condiciones reales de entrada y carga requieren
+verificación sobre el montaje.
+
+En la ecuación~\ref{eq:lm317}, $V_{A/G}$ está referida a
+\texttt{GND\_DALI}. La tensión diferencial disponible para el driver es
+\begin{equation}
+ V_{\mathrm{bus}}=V(\mathrm{DALI\_A})-V(\mathrm{DALI\_B}).
+\end{equation}
+Como el retorno incorpora Q3 y R14, ambas magnitudes no deben
+intercambiarse. El valor de ajuste calculado no acredita una tensión
+de bus medida ni un ajuste garantizado a 16 V.
+
+\section{Limitación de corriente y disipación}
+\label{sec:limitador}
+La corriente de retorno circula desde \texttt{DALI\_B} por el colector
+y emisor de Q3 y luego por R14, de 3,9 $\Omega$, hacia
+\texttt{GND\_DALI}. R12, de 3,3 k$\Omega$, entrega excitación al nodo
+de base de Q3 desde \texttt{DALI\_A}. Q2 detecta, mediante R13 de
+560 $\Omega$, el aumento de tensión en el emisor de Q3. Cuando Q2
+conduce, deriva corriente de excitación y limita la corriente del retorno.
+
+Un modelo orientativo del umbral es
+\begin{equation}
+ I_{\mathrm{lim}}\approx\frac{V_{\mathrm{BE,Q2}}}{R14}.
+\end{equation}
+Si se adopta $V_{\mathrm{BE,Q2}}=0{,}65$ V para el cálculo,
+$I_{\mathrm{lim}}\approx0{,}167$ A. El resultado depende de la tensión
+base--emisor, la temperatura y los componentes instalados; no expresa
+un límite medido o garantizado. Se utiliza el valor de 3,9 $\Omega$
+del PCB y de la netlist nueva, en lugar del valor histórico de
+3,92 $\Omega$ presente en otra netlist~\cite{lectura_esquematicos}.
+
+Con esa misma hipótesis, la potencia en R14 sería
+\begin{equation}
+ P_{R14}\approx I_{\mathrm{lim}}^2R14\approx0{,}108\ \mathrm{W}.
+\end{equation}
+Este cálculo debe contrastarse con la potencia admisible de la pieza
+instalada y sus condiciones térmicas. Para U2 y Q3, las expresiones
+de primera aproximación son
+\begin{align}
+ P_{U2}&\approx(V_{\mathrm{IN,U2}}-V_{\mathrm{OUT,U2}})I_{\mathrm{OUT,U2}},\\
+ P_{Q3}&\approx V_{\mathrm{CE,Q3}}I_{\mathrm{C,Q3}}.
+\end{align}
+La corriente total de U2 incluye sus ramas de carga y polarización;
+no debe igualarse automáticamente a la corriente del bus. Durante un
+nivel bajo del bus puede aumentar la caída sobre Q3. Por ello, el
+dimensionamiento térmico necesita considerar el tráfico y la duración
+del estado de conducción, además del consumo en reposo.
+
+La BOM y el PCB identifican FMMT620TA para Q2, Q3 y Q4. El registro
+también menciona una alternativa posterior, NSS1C201LT1G, sin demostrar
+que se haya montado. La identificación final, las temperaturas y el
+margen admisible quedan pendientes de caracterización; estos cálculos
+no autorizan una condición de cortocircuito permanente.
+
+\section{Interfaz física de transmisión y recepción}
+\subsection{Puente rectificador y cruce entre dominios}
+D3 rectifica la tensión que utiliza la interfaz física. En el PCB
+seleccionado, su pad 1 corresponde al positivo rectificado, el 2 al
+negativo, el 3 a \texttt{DALI\_B} y el 4 a \texttt{DALI\_A}.
+La correspondencia debe verificarse contra el componente instalado:
+el nombre genérico de una familia de puentes no garantiza igual pinout
+entre fabricantes. La rectificación del transceptor no elimina la
+asociación A/B de la fuente propia.
+
+U3 y U4, especificados como ISOM8110, transfieren TX y RX entre el
+dominio lógico y el rectificado. El procesamiento de las tramas queda
+a cargo del STM32; el circuito físico adapta señales y niveles.
+
+\subsection{Transmisión}
+La excitación de U3 sigue el camino 3,3 V, U3.1, U3.2, R17 de
+560 $\Omega$ y PA8. En consecuencia, PA8 bajo activa el transmisor.
+Del lado del bus, U3 excita Q4 mediante R15 de 560 $\Omega$;
+R16 de 1,2 k$\Omega$ devuelve la base al negativo rectificado.
+Q4 conduce entre los terminales rectificados para imponer un nivel
+bajo al bus.
+
+\begin{table}[htbp]
+\centering
+\caption{Relación lógica de transmisión.}
+\label{tab:tx}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+PA8 & Estado de U3/Q4 & Acción sobre el bus \\
+\midrule
+Alto & Sin excitación de TX & Bus liberado, reposo \\
+Bajo & Transmisión activa & Nivel bajo impuesto \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El nivel bajo incluye las caídas del puente y de Q4, por lo que no
+equivale necesariamente a 0 V. La configuración del pin y del temporizador
+debe preservar el reposo durante el arranque y el cambio de modo.
+Los márgenes de amplitud y temporización se evaluarán con formas de
+onda del circuito real.
+
+\subsection{Recepción}
+El receptor se alimenta desde el positivo rectificado a través de D4,
+un zener de 3 V en serie, y U5, PSSI2021. R19 de 560 $\Omega$ conecta
+VS con REXT; la salida IOUT alimenta U4 y retorna al negativo rectificado.
+D4 participa en el umbral de recepción; no regula la alimentación
+de 3,3 V de la MCU.
+
+Del lado lógico, U4.3 se conecta a \texttt{GND\_MCU} y U4.4 a PB10,
+con R18 de 3,3 k$\Omega$ como pull-up a 3,3 V. Cuando el bus está alto,
+U4 conduce y PB10 baja. Cuando el bus está bajo o no tiene tensión,
+PB10 queda alto. El firmware debe interpretar esta inversión. Además,
+un único nivel digital no permite distinguir por sí solo un bit bajo
+de la ausencia de alimentación del bus; el diagnóstico requiere el
+contexto de la transacción.
+
+\section{Acondicionamiento de entradas locales}
+J1, J2 y J3 repiten un circuito de dos terminales: pin 1 a
+\texttt{GND\_MCU} y pin 2 a la entrada sin filtrar. Cada canal permite
+seleccionar un pull-up de 10 k$\Omega$ o 1 k$\Omega$ e incorporar
+un capacitor de 1 $\mu$F después de una resistencia serie de
+1 k$\Omega$.
+
+\begin{table}[htbp]
+\centering
+\caption{Componentes del acondicionamiento local. El jumper RC abierto
+retira el capacitor sin interrumpir la señal principal.}
+\label{tab:entradas}
+\small
+\begin{tabularx}{\textwidth}{@{}lYYYY@{}}
+\toprule
+Canal & Pull-up 10 k/1 k & Serie 1 k & Selector / RC & Pin MCU \\
+\midrule
+J1 & R1 / R2 & R3 & JP1 / JP2+C1 & PA0 \\
+J2 & R4 / R5 & R6 & JP3 / JP4+C2 & PA1 \\
+J3 & R7 / R8 & R9 & JP5 / JP6+C3 & PA4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Un contacto seco cerrado conecta la entrada a masa y produce un nivel
+bajo. El pull-up de 10 k$\Omega$ mantiene alto el contacto abierto.
+El filtrado RC puede modificar los tiempos de transición; su presencia
+no sustituye el tratamiento de rebotes en software.
+
+Para una entrada resistiva, se conecta un reóstato entre la entrada y
+masa, con el pull-up de 1 k$\Omega$. Despreciando las corrientes de entrada
+y considerando régimen estacionario,
+\begin{equation}
+ V_{\mathrm{RAW}}=3{,}3\,\frac{R_{\mathrm{reostato}}}
+ {1000+R_{\mathrm{reostato}}}.
+\end{equation}
+La relación entre resistencia y tensión no es lineal. La bornera de
+dos vías tampoco implementa directamente un potenciómetro de tres
+terminales. El uso con ADC necesita calibración y una política de
+filtrado y conversión a nivel luminoso.
+
+Una señal analógica externa requiere acondicionamiento al intervalo
+0--3,3 V respecto de \texttt{GND\_MCU}. La resistencia serie de
+1 k$\Omega$ no constituye un divisor ni una adaptación de 5 o 24 V.
+La configuración de los selectores debe corresponder al tipo de entrada
+que se evalúe.
+
+\section{Conexiones del microcontrolador y puntos de prueba}
+La tabla~\ref{tab:pines} resume las conexiones funcionales de la carrier.
+J7 expone solamente recepción del host: su pin 1 es
+\texttt{GND\_MCU} y el pin 2 llega a PA3 mediante R20 de 1 k$\Omega$.
+R21 de 10 k$\Omega$ mantiene el reposo alto. Esta conexión es UART
+lógica de 3,3 V; no es una interfaz eléctrica KNX TP1 ni RS-232.
+PA2 permanece sin conexión funcional en la carrier, de modo que el
+retorno al host exige resolver la conexión física antes de validar
+la bidireccionalidad.
+
+\begin{table}[htbp]
+\centering
+\caption{Asignación de señales relevantes del módulo Bluepill.}
+\label{tab:pines}
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+Función & Pin STM32 & Conexión o recurso \\
+\midrule
+Entrada local 1/2/3 & PA0 / PA1 / PA4 & J1 / J2 / J3 \\
+DALI TX & PA8 & U3; recurso TIM1 CH1 \\
+DALI RX & PB10 & U4; recurso TIM2 CH3 remapeado \\
+Recepción del host & PA3 & J7, USART2 RX \\
+TX del host propuesto & PA2 & Sin conexión en la carrier \\
+Depuración SWD & PA13 / PA14 & Acceso desde el módulo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Puntos de prueba de la revisión de PCB. Cada referencia de
+medida debe respetar el dominio correspondiente.}
+\label{tab:testpoints}
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+Punto & Red & Descripción \\
+\midrule
+TP1 & 24V\_DALI & Entrada de alimentación del bus \\
+TP2 & GND\_DALI & Retorno de la fuente de 24 V \\
+TP3 & DALI\_A & Salida positiva del regulador \\
+TP4 & 5 V & Alimentación de Bluepill después de JP7 \\
+TP5 & 3,3 V & Alimentación lógica del módulo \\
+TP6 & GND\_MCU & Referencia de la lógica \\
+TP7 & DALI\_TX & Señal lógica de transmisión \\
+TP8 & DALI\_RX & Señal lógica de recepción \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Diseño de PCB y verificaciones pendientes}
+La correspondencia documental entre esquema y PCB proporciona una base
+para localizar redes, componentes y puntos de prueba. Los testpoints son
+pads de la placa; no representan piezas adicionales de la BOM.
+El tab y el pin OUT del LM317 pertenecen a la salida del regulador,
+por lo que su cobre no debe interpretarse como masa.
+
+\pendiente{Incorporar vistas vectoriales del PCB, dimensiones, capas,
+criterios de ruteo, separación entre dominios y revisión final ERC/DRC.
+Confirmar conectores y componentes montados. Agregar fichas primarias de
+los componentes efectivamente instalados, tolerancias y márgenes de diseño.
+Las mediciones eléctricas y térmicas se presentan en el
+capítulo~\ref{cap:validacion}, evitando duplicar sus resultados aquí.}

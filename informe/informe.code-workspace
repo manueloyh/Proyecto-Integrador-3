@@ -1,0 +1,40 @@
+{
+  "folders": [{ "path": ".", "name": "Informe SmartHome Bridge" }],
+  "settings": {
+    "files.encoding": "utf8",
+    "editor.wordWrap": "on",
+    "editor.rulers": [90],
+    "latex-workshop.latex.outDir": "%DIR%/build",
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.latex.recipe.default": "first",
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.latex.tools": [
+      {
+        "name": "tectonic-powershell",
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+          "%DIR%/compilar.ps1", "-MainFile", "%DOC%.tex",
+          "-OutputDirectory", "%OUTDIR%"
+        ]
+      }
+    ],
+    "latex-workshop.latex.recipes": [
+      { "name": "Tectonic (informe)", "tools": ["tectonic-powershell"] }
+    ]
+  },
+  "extensions": { "recommendations": ["james-yu.latex-workshop"] },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Informe: compilar PDF",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/compilar.ps1"],
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

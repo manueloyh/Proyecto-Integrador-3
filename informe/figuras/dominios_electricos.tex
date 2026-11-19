@@ -1,0 +1,20 @@
+\begin{tikzpicture}[
+  block/.style={draw=azulInforme,rounded corners=2pt,align=center,
+    text width=30mm,minimum height=13mm,font=\small},
+  flow/.style={-{Latex[length=2mm]},thick,draw=azulInforme},
+  signal/.style={Latex-Latex,dashed,draw=azulInforme,thick}]
+\node[block] (mcu) at (0,0) {J5: 5 V\\Bluepill: 3,3 V};
+\node[block] (supply) at (8,0) {J4: 24 V\\D2 + U2};
+\node[block] (iso) at (4,-2) {U3 / U4\\TX / RX};
+\node[block] (bus) at (8,-2) {DALI\_A / DALI\_B\\J6 + interfaz física};
+\node[block] (lim) at (8,-4) {Q3 + R14\\Retorno limitado};
+\draw[signal] (mcu.south) |- (iso.west);
+\draw[signal] (iso.east) -- (bus.west);
+\draw[flow] (supply) -- node[right,font=\scriptsize] {DALI\_A} (bus);
+\draw[flow] (bus) -- node[right,font=\scriptsize] {DALI\_B} (lim);
+\node[align=center,font=\small,text width=34mm] at (0,-3.5)
+  {Referencia lógica:\\GND\_MCU};
+\node[align=center,font=\small,text width=34mm] at (4,-4)
+  {Referencia de fuente:\\GND\_DALI};
+\draw[flow] (lim.west) -- (5.8,-4);
+\end{tikzpicture}

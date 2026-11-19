@@ -1,0 +1,16 @@
+% !TeX root = ../main.tex
+\chapter{Arquitectura del sistema}
+\label{cap:arquitectura}
+\section{Distribución de responsabilidades}
+La arquitectura objetivo asigna al PC el transporte y la adaptación de
+KNX. El STM32 interpreta telegramas, direcciones de grupo y tipos de dato,
+resuelve el arbitraje con las entradas locales y genera las operaciones
+DALI. Esta distribución no implica que la integración física completa
+ya esté validada.
+\section{Interfaces y flujo de información}
+\pendiente{Dibujar el recorrido PC--UART--STM32--DALI y las entradas locales.
+Identificar interfaces implementadas, propuestas y ensayadas.}
+\section{Decisiones y límites de integración}
+\pendiente{Relacionar los ADR con las decisiones de arquitectura. Separar
+el firmware objetivo, las utilidades P3 y Local\_Debug y cualquier trabajo
+de ramas que todavía no esté integrado en main.}

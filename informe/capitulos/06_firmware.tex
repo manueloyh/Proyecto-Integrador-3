@@ -1,0 +1,20 @@
+% !TeX root = ../main.tex
+\chapter{Firmware del microcontrolador}
+\label{cap:firmware}
+\section{Perfiles y estado de implementación}
+\pendiente{Describir P3 y Local\_Debug tal como existen en main; presentar
+la arquitectura V1 por separado. No atribuir validación de banco a una rama
+solo compilada o probada con registros simulados.}
+\section{Recursos y temporización}
+\pendiente{Explicar TX y recepción invertida. P3 usa TIM2 CH3 único con
+alternancia de polaridad; documentar el descarte de la captura dual.}
+\section{Comunicación y operaciones DALI}
+\pendiente{Desarrollar transmisión, recepción, consultas, direccionamiento,
+timeouts y recuperación, con referencias al código y a sus pruebas.}
+\section{Entradas locales y arbitraje}
+\pendiente{Distinguir la política objetivo del comportamiento probado:
+en Local\_Debug el switch cerrado mantiene ON y abierto mantiene OFF;
+el arranque se realiza con el contacto abierto.}
+\section{Diagnóstico y extensión del firmware}
+\pendiente{Explicar estados, indicadores, depuración y puntos de extensión.
+Reservar la integración UART/READY para cuando se acuerde el contrato.}
