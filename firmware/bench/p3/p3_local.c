@@ -8,7 +8,8 @@ void p3_local_init(volatile P3Local *s, uint32_t now, unsigned address) {
     *s = (P3Local){.version=1, .address=address, .phase=LOCAL_START_OFF, .stable_closed=1,
         .candidate_since_ms=now, .on_level=160, .sent=0x100u, .actual=0x100u,
         .output_matches=0x100u, .gear_status=0x100u, .fade_time_rate=0x100u,
-        .last_result=P3_NOT_RUN, .next_io_ms=now};
+        .last_result=P3_NOT_RUN, .next_io_ms=now,
+        .fade_code=0x100u, .fade_result=P3_NOT_RUN, .fade_before=0x100u};
 }
 void p3_local_sample(volatile P3Local *s, uint32_t now, bool closed) {
     s->raw_closed=closed;
@@ -74,12 +75,25 @@ void p3_local_step(volatile P3Local *s, P3Port port, volatile P3Mailbox *box) {
         now=port.millis(port.context);
         if (result!=P3_OK) { failed(s,result,now); return; }
         s->minimum=g_p3_driver.minimum;
-        s->maximum=g_p3_driver.maximum<P3_LIGHT_MAX ? g_p3_driver.maximum : P3_LIGHT_MAX;
+        s->maximum=g_p3_driver.maximum<P3_LOCAL_LEVEL_MAX ? g_p3_driver.maximum : P3_LOCAL_LEVEL_MAX;
         s->fade_time_rate=g_p3_driver.fade_time_rate;
         observed(s);
         if (!s->minimum || s->minimum>s->maximum || g_p3_driver.maximum>254u ||
-            !s->on_level || s->on_level>P3_LIGHT_MAX || (s->gear_status&LOCAL_GEAR_FAILURE)) {
+            !s->on_level || s->on_level>P3_LOCAL_LEVEL_MAX || (s->gear_status&LOCAL_GEAR_FAILURE)) {
             failed(s,P3_VERIFY_FAILED,now); return;
+        }
+        /* Target enables the short fade. One setup attempt per boot/channel:
+         * after an error, normal OFF recovery can resume on the existing fade,
+         * with fade_result retained for diagnosis; never loop EEPROM writes. */
+        if (s->fade_code>=1u && s->fade_code<=15u && !s->fade_attempted) {
+            s->fade_before=s->fade_time_rate;
+            s->fade_attempted=1;
+            ++box->run_id;
+            result=p3_set_fade_time(port,box,s->address,s->fade_code);
+            s->fade_result=result;
+            now=port.millis(port.context);
+            if (result!=P3_OK) { failed(s,result,now); return; }
+            s->fade_time_rate=g_p3_driver.fade_time_rate;
         }
         s->phase=LOCAL_WAIT_RELEASE; s->last_result=P3_OK; s->last_io_ms=now;
         record(s,now);
@@ -89,7 +103,7 @@ void p3_local_step(volatile P3Local *s, P3Port port, volatile P3Mailbox *box) {
         s->phase=LOCAL_ACTIVE;
     unsigned desired=0;
     if (s->phase==LOCAL_ACTIVE && s->stable_closed) {
-        if (!s->on_level || s->on_level>P3_LIGHT_MAX) {
+        if (!s->on_level || s->on_level>P3_LOCAL_LEVEL_MAX) {
             failed(s,P3_BAD_COMMAND,now); return;
         }
         desired=s->on_level<s->minimum ? s->minimum :
@@ -120,6 +134,10 @@ void p3_local_step(volatile P3Local *s, P3Port port, volatile P3Mailbox *box) {
 
 void p3_local_service(volatile P3Local channels[P3_LOCAL_CHANNELS], P3Port port,
                       volatile P3Mailbox *box) {
+    for (unsigned i=0; i<P3_LOCAL_CHANNELS; ++i) {
+        unsigned level = p3_pot_level(&g_p3_pot, channels[i].minimum, channels[i].maximum);
+        if (level != P3_POT_LEVEL_UNKNOWN) channels[i].on_level = level;
+    }
     for (unsigned i=0; i<P3_LOCAL_CHANNELS; ++i)
         p3_local_step(&channels[i], port, box);
 }

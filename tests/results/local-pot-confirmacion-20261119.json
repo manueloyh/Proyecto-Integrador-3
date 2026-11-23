@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-19",
+  "bitacora_entry": 121,
+  "evidence": "User functional observation; no telemetry supplied",
+  "user_statement": "Funciono todo perfecto, tal vez habría que calibrar mejor el pote para abarcar más rango pero igual andaba lujo",
+  "confirmed_by_user": [
+    "Local switch control",
+    "Physical J3 potentiometer brightness control"
+  ],
+  "retracted_report": "Prior switches-not-working report withdrawn before investigation; no firmware fix applied",
+  "pending": [
+    "Measured ADC endpoint raw/filtered values",
+    "Travel calibration and response curve characterization",
+    "Detailed driver readback and thermal measurements"
+  ],
+  "firmware_changed": false,
+  "new_software_tests_run": false,
+  "publication": "Local documentation only; no commit/push"
+}

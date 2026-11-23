@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-19",
+  "bitacora_entry": 122,
+  "evidence": "User GDB dumps from physical J3 endpoint measurements",
+  "configuration_at_measurement": {
+    "adc_min": 0,
+    "adc_max": 2048,
+    "reversed": 0,
+    "simulation_enabled": 0
+  },
+  "low_endpoint": {
+    "raw": 27,
+    "filtered": 28,
+    "percent": 1,
+    "position": 56,
+    "committed_position": 58,
+    "ready": 1,
+    "valid_samples": 4,
+    "write_index": 1,
+    "sum": 112,
+    "revision": 23,
+    "accepted_samples": 1673,
+    "rejected_samples": 0,
+    "window": [
+      27,
+      28,
+      28,
+      29
+    ]
+  },
+  "high_endpoint": {
+    "raw": 2002,
+    "filtered": 2003,
+    "percent": 98,
+    "position": 4005,
+    "committed_position": 4001,
+    "ready": 1,
+    "valid_samples": 4,
+    "write_index": 0,
+    "sum": 8012,
+    "revision": 152,
+    "accepted_samples": 3293,
+    "rejected_samples": 0,
+    "window": [
+      2003,
+      2002,
+      2005,
+      2002
+    ]
+  },
+  "adc_low": {
+    "phase": 4,
+    "since_ms": 33446,
+    "last_start_ms": 33446,
+    "conversions": 1673,
+    "timeouts": 0,
+    "restarts": 1,
+    "simulation": 0
+  },
+  "adc_high": {
+    "phase": 4,
+    "since_ms": 65846,
+    "last_start_ms": 65846,
+    "conversions": 3293,
+    "timeouts": 0,
+    "restarts": 1,
+    "simulation": 0
+  },
+  "proposed_trial": {
+    "adc_min": 30,
+    "adc_max": 2000,
+    "rationale": "Small inward margin relative to observed endpoint windows; not yet applied or validated"
+  },
+  "debug_messages": [
+    "SIGINT at p3_local_service line127",
+    "Program stopped. 0x00000000 in ?? () repeated twice; cause not established"
+  ],
+  "firmware_changed": false,
+  "pending": [
+    "Apply volatile calibration and repeat both endpoints",
+    "Check mid-travel response",
+    "Clarify debug stops if they recur"
+  ],
+  "publication": "Local documentation; no commit/push"
+}

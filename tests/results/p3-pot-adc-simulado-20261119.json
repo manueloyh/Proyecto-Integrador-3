@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-19",
+  "request": "Shared progressive brightness from J3 using simulated ADC readings, with independent J1/J2 ON/OFF",
+  "implementation": {
+    "module": "firmware/bench/p3/p3_pot.c",
+    "control": "Each driver uses its own MIN LEVEL and MAX LEVEL. Both channels share a filtered position.",
+    "filter_samples": 4,
+    "position_range": [
+      0,
+      4095
+    ],
+    "hysteresis_positions": 16,
+    "simulation_min_period_ms": 20,
+    "per_driver_min_update_ms": 500,
+    "adc_calibration": {
+      "minimum": 0,
+      "maximum": 2048,
+      "reversed": false,
+      "kind": "nominal for 1k rheostat and 1k pull-up; not measured"
+    },
+    "source": "Software simulation, disabled at startup. p3_pot_sample is the entry point for a future PA4 ADC adapter.",
+    "startup_without_adc": "Existing code160 switch behavior until valid filtered ADC readings are received.",
+    "invalid_adc": "Reset filter, retain previous channel setpoints, recover after four valid conversions.",
+    "mapping": "Linear interpolation in the driver DALI code interval. Displayed percentage is normalized ADC travel.",
+    "switches": "Open keeps that channel OFF. New brightness is retained for the next switch close."
+  },
+  "native": {
+    "pot_output": "Progressive potentiometer ADC: 8480 checks OK; filtering, calibration, hysteresis and timing\n",
+    "local_output": "Local maintained switches: 100 checks OK; debounce, isolation, recovery and wrap\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4435; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 58000 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "f5852a2697ac38214e4d801a4f931ba075d6ffb3d8f7c53cce4fcf6d44bdae5c",
+      "tests/firmware-p3/test_p3.c": "393d5e6bb38ddf3c9c36c7f3affc72746b932ae547b66ec60a16a4295faacae9",
+      "tests/firmware-p3/test_capture.c": "2977ecf039dd1eefc05de9144a202f8872d4f207078f8e529933f0ba0db4939d",
+      "tests/firmware-p3/test_local.c": "1f72f15021bd43eb19b25f8e77f9af2f429c6ac27ad795127d3cccdafbb96d6a",
+      "firmware/bench/p3/p3_local.c": "b5a1d7b58ca9918315687ab2ec2c7eb5574542fec672a922e6dfdd4967a383af",
+      "firmware/bench/p3/p3_pot.c": "7285c4610c98056142d67fd7152521da7c6b4cedaf295225fbb68080e2c6e8cc",
+      "tests/firmware-p3/test_pot.c": "b8f82350227db4c9630f80b4465ccabf4a8f217b540667f884ffd67fa420d0b0",
+      "firmware/bench/p3/p3_pot.h": "98490bfa6aa63cacf13ed7e65ba126705e029202766457af72efbdb78d532c62",
+      "firmware/bench/p3/p3_local.h": "953c7bc7d793a05c04289a2f815b8cf1292d0395abf6064c3a4adfdfe34b38f8",
+      "firmware/bench/p3/p3_target.c": "d6c7ea4117cbd6d2cea8fcdf6abf36ceedf0712d263fdd12f1eda60bcaea67f2",
+      "firmware/bench/p3/p3.h": "160fa961d08f6fd0102d88e603eada7585b7f0c290efd942fc6f3a0d2d35da6e",
+      "tools/test_p3.py": "cefe60ddde8e8ca1760f1cc3c655ce6a3a8b6ef0f6af551e9faee51e028fdca7"
+    }
+  },
+  "cubeide": {
+    "Local_Debug": {
+      "elf_sha256": "b912cc10300bf2bc78ff36d6cd27452782c08eeea4b3d889ec4afa0ff4b9581e",
+      "text": 5296,
+      "data": 116,
+      "bss": 3004,
+      "build": "0 errors, 0 warnings"
+    },
+    "P3_Debug": {
+      "elf_sha256": "285523b925da304679d703cb142413f2b9e925d5f14fbfbbf0b14aa8ba7d89ec",
+      "text": 4828,
+      "data": 148,
+      "bss": 2316,
+      "build": "0 errors, 0 warnings"
+    }
+  },
+  "portable_local": {
+    "status": "compiled; NOT flashed or HIL validated",
+    "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614"
+  },
+  "other_checks": {
+    "python_root_tests": 18,
+    "hardware_file_check": "55 components, 135 pads, 4 sheets"
+  },
+  "gdb_check": "Macros loaded from Local_Debug ELF, P3Pot type checked, missing/noninteger/out-of-range arguments rejected without hardware. Live target writes pending.",
+  "regressions": [
+    "Complete 12-bit ADC range in both directions",
+    "All DALI codes1..254 reachable in mapping",
+    "Degenerate calibration and saturation",
+    "Four actual simulated samples before ready",
+    "Noise rejection, slow movement accumulation and exact endpoints",
+    "No duplicate DAPC for unchanged targets",
+    "Both OFF, only A ON, both ON, latest level at next ON",
+    "Driver-specific min/max ranges",
+    "Invalid ADC and recovery",
+    "Timer wrap and delayed sampling"
+  ],
+  "physical_validation": "Pending physical PA4 ADC acquisition, measured calibration and optical/thermal response. No target programmed in this task.",
+  "git": "Working-tree changes only for this increment."
+}

@@ -2,6 +2,8 @@
 
 Revisión A · 2026-11-09 · Base de código: `main` / `130f46f`.
 
+> Continuidad del19/11/2026: el usuario acuerda desarrollar el firmware final en la próxima sesión. Leer antes el [cierre de banco](../reports/cierre-sesion-20261119.md): las entradas actuales son J1/PA0 y J2/PA1 como switches y J3/PA4 como ADC, con dimming progresivo y fade corto. Estos datos difieren del diseño histórico de pines/bandas/alcance de esta revisión A. Reconciliar y versionar esa arquitectura antes de implementarla; el banco no acredita el gateway final ni UART/READY.
+
 **Documento de entrega para implementar el firmware.** Consolida el alcance de dos equipos DALI del prompt maestro y la interfaz Python existente. Las decisiones marcadas **diseño** son requisitos de la futura implementación, no funcionalidades ya compiladas, cargadas o medidas. Las tablas de configuración y los bloqueos de integración se completan con datos reales, nunca con direcciones supuestas.
 
 ## 1. Alcance, precedencia y estado real

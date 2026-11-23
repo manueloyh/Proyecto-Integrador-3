@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-19",
+  "bitacora_entry": 123,
+  "request": "Persist confirmed J3 calibration in firmware; explain observed switch-on brightness ramp",
+  "calibration": {
+    "default_min": 30,
+    "default_max": 2000,
+    "prior_nominal": [
+      0,
+      2048
+    ],
+    "measured_filtered_endpoints": [
+      28,
+      2003
+    ],
+    "user_confirmed_volatile_trial": true,
+    "startup_source": "P3_POT_DEFAULT_MIN/MAX used by run_local; survives reset after loading new image",
+    "scope": "Specific to the tested board/pot; no universal calibration claimed"
+  },
+  "fade": {
+    "user_observation": "LEDs off, potentiometer moved to maximum, switch ON gives progressive brightness rise",
+    "code_inspection": "p3_set_output sends one DAPC target; local controller retains target while OFF and generates no ON step ramp",
+    "interpretation": "Compatible with gear fade; historical A profile 0x59 corresponds to nominal fade code5 / 2.828s. Current duration and B setting not measured.",
+    "changed": false,
+    "options": "Shorter fade setting affects DAPC pot transitions too; RECALL MAX LEVEL bypasses fade specifically for MAX, as in existing manual pulse commands",
+    "sources": [
+      "https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142766475.html",
+      "https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142757387.html",
+      "https://www.renesas.com/en/document/apn/rl78i1a-lighting-communications-using-rl78i1a-reception-rev300"
+    ]
+  },
+  "native": {
+    "adc_output": "41 ADC adapter checks passed; register doubles, no hardware\n",
+    "pot_output": "Progressive potentiometer ADC: 8488 checks OK; filtering, calibration, hysteresis and timing\n",
+    "local_output": "Local maintained switches: 100 checks OK; debounce, isolation, recovery and wrap\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4435; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 58000 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "f5852a2697ac38214e4d801a4f931ba075d6ffb3d8f7c53cce4fcf6d44bdae5c",
+      "tests/firmware-p3/test_p3.c": "393d5e6bb38ddf3c9c36c7f3affc72746b932ae547b66ec60a16a4295faacae9",
+      "tests/firmware-p3/test_adc.c": "560b2ec1b96f5f679b3c03869f335aca0417b36c2718d6dce489bd6906b4a50e",
+      "firmware/bench/p3/p3_adc.c": "d2acd7beb45165ecf4e0b09fe802e6d52e0d8f5697fa796db78e9a8f7310028d",
+      "firmware/bench/p3/p3_adc.h": "9a1791452bf8eb7be5cc0a2624404e8950d893781e19ae14d05791c289c13532",
+      "tests/firmware-p3/test_capture.c": "2977ecf039dd1eefc05de9144a202f8872d4f207078f8e529933f0ba0db4939d",
+      "tests/firmware-p3/test_local.c": "1f72f15021bd43eb19b25f8e77f9af2f429c6ac27ad795127d3cccdafbb96d6a",
+      "firmware/bench/p3/p3_local.c": "b5a1d7b58ca9918315687ab2ec2c7eb5574542fec672a922e6dfdd4967a383af",
+      "firmware/bench/p3/p3_pot.c": "7285c4610c98056142d67fd7152521da7c6b4cedaf295225fbb68080e2c6e8cc",
+      "tests/firmware-p3/test_pot.c": "32d1644b2257466302977222a4d69d7ca4e2ac5f445526845592a0ac55e6006a",
+      "firmware/bench/p3/p3_pot.h": "8c9863a970e85d27ed5f7a6f16c69fcf09e573c99bbbab14ce7e265d7cd247aa",
+      "firmware/bench/p3/p3_local.h": "953c7bc7d793a05c04289a2f815b8cf1292d0395abf6064c3a4adfdfe34b38f8",
+      "firmware/bench/p3/p3_target.c": "412fa888efe329e95b3b80336bdb679129638c4010b645546656e0d077b3a2e6",
+      "firmware/bench/p3/p3.h": "160fa961d08f6fd0102d88e603eada7585b7f0c290efd942fc6f3a0d2d35da6e",
+      "tools/test_p3.py": "e44998bd734819cb2b20e1cca2b604e46f2c8e6f4e4a4cf02fd74ac0d32aa193"
+    }
+  },
+  "cubeide": {
+    "Local_Debug": {
+      "status": "CubeIDE Local_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/Local_Debug",
+      "artifact": "firmware/stm32/Local_Debug/smarthouse_bridge_local.elf",
+      "sha256": "6c5feaa835a35b92e0911904e199faa8557e7b62a90897bc613839d31e6b55e4",
+      "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5812\t    116\t   3036\t   8964\t   2304\tfirmware\\stm32\\Local_Debug\\smarthouse_bridge_local.elf\n"
+    },
+    "P3_Debug": {
+      "status": "CubeIDE P3_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/P3_Debug",
+      "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf",
+      "sha256": "111892fd663d3525b5ea47cb1bb90e6b34fbc4d4e5f6c564ec561d00d61ba44f",
+      "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   4828\t    148\t   2316\t   7292\t   1c7c\tfirmware\\stm32\\P3_Debug\\smarthouse_bridge_p3.elf\n"
+    }
+  },
+  "hardware_accessed_by_agent": false,
+  "new_image_physical_test": false,
+  "publication": "Local work; no commit/push"
+}

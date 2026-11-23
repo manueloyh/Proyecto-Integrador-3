@@ -28,7 +28,7 @@ def main():
     flags=['-mcpu=cortex-m3','-mthumb','-mfloat-abi=soft','-Os','-g3',
            '-ffunction-sections','-fdata-sections','--specs=nano.specs']
     if args.local: flags += ['-DP3_LOCAL_APP=1']
-    sources=[BENCH / n for n in ('p3_protocol.c','p3_commission.c','p3_target.c','p3_runtime.c','p3_local.c')]
+    sources=[BENCH / n for n in ('p3_protocol.c','p3_commission.c','p3_target.c','p3_runtime.c','p3_local.c','p3_pot.c','p3_adc.c')]
     sources += [VENDOR/'Core/Src/system_stm32f1xx.c',VENDOR/'Core/Startup/startup_stm32f103c8tx.s']
     includes=[BENCH,VENDOR/'Drivers/CMSIS/Include',VENDOR/'Drivers/CMSIS/Device/ST/STM32F1xx/Include']
     objects=[]

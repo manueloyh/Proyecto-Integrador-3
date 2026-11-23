@@ -1,6 +1,9 @@
 #include "p3.h"
 #include "stm32f1xx.h"
 #include "p3_local.h"
+#ifdef P3_LOCAL_APP
+#include "p3_adc.h"
+#endif
 /* Standalone STM32F103x8 bench target, HSE 8 MHz. No RTOS, UART or KNX.
  * TIM1_UP -> DMA1 channel 5 -> GPIOA BSRR, 38 normal-mode transfers.
  * DMA completes all stop levels even during a CPU debug halt (timer unfrozen).
@@ -25,6 +28,7 @@ static volatile bool local_sampling;
 void SysTick_Handler(void) {
     ++milliseconds;
 #ifdef P3_LOCAL_APP
+    if (local_sampling) p3_adc_tick(&g_p3_pot, milliseconds);
     if (local_sampling && milliseconds%5u==0) {
         uint32_t pins = GPIOA->IDR;
         p3_local_sample(&g_p3_local[0], milliseconds, (pins & (1u << 0)) == 0);
@@ -220,11 +224,15 @@ done:
 __attribute__((noinline)) void p3_operation_finished(void) { __NOP(); }
 #ifdef P3_LOCAL_APP
 static void run_local(P3Port port) {
-    for (unsigned i=0; i<P3_LOCAL_CHANNELS; ++i)
+    for (unsigned i=0; i<P3_LOCAL_CHANNELS; ++i) {
         p3_local_init(&g_p3_local[i], milliseconds, i);
+        g_p3_local[i].fade_code=P3_LOCAL_FADE_CODE;
+    }
+    p3_pot_init(&g_p3_pot, P3_POT_DEFAULT_MIN, P3_POT_DEFAULT_MAX, false);
     g_p3.state=P3_BUSY; /* exclusive local ownership; GDB bench requests blocked */
     /* PA0/PA1 are floating inputs with the board pull-ups selected by JP1/JP3. */
     GPIOA->CRL = (GPIOA->CRL & ~0xffu) | 0x44u;
+    p3_adc_init(milliseconds);
     local_sampling=true;
     bool stopped_hook=false;
     for (;;) {

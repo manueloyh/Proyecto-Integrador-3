@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-23",
+  "bitacora_entry": 126,
+  "physical_confirmation_date": "2026-11-19",
+  "base_before_sync": "fb7e4ea",
+  "upstream_incorporated": "25d8a26",
+  "upstream_scope": "Report figures/documentation; no firmware or KNX source changes",
+  "recovery": "34 local files verified with normalized line endings after temporary stash and fast-forward; temporary stash dropped after verification",
+  "validation": {
+    "native_counts": {
+      "protocol": 4435,
+      "capture": 58000,
+      "local": 113,
+      "pot": 8488,
+      "adc": 41,
+      "fade": 83
+    },
+    "root_python": 18,
+    "hardware_sources": "55 components /135 connected pads /4 sheets passed",
+    "cubeide": "Final Local_Debug and P3_Debug compiled in124, no functional source changes afterward",
+    "knx": {
+      "date": "2026-11-23",
+      "first_full_run": "205 tests; 1 failure: guarded queue timeout expected discarded=1, observed0",
+      "isolated_group": "25 tests passed",
+      "final_full_run": "205 tests passed in8.491s",
+      "scope": "No KNX implementation or test changed; retain intermittent failure for review"
+    }
+  },
+  "scope": "Publish completed local controls/calibration/fade and next-session handoff; final KNX firmware not implemented here",
+  "publication": "Direct commit and normal push requested for main; final identifier/status verifiable in Git",
+  "excluded": [
+    "firmware/stm32/.settings/language.settings.xml",
+    "firmware/stm32/.settings/stm32cubeide.project.prefs",
+    "Build outputs",
+    "Local machine launch/tool profiles"
+  ]
+}

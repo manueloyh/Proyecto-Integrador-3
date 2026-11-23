@@ -341,7 +341,8 @@ int main(void) {
     CHECK(f.level_writes==1 && f.off_writes==0); /* does not auto-OFF */
     f.wrong_level=false;
     CHECK(p3_set_output(port,&box,0,0)==P3_OK && g_p3_driver.actual_level==0);
-    CHECK(p3_set_output(port,&box,0,201)==P3_BAD_COMMAND);
+    CHECK(p3_set_output(port,&box,0,255)==P3_BAD_COMMAND);
+    CHECK(p3_set_output(port,&box,0,254)==P3_OK && g_p3_driver.actual_level==254);
     f=one(0,0); f.actual=100; f.ignore_off=true; port.context=&f;
     CHECK(p3_set_output(port,&box,0,0)==P3_VERIFY_FAILED);
     puts("P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK");

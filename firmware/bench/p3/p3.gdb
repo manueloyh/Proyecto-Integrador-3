@@ -166,3 +166,37 @@ define local_history
   echo J2 / driver 1 (B)\n
   print g_p3_local[1].history
 end
+
+# Simulated conversions for the J3/PA4 potentiometer input.
+define local_pot_status
+  print g_p3_pot
+  print g_p3_adc
+end
+
+define local_pot_adc
+  if $argc != 1
+    echo Usage: local_pot_adc ADC (integer 0..4095).\n
+  else
+    if $arg0 < 0 || $arg0 > 4095 || $arg0 != (unsigned int)$arg0
+      echo ADC rejected; allowed integers 0..4095.\n
+    else
+      if g_p3_pot.version == 1 && g_p3.state == 2
+        set variable g_p3_pot.simulated_adc = (unsigned int)$arg0
+        set variable g_p3_pot.simulation_enabled = 1
+        echo Simulated ADC selected. Resume the CPU to process samples.\n
+      else
+        echo Load and initialize Local_Debug before injecting ADC readings.\n
+      end
+    end
+  end
+end
+
+# Return to physical J3; four new real conversions refill the filter.
+define local_pot_real
+  if g_p3_pot.version == 1 && g_p3.state == 2
+    set variable g_p3_pot.simulation_enabled = 0
+    echo Physical J3 ADC selected. Resume the CPU.\n
+  else
+    echo Load and initialize Local_Debug first.\n
+  end
+end

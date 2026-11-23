@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-19",
+  "bitacora_entry": 124,
+  "status": "Compiled and software tested; short fade not yet applied or physically verified by agent",
+  "request": "Short fade preference; current A fade last reported as 0x59 (nominal 2.828s), B unknown",
+  "implementation": {
+    "target": "Local_Debug configures each gear after OFF/profile; A0, B1",
+    "fade_code": 1,
+    "nominal_seconds": 0.707,
+    "calibration": [
+      30,
+      2000
+    ],
+    "sequence": [
+      "Addressed QUERY FADE TIME/RATE",
+      "Skip if fade time already matches",
+      "Broadcast volatile DTR0=1",
+      "Addressed QUERY DTR0 and compare",
+      "Addressed STORE DTR AS FADE TIME twice consecutively within100ms",
+      "Addressed readback verifying requested FADE TIME and unchanged FADE RATE"
+    ],
+    "persistent_effect": "Stores fade time in selected gear; DTR0 transiently changes on all connected gears; single-master bench required",
+    "write_budget": "One setup attempt per boot/channel; no write for matching setting; later recovery may operate on existing fade and retains diagnostic error",
+    "diagnostics": [
+      "fade_code",
+      "fade_before",
+      "fade_result",
+      "fade_attempted",
+      "fade_time_rate"
+    ],
+    "manual_mode": "No automatic fade setup in P3_Debug"
+  },
+  "native": {
+    "fade_output": "Addressed fade configuration: 83 checks OK; pair timing, DTR, readback, isolation and failures\n",
+    "adc_output": "41 ADC adapter checks passed; register doubles, no hardware\n",
+    "pot_output": "Progressive potentiometer ADC: 8488 checks OK; filtering, calibration, hysteresis and timing\n",
+    "local_output": "Local maintained switches: 113 checks OK; debounce, isolation, recovery and wrap\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4435; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 58000 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "98d370203cc543e1bf2fd2c703eb7aeef9fd67bb6ea9b1674168ab2ff947e8b2",
+      "tests/firmware-p3/test_p3.c": "393d5e6bb38ddf3c9c36c7f3affc72746b932ae547b66ec60a16a4295faacae9",
+      "tests/firmware-p3/test_fade.c": "e6fa791d8f7d9d941df463d2c5fd2a9b60d83e524d774605496ce34b3bd33943",
+      "tests/firmware-p3/test_adc.c": "560b2ec1b96f5f679b3c03869f335aca0417b36c2718d6dce489bd6906b4a50e",
+      "firmware/bench/p3/p3_adc.c": "d2acd7beb45165ecf4e0b09fe802e6d52e0d8f5697fa796db78e9a8f7310028d",
+      "firmware/bench/p3/p3_adc.h": "9a1791452bf8eb7be5cc0a2624404e8950d893781e19ae14d05791c289c13532",
+      "tests/firmware-p3/test_capture.c": "2977ecf039dd1eefc05de9144a202f8872d4f207078f8e529933f0ba0db4939d",
+      "tests/firmware-p3/test_local.c": "22b177df1bd4a5e169a96d4cb6168aa38d72b95402c59cf4c355b6e7699d2088",
+      "firmware/bench/p3/p3_local.c": "85cd19a61504c13f5492e758835bf67f4c661d40ad3b553b4405fa4b844a773f",
+      "firmware/bench/p3/p3_pot.c": "7285c4610c98056142d67fd7152521da7c6b4cedaf295225fbb68080e2c6e8cc",
+      "tests/firmware-p3/test_pot.c": "32d1644b2257466302977222a4d69d7ca4e2ac5f445526845592a0ac55e6006a",
+      "firmware/bench/p3/p3_pot.h": "8c9863a970e85d27ed5f7a6f16c69fcf09e573c99bbbab14ce7e265d7cd247aa",
+      "firmware/bench/p3/p3_local.h": "41887809c7a229a50fe2275fa3c9b3b5eee0753aeb495dd793232b9c328a5a25",
+      "firmware/bench/p3/p3_target.c": "236426084657fe8787cb5d932aff9501d4aeface07ee76eafd08103efc91594d",
+      "firmware/bench/p3/p3.h": "01e687a5a8c4d14c599a1c44cec9d78ea4342718316fe460fc3244d33d828e9f",
+      "tools/test_p3.py": "343e248c79ec73d31740b85ad6860f9a3a53cb1b7e179323af36d61be8dbd5bb"
+    }
+  },
+  "cubeide": {
+    "Local_Debug": {
+      "status": "CubeIDE Local_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/Local_Debug",
+      "artifact": "firmware/stm32/Local_Debug/smarthouse_bridge_local.elf",
+      "sha256": "8d4e9a3a5515e0fe874bbfca3c69531015b7793882850e8379295dc0d97bc71e",
+      "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   6276\t    116\t   3068\t   9460\t   24f4\tfirmware\\stm32\\Local_Debug\\smarthouse_bridge_local.elf\n"
+    },
+    "P3_Debug": {
+      "status": "CubeIDE P3_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/P3_Debug",
+      "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf",
+      "sha256": "fc240f736c05eaa5c8efd2ac23537c0fba40c9a5e2971d0c2f19af1b0ce0e47a",
+      "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   4828\t    148\t   2316\t   7292\t   1c7c\tfirmware\\stm32\\P3_Debug\\smarthouse_bridge_p3.elf\n"
+    }
+  },
+  "pending": [
+    "Load current Local_Debug and verify each gear has high nibble1 and fade_result=P3_OK",
+    "Observe ON at maximum and pot transitions",
+    "Check persistence after driver power cycle if needed"
+  ],
+  "sources": [
+    "https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142757387.html",
+    "https://www.renesas.com/en/document/apn/rl78i1a-lighting-communications-using-rl78i1a-reception-rev300",
+    "https://infosys.beckhoff.com/content/1033/tcplclib_tc3_dali/12346803211.html"
+  ],
+  "publication": "Local work; no commit/push; user IDE preferences preserved"
+}

@@ -52,4 +52,8 @@ P3Result p3_execute(P3Port, volatile P3Mailbox *, uint32_t operation);
 P3Result p3_set_output(P3Port, volatile P3Mailbox *, unsigned address, unsigned level);
 /* Profile includes presence and limits. Otherwise query actual level and status. */
 P3Result p3_query_driver(P3Port, volatile P3Mailbox *, unsigned address, bool profile);
+/* Addressed persistent fade-time update. DTR0 is shared/broadcast; single master.
+ * Read first, skip matching value, verify DTR0, send adjacent pair, read back.
+ * Standard nonzero fade codes 1..15; preserves FADE RATE. Never lights a lamp. */
+P3Result p3_set_fade_time(P3Port, volatile P3Mailbox *, unsigned address, unsigned code);
 #endif

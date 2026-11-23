@@ -1,7 +1,8 @@
 #include "p3.h"
 /* Legacy 16-bit control-gear commands, common to the LCM-40DA profile.
  * INITIALISE and RANDOMISE are adjacent identical pairs. No RESET, scene,
- * fade or power-on-level writes. Illumination is a separate explicit operation. */
+ * or power-on-level writes in commissioning. Local fade setup is a separate
+ * addressed operation; illumination is also explicit. */
 volatile P3LightStatus g_p3_light = {.version = 1};
 volatile P3DriverStatus g_p3_driver = {.version = 1};
 #define TERMINATE 0xa100u
@@ -152,7 +153,7 @@ static bool read_actual(Session *s, uint16_t command) {
 }
 P3Result p3_set_output(P3Port port, volatile P3Mailbox *box, unsigned address, unsigned level) {
     if (!box || !port.exchange || !port.millis || !port.wait_ms ||
-        address > 63u || level > P3_LIGHT_MAX)
+        address > 63u || level > 254u)
         return P3_BAD_COMMAND;
     Session s = {port, box, port.millis(port.context), P3_OK, 0};
     reset_result(box);
@@ -184,6 +185,37 @@ P3Result p3_query_driver(P3Port port, volatile P3Mailbox *box, unsigned address,
         (void)read_actual(&s, command);
     }
     box->elapsed_ms = port.millis(port.context) - s.started;
+    return s.error;
+}
+P3Result p3_set_fade_time(P3Port port, volatile P3Mailbox *box, unsigned address, unsigned code) {
+    if (!box || !port.exchange || !port.millis || !port.wait_ms ||
+        address>63u || code<1u || code>15u) return P3_BAD_COMMAND;
+    Session s={port,box,port.millis(port.context),P3_OK,0};
+    reset_result(box);
+    uint16_t command=gear_command(address);
+    g_p3_driver.fade_time_rate=0x100u;
+    if (!query_level(&s,(uint16_t)(command|0xa5u),&g_p3_driver.fade_time_rate))
+        goto done;
+    unsigned before=g_p3_driver.fade_time_rate;
+    if ((before>>4)==code) goto done; /* No EEPROM write when already configured. */
+    /* DTR0 is broadcast even though STORE and queries use one short address. */
+    if (!send(&s,(uint16_t)(0xa300u|code))) goto done;
+    volatile uint32_t dtr=0x100u;
+    if (!query_level(&s,(uint16_t)(command|0x98u),&dtr)) goto done;
+    if (dtr!=code) { s.error=P3_VERIFY_FAILED; goto done; }
+    uint32_t pair_started=port.millis(port.context);
+    if (!send(&s,(uint16_t)(command|0x2eu))) goto done;
+    if (port.millis(port.context)-pair_started>=100u) {
+        s.error=P3_IO_ERROR;
+        goto done; /* Do not complete an expired send-twice window. */
+    }
+    if (!send(&s,(uint16_t)(command|0x2eu))) goto done;
+    g_p3_driver.fade_time_rate=0x100u;
+    if (query_level(&s,(uint16_t)(command|0xa5u),&g_p3_driver.fade_time_rate) &&
+        g_p3_driver.fade_time_rate!=((code<<4)|(before&15u)))
+        s.error=P3_VERIFY_FAILED;
+done:
+    box->elapsed_ms=port.millis(port.context)-s.started;
     return s.error;
 }
 P3Result p3_execute(P3Port port, volatile P3Mailbox *box, uint32_t operation) {

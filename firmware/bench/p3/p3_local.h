@@ -1,6 +1,9 @@
 #ifndef SHB_P3_LOCAL_H
 #define SHB_P3_LOCAL_H
 #include "p3.h"
+#include "p3_pot.h"
+#define P3_LOCAL_LEVEL_MAX 254u
+#define P3_LOCAL_FADE_CODE 1u /* Standard fade time: nominal 0.707 seconds. */
 #define P3_LOCAL_DEBOUNCE_MS 30u
 #define P3_LOCAL_UPDATE_MS 500u
 #define P3_LOCAL_POLL_MS 1000u
@@ -17,6 +20,7 @@ typedef struct {
     uint32_t gear_status, fade_time_rate, last_result, updates, polls, faults;
     uint32_t last_io_ms, next_io_ms, history_count, history_next;
     P3LocalReading history[P3_LOCAL_HISTORY];
+    uint32_t fade_code, fade_result, fade_attempted, fade_before;
 } P3Local;
 extern volatile P3Local g_p3_local[P3_LOCAL_CHANNELS];
 void p3_local_init(volatile P3Local *, uint32_t now, unsigned address);

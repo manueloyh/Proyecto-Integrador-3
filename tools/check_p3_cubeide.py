@@ -29,7 +29,7 @@ def main():
         print('CubeIDE check failed. Full log: build/p3-cubeide/headless-build.log')
         raise SystemExit(1)
     objects={(line.strip().strip(chr(34))).removeprefix('./') for line in (elf.parent/'objects.list').read_text().splitlines() if line.strip()}
-    expected={'P3_Bench/p3_local.o','P3_Bench/p3_commission.o','P3_Bench/p3_protocol.o','P3_Bench/p3_runtime.o',
+    expected={'P3_Bench/p3_adc.o','P3_Bench/p3_pot.o','P3_Bench/p3_local.o','P3_Bench/p3_commission.o','P3_Bench/p3_protocol.o','P3_Bench/p3_runtime.o',
               'P3_Bench/p3_target.o','P3_Common/system_stm32f1xx.o','P3_Common/startup_stm32f103c8tx.o'}
     if objects!=expected:
         raise SystemExit('Unexpected source/object set in P3_Debug; do not flash this build')
