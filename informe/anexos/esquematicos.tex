@@ -1,0 +1,54 @@
+% !TeX root = ../main.tex
+\chapter{Esquemáticos de la revisión de trabajo}
+\label{anexo:esquematicos}
+Las siguientes láminas se exportaron desde las cuatro hojas activas de
+SHBRIDGE1.0 con KiCad 10.0.6. Se retiraron únicamente el marco y los
+márgenes blancos para aprovechar el área de la página. No se reubicaron
+símbolos, textos ni conexiones. Los PDF incluidos conservan los vectores
+del dibujo original.
+
+\begin{landscape}
+\section{Entradas locales e interfaz de recepción del host}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth,height=0.64\textwidth,keepaspectratio]{kicad/esquema-entradas.pdf}
+\caption[Esquemático de entradas]{Hoja 01\_Inputs: acondicionamiento de
+los tres canales locales y recepción del host por J7. Fuente: esquema
+editable de la revisión SHBRIDGE1.0.}
+\label{fig:esquema_entradas}
+\end{figure}
+\clearpage
+
+\section{Módulo de microcontrolador y alimentación lógica}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth,height=0.64\textwidth,keepaspectratio]{kicad/esquema-mcu.pdf}
+\caption[Esquemático del módulo MCU]{Hoja 02\_MCU: módulo Bluepill,
+conexiones de señales y entrada de alimentación por J5/JP7.
+Fuente: esquema editable de la revisión SHBRIDGE1.0.}
+\label{fig:esquema_mcu}
+\end{figure}
+\clearpage
+
+\section{Interfaz física DALI}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth,height=0.64\textwidth,keepaspectratio]{kicad/esquema-dali.pdf}
+\caption[Esquemático de la interfaz DALI]{Hoja 03\_DALI\_Interface:
+puente rectificador, transmisión y recepción entre dominios.
+Fuente: esquema editable de la revisión SHBRIDGE1.0.}
+\label{fig:esquema_dali}
+\end{figure}
+\clearpage
+
+\section{Fuente del bus y limitador de corriente}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth,height=0.64\textwidth,keepaspectratio]{kicad/esquema-fuente.pdf}
+\caption[Esquemático de alimentación del bus]{Hoja 04\_POWER:
+entrada de 24 V, regulación con LM317 y limitación en el retorno
+DALI\_B. Fuente: esquema editable de la revisión SHBRIDGE1.0.}
+\label{fig:esquema_fuente}
+\end{figure}
+\clearpage
+\end{landscape}

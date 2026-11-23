@@ -1,0 +1,79 @@
+{
+  "kicad": "10.0.6",
+  "source_sha256": {
+    "hardware/kicad/01_Inputs.kicad_sch": "aa5b6c55f1d492a7f259af260757b9da842bd8332539f6e8605b1763c0dbcec6",
+    "hardware/kicad/02_MCU.kicad_sch": "2318316da9a90a2a9486540b8004d6e088ccbf44d63cf57a8b9dafc0be88cc22",
+    "hardware/kicad/03_DALI_Interface.kicad_sch": "0d7cd993dcc5067ef5f9eaf16cf5aede4387a9f51f926f4bd0a114ff39457bc3",
+    "hardware/kicad/04_POWER.kicad_sch": "9841bf8c47da5d1d9795b395c90efbb876890eb98b1440609abe4c2a481bcd16",
+    "hardware/kicad/SHBRIDGE1.0.kicad_pcb": "8586b8e15054c3769fb65db644b65214ea7fb26d9b49ba88085231ae506eb637",
+    "hardware/kicad/SHBRIDGE1.0.kicad_pro": "131fd0f367277a4da0ad190f61b52aca0d378bd5dff5efa0f85f52bc71136828",
+    "hardware/kicad/SHBRIDGE1.0.kicad_sch": "36ecf6f329be19c39923259580993a1972d2e8aaeb06aeda3e28570eab78f4a7"
+  },
+  "figures": {
+    "esquema-entradas.pdf": {
+      "page": 2,
+      "crop_points": [
+        94.08553846153845,
+        183.7097142857143,
+        630.7169230769231,
+        535.8788571428572
+      ]
+    },
+    "esquema-mcu.pdf": {
+      "page": 3,
+      "crop_points": [
+        300.144,
+        209.87657142857142,
+        607.8215384615385,
+        503.17028571428574
+      ]
+    },
+    "esquema-dali.pdf": {
+      "page": 4,
+      "crop_points": [
+        50.911384615384605,
+        309.9648,
+        452.132923076923,
+        540.4580571428572
+      ]
+    },
+    "esquema-fuente.pdf": {
+      "page": 5,
+      "crop_points": [
+        126.79323076923075,
+        284.4521142857143,
+        761.5476923076923,
+        481.5826285714286
+      ]
+    },
+    "pcb-superior.pdf": {
+      "page": 1,
+      "crop_points": [
+        113.05599999999998,
+        55.492114285714365,
+        724.9150769230769,
+        539.1497142857144
+      ],
+      "layers": "F.Cu,F.Silkscreen,Edge.Cuts",
+      "appearance": "gray copper; black silkscreen",
+      "mirrored": false
+    },
+    "pcb-inferior.pdf": {
+      "page": 1,
+      "crop_points": [
+        116.32676923076923,
+        55.492114285714365,
+        728.8399999999999,
+        539.1497142857144
+      ],
+      "layers": "B.Cu,B.Silkscreen,Edge.Cuts",
+      "appearance": "gray copper; black silkscreen",
+      "mirrored": true
+    },
+    "pcb-3d.png": {
+      "sha256": "94eabe843543da245105a59495d8e3d7b45efebb4bd52ef4a21b72d752c84ace",
+      "kind": "KiCad 3D render; installed assembly not verified"
+    }
+  },
+  "limits": "Design views, not assembly photographs or new electrical verification."
+}

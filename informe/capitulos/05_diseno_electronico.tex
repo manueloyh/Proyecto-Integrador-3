@@ -11,6 +11,11 @@ La selección corresponde a la revisión recuperada del 7 de septiembre
 de 2026; una hoja histórica denominada \texttt{04\_DALI\_PSU} no integra
 esa jerarquía~\cite{lectura_esquematicos}.
 
+Las cuatro hojas se reproducen, sin el marco y con sus márgenes blancos
+recortados, en el apéndice~\ref{anexo:esquematicos}. Las figuras conservan
+el contenido vectorial exportado desde KiCad y permiten ampliar las
+referencias y los valores en el PDF.
+
 El análisis documental cotejó esquema, netlist y PCB: encontró
 55 componentes de esquema y 135 pads conectados con correspondencia de
 redes y valores~\cite{verificacion_inicial}. Este cotejo permite vincular
@@ -279,13 +284,51 @@ TP8 & DALI\_RX & Señal lógica de recepción \\
 \end{table}
 
 \section{Diseño de PCB y verificaciones pendientes}
+La figura~\ref{fig:pcb_3d} muestra una representación del diseño con los
+modelos 3D disponibles. Sirve para ubicar el módulo, los conectores y las
+áreas del circuito; no documenta el estado de montaje de una placa física.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{kicad/pcb-3d.png}
+\caption[Representación 3D de la placa SHBRIDGE1.0]{Representación 3D
+de SHBRIDGE1.0 generada desde el PCB de trabajo en KiCad 10.0.6.
+Para U1 se muestra un módulo Bluepill con zócalos y pines SWD verticales.
+La posición de los jumpers corresponde a la representación del diseño.}
+\label{fig:pcb_3d}
+\end{figure}
+
 La correspondencia documental entre esquema y PCB proporciona una base
 para localizar redes, componentes y puntos de prueba. Los testpoints son
 pads de la placa; no representan piezas adicionales de la BOM.
 El tab y el pin OUT del LM317 pertenecen a la salida del regulador,
 por lo que su cobre no debe interpretarse como masa.
 
-\pendiente{Incorporar vistas vectoriales del PCB, dimensiones, capas,
+Las figuras~\ref{fig:pcb_superior} y~\ref{fig:pcb_inferior} muestran el
+cobre, la serigrafía y el contorno de cada cara. La vista inferior se
+presenta mirando desde abajo. Las zonas se rellenaron para la exportación
+sin guardar cambios en el archivo del PCB. Estas vistas son de consulta
+para el informe y no constituyen archivos de fabricación.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.94\linewidth]{kicad/pcb-superior.pdf}
+\caption[PCB visto desde la cara superior]{PCB visto desde la cara
+superior: F.Cu, F.Silkscreen y Edge.Cuts. Exportación vectorial con cobre
+en gris y serigrafía en negro de la revisión de trabajo SHBRIDGE1.0.}
+\label{fig:pcb_superior}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.94\linewidth]{kicad/pcb-inferior.pdf}
+\caption[PCB visto desde la cara inferior]{PCB visto desde la cara
+inferior: B.Cu, B.Silkscreen y Edge.Cuts. La exportación se refleja
+horizontalmente para representar la observación desde ese lado.}
+\label{fig:pcb_inferior}
+\end{figure}
+
+\pendiente{Incorporar dimensiones, justificación de capas,
 criterios de ruteo, separación entre dominios y revisión final ERC/DRC.
 Confirmar conectores y componentes montados. Agregar fichas primarias de
 los componentes efectivamente instalados, tolerancias y márgenes de diseño.
