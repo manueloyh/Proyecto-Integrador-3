@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-23",
+  "bitacora_entry": 127,
+  "base_commit": "04b8b5e",
+  "status": "Software verified and compiled; selection behavior not yet physically tested",
+  "user_requirement": "Each switch selects editing of its light; selection adopts current pot, deselection retains last brightness, pot controls OFF and level for selected lights",
+  "implementation": {
+    "pins": {
+      "J1_PA0": "Select A address0",
+      "J2_PA1": "Select B address1",
+      "J3_PA4": "Shared ADC input"
+    },
+    "both_selected": "Apply same pot position within each gear own MIN/MAX limits",
+    "none_selected": "Hold separate targets, including OFF",
+    "reselect": "Immediate adoption of current filtered pot, no movement/crossing required",
+    "retention": "RAM, last target delivered even after selection ends; reset starts OFF",
+    "off_band": {
+      "normalized_off_max": 82,
+      "normalized_on_min": 123,
+      "range": [
+        0,
+        4095
+      ],
+      "approx_percent": [
+        2,
+        3
+      ],
+      "initial_band_state": "OFF",
+      "status": "Initial software thresholds, physical trial pending"
+    },
+    "calibration": [
+      30,
+      2000
+    ],
+    "fade_nominal_seconds": 0.707,
+    "input_delivery": "5-ms debounced snapshots published by SysTick; captured final falling-edge value; foreground double-checks revision and maps per-gear target",
+    "invalid_adc": "Hold last target; no arbitrary startup ON",
+    "fault_recovery": "Existing OFF/release requirement remains; exceptions to normal retention",
+    "knx": "Not implemented here; arbitration and progressive feedback remain for final integration"
+  },
+  "native": {
+    "fade_output": "Addressed fade configuration: 83 checks OK; pair timing, DTR, readback, isolation and failures\n",
+    "adc_output": "41 ADC adapter checks passed; register doubles, no hardware\n",
+    "pot_output": "Progressive potentiometer ADC: 12481 checks OK; filtering, calibration, hysteresis and timing\n",
+    "local_output": "Local selection switches: 67 checks OK; independent retention, pot OFF, snapshots, failures and fade\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4435; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 58000 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "09801e22e32e7702c0dc4122047b503eba50c9a521a04a8d717f25964c47867c",
+      "tests/firmware-p3/test_p3.c": "7a62985e1d90af8a962d2950293d166f6707f981c1c6f3f4df8a6dd3fe30a342",
+      "tests/firmware-p3/test_fade.c": "aafc94cf028677f11e4cb526fd16d681ad30e2a7685471066969d968726087d9",
+      "tests/firmware-p3/test_adc.c": "7c314a7df0105e7a9d363a8fe8202a8e99ec34156b89f8a52ba06aab5ef500cb",
+      "firmware/bench/p3/p3_adc.c": "295ae437846de801cfe5ed967c99faa9465c2e6c49526da57c9572a909329c19",
+      "firmware/bench/p3/p3_adc.h": "9b9be47bad0af8ffcab1c0748f615d6d3bc45060b279ea7c0257122ad4d3475a",
+      "tests/firmware-p3/test_capture.c": "2977ecf039dd1eefc05de9144a202f8872d4f207078f8e529933f0ba0db4939d",
+      "tests/firmware-p3/test_local.c": "198c4bd99a955d79f29fbc10e58ec551cbd2fc7f63df86d7453ea1da1e294e56",
+      "firmware/bench/p3/p3_local.c": "c0171e8c892dfda2c2b694d83b34e62b28969c9d34a2540108e8bddb90cda138",
+      "firmware/bench/p3/p3_pot.c": "5e29aa37a31aea46089a776389595217e74284f707613dccea248230c49194a1",
+      "tests/firmware-p3/test_pot.c": "c0b9e4ec9311c7d1b496649ca91eb2f9103085dcabe59c3c3ce785c59005fa14",
+      "firmware/bench/p3/p3_pot.h": "0ee9a70fab970153172a24f5dbe7f73b6c0d49781e70206a0919326084e886fb",
+      "firmware/bench/p3/p3_local.h": "f63788e60a8a7e204d4c461763a57667ea275afa8469a2d8b7d432e9de971579",
+      "firmware/bench/p3/p3_target.c": "4f201f3e98fefb7c3f8ced29a961a556ac83d99ae08a03af63de0f4926841b52",
+      "firmware/bench/p3/p3.h": "826c9715b4ee81a30c2111fe9c361efcac201867c0f16b5b679e798754dd102a",
+      "tools/test_p3.py": "1d55257a71f7500b887e13001cbcc00009379cb0c4e63adb00dd1bd0a9d9ec01"
+    }
+  },
+  "cubeide": {
+    "Local_Debug": {
+      "status": "CubeIDE Local_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/Local_Debug",
+      "artifact": "firmware/stm32/Local_Debug/smarthouse_bridge_local.elf",
+      "sha256": "1e08b1268dbeea19343f8ded8fc18e280fcbf36936593df7d6d25cd4589ce40d",
+      "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   6536\t    116\t   3124\t   9776\t   2630\tfirmware\\stm32\\Local_Debug\\smarthouse_bridge_local.elf\n"
+    },
+    "P3_Debug": {
+      "status": "CubeIDE P3_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/P3_Debug",
+      "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf",
+      "sha256": "9a6b0d2810f200faa560a640305672754d05e677472284bdccd0b54c2969ebee",
+      "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   4828\t    148\t   2316\t   7292\t   1c7c\tfirmware\\stm32\\P3_Debug\\smarthouse_bridge_p3.elf\n"
+    }
+  },
+  "root_python_tests": 18,
+  "architecture": "docs/decisions/0005-control-local-por-seleccion.md",
+  "physical_access": false,
+  "publication": "Local changes only; no commit/push requested for this increment",
+  "pending": [
+    "Load Local_Debug and test selection/retention/OFF with actual switches and both drivers",
+    "Characterize OFF-band feel and ADC noise",
+    "Close KNX priority/event mapping/feedback before final integration"
+  ]
+}

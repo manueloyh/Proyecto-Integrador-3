@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-24",
+  "bitacora_entry": 138,
+  "test": "Manual ETS feedback injection to D4 CH4 (A)",
+  "evidence": "Four user screenshots: CH4 red, ETS write On, ETS write Off, CH4 normal",
+  "source_ia_observed": "1.0.255",
+  "service_observed": "to bus",
+  "priority_observed": "High",
+  "ga": "0/0/3",
+  "dpt": "1.001",
+  "observations": [
+    {
+      "value": 1,
+      "ets_display": "$01 | On",
+      "CH4_indicator": "red",
+      "CH5_indicator": "normal"
+    },
+    {
+      "value": 0,
+      "ets_display": "$00 | Off",
+      "CH4_indicator": "normal",
+      "CH5_indicator": "normal"
+    }
+  ],
+  "conclusion": "CH4 feedback receiver and visible A/B isolation for these writes confirmed by screenshots",
+  "limits": [
+    "ETS is the manual sender, not STM32",
+    "No real DALI state or end-to-end gateway validation",
+    "No complete exported frame or fully visible APCI",
+    "B feedback0/0/8 not yet tested in this sequence"
+  ],
+  "code_changed": false,
+  "hardware_operated_by_agent": false
+}

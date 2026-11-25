@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-23",
+  "bitacora_entry": 129,
+  "evidence": "User GDB readback while halted",
+  "pc": "0x08001970",
+  "sp": "0x20005000",
+  "alias_vectors_at_0": [
+    "0x20005000",
+    "0x08001971"
+  ],
+  "flash_vectors_at_0x08000000": [
+    "0x20005000",
+    "0x08001971"
+  ],
+  "section_comparisons": {
+    ".isr_vector": {
+      "start": "0x08000000",
+      "end": "0x0800010c",
+      "result": "matched"
+    },
+    ".text": {
+      "start": "0x0800010c",
+      "end": "0x08001a7c",
+      "result": "matched"
+    }
+  },
+  "interpretation": "Halted PC/stack and Flash alias are consistent with reset entry; checked vector/text sections match debugger ELF",
+  "limits": "Does not verify every ELF section or physical LED response; earlier display at address0 has no established cause",
+  "next_step": "Resume initialization with selectors inactive and pot at minimum; inspect local/ADC/fade status before functional trial",
+  "firmware_changed": false,
+  "hardware_operated_by_agent": false
+}

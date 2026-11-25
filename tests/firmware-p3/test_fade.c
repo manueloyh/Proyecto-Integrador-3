@@ -77,9 +77,9 @@ int main(void) {
     init(&f); f.wrong_rate=true; CHECK(set(&f,&box,0,1)==P3_VERIFY_FAILED);
     init(&f); f.slow_pair=true; CHECK(set(&f,&box,0,1)==P3_IO_ERROR && f.frames==4 && !f.stores[0]);
     init(&f); CHECK(set(&f,&box,64,1)==P3_BAD_COMMAND && f.frames==0);
-    CHECK(set(&f,&box,0,0)==P3_BAD_COMMAND && f.frames==0);
+    CHECK(set(&f,&box,0,256)==P3_BAD_COMMAND && f.frames==0);
     CHECK(set(&f,&box,0,16)==P3_BAD_COMMAND && f.frames==0);
-    for (unsigned code=1;code<=15;++code) {
+    for (unsigned code=0;code<=15;++code) {
         init(&f); f.ms=UINT32_MAX-40u;
         CHECK(set(&f,&box,63,code)==P3_OK);
         CHECK(f.fade[63]==((code<<4)|9u));

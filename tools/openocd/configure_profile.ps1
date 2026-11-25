@@ -1,4 +1,4 @@
-param([ValidateSet('P3_Debug','Local_Debug')][string]$Configuration = 'P3_Debug')
+param([ValidateSet('P3_Debug','Local_Debug','Gateway_Debug')][string]$Configuration = 'P3_Debug')
 # Generate a LOCAL GDB Hardware Debugging profile; do not connect to a target.
 $ErrorActionPreference = 'Stop'
 $p3RepoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
@@ -20,9 +20,15 @@ if ($null -eq $p3Config) { throw "No existe $Configuration en el proyecto CubeID
 [xml]$p3Profile = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot 'SmartHomeBridge_P3.launch.example'))
 $p3Profile.SelectSingleNode("/launchConfiguration/stringAttribute[@key='org.eclipse.cdt.dsf.gdb.DEBUG_NAME']").SetAttribute('value', $p3Paths['GDB_EXE'])
 $p3Profile.SelectSingleNode("/launchConfiguration/stringAttribute[@key='org.eclipse.cdt.launch.PROJECT_BUILD_CONFIG_ID_ATTR']").SetAttribute('value', $p3Config.GetAttribute('id'))
-$p3ProfileName = if ($Configuration -eq 'Local_Debug') { 'smarthouse_bridge Local OpenOCD.launch' } else { 'smarthouse_bridge P3 OpenOCD.launch' }
-$p3Elf = if ($Configuration -eq 'Local_Debug') { 'Local_Debug/smarthouse_bridge_local.elf' } else { 'P3_Debug/smarthouse_bridge_p3.elf' }
+$p3ProfileName = if ($Configuration -eq 'Local_Debug') { 'smarthouse_bridge Local OpenOCD.launch' } elseif ($Configuration -eq 'Gateway_Debug') { 'smarthouse_bridge Gateway OpenOCD.launch' } else { 'smarthouse_bridge P3 OpenOCD.launch' }
+$p3Elf = if ($Configuration -eq 'Local_Debug') { 'Local_Debug/smarthouse_bridge_local.elf' } elseif ($Configuration -eq 'Gateway_Debug') { 'Gateway_Debug/smarthouse_bridge_gateway.elf' } else { 'P3_Debug/smarthouse_bridge_p3.elf' }
 $p3Profile.SelectSingleNode("/launchConfiguration/stringAttribute[@key='org.eclipse.cdt.launch.PROGRAM_NAME']").SetAttribute('value', $p3Elf)
+if ($Configuration -eq 'Gateway_Debug') {
+    $p3Init = $p3Profile.SelectSingleNode("/launchConfiguration/stringAttribute[@key='org.eclipse.cdt.debug.gdbjtag.core.initCommands']")
+    if ($null -ne $p3Init) { $p3Init.SetAttribute('value', "monitor reset halt`nset breakpoint pending on") }
+    $p3Run = $p3Profile.SelectSingleNode("/launchConfiguration/stringAttribute[@key='org.eclipse.cdt.debug.gdbjtag.core.runCommands']")
+    if ($null -ne $p3Run) { $p3Run.SetAttribute('value', "monitor reset halt`ncompare-sections .isr_vector`ncompare-sections .text`nsource ../../tools/openocd/gateway.gdb") }
+}
 $p3LocalProfile = Join-Path $p3ProjectRoot $p3ProfileName
 if (Test-Path -LiteralPath $p3LocalProfile) {
     $p3BackupDir = Join-Path $p3RepoRoot 'build\p3-debug-profile-backups'

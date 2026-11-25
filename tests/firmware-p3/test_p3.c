@@ -345,6 +345,18 @@ int main(void) {
     CHECK(p3_set_output(port,&box,0,254)==P3_OK && g_p3_driver.actual_level==254);
     f=one(0,0); f.actual=100; f.ignore_off=true; port.context=&f;
     CHECK(p3_set_output(port,&box,0,0)==P3_VERIFY_FAILED);
+    /* Fast runtime path sends one frame; it must never pretend to read back. */
+    f=one(0,0); port.context=&f;
+    CHECK(p3_send_output(port,&box,0,180)==P3_OK && box.frames==1 && box.answers==0);
+    CHECK(f.level_writes==1 && f.trace[0]==180);
+    f=one(0,1); port.context=&f;
+    CHECK(p3_send_output(port,&box,1,254)==P3_OK && f.trace[0]==0x02fe);
+    f=one(0,0); f.actual=100; f.ignore_off=true; port.context=&f;
+    CHECK(p3_send_output(port,&box,0,0)==P3_OK && box.frames==1 && f.actual==100);
+    f=one(0,0); f.fail_at=1; port.context=&f;
+    CHECK(p3_send_output(port,&box,0,180)==P3_IO_ERROR);
+    CHECK(p3_send_output(port,&box,64,180)==P3_BAD_COMMAND);
+    CHECK(p3_send_output(port,&box,0,255)==P3_BAD_COMMAND);
     puts("P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK");
     printf("Checks: %u; fault positions: %u\n",checks,baseline);
     return 0;

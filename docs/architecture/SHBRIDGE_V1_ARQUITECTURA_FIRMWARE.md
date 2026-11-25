@@ -1,6 +1,9 @@
 # SHBRIDGE V1 — Arquitectura de sistema y contrato de implementación STM32
 
+> Actualización141 (24/11/2026): [ADR0006](../decisions/0006-tareas-y-ejecutor-dali.md) y [guía RTOS](../firmware/rtos-principal.md) describen el target compilado de cuatro tareas, ejecutor DALI y asignación física J1→B/J2→A. El esquema histórico de TOGGLE/bandas/pines no reemplaza esas decisiones. PA3/ESP32 y READY/ERROR siguen pendientes.
 Revisión A · 2026-11-09 · Base de código: `main` / `130f46f`.
+
+> Actualización adoptada del23/11/2026: [ADR 0005](../decisions/0005-control-local-por-seleccion.md) gobierna las entradas locales. J1/PA0 selecciona edición de A, J2/PA1 selecciona B y J3/PA4 regula/apaga los seleccionados; deseleccionar conserva la consigna y reseleccionar adopta el pote actual. Sustituye las reglas locales históricas de TOGGLE, aplicación global y bandas de los apartados4,9 y10. La integración de prioridad/feedback KNX progresivo debe cerrarse antes de implementar las partes afectadas; no reutilizar LEVEL_OUTSIDE_BANDS para niveles locales progresivos válidos.
 
 > Continuidad del19/11/2026: el usuario acuerda desarrollar el firmware final en la próxima sesión. Leer antes el [cierre de banco](../reports/cierre-sesion-20261119.md): las entradas actuales son J1/PA0 y J2/PA1 como switches y J3/PA4 como ADC, con dimming progresivo y fade corto. Estos datos difieren del diseño histórico de pines/bandas/alcance de esta revisión A. Reconciliar y versionar esa arquitectura antes de implementarla; el banco no acredita el gateway final ni UART/READY.
 
@@ -329,6 +332,10 @@ El ADR del wire debe fijar: versión de perfil de control independiente de KVT, 
 Hasta cerrar ese ADR: TYPE 04/05 desconocidos para la implementación de aplicación no producen actuación; contadores/diagnóstico local. No emitir ERROR por cada byte corrupto ni crear bucles ERROR→ERROR. Esta dependencia bloquea afirmar interoperabilidad UART con READY, pero no el desarrollo de capas puras, entradas, Gateway, DALIManager o drivers mediante interfaces inyectables.
 
 ## 14. KNX: objetos, conversión y configuración
+
+> Acuerdo del24/11/2026 (bitácora131): se conserva el dimming relativo subir/bajar del demo KNX Virtual, DPT3.007, que debe agregarse al contrato de comandos y a sus pruebas. La tabla histórica de abajo, centrada en brillo absoluto y bandas, no cubre por sí sola este alcance. No se eliminan los objetos de validez/fallo; sus GAs siguen pendientes. La prioridad local/KNX vigente está en ADR0005. Para el enlace se elige ESP32↔J7/PA3 half duplex, sin modificación de PCB: J7 fue diseñado como RX de USART2 y PA3 no es su TX para HDSEL nativo. Recepción/transmisión por ese pin y turnos requieren implementación específica y auditoría de timers/DMA/IRQ; la opción de retorno por PA2 deja de ser el camino elegido. KVT v1/TP completo se conserva. No hay aún enlace físico bidireccional validado, parámetros cerrados ni contrato READY/ERROR binario.
+
+
 
 KNXProtocol valida TP antes de interpretar TPCI/APCI y longitud. V1 usa telegramas estándar de grupo: GroupValueWrite para órdenes, GroupValueRead para consulta de objetos de estado y GroupValueResponse para su respuesta. No responder una lectura con un Write. Rechazar GA individual/no mapeada, formato DPT incorrecto y operaciones fuera de alcance con diagnóstico, sin actuación.
 

@@ -2,19 +2,21 @@
 
 Prototipo académico de Ingeniería en Electrónica y Telecomunicaciones, Universidad ORT Uruguay.
 
-Para retomar el trabajo o dar contexto a otro Codex: **[CONTINUAR.md](CONTINUAR.md)** (actualizado el 12/11/2026), con decisiones, resultados reales, incidencias y próximos pasos.
+Para retomar el trabajo o dar contexto a otro Codex: **[CONTINUAR.md](CONTINUAR.md)** (actualizado el24/11/2026), con decisiones, resultados reales, incidencias y próximos pasos.
 
 SmartHome Bridge combina **control local** (contactos, reóstatos y analógicas acondicionadas) con un **gateway lógico KNX↔DALI**. La STM32 interpreta KNX y realiza el mapeo; el PC transporta/adapta mensajes y presenta estados. El bus DALI y su fuente/PHY son reales; KNX TP1 físico y certificación quedan fuera del alcance.
 
 ```mermaid
 flowchart LR
   K[KNX Virtual] <-->|KNXnet/IP| P[PC / Python]
-  P <-->|KVT v1 / UART física pendiente| M[STM32 / FreeRTOS previsto]
+  P <-->|KVT v1 / UART física pendiente| M[STM32 / cuatro tareas FreeRTOS]
   L[Entradas locales] --> M
   M <-->|PA8 TX / PB10 RX| D[PHY y bus DALI]
   D <--> G[Equipo DALI real]
   P --> V[UI de estados prevista]
 ```
+
+El perfil principal **Gateway_Debug** integra cuatro tareas estáticas y ejecutor DALI, con J1→B1/J2→A0. Compilado y probado con dobles; ensayo físico y transporte PA3/ESP32/READY pendientes. [Guía y pruebas](docs/firmware/rtos-principal.md).
 
 ## Escribir el informe
 
@@ -63,12 +65,16 @@ Leer [SHBRIDGE V1 — Arquitectura y contrato de implementación STM32](docs/arc
 
 La carpeta recibida `SmartHome Bridge/` permanece intacta y está excluida de Git. [Catálogo histórico](resources/archive/README.md). Repositorio privado: [manueloyh/Proyecto-Integrador-3](https://github.com/manueloyh/Proyecto-Integrador-3). Sin licencia global elegida ni autorización general para redistribuir documentos de terceros. Equipo/roles y colaboradores por confirmar.
 
+## Núcleo del firmware principal
+
+firmware/stm32/App incorpora selección local por equipo, brillo progresivo, dimming KNX relativo y mapping A2/14/3-B6/7/8 bajo0/0, con KVT/TP y feedback desde observaciones válidas. El recorrido4s/rango fue elegido por el usuario.53285 comprobaciones nativas y compilación de6 módulos Cortex-M3 aprobadas; falta enlazar tareas/periféricos, PA3/ESP32 y READY para generar el target principal cargable. [Integración y pruebas](docs/firmware/nucleo-principal.md), [evidencia](tests/results/nucleo-principal-software-20261124.json).
+
 ## Firmware de prueba P3
 
 El proyecto CubeIDE existente firmware/stm32 (smarthouse_bridge) incorpora P3_Debug. Las [herramientas OpenOCD](tools/openocd/README.md) generan el perfil local smarthouse_bridge P3 OpenOCD de tipo GDB Hardware Debugging e inician el servidor externo en 127.0.0.1:3333. Compilar, cargar y operar desde el IDE siguiendo la [guía P3](docs/firmware/banco-p3.md). Las fuentes se enlazan desde firmware/bench/p3; arranca sin tráfico y asigna 0/1 solo por orden explícita, con un driver físico por vez. Importación/build CubeIDE y pruebas PC aprobados; tanda funcional de un driver aprobada por las salidas aportadas por el usuario. Debug/Release originales conservados; gateway V1 separado.
 
 Antecedente del11/11: [cierre del 11/11](docs/reports/cierre-sesion-20261111.md) y [resultados con un LCM](tests/results/P3-UN-DRIVER-20261111.md). En esa fecha A quedó en0 y B/coexistencia, LED/térmica seguían pendientes. El cierre actual del19/11 documenta los avances posteriores.
 
-Control local de banco con dos switches mantenidos. J1/PA0 controla A (0) y J2/PA1 controla B (1). El usuario confirmó el funcionamiento de los dos switches en placa. Se agregó regulación progresiva compartida para J3 mediante lectura física de PA4/ADC1_IN4, conservando inyección ADC simulada para pruebas. Build y regresión aprobados. El usuario confirmó switches y regulación con el pote en placa (121); calibración30..2000 validada por el usuario e incorporada al firmware (123). Fade corto nominal0,707 s incorporado con lectura y verificación; usuario confirma mejora funcional (125). [Guía de Local_Debug](docs/firmware/control-switch.md).
+Control local de banco por selección: J1/PA0 habilita edición de A0 y J2/PA1 de B1. J3/PA4 regula y apaga los equipos seleccionados; deseleccionar retiene la última consigna y reseleccionar adopta el pote actual. Calibración30..2000 conservada. Perfil130 con ADC5 ms, objetivos50 ms/canal, fade código1 (0,707 s nominales) y verificación posterior a los envíos. El usuario informa respuesta rápida con saltos en128 y confirma satisfacción con el fade corto130; no se midió su duración óptica. [Guía de Local_Debug](docs/firmware/control-switch.md), [decisión de arquitectura](docs/decisions/0005-control-local-por-seleccion.md).
 
 Cierre actual y próximo trabajo: [sesión del19/11/2026](docs/reports/cierre-sesion-20261119.md). Se retoma con el firmware final KNX↔DALI, reconciliando arquitectura y banco antes de integrar.

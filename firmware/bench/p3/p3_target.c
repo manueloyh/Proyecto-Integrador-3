@@ -1,6 +1,7 @@
 #include "p3.h"
 #include "stm32f1xx.h"
 #include "p3_local.h"
+#include "../../board_profile.h"
 #ifdef P3_LOCAL_APP
 #include "p3_adc.h"
 #endif
@@ -31,8 +32,8 @@ void SysTick_Handler(void) {
     if (local_sampling) p3_adc_tick(&g_p3_pot, milliseconds);
     if (local_sampling && milliseconds%5u==0) {
         uint32_t pins = GPIOA->IDR;
-        p3_local_sample(&g_p3_local[0], milliseconds, (pins & (1u << 0)) == 0);
-        p3_local_sample(&g_p3_local[1], milliseconds, (pins & (1u << 1)) == 0);
+        p3_local_sample(&g_p3_local[SHB_SWITCH_J1_CHANNEL], milliseconds, (pins & (1u << 0)) == 0);
+        p3_local_sample(&g_p3_local[SHB_SWITCH_J2_CHANNEL], milliseconds, (pins & (1u << 1)) == 0);
     }
 #endif
 }

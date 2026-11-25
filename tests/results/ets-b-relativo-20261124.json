@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-24",
+  "bitacora_entry": 137,
+  "channel": "B / D4 CH5 / planned DALI short address1",
+  "evidence": {
+    "kind": "User screenshots of ETS Group Monitor",
+    "association": "Two user screenshots of the same stopped B capture: rows2/3 from1.0.1 to0/0/6, rows4..7 to0/0/7; Info displays01,00,0D,08,05,00 in matching row order",
+    "limits": "No exported capture, full TP/cEMI bytes, timestamps or fully readable APCI; bytes below are datapoint values displayed by ETS, not whole telegrams"
+  },
+  "observed_sequence": [
+    {
+      "ga": "0/0/6",
+      "dpt": "1.001",
+      "raw_hex": "01",
+      "ets_info": "$01 | On",
+      "meaning": "on"
+    },
+    {
+      "ga": "0/0/6",
+      "dpt": "1.001",
+      "raw_hex": "00",
+      "ets_info": "$00 | Off",
+      "meaning": "off"
+    },
+    {
+      "ga": "0/0/7",
+      "dpt": "3.007",
+      "raw_hex": "0D",
+      "ets_info": "$0D | + 6%",
+      "meaning": "increase",
+      "direction": 1,
+      "step_code": 5,
+      "intervals": 16,
+      "nominal_step_percent": 6.25
+    },
+    {
+      "ga": "0/0/7",
+      "dpt": "3.007",
+      "raw_hex": "08",
+      "ets_info": "$08 | + Break",
+      "meaning": "break",
+      "direction": 1,
+      "step_code": 0
+    },
+    {
+      "ga": "0/0/7",
+      "dpt": "3.007",
+      "raw_hex": "05",
+      "ets_info": "$05 | - 6%",
+      "meaning": "decrease",
+      "direction": 0,
+      "step_code": 5,
+      "intervals": 16,
+      "nominal_step_percent": 6.25
+    },
+    {
+      "ga": "0/0/7",
+      "dpt": "3.007",
+      "raw_hex": "00",
+      "ets_info": "$00 | - Break",
+      "meaning": "break",
+      "direction": 0,
+      "step_code": 0
+    }
+  ],
+  "interpretation_source": "https://support.knx.org/hc/nl/article_attachments/15392631105682",
+  "implementation_requirement": "Decode direction/step; both08 and00 mean STOP because step_code=0. Do not treat as absolute brightness or literal DALI opcode.",
+  "not_established": [
+    "Continuous repeat behavior for arbitrary hold durations",
+    "Relative dimming speed/deadlines and OFF policy",
+    "Physical DALI execution or current KNX feedback",
+    "Fully readable APCI or complete cEMI/TP frames"
+  ],
+  "code_changed": false,
+  "hardware_operated_by_agent": false
+}

@@ -11,4 +11,7 @@ jobs:
       - run: python tools/verify_hardware.py
       - run: python -m unittest discover -s tests/unit -p "test_*.py" -v
       - run: python tools/test_p3.py --cc cc
+      - run: python tools/test_firmware_core.py --cc cc --sanitize
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - run: python tools/build_firmware_v1.py
 # No acredita banco, ETS, conexión SWD ni temporización eléctrica.

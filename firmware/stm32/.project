@@ -34,5 +34,12 @@
 		<link><name>P3_Common</name><type>2</type><locationURI>virtual:/virtual</locationURI></link>
 		<link><name>P3_Common/system_stm32f1xx.c</name><type>1</type><locationURI>PROJECT_LOC/Core/Src/system_stm32f1xx.c</locationURI></link>
 		<link><name>P3_Common/startup_stm32f103c8tx.s</name><type>1</type><locationURI>PROJECT_LOC/Core/Startup/startup_stm32f103c8tx.s</locationURI></link>
+		<link><name>Gateway_Common</name><type>2</type><locationURI>virtual:/virtual</locationURI></link>
+		<link><name>Gateway_Common/system_stm32f1xx.c</name><type>1</type><locationURI>PROJECT_LOC/Core/Src/system_stm32f1xx.c</locationURI></link>
+		<link><name>Gateway_Common/startup_stm32f103c8tx.s</name><type>1</type><locationURI>PROJECT_LOC/Core/Startup/startup_stm32f103c8tx.s</locationURI></link>
+		<link><name>Gateway_Common/p3_protocol.c</name><type>1</type><locationURI>PARENT-1-PROJECT_LOC/bench/p3/p3_protocol.c</locationURI></link>
+		<link><name>Gateway_Common/p3_commission.c</name><type>1</type><locationURI>PARENT-1-PROJECT_LOC/bench/p3/p3_commission.c</locationURI></link>
+		<link><name>Gateway_Common/p3_pot.c</name><type>1</type><locationURI>PARENT-1-PROJECT_LOC/bench/p3/p3_pot.c</locationURI></link>
+		<link><name>Gateway_Common/p3_adc.c</name><type>1</type><locationURI>PARENT-1-PROJECT_LOC/bench/p3/p3_adc.c</locationURI></link>
 	</linkedResources>
 </projectDescription>

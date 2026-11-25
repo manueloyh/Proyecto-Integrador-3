@@ -235,7 +235,18 @@ class GuardedHostLinkTests(unittest.IsolatedAsyncioTestCase):
         self.link = MemoryHostLink(**(self.settings | {'confirm_timeout': 0.01}))
         self.addAsyncCleanup(self.link.stop)
         await self.open()
+        # El timeout empieza despues de send_cemi. Retener ese envio permite
+        # asegurar que el segundo frame llego a la cola, incluso con lecturas
+        # fragmentadas y un event loop lento. No se fabrica una confirmacion.
+        release_send = asyncio.Event()
+
+        async def hold_send():
+            await release_send.wait()
+
+        self.client.action = hold_send
         await self.host.write(request(42) + request(43))
+        await eventually(lambda: self.link.stats.queued == 2 and len(self.client.sent) == 1)
+        release_send.set()
         await self.closed()
         self.assertIs(self.guard.recovery_reason, RecoveryReason.TX_UNCERTAIN)
         self.assertEqual(self.link.transceiver.tx.timeouts, 1)

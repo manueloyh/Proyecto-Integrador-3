@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-23",
+  "bitacora_entry": 128,
+  "base_commit": "04b8b5e",
+  "request": "Minimize LED response time while preserving selection/retention behavior",
+  "status": "Compiled and software tested; physical latency and fast fade pending verification",
+  "changes": {
+    "adc_sample_period_ms": {
+      "before": 20,
+      "after": 5
+    },
+    "adc_window_samples": 4,
+    "per_gear_target_interval_ms": {
+      "before": 500,
+      "after": 50
+    },
+    "fade_code": {
+      "before": 1,
+      "after": 0,
+      "duration": "Gear-specific response must be measured; no zero-time claim"
+    },
+    "runtime_output": "One output frame, no immediate readback; actual/status/output_matches invalidated until deferred observation",
+    "readback": "After100ms without a new output, or periodic deadline1000ms since last observation; one channel query pair per service after both outputs",
+    "startup_stop_recovery": "Verified OFF path retained",
+    "protocol_timing": "DALI generation/capture and55ms bench transport guard unchanged",
+    "calibration": [
+      30,
+      2000
+    ],
+    "selection_semantics": "Independent retained targets, pot OFF hysteresis and snapshots preserved"
+  },
+  "software_latency_case": {
+    "kind": "Injected transport timing, not physical measurement",
+    "exchange_ms": 55,
+    "previous_sequence_exchanges_for_two_outputs": 6,
+    "current_sequence_exchanges_for_two_outputs": 2,
+    "previous_sequence_ms": 330,
+    "current_sequence_ms": 110,
+    "limits": "Does not include all input phase/verification blocking/gear optical delays; not an end-to-end maximum"
+  },
+  "native": {
+    "fade_output": "Addressed fade configuration: 86 checks OK; pair timing, DTR, readback, isolation and failures\n",
+    "adc_output": "41 ADC adapter checks passed; register doubles, no hardware\n",
+    "pot_output": "Progressive potentiometer ADC: 12481 checks OK; filtering, calibration, hysteresis and timing\n",
+    "local_output": "Local selection switches: 82 checks OK; independent retention, pot OFF, snapshots, failures and fade\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4442; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 58000 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "f33017b8f04f2ea81bfdbf07fbedd8d202da0ea687b78b0d972610f84c6842bb",
+      "tests/firmware-p3/test_p3.c": "e4ea7571086cbf83c348a3e54ef2045d0a9315c3b79a16840f98422815f2cd89",
+      "tests/firmware-p3/test_fade.c": "17d859ebd2f4d90041938b8ed28c4baa8cf0a72caa66f7b27cff617e41c52202",
+      "tests/firmware-p3/test_adc.c": "265e7f2cd34231d5253de0dc33656ef947ddec66e74db0119ca7152e3453b840",
+      "firmware/bench/p3/p3_adc.c": "295ae437846de801cfe5ed967c99faa9465c2e6c49526da57c9572a909329c19",
+      "firmware/bench/p3/p3_adc.h": "9b9be47bad0af8ffcab1c0748f615d6d3bc45060b279ea7c0257122ad4d3475a",
+      "tests/firmware-p3/test_capture.c": "2977ecf039dd1eefc05de9144a202f8872d4f207078f8e529933f0ba0db4939d",
+      "tests/firmware-p3/test_local.c": "1cddc25437b45d4680222aa75fbeab5ea1692a11c6107a3044ef531053292b54",
+      "firmware/bench/p3/p3_local.c": "967bc0c7ec7763bac182a5a45888434ec53d2d4dc3b32ed564b134a48ca8e5ce",
+      "firmware/bench/p3/p3_pot.c": "5e29aa37a31aea46089a776389595217e74284f707613dccea248230c49194a1",
+      "tests/firmware-p3/test_pot.c": "4f5d985be7348f76029ad3709f17681aafa966d82d38539a09d4f879755e1449",
+      "firmware/bench/p3/p3_pot.h": "5febcab4cc8623fdd4be31349b386fc8f90be3eacc0b29eaf9cef473f2638e3c",
+      "firmware/bench/p3/p3_local.h": "c64d88061629b5029fbf7ae889c43a9a898a38c8d93d0a5491a0b2dc26e26714",
+      "firmware/bench/p3/p3_target.c": "4f201f3e98fefb7c3f8ced29a961a556ac83d99ae08a03af63de0f4926841b52",
+      "firmware/bench/p3/p3.h": "f3152b8693697c889f6ac8e7d99df3849d579e82e8e992ca111729c8a17476ef",
+      "tools/test_p3.py": "1d55257a71f7500b887e13001cbcc00009379cb0c4e63adb00dd1bd0a9d9ec01"
+    }
+  },
+  "cubeide": {
+    "Local_Debug": {
+      "status": "CubeIDE Local_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/Local_Debug",
+      "artifact": "firmware/stm32/Local_Debug/smarthouse_bridge_local.elf",
+      "sha256": "7682f1cf68ec370a10740deb640c0bfe9bb86fec983a8b3941d19747fe279da0",
+      "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   6836\t    116\t   3132\t  10084\t   2764\tfirmware\\stm32\\Local_Debug\\smarthouse_bridge_local.elf\n"
+    },
+    "P3_Debug": {
+      "status": "CubeIDE P3_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/P3_Debug",
+      "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf",
+      "sha256": "b4a0a4cdeb374c0e5387b3b580bd2a761b409a559b69ebf3f52b67bf18d950bb",
+      "memory": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   4828\t    148\t   2316\t   7292\t   1c7c\tfirmware\\stm32\\P3_Debug\\smarthouse_bridge_p3.elf\n"
+    }
+  },
+  "other_checks": {
+    "root_python": 18,
+    "hardware_sources": "55 components /135 connected pads /4 sheets passed"
+  },
+  "new_coverage": [
+    "Single frame send does not assert gear response",
+    "Two gear outputs precede diagnostic queries",
+    "Unknown OFF does not cause repeated transmissions",
+    "Continuous changes cannot starve periodic observations",
+    "Ignored OFF detected by deferred readback and recovered",
+    "Fade code0 readback and FADE RATE preservation",
+    "New ADC cadence and clock wrap"
+  ],
+  "sources": [
+    "https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142757387.html",
+    "https://www.meanwell.com/Upload/PDF/LCM-40DA/LCM-40DA-SPEC.PDF"
+  ],
+  "pending": [
+    "Load current Local_Debug and check fade_code0/fade_result1 on both gears",
+    "Measure or observe input-to-light delay, both channels and continuous motion",
+    "Check noise/flicker and gear-specific response at fade0"
+  ],
+  "hardware_accessed": false,
+  "publication": "Local changes; no commit/push requested"
+}

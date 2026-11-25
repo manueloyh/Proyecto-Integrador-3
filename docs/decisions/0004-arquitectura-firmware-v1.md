@@ -1,6 +1,9 @@
 # ADR 0004: arquitectura V1 para implementación del firmware
 
+> Actualización141 (24/11/2026): [ADR0006](../decisions/0006-tareas-y-ejecutor-dali.md) y [guía RTOS](../firmware/rtos-principal.md) describen el target compilado de cuatro tareas, ejecutor DALI y asignación física J1→B/J2→A. El esquema histórico de TOGGLE/bandas/pines no reemplaza esas decisiones. PA3/ESP32 y READY/ERROR siguen pendientes.
 Fecha: 2026-11-09. Estado: adoptada como base de diseño para desarrollo; implementación e integración física pendientes.
+
+Actualización del23/11/2026: [ADR 0005](0005-control-local-por-seleccion.md) sustituye la semántica local de switches/pote, sus pines y la regulación por bandas. El resto de contratos se conserva salvo las partes de arbitraje/feedback que requieren reconciliación al integrar KNX.
 
 ## Contexto y autorización
 

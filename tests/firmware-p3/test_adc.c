@@ -62,11 +62,11 @@ int main(void) {
     tick(8); CHECK(g_p3_adc.conversions==0 && g_p3_pot.accepted_samples==0);
     test_adc.DR=1024; test_adc.SR=ADC_SR_EOC; tick(9); test_adc.SR=0;
     CHECK(g_p3_adc.conversions==1 && g_p3_pot.accepted_samples==1);
-    tick(26); CHECK(g_p3_adc.phase==ADC_IDLE);
-    conversion(27,1024); conversion(47,1024); conversion(67,1024);
+    tick(7+P3_POT_SAMPLE_MS-1); CHECK(g_p3_adc.phase==ADC_IDLE);
+    for (unsigned i=1;i<=3;++i) conversion(7+P3_POT_SAMPLE_MS*i,1024);
     CHECK(g_p3_pot.ready && g_p3_pot.filtered==1024 && g_p3_pot.percent==50);
     CHECK(g_p3_adc.conversions==4 && !g_p3_adc.timeouts);
-    conversion(87,2048); conversion(107,2048); conversion(127,2048); conversion(147,2048);
+    for (unsigned i=4;i<=7;++i) conversion(7+P3_POT_SAMPLE_MS*i,2048);
     CHECK(g_p3_pot.committed_position==4095);
     CHECK(p3_pot_level(&g_p3_pot,149,254)==254);
     unsigned previous=g_p3_adc.conversions;
@@ -82,8 +82,8 @@ int main(void) {
     g_p3_pot.simulation_enabled=1; g_p3_pot.simulated_adc=1024;
     tick(2090); CHECK(test_adc.CR2==0 && g_p3_adc.simulation && !g_p3_pot.ready);
     CHECK(g_p3_pot.valid_samples==1);
-    tick(2100); CHECK(g_p3_pot.valid_samples==1);
-    tick(2110); tick(2130); tick(2150);
+    tick(2090+P3_POT_SAMPLE_MS-1); CHECK(g_p3_pot.valid_samples==1);
+    for (unsigned i=1;i<=3;++i) tick(2090+P3_POT_SAMPLE_MS*i);
     CHECK(g_p3_pot.ready && g_p3_pot.percent==50);
     g_p3_pot.simulation_enabled=0; tick(2151);
     CHECK(!g_p3_adc.simulation && !g_p3_pot.ready && g_p3_pot.valid_samples==0);
@@ -99,8 +99,8 @@ int main(void) {
     boot(UINT32_MAX-2u); calibrate(UINT32_MAX-2u);
     CHECK(g_p3_adc.phase==ADC_IDLE);
     conversion(2,1024); CHECK(g_p3_adc.conversions==1);
-    tick(21); CHECK(g_p3_adc.phase==ADC_IDLE);
-    tick(22); tick(27); CHECK(g_p3_adc.phase==ADC_FAILED);
+    tick(2+P3_POT_SAMPLE_MS-1); CHECK(g_p3_adc.phase==ADC_IDLE);
+    tick(2+P3_POT_SAMPLE_MS); tick(7+P3_POT_SAMPLE_MS); CHECK(g_p3_adc.phase==ADC_FAILED);
     /* A delayed ISR never invents conversions from an unread DR. */
     boot(0); calibrate(0); tick(1000); tick(100000);
     CHECK(g_p3_adc.conversions==0 && g_p3_pot.accepted_samples==0 && g_p3_adc.phase==ADC_FAILED);

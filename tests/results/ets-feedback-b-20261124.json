@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-24",
+  "bitacora_entry": 139,
+  "test": "Manual ETS feedback to D4 CH5 B on0/0/8 DPT1.001",
+  "evidence": "User text confirmation, no new screenshot or exported frame",
+  "user_report": "B también funciona: prende y apaga el indicador de CH5 sin cambiar CH4.",
+  "conclusion": "B feedback ON/OFF and visible isolation from A confirmed by user",
+  "limits": "Manual ETS injection; no STM32 transmitter, physical DALI state, UART or end-to-end validation"
+}

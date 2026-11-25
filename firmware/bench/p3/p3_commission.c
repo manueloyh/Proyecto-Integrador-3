@@ -166,6 +166,16 @@ P3Result p3_set_output(P3Port port, volatile P3Mailbox *box, unsigned address, u
     box->elapsed_ms = port.millis(port.context) - s.started;
     return s.error;
 }
+P3Result p3_send_output(P3Port port, volatile P3Mailbox *box, unsigned address, unsigned level) {
+    if (!box || !port.exchange || !port.millis || !port.wait_ms ||
+        address>63u || level>254u) return P3_BAD_COMMAND;
+    Session s={port,box,port.millis(port.context),P3_OK,0};
+    reset_result(box);
+    uint16_t output=level ? (uint16_t)((address<<9)|level) : gear_command(address);
+    (void)send(&s,output);
+    box->elapsed_ms=port.millis(port.context)-s.started;
+    return s.error;
+}
 P3Result p3_query_driver(P3Port port, volatile P3Mailbox *box, unsigned address, bool profile) {
     if (!box || !port.exchange || !port.millis || !port.wait_ms || address > 63u)
         return P3_BAD_COMMAND;
@@ -189,7 +199,7 @@ P3Result p3_query_driver(P3Port port, volatile P3Mailbox *box, unsigned address,
 }
 P3Result p3_set_fade_time(P3Port port, volatile P3Mailbox *box, unsigned address, unsigned code) {
     if (!box || !port.exchange || !port.millis || !port.wait_ms ||
-        address>63u || code<1u || code>15u) return P3_BAD_COMMAND;
+        address>63u || code>15u) return P3_BAD_COMMAND;
     Session s={port,box,port.millis(port.context),P3_OK,0};
     reset_result(box);
     uint16_t command=gear_command(address);

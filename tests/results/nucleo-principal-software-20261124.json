@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-24",
+  "bitacora_entry": 140,
+  "stage": "Portable principal firmware core; no RTOS/peripheral integration or new flashable image",
+  "reviewed_integration_base": "024950243ffbeec2bdf0fc471189fc0ceb5fe861",
+  "base_main": "04b8b5e954b80fcb13d49cae5879864a6ac28dc5",
+  "decisions": {
+    "relative_full_range_ms": 4000,
+    "relative_step5_nominal_percent": 6.25,
+    "relative_step5_duration_unclipped_ms": 250,
+    "off_policy": "Up from OFF starts at MIN; down from OFF holds OFF; down while ON stops at MIN; separate ON/OFF",
+    "knx_on_recall": "Last nonzero requested level, otherwise configured MIN",
+    "priority": "Selected channel discards KNX actuation; release retains final edit; no replay",
+    "startup": "Per-channel verified initial OFF required; host logical gate initially closed"
+  },
+  "native": {
+    "status": "native software tests passed; no HIL",
+    "output": [
+      "Principal core: 53285 checks OK; ETS A/B, selection, bounded relative ramps, observations, KVT and feedback (simulated)"
+    ],
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/stm32/App/Domain/brightness.c": "35c41d2e0e9d0325c5b6f37a27e8cfb0472b34e21abcfb2d61e8295556a8b689",
+      "firmware/stm32/App/Domain/gateway.c": "ba1dff5a4229fed5842db702e74ef55e4cffe8df465e9062feb0ccb8d61d31ac",
+      "firmware/stm32/App/Protocol/knx_mapping.c": "4dae7fbe94d2cba79f11296cd2cd9b94ac0dd993f9dbdb8e838a7f0e0c735203",
+      "firmware/stm32/App/Protocol/knx_protocol.c": "d670026c175b9c1b0bb6b1b5487632f34dfb0ca66f1ccb2d304dd3a3a6d94675",
+      "firmware/stm32/App/Protocol/kvt.c": "6afe5d814f0050af94b0044b9722ca2917c3520926610914ee7962461ce6b728",
+      "firmware/stm32/App/Services/host_ingress.c": "b6a7fc11e011932b61cbaffc947eedd03b1fe81d7c4ffb67b466af68c0afa049",
+      "firmware/stm32/App/Config/bench_mapping.h": "002d848d1cb346e4d80d269d717910c96ace1783480638fc3fb541c452373a7f",
+      "firmware/stm32/App/Domain/brightness.h": "c4ebbb4d4937f4ece15f63fcfb597e6a2468fc67a3e8a2efc2bfa72eee9693ba",
+      "firmware/stm32/App/Domain/gateway.h": "c47f0f9e8fb30d291b42b12432d7eb728a7be77d951af08af2dd97169d7ca463",
+      "firmware/stm32/App/Protocol/knx_mapping.h": "a05468770aac40ec5867125a0ad1bc9cee0ff6b384226121de01096a5f95b197",
+      "firmware/stm32/App/Protocol/knx_protocol.h": "9b2ff1d95183e7285418c5b976ecc7c14dfa0838b81cabed0d718b4bc5921ad8",
+      "firmware/stm32/App/Protocol/kvt.h": "fb9fab035dc8ce8c4e13183ae29b9ac59f6c32b4c950435f7b7a553fe7e8de3d",
+      "firmware/stm32/App/Services/host_ingress.h": "a2a1e15c7cbc81e1f6fb9a16561a0ef4784cceb5d0edcadcedccbd58bbb0355b",
+      "tests/firmware/test_core.c": "97072712926fa6c58074b8e36b21638f4446bdeedc7983400c5449c7674c5e46",
+      "tests/results/ets-a-relativo-20261124.json": "d6ec8b41260b7376c28340e80da689fabe9403911c1565b56f7fa5a2a32ed5c6",
+      "tests/results/ets-b-relativo-20261124.json": "9ee0ff64fc0d40c2b354ba28afb35484ca7b2772b69daa4ba4f9470697419a11",
+      "firmware/bench/p3/p3_pot.c": "5e29aa37a31aea46089a776389595217e74284f707613dccea248230c49194a1",
+      "firmware/bench/p3/p3_pot.h": "5febcab4cc8623fdd4be31349b386fc8f90be3eacc0b29eaf9cef473f2638e3c",
+      "tools/test_firmware_core.py": "3c2ab26846912ebd53568c91b92c4b42684bd8558d8db0d75d2ed838c6631ff0"
+    }
+  },
+  "arm": {
+    "status": "ARM Cortex-M3 objects compiled; no ELF or HIL",
+    "module_count": 6,
+    "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614",
+    "sources": {
+      "firmware/stm32/App/Domain/brightness.c": "35c41d2e0e9d0325c5b6f37a27e8cfb0472b34e21abcfb2d61e8295556a8b689",
+      "firmware/stm32/App/Domain/gateway.c": "ba1dff5a4229fed5842db702e74ef55e4cffe8df465e9062feb0ccb8d61d31ac",
+      "firmware/stm32/App/Protocol/knx_mapping.c": "4dae7fbe94d2cba79f11296cd2cd9b94ac0dd993f9dbdb8e838a7f0e0c735203",
+      "firmware/stm32/App/Protocol/knx_protocol.c": "d670026c175b9c1b0bb6b1b5487632f34dfb0ca66f1ccb2d304dd3a3a6d94675",
+      "firmware/stm32/App/Protocol/kvt.c": "6afe5d814f0050af94b0044b9722ca2917c3520926610914ee7962461ce6b728",
+      "firmware/stm32/App/Services/host_ingress.c": "b6a7fc11e011932b61cbaffc947eedd03b1fe81d7c4ffb67b466af68c0afa049",
+      "firmware/stm32/App/Config/bench_mapping.h": "002d848d1cb346e4d80d269d717910c96ace1783480638fc3fb541c452373a7f",
+      "firmware/stm32/App/Domain/brightness.h": "c4ebbb4d4937f4ece15f63fcfb597e6a2468fc67a3e8a2efc2bfa72eee9693ba",
+      "firmware/stm32/App/Domain/gateway.h": "c47f0f9e8fb30d291b42b12432d7eb728a7be77d951af08af2dd97169d7ca463",
+      "firmware/stm32/App/Protocol/knx_mapping.h": "a05468770aac40ec5867125a0ad1bc9cee0ff6b384226121de01096a5f95b197",
+      "firmware/stm32/App/Protocol/knx_protocol.h": "9b2ff1d95183e7285418c5b976ecc7c14dfa0838b81cabed0d718b4bc5921ad8",
+      "firmware/stm32/App/Protocol/kvt.h": "fb9fab035dc8ce8c4e13183ae29b9ac59f6c32b4c950435f7b7a553fe7e8de3d",
+      "firmware/stm32/App/Services/host_ingress.h": "a2a1e15c7cbc81e1f6fb9a16561a0ef4784cceb5d0edcadcedccbd58bbb0355b"
+    }
+  },
+  "bank_regression": {
+    "fade_output": "Addressed fade configuration: 86 checks OK; pair timing, DTR, readback, isolation and failures\n",
+    "adc_output": "41 ADC adapter checks passed; register doubles, no hardware\n",
+    "pot_output": "Progressive potentiometer ADC: 12481 checks OK; filtering, calibration, hysteresis and timing\n",
+    "local_output": "Local selection switches: 82 checks OK; independent retention, pot OFF, snapshots, failures and fade\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4442; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 58000 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation"
+  },
+  "root_python": "18 tests OK",
+  "tooling_incidents": [
+    "Previous temporary Zig compiler missing; official archive request remained at0bytes and only that download session was cancelled",
+    "Installed pinned ziglang0.14.1 into ignored build directory via PyPI; no global installation",
+    "First test failure expected empty parser after timeout; corrected test to preserve trailingA5 and verify subsequent recovery; KVT parser unchanged"
+  ],
+  "scope_limits": [
+    "Basic KNX profile only; brightness/state validity/fault GAs pending",
+    "Logical host gate only; binary READY/ERROR, TX_CON owner and half duplex ESP32/PA3 absent",
+    "No RTOS tasks or hardware backend linked to principal App yet",
+    "B test MIN/MAX100..230 synthetic, not measured",
+    "No optical latency/STOP, electrical timing, thermal or HIL validation",
+    "DALI read queries/age/deadlines and complete recovery need integration"
+  ],
+  "hardware_operated_by_agent": false,
+  "git_publish_performed": false
+}

@@ -50,10 +50,13 @@ P3Result p3_execute(P3Port, volatile P3Mailbox *, uint32_t operation);
 /* Local control: apply one level (0=OFF), query actual/status, no timed OFF.
  * Success means communication, never exact dimming or measured light output. */
 P3Result p3_set_output(P3Port, volatile P3Mailbox *, unsigned address, unsigned level);
+/* Runtime fast path: transmit one output frame without readback. P3_OK means
+ * transport completed, not gear confirmation. Verify separately via query. */
+P3Result p3_send_output(P3Port, volatile P3Mailbox *, unsigned address, unsigned level);
 /* Profile includes presence and limits. Otherwise query actual level and status. */
 P3Result p3_query_driver(P3Port, volatile P3Mailbox *, unsigned address, bool profile);
 /* Addressed persistent fade-time update. DTR0 is shared/broadcast; single master.
  * Read first, skip matching value, verify DTR0, send adjacent pair, read back.
- * Standard nonzero fade codes 1..15; preserves FADE RATE. Never lights a lamp. */
+ * Standard fade codes 0..15; preserves FADE RATE. Never lights a lamp. */
 P3Result p3_set_fade_time(P3Port, volatile P3Mailbox *, unsigned address, unsigned code);
 #endif

@@ -13,10 +13,12 @@ typedef struct {
     unsigned channels, dtr;
     uint16_t fade_pending;
     uint32_t fade_pair_ms;
+    uint32_t trace[64],trace_count;
 } Fake;
 static void advance(Fake *f, unsigned n) {
     while (n--) {
         ++f->ms;
+        p3_pot_tick(&g_p3_pot,f->ms);
         if (f->ms%5u==0) {
             for (unsigned i=0; i<f->channels; ++i)
                 p3_local_sample(&f->local[i],f->ms,f->gear[i].closed);
@@ -26,7 +28,9 @@ static void advance(Fake *f, unsigned n) {
 static uint32_t now(void *p) { return ((Fake *)p)->ms; }
 static bool wait_ms(void *p,uint32_t n) { advance(p,n); return true; }
 static P3Wire exchange(void *p,uint16_t w,bool response,uint8_t *answer) {
-    Fake *f=p; ++f->frames; advance(f,55);
+    Fake *f=p;
+    if (f->trace_count<64) f->trace[f->trace_count++]=w|(response ? 0x10000u : 0u);
+    ++f->frames; advance(f,55);
     if (f->frames==f->fail_at) return P3_TRANSPORT_ERROR;
     if ((w&0xff00u)==0xa300u && !response) { f->dtr=w&255u; return P3_SILENT; }
     unsigned address=w>>9;
@@ -77,6 +81,8 @@ static void init(Fake *f,P3Local *s,bool closed,uint32_t start) {
     f->gear[0]=(FakeGear){.minimum=149,.maximum=254,.fade=0x47,.closed=closed,.present=true};
     p3_local_init(s,start,0);
     p3_pot_init(&g_p3_pot, 0, 1000, false);
+    g_p3_pot.simulation_enabled=1;
+    g_p3_pot.simulated_adc=500;
 }
 static void step(Fake *f,P3Mailbox *b) { p3_local_step(f->local,port(f),b); }
 static void run_for(Fake *f,P3Mailbox *b,unsigned duration) {
@@ -91,295 +97,232 @@ static void run_pair(Fake *f,P3Mailbox *box,unsigned duration) {
         p3_local_service(f->local,port(f),box);
     }
 }
-static int two_switches(void) {
-    P3Local channels[P3_LOCAL_CHANNELS];
-    P3Mailbox box={0};
-    Fake f;
-    init(&f,channels,true,0);
-    f.channels=P3_LOCAL_CHANNELS;
-    f.gear[0].level=200; /* Simulate a driver already lit at boot. */
-    f.gear[1]=(FakeGear){.minimum=100,.maximum=155,.fade=0x26,.level=155,
-                         .closed=true,.present=true};
-    p3_local_init(&channels[1],f.ms,1);
-    run_pair(&f,&box,1500);
-    CHECK(channels[0].phase==LOCAL_WAIT_RELEASE && channels[1].phase==LOCAL_WAIT_RELEASE);
-    CHECK(f.gear[0].level==0 && f.gear[1].level==0);
-    CHECK(f.gear[0].writes==0 && f.gear[1].writes==0);
-    CHECK(channels[0].minimum==149 && channels[1].minimum==100 &&
-          channels[0].fade_time_rate==0x47 && channels[1].fade_time_rate==0x26);
-
-    f.gear[1].closed=false;
-    run_pair(&f,&box,40);
-    f.gear[1].closed=true;
-    run_pair(&f,&box,700);
-    CHECK(channels[0].phase==LOCAL_WAIT_RELEASE && f.gear[0].level==0 && f.gear[0].writes==0);
-    CHECK(channels[1].phase==LOCAL_ACTIVE && f.gear[1].level==155 && channels[1].actual==155);
-
-    f.gear[0].closed=false;
-    run_pair(&f,&box,40);
-    f.gear[0].closed=true;
-    run_pair(&f,&box,700);
-    CHECK(f.gear[0].level==160 && f.gear[1].level==155);
-    run_pair(&f,&box,2500);
-    CHECK(f.gear[0].level==160 && f.gear[1].level==155);
-    CHECK(f.gear[0].writes==1 && f.gear[1].writes==1);
-
-    f.gear[1].closed=false;
-    run_pair(&f,&box,250);
-    CHECK(f.gear[0].level==160 && f.gear[1].level==0 && channels[1].actual==0);
-
-    /* A silent B must not block A or replay B's held switch on recovery. */
-    f.gear[1].present=false;
-    f.gear[1].closed=true;
-    run_pair(&f,&box,1600);
-    CHECK(channels[1].faults>0 && f.gear[0].level==160 && channels[0].faults==0);
-    f.gear[0].closed=false;
-    run_pair(&f,&box,250);
-    CHECK(f.gear[0].level==0 && channels[0].actual==0);
-    f.gear[0].closed=true;
-    run_pair(&f,&box,700);
-    CHECK(f.gear[0].level==160 && channels[0].phase==LOCAL_ACTIVE);
-    f.gear[1].present=true;
-    run_pair(&f,&box,1800);
-    CHECK(channels[1].phase==LOCAL_WAIT_RELEASE && f.gear[1].writes==1 && f.gear[1].level==0);
-
-    f.gear[1].closed=false;
-    run_pair(&f,&box,40);
-    f.gear[1].closed=true;
-    run_pair(&f,&box,700);
-    CHECK(f.gear[0].level==160 && f.gear[1].level==155);
-    channels[0].stop=channels[1].stop=1;
-    run_pair(&f,&box,5);
-    CHECK(channels[0].phase==LOCAL_STOPPED && channels[1].phase==LOCAL_STOPPED);
-    CHECK(f.gear[0].level==0 && f.gear[1].level==0);
+static void setup(Fake *f,P3Local s[2],unsigned count,uint32_t start) {
+    init(f,s,false,start); f->channels=count;
+    if (count==2) {
+        f->gear[1]=(FakeGear){.minimum=100,.maximum=230,.fade=0x26,.present=true};
+        p3_local_init(&s[1],start,1);
+    }
+}
+static void run(Fake *f,P3Mailbox *box,unsigned duration) {
+    if (f->channels==2) run_pair(f,box,duration); else run_for(f,box,duration);
+}
+static int selection_and_hold(void) {
+    Fake f; P3Local s[2]; P3Mailbox box={0}; setup(&f,s,2,0);
+    f.gear[0].closed=f.gear[1].closed=true;
+    f.gear[0].level=200; f.gear[1].level=180;
+    run(&f,&box,1800);
+    CHECK(s[0].phase==LOCAL_WAIT_RELEASE && s[1].phase==LOCAL_WAIT_RELEASE);
+    CHECK(!f.gear[0].level && !f.gear[1].level && !f.gear[0].writes && !f.gear[1].writes);
+    f.gear[0].closed=false; run(&f,&box,80);
+    CHECK(s[0].phase==LOCAL_ACTIVE && s[1].phase==LOCAL_WAIT_RELEASE);
+    g_p3_pot.simulated_adc=1000; run(&f,&box,500);
+    CHECK(!s[0].requested && !f.gear[0].writes); /* No selection: pot has no target. */
+    f.gear[0].closed=true; run(&f,&box,700);
+    CHECK(s[0].selected && s[0].requested==254 && f.gear[0].level==254);
+    CHECK(!f.gear[1].level && !f.gear[1].writes);
+    f.gear[0].closed=false; run(&f,&box,200);
+    CHECK(!s[0].selected && s[0].requested==254 && f.gear[0].level==254);
+    unsigned a_writes=f.gear[0].writes, a_offs=f.gear[0].offs;
+    g_p3_pot.simulated_adc=500; run(&f,&box,1200);
+    CHECK(f.gear[0].level==254 && f.gear[0].writes==a_writes && f.gear[0].offs==a_offs);
+    f.gear[1].closed=false; run(&f,&box,80);
+    f.gear[1].closed=true; run(&f,&box,700);
+    CHECK(s[1].selected && f.gear[1].level==163 && f.gear[0].level==254);
+    f.gear[1].closed=false; run(&f,&box,100);
+    g_p3_pot.simulated_adc=0; run(&f,&box,700);
+    CHECK(f.gear[0].level==254 && f.gear[1].level==163); /* Both retain different levels. */
+    f.gear[0].closed=true; run(&f,&box,500);
+    CHECK(!f.gear[0].level && f.gear[1].level==163 && !s[0].requested);
+    f.gear[0].closed=false; run(&f,&box,100);
+    CHECK(!f.gear[0].level && f.gear[1].level==163); /* OFF is retained too. */
+    f.gear[0].closed=f.gear[1].closed=true; run(&f,&box,500);
+    CHECK(!f.gear[0].level && !f.gear[1].level);
+    g_p3_pot.simulated_adc=1000; run(&f,&box,1000);
+    CHECK(f.gear[0].level==254 && f.gear[1].level==230);
+    f.gear[0].closed=false; run(&f,&box,100);
+    g_p3_pot.simulated_adc=500; run(&f,&box,1000);
+    CHECK(f.gear[0].level==254 && f.gear[1].level==163);
+    unsigned revision=g_p3_pot.revision;
+    f.gear[0].closed=true; run(&f,&box,700);
+    CHECK(g_p3_pot.revision==revision); /* Reselect without any pot movement. */
+    CHECK(f.gear[0].level==200 && f.gear[1].level==163);
+    a_writes=f.gear[0].writes; unsigned b_writes=f.gear[1].writes;
+    g_p3_pot.simulated_adc=503; run(&f,&box,1200);
+    CHECK(f.gear[0].writes==a_writes && f.gear[1].writes==b_writes);
+    CHECK(s[0].history_count<=8 && s[0].history_next<8);
     return 0;
 }
-static int shared_potentiometer(void) {
-    P3Local channels[P3_LOCAL_CHANNELS];
-    P3Mailbox box={0};
-    Fake f;
-    init(&f, channels, false, 0);
-    f.channels=P3_LOCAL_CHANNELS;
-    f.gear[1]=(FakeGear){.minimum=100, .maximum=230, .fade=0x47, .present=true};
-    p3_local_init(&channels[1], f.ms, 1);
-    g_p3_pot.simulation_enabled=1;
-    g_p3_pot.simulated_adc=0;
-    run_pair(&f, &box, 1500);
-    CHECK(g_p3_pot.ready && g_p3_pot.percent==0);
-    CHECK(channels[0].on_level==149 && channels[1].on_level==100);
-    CHECK(f.gear[0].writes==0 && f.gear[1].writes==0);
-
-    f.gear[0].closed=true;
-    run_pair(&f, &box, 700);
-    CHECK(f.gear[0].level==149 && f.gear[1].level==0);
-    g_p3_pot.simulated_adc=500;
-    run_pair(&f, &box, 1200);
-    CHECK(f.gear[0].level==202 && f.gear[1].level==0 && f.gear[1].writes==0);
-    CHECK(channels[1].on_level==165);
-    unsigned writes_a=f.gear[0].writes;
-    g_p3_pot.simulated_adc=503;
-    run_pair(&f, &box, 1200);
-    CHECK(f.gear[0].level==202 && f.gear[0].writes==writes_a);
-    g_p3_pot.simulated_adc=550;
-    run_pair(&f, &box, 1200);
-    CHECK(f.gear[0].level>202 && f.gear[0].level<254 && f.gear[1].level==0);
-
-    f.gear[1].closed=true;
-    run_pair(&f, &box, 700);
-    CHECK(f.gear[0].level>202 && f.gear[1].level>165 && f.gear[1].level<230);
-    g_p3_pot.simulated_adc=1000;
-    run_pair(&f, &box, 1200);
-    CHECK(f.gear[0].level==254 && f.gear[1].level==230);
-    CHECK(channels[0].on_level==254 && channels[1].on_level==230);
-    CHECK(channels[0].sent==254 && channels[1].sent==230);
-
-    f.gear[0].closed=false;
-    run_pair(&f, &box, 250);
-    CHECK(f.gear[0].level==0 && f.gear[1].level==230);
-    writes_a=f.gear[0].writes;
-    g_p3_pot.simulated_adc=0;
-    run_pair(&f, &box, 1200);
-    CHECK(f.gear[0].level==0 && f.gear[0].writes==writes_a && f.gear[1].level==100);
-    f.gear[0].closed=true;
-    run_pair(&f, &box, 700);
-    CHECK(f.gear[0].level==149 && f.gear[1].level==100);
-
-    writes_a=f.gear[0].writes;
-    unsigned writes_b=f.gear[1].writes;
-    g_p3_pot.simulated_adc=65536;
-    run_pair(&f, &box, 1200);
-    CHECK(!g_p3_pot.ready && g_p3_pot.rejected_samples>0);
-    CHECK(f.gear[0].writes==writes_a && f.gear[1].writes==writes_b);
-    CHECK(f.gear[0].level==149 && f.gear[1].level==100);
-    g_p3_pot.simulated_adc=500;
-    run_pair(&f, &box, 1200);
-    CHECK(g_p3_pot.ready && f.gear[0].level==202 && f.gear[1].level==165);
-
-    f.gear[0].closed=f.gear[1].closed=false;
-    run_pair(&f, &box, 400);
-    CHECK(f.gear[0].level==0 && f.gear[1].level==0);
-    writes_a=f.gear[0].writes;
-    writes_b=f.gear[1].writes;
-    g_p3_pot.simulated_adc=1000;
-    run_pair(&f, &box, 1200);
-    CHECK(f.gear[0].level==0 && f.gear[1].level==0);
-    CHECK(f.gear[0].writes==writes_a && f.gear[1].writes==writes_b);
+static int frozen_release_snapshot(void) {
+    Fake f; P3Local s[2]; P3Mailbox box={0}; setup(&f,s,1,0);
+    run(&f,&box,1200); g_p3_pot.simulated_adc=1000;
+    f.gear[0].closed=true; run(&f,&box,700);
+    CHECK(f.gear[0].level==254);
+    /* Input ISR keeps running while foreground cannot service the channel. */
+    g_p3_pot.simulated_adc=500; advance(&f,120);
+    f.gear[0].closed=false; advance(&f,50);
+    unsigned frozen=s[0].edit_position;
+    CHECK(!s[0].selected && frozen==2048);
+    g_p3_pot.simulated_adc=1000; advance(&f,100);
+    CHECK(s[0].edit_position==frozen && g_p3_pot.committed_position==4095);
+    s[0].last_io_ms=f.ms; /* Represents a just completed bus exchange. */
+    step(&f,&box);
+    CHECK(s[0].requested==200 && s[0].sent==254 && f.gear[0].level==254);
+    advance(&f,500); step(&f,&box);
+    CHECK(!s[0].selected && f.gear[0].level==200 && s[0].sent==200);
+    f.gear[0].closed=true; run(&f,&box,700);
+    CHECK(f.gear[0].level==254); /* Current pot, not the previously retained level. */
+    /* A complete short edit can end before the foreground sees either edge. */
+    f.gear[0].closed=false; run(&f,&box,100);
+    g_p3_pot.simulated_adc=500; advance(&f,100);
+    f.gear[0].closed=true; advance(&f,50);
+    f.gear[0].closed=false; advance(&f,50);
+    g_p3_pot.simulated_adc=1000; advance(&f,100);
+    advance(&f,500); step(&f,&box);
+    CHECK(!s[0].selected && f.gear[0].level==200);
+    return 0;
+}
+static int adc_and_debounce(void) {
+    Fake f; P3Local s[2]; P3Mailbox box={0}; setup(&f,s,1,0);
+    run(&f,&box,1300);
+    g_p3_pot.simulation_enabled=0; (void)p3_pot_sample(&g_p3_pot,65536);
+    f.gear[0].closed=true; run(&f,&box,700);
+    CHECK(!g_p3_pot.ready && !f.gear[0].level && !f.gear[0].writes);
+    g_p3_pot.simulated_adc=1000; g_p3_pot.simulation_enabled=1;
+    run(&f,&box,700); CHECK(f.gear[0].level==254);
+    g_p3_pot.simulation_enabled=0; (void)p3_pot_sample(&g_p3_pot,65536);
+    run(&f,&box,1000); CHECK(f.gear[0].level==254 && s[0].requested==254);
+    f.gear[0].closed=false; run(&f,&box,80);
+    f.gear[0].closed=true; run(&f,&box,700);
+    CHECK(f.gear[0].level==254); /* Invalid ADC cannot replace a stored level. */
+    g_p3_pot.simulated_adc=0; g_p3_pot.simulation_enabled=1;
+    run(&f,&box,500); CHECK(!f.gear[0].level);
+    f.gear[0].closed=false; run(&f,&box,100);
+    g_p3_pot.simulated_adc=1000; advance(&f,100);
+    for (unsigned i=0;i<4;++i) { f.gear[0].closed=true; advance(&f,10); f.gear[0].closed=false; advance(&f,10); }
+    run(&f,&box,300); CHECK(!s[0].selected && !f.gear[0].level);
+    f.gear[0].closed=true; run(&f,&box,700); CHECK(f.gear[0].level==254);
+    /* OFF bypasses the ON rate limit. */
+    g_p3_pot.simulated_adc=0; advance(&f,100); s[0].last_io_ms=f.ms;
+    step(&f,&box); CHECK(!f.gear[0].level && !s[0].requested);
+    return 0;
+}
+static int faults_and_stop(void) {
+    for (unsigned n=1;n<=3;++n) {
+        Fake f; P3Local s[2]; P3Mailbox box={0}; setup(&f,s,2,0);
+        run(&f,&box,1600); f.gear[0].closed=f.gear[1].closed=true;
+        run(&f,&box,900); CHECK(f.gear[0].level==200 && f.gear[1].level==163);
+        f.gear[1].closed=false; run(&f,&box,100);
+        g_p3_pot.simulated_adc=1000; advance(&f,650);
+        f.fail_at=f.frames+n; p3_local_step(&s[0],port(&f),&box);
+        if (s[0].phase==LOCAL_ACTIVE) { advance(&f,P3_LOCAL_VERIFY_IDLE_MS); p3_local_step(&s[0],port(&f),&box); }
+        CHECK(s[0].phase==LOCAL_START_OFF && !s[0].requested && !s[0].edit_valid);
+        run(&f,&box,2200);
+        CHECK(s[0].phase==LOCAL_WAIT_RELEASE && !f.gear[0].level && f.gear[1].level==163);
+        f.gear[0].closed=false; run(&f,&box,100);
+        f.gear[0].closed=true; run(&f,&box,700);
+        CHECK(f.gear[0].level==254 && f.gear[1].level==163);
+    }
+    Fake f; P3Local s[2]; P3Mailbox box={0}; setup(&f,s,1,0);
+    run(&f,&box,1300); f.gear[0].status=2; f.gear[0].closed=true;
+    run(&f,&box,700); CHECK(f.gear[0].level==200 && !s[0].faults);
+    unsigned writes=f.gear[0].writes;
+    f.gear[0].offset=true; run(&f,&box,1500);
+    CHECK(s[0].actual==196 && s[0].output_matches==1 && f.gear[0].writes==writes);
+    f.gear[0].zero_readback=true; run(&f,&box,1500);
+    CHECK(s[0].actual==0 && !s[0].output_matches && f.gear[0].writes==writes);
+    f.gear[0].zero_readback=false; f.gear[0].offset=false;
+    s[0].stop=1; step(&f,&box); CHECK(s[0].phase==LOCAL_STOPPED && !f.gear[0].level);
+    unsigned frames=f.frames; run(&f,&box,2000); CHECK(f.frames==frames);
+    setup(&f,s,2,0); f.gear[1].present=false; run(&f,&box,2000);
+    f.gear[0].closed=true; run(&f,&box,700);
+    CHECK(f.gear[0].level==200 && s[1].faults>0);
+    setup(&f,s,1,0); run(&f,&box,1300); f.gear[0].status=1;
+    advance(&f,1200); step(&f,&box);
+    CHECK(s[0].phase==LOCAL_START_OFF && s[0].faults==1);
+    return 0;
+}
+static int clocks_and_invalid_targets(void) {
+    Fake f; P3Local s[2]; P3Mailbox box={0}; setup(&f,s,1,UINT32_MAX-800u);
+    run(&f,&box,1600); g_p3_pot.simulated_adc=1000; f.gear[0].closed=true;
+    run(&f,&box,700); CHECK(f.gear[0].level==254);
+    f.gear[0].closed=false; run(&f,&box,100);
+    f.ms+=0x80000000u; g_p3_pot.simulated_adc=0;
+    run(&f,&box,500); CHECK(f.gear[0].level==254);
+    f.gear[0].closed=true; run(&f,&box,500); CHECK(!f.gear[0].level);
+    s[0].edit_position=4096; s[0].edit_valid=1; ++s[0].edit_revision;
+    step(&f,&box); CHECK(s[0].last_result==P3_BAD_COMMAND && s[0].phase==LOCAL_START_OFF);
     return 0;
 }
 static int short_fade_startup(void) {
-    P3Local channels[P3_LOCAL_CHANNELS]; P3Mailbox box={0}; Fake f;
-    init(&f,channels,false,0); f.channels=P3_LOCAL_CHANNELS;
-    f.gear[1]=(FakeGear){.minimum=100,.maximum=230,.fade=0x26,.present=true};
-    p3_local_init(&channels[1],0,1);
-    for (unsigned i=0;i<2;++i) channels[i].fade_code=P3_LOCAL_FADE_CODE;
-    run_pair(&f,&box,2200);
-    CHECK(f.gear[0].fade==0x17 && f.gear[1].fade==0x16);
+    Fake f; P3Local s[2]; P3Mailbox box={0}; setup(&f,s,2,0);
+    for (unsigned i=0;i<2;++i) s[i].fade_code=P3_LOCAL_FADE_CODE;
+    run(&f,&box,2000);
+    CHECK(f.gear[0].fade==((P3_LOCAL_FADE_CODE<<4)|7u) && f.gear[1].fade==((P3_LOCAL_FADE_CODE<<4)|6u));
     CHECK(f.gear[0].fade_stores==1 && f.gear[1].fade_stores==1);
-    CHECK(channels[0].fade_before==0x47 && channels[1].fade_before==0x26);
-    CHECK(channels[0].fade_result==P3_OK && channels[1].fade_result==P3_OK);
-    CHECK(channels[0].phase==LOCAL_ACTIVE && channels[1].phase==LOCAL_ACTIVE);
-    CHECK(f.gear[0].level==0 && f.gear[1].level==0 && !f.gear[0].writes && !f.gear[1].writes);
-    f.gear[0].closed=f.gear[1].closed=true; run_pair(&f,&box,700);
-    CHECK(f.gear[0].level>0 && f.gear[1].level>0);
-    f.gear[0].closed=f.gear[1].closed=false; run_pair(&f,&box,400);
-    for (unsigned i=0;i<2;++i) { p3_local_init(&channels[i],f.ms,i); channels[i].fade_code=P3_LOCAL_FADE_CODE; }
-    run_pair(&f,&box,2000);
-    CHECK(f.gear[0].fade_stores==1 && f.gear[1].fade_stores==1); /* No repeat EEPROM writes. */
-    /* A rejects its store: recover on existing fade, B still configures/works. */
-    init(&f,channels,false,0); f.channels=P3_LOCAL_CHANNELS; f.gear[0].ignore_fade=true;
-    f.gear[1]=(FakeGear){.minimum=100,.maximum=230,.fade=0x26,.present=true};
-    p3_local_init(&channels[1],0,1);
-    for (unsigned i=0;i<2;++i) channels[i].fade_code=P3_LOCAL_FADE_CODE;
-    run_pair(&f,&box,4500);
-    CHECK(channels[0].fade_result==P3_VERIFY_FAILED && channels[0].fade_attempted==1);
-    CHECK(channels[0].phase==LOCAL_ACTIVE && f.gear[0].fade==0x47 && f.gear[0].fade_stores==1);
-    CHECK(channels[1].fade_result==P3_OK && f.gear[1].fade==0x16);
-    f.gear[1].closed=true; run_pair(&f,&box,700);
-    CHECK(f.gear[1].level>0 && !f.gear[0].level);
-    run_pair(&f,&box,3000); CHECK(f.gear[0].fade_stores==1);
+    CHECK(s[0].fade_result==P3_OK && s[1].fade_result==P3_OK);
+    CHECK(s[0].fade_before==0x47 && s[1].fade_before==0x26);
+    CHECK(!f.gear[0].level && !f.gear[1].level && !f.gear[0].writes && !f.gear[1].writes);
+    for (unsigned i=0;i<2;++i) { p3_local_init(&s[i],f.ms,i); s[i].fade_code=P3_LOCAL_FADE_CODE; }
+    run(&f,&box,2000);
+    CHECK(f.gear[0].fade_stores==1 && f.gear[1].fade_stores==1);
+    setup(&f,s,2,0); f.gear[0].ignore_fade=true;
+    for (unsigned i=0;i<2;++i) s[i].fade_code=P3_LOCAL_FADE_CODE;
+    run(&f,&box,4500);
+    CHECK(s[0].fade_result==P3_VERIFY_FAILED && s[0].fade_attempted==1);
+    CHECK(s[0].phase==LOCAL_ACTIVE && f.gear[0].fade_stores==1);
+    CHECK(s[1].fade_result==P3_OK && f.gear[1].fade==((P3_LOCAL_FADE_CODE<<4)|6u));
+    f.gear[1].closed=true; run(&f,&box,700);
+    CHECK(f.gear[1].level==163 && !f.gear[0].level);
+    return 0;
+}
+static int fast_output_and_deferred_checks(void) {
+    Fake f; P3Local s[2]; P3Mailbox box={0}; setup(&f,s,2,0);
+    run(&f,&box,1600); g_p3_pot.simulated_adc=1000;
+    f.gear[0].closed=f.gear[1].closed=true; advance(&f,60);
+    for (unsigned i=0;i<2;++i) { s[i].last_observed_ms=f.ms; s[i].last_io_ms=f.ms-P3_LOCAL_UPDATE_MS; }
+    f.trace_count=0; uint32_t started=f.ms;
+    p3_local_service(s,port(&f),&box);
+    CHECK(f.trace_count==2 && f.trace[0]==254 && f.trace[1]==0x02e6);
+    CHECK(f.ms-started==110); /* Two 55-ms simulated exchanges, no query in between. */
+    CHECK(f.gear[0].level==254 && f.gear[1].level==230);
+    CHECK(s[0].actual==256 && s[1].actual==256 && s[0].output_matches==256);
+    CHECK(s[0].polls==0 && s[1].polls==0); /* Sent is not verified. */
+    advance(&f,P3_LOCAL_VERIFY_IDLE_MS);
+    p3_local_service(s,port(&f),&box);
+    CHECK(s[0].polls==1 && s[1].polls==0 && s[0].actual==254);
+    p3_local_service(s,port(&f),&box);
+    CHECK(s[1].polls==1 && s[1].actual==230);
+    g_p3_pot.simulated_adc=0; advance(&f,25); f.trace_count=0;
+    p3_local_service(s,port(&f),&box);
+    CHECK(f.trace[0]==0x0100 && f.trace[1]==0x0300 && f.trace_count==2);
+    CHECK(s[0].actual==256 && s[1].actual==256);
+    p3_local_service(s,port(&f),&box);
+    CHECK(f.trace_count==2); /* Unknown readback never causes an OFF storm. */
+    advance(&f,P3_LOCAL_VERIFY_IDLE_MS); p3_local_service(s,port(&f),&box); p3_local_service(s,port(&f),&box);
+    CHECK(!s[0].actual && !s[1].actual);
+    unsigned polls_a=s[0].polls,polls_b=s[1].polls;
+    started=f.ms;
+    while (f.ms-started<3500) {
+        g_p3_pot.simulated_adc=(f.ms/100u)%2 ? 350 : 850;
+        advance(&f,20); p3_local_service(s,port(&f),&box);
+    }
+    CHECK(s[0].polls>polls_a && s[1].polls>polls_b);
+    CHECK(f.ms-s[0].last_observed_ms<P3_LOCAL_POLL_MS+500u);
+    CHECK(f.ms-s[1].last_observed_ms<P3_LOCAL_POLL_MS+500u);
+    /* Delayed verification still detects an OFF that the gear ignored. */
+    setup(&f,s,1,0); run(&f,&box,1300); f.gear[0].closed=true;
+    g_p3_pot.simulated_adc=1000; run(&f,&box,700);
+    g_p3_pot.simulated_adc=0; advance(&f,25);
+    step(&f,&box); f.gear[0].level=254; /* Inject ignored OFF after transport completed. */
+    advance(&f,P3_LOCAL_VERIFY_IDLE_MS); step(&f,&box);
+    CHECK(s[0].phase==LOCAL_START_OFF && s[0].last_result==P3_VERIFY_FAILED);
     return 0;
 }
 int main(void) {
-    Fake f; P3Local s; P3Mailbox box={0};
-    init(&f,&s,true,0);
-    step(&f,&box); CHECK(s.phase==LOCAL_PROFILE && f.gear[0].level==0 && f.gear[0].writes==0);
-    step(&f,&box); CHECK(s.phase==LOCAL_WAIT_RELEASE && f.gear[0].writes==0);
-    run_for(&f,&box,1500); CHECK(s.phase==LOCAL_WAIT_RELEASE && f.gear[0].writes==0);
-    /* Boot-held switch stays OFF until an open state was debounced. */
-    f.gear[0].closed=false; run_for(&f,&box,40); CHECK(s.phase==LOCAL_ACTIVE && f.gear[0].writes==0);
-    /* Repeated short bounces do not become an ON; held switch sends one ON. */
-    for (unsigned width=5;width<=25;width+=5) {
-        f.gear[0].closed=true; advance(&f,width); step(&f,&box);
-        f.gear[0].closed=false; run_for(&f,&box,40);
-        CHECK(f.gear[0].writes==0 && s.sent==0);
-    }
-    f.gear[0].closed=true; run_for(&f,&box,600);
-    CHECK(f.gear[0].writes==1 && s.sent==160 && s.actual==160 && s.last_result==P3_OK);
-    unsigned writes=f.gear[0].writes;
-    run_for(&f,&box,2500);
-    CHECK(f.gear[0].writes==writes && f.gear[0].level==160 && s.polls>0); /* no two-second OFF */
-    CHECK(s.output_matches==1);
-    /* A queried dim level differs but binary ON is still confirmed; no ramp restarts. */
-    f.gear[0].offset=true; run_for(&f,&box,1200);
-    CHECK(s.sent==160 && s.actual==156 && s.last_result==P3_OK && s.output_matches==1);
-    CHECK(f.gear[0].writes==writes);
-    f.gear[0].offset=false;
-    /* OFF bypasses send interval as soon as the open state is debounced. */
-    f.gear[0].closed=false; advance(&f,40); unsigned before=f.gear[0].offs; step(&f,&box);
-    CHECK(f.gear[0].offs==before+1 && s.sent==0 && s.actual==0 && s.output_matches==1);
-    /* An in-flight failed readback becomes unknown and requires OFF recovery. */
-    f.gear[0].closed=true; advance(&f,600); f.fail_at=f.frames+2; step(&f,&box);
-    CHECK(s.phase==LOCAL_START_OFF && s.sent==256 && s.actual==256 && s.faults==1);
-    CHECK(s.output_matches==256);
-    writes=f.gear[0].writes; run_for(&f,&box,1800);
-    CHECK(f.gear[0].level==0 && f.gear[0].writes==writes && s.phase==LOCAL_WAIT_RELEASE);
-    f.gear[0].closed=false; run_for(&f,&box,40); f.gear[0].closed=true; run_for(&f,&box,600);
-    CHECK(s.phase==LOCAL_ACTIVE && f.gear[0].level>0);
-    /* Zero during fade is reported honestly without resending the same target. */
-    f.gear[0].zero_readback=true; writes=f.gear[0].writes; run_for(&f,&box,2200);
-    CHECK(s.actual==0 && s.output_matches==0 && f.gear[0].writes==writes);
-    f.gear[0].zero_readback=false;
-    run_for(&f,&box,10000);
-    CHECK(s.history_count==P3_LOCAL_HISTORY && s.history_next<P3_LOCAL_HISTORY);
-    for (unsigned n=1;n<P3_LOCAL_HISTORY;++n) {
-        unsigned a=(s.history_next+n-1)%P3_LOCAL_HISTORY;
-        unsigned b=(s.history_next+n)%P3_LOCAL_HISTORY;
-        CHECK(s.history[b].ms-s.history[a].ms<=2000);
-    }
-    s.stop=1; step(&f,&box);
-    CHECK(s.phase==LOCAL_STOPPED && s.actual==0 && f.gear[0].level==0);
-    unsigned frames=f.frames; run_for(&f,&box,1000); CHECK(f.frames==frames);
-    /* Driver limits, control-gear failure and invalid ON code inhibit illumination. */
-    init(&f,&s,false,0); f.gear[0].minimum=255;
-    step(&f,&box); step(&f,&box); CHECK(s.phase==LOCAL_START_OFF && f.gear[0].writes==0);
-    init(&f,&s,false,0); f.gear[0].status=1;
-    step(&f,&box); step(&f,&box); CHECK(s.phase==LOCAL_START_OFF && f.gear[0].writes==0);
-    init(&f,&s,false,0); s.on_level=255;
-    step(&f,&box); step(&f,&box); CHECK(s.phase==LOCAL_START_OFF && f.gear[0].writes==0);
-    init(&f,&s,false,0); f.gear[0].maximum=150;
-    step(&f,&box); step(&f,&box); run_for(&f,&box,40);
-    f.gear[0].closed=true; run_for(&f,&box,600); CHECK(s.sent==150);
-    /* Regression: reported lamp fault while OFF must not trap startup in retries.
-     * Retain the diagnostic and release gate; only an explicit close requests ON. */
-    init(&f,&s,true,0); f.gear[0].status=2;
-    step(&f,&box); step(&f,&box); run_for(&f,&box,1500);
-    CHECK(s.phase==LOCAL_WAIT_RELEASE && s.gear_status==2 && s.faults==0);
-    CHECK(f.gear[0].writes==0 && f.gear[0].level==0);
-    f.gear[0].closed=false; run_for(&f,&box,40);
-    CHECK(s.phase==LOCAL_ACTIVE && f.gear[0].writes==0 && s.released==1);
-    CHECK(s.sent==0 && s.actual==0 && s.output_matches==1);
-    f.gear[0].closed=true; run_for(&f,&box,600);
-    CHECK(f.gear[0].writes==1 && s.sent==160 && s.actual==160 && s.last_result==P3_OK);
-    CHECK(s.gear_status==2 && s.history[(s.history_next+7)%8].status==2);
-    writes=f.gear[0].writes; run_for(&f,&box,2500);
-    CHECK(f.gear[0].writes==writes && s.faults==0 && s.polls>0 && s.gear_status==2);
-    f.gear[0].status=0; run_for(&f,&box,1200);
-    CHECK(s.gear_status==0 && s.sent==160 && f.gear[0].writes==writes);
-    f.gear[0].closed=false; f.gear[0].status=2; run_for(&f,&box,40);
-    CHECK(s.actual==0 && s.sent==0 && s.gear_status==2 && s.last_result==P3_OK);
-    unsigned offs=f.gear[0].offs; run_for(&f,&box,2200);
-    CHECK(f.gear[0].offs==offs && f.gear[0].writes==writes && s.phase==LOCAL_ACTIVE && s.faults==0);
-    /* Missing light remains visible as requested/actual mismatch, not false ON. */
-    f.gear[0].zero_readback=true; f.gear[0].closed=true; run_for(&f,&box,600);
-    CHECK(s.sent==160 && s.actual==0 && s.output_matches==0 && s.gear_status==2);
-    writes=f.gear[0].writes; run_for(&f,&box,2200);
-    CHECK(f.gear[0].writes==writes && s.actual==0 && s.output_matches==0 && s.faults==0);
-    /* Bit0 still inhibits in profile, after output and during periodic polling. */
-    init(&f,&s,false,0); f.gear[0].status=3;
-    step(&f,&box); step(&f,&box);
-    CHECK(s.phase==LOCAL_START_OFF && s.last_result==P3_VERIFY_FAILED && f.gear[0].writes==0);
-    init(&f,&s,false,0); step(&f,&box); step(&f,&box); run_for(&f,&box,40);
-    f.gear[0].closed=true; advance(&f,600); f.gear[0].status=1; step(&f,&box);
-    CHECK(s.phase==LOCAL_START_OFF && s.last_result==P3_VERIFY_FAILED && s.faults==1);
-    init(&f,&s,false,0); step(&f,&box); step(&f,&box); run_for(&f,&box,40);
-    f.gear[0].status=1; run_for(&f,&box,1200);
-    CHECK(s.phase==LOCAL_START_OFF && s.last_result==P3_VERIFY_FAILED && s.faults==1);
-    /* Delayed bus startup: OFF retry rate bounded, no queued ON. */
-    init(&f,&s,false,0); f.fail_at=1;
-    step(&f,&box); frames=f.frames; advance(&f,500); step(&f,&box); CHECK(f.frames==frames);
-    run_for(&f,&box,1800); CHECK(s.phase==LOCAL_ACTIVE && f.gear[0].writes==0);
-    /* Every output exchange fault position recovers without relighting held switch. */
-    for (unsigned n=1;n<=3;++n) {
-        init(&f,&s,false,0); step(&f,&box); step(&f,&box); run_for(&f,&box,40);
-        f.gear[0].closed=true; advance(&f,600); f.fail_at=f.frames+n; step(&f,&box);
-        CHECK(s.phase==LOCAL_START_OFF && s.sent==256 && s.actual==256);
-        writes=f.gear[0].writes; run_for(&f,&box,1800);
-        CHECK(f.gear[0].level==0 && f.gear[0].writes==writes && s.phase==LOCAL_WAIT_RELEASE);
-    }
-    /* Unsigned millisecond wrap across boot and later maintained transitions. */
-    init(&f,&s,false,0xffffff00u);
-    step(&f,&box); step(&f,&box); run_for(&f,&box,40);
-    CHECK(s.phase==LOCAL_ACTIVE && f.gear[0].level==0);
-    f.gear[0].closed=true; run_for(&f,&box,600); CHECK(s.sent==160);
-    s.stop=1; step(&f,&box); CHECK(s.phase==LOCAL_STOPPED && f.gear[0].level==0);
-    /* A stale retry deadline must not block ACTIVE after 2^31 ms uptime. */
-    init(&f,&s,false,0); step(&f,&box); step(&f,&box); run_for(&f,&box,40);
-    f.gear[0].closed=true; run_for(&f,&box,600);
-    f.ms+=0x80000000u; f.gear[0].closed=false; advance(&f,40); step(&f,&box);
-    CHECK(s.phase==LOCAL_ACTIVE && s.sent==0 && f.gear[0].level==0);
-    if (short_fade_startup()) return 1;
-    if (two_switches()) return 1;
-    if (shared_potentiometer()) return 1;
-    printf("Local maintained switches: %u checks OK; debounce, isolation, recovery and wrap\n",checks);
+    if (selection_and_hold() || frozen_release_snapshot() || adc_and_debounce() ||
+        faults_and_stop() || clocks_and_invalid_targets() || short_fade_startup() ||
+        fast_output_and_deferred_checks()) return 1;
+    printf("Local selection switches: %u checks OK; independent retention, pot OFF, snapshots, failures and fade\n",checks);
     return 0;
 }

@@ -1,4 +1,4 @@
-# Material recibido: archivo histórico local, nunca mezclar con fuentes activas.
+# Material recibido: archivo histÃ³rico local, nunca mezclar con fuentes activas.
 /SmartHome Bridge/
 # Productos regenerables y preferencias personales
 /build/
@@ -44,3 +44,6 @@ Thumbs.db
 
 # Local bench application output
 /firmware/stm32/Local_Debug/
+
+# Main static FreeRTOS configuration output
+/firmware/stm32/Gateway_Debug/

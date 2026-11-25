@@ -108,19 +108,48 @@ int main(void) {
     pot.simulation_enabled=1;
     pot.simulated_adc=500;
     p3_pot_tick(&pot, 0);
-    p3_pot_tick(&pot, 19);
+    p3_pot_tick(&pot, P3_POT_SAMPLE_MS-1);
     CHECK(pot.accepted_samples==1);
-    p3_pot_tick(&pot, 20);
+    p3_pot_tick(&pot, P3_POT_SAMPLE_MS);
     p3_pot_tick(&pot, 100000);
     CHECK(pot.accepted_samples==3); /* No invented readings after a delay. */
     p3_pot_init(&pot, 0, 1000, false);
     pot.simulation_enabled=1;
     pot.simulated_adc=1000;
-    p3_pot_tick(&pot, UINT32_MAX-15u);
-    p3_pot_tick(&pot, 3);
+    p3_pot_tick(&pot, UINT32_MAX-(P3_POT_SAMPLE_MS-2u));
+    p3_pot_tick(&pot, 0);
     CHECK(pot.accepted_samples==1);
-    p3_pot_tick(&pot, 4);
+    p3_pot_tick(&pot, 1);
     CHECK(pot.accepted_samples==2);
+    /* OFF band with hysteresis, including crossings smaller than the filter deadband. */
+    p3_pot_init(&pot,0,4095,false);
+    settle(&pot,120); CHECK(pot.output_off);
+    settle(&pot,200); CHECK(!pot.output_off);
+    settle(&pot,90); CHECK(!pot.output_off);
+    revision=pot.revision;
+    settle(&pot,82); CHECK(pot.output_off && pot.revision>revision);
+    settle(&pot,120); CHECK(pot.output_off);
+    revision=pot.revision;
+    settle(&pot,123); CHECK(!pot.output_off && pot.revision>revision);
+    settle(&pot,100); CHECK(!pot.output_off); /* Hold previous state between thresholds. */
+    settle(&pot,0); CHECK(pot.output_off);
+    CHECK(p3_pot_output(0,true,149,254)==0);
+    CHECK(p3_pot_output(123,false,149,254)==149);
+    CHECK(p3_pot_output(90,false,149,254)==149);
+    CHECK(p3_pot_output(4095,false,149,254)==254);
+    CHECK(p3_pot_output(4095,false,100,230)==230);
+    CHECK(p3_pot_output(2048,false,149,254)==200);
+    CHECK(p3_pot_output(2048,false,100,230)==163);
+    CHECK(p3_pot_output(4096,true,149,254)==P3_POT_LEVEL_UNKNOWN);
+    CHECK(p3_pot_output(100,false,0,254)==P3_POT_LEVEL_UNKNOWN);
+    CHECK(p3_pot_output(100,false,230,100)==P3_POT_LEVEL_UNKNOWN);
+    CHECK(p3_pot_output(100,false,100,255)==P3_POT_LEVEL_UNKNOWN);
+    unsigned last=0;
+    for (unsigned position=P3_POT_ON_POSITION;position<=4095;++position) {
+        unsigned level=p3_pot_output(position,false,1,254);
+        CHECK(level>=last && level>=1 && level<=254); last=level;
+    }
+    CHECK(last==254);
     printf("Progressive potentiometer ADC: %u checks OK; filtering, calibration, hysteresis and timing\n", checks);
     return 0;
 }

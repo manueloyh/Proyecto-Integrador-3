@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-23",
+  "bitacora_entry": 130,
+  "request": "Suavizar los cambios de brillo conservando la respuesta rápida",
+  "physical_feedback": {
+    "source": "User report",
+    "observation": "Las luces responden muy rápido pero dan saltos al cambiar el brillo; consola muestra Program stopped",
+    "limits": "Sin readback del fade, medición de latencia ni caracterización óptica. Si responden a movimientos nuevos, la CPU ejecuta; el aviso de consola por sí solo no identifica una falla."
+  },
+  "change": {
+    "fade_code_before": 0,
+    "fade_code_after": 1,
+    "nominal_seconds": 0.707,
+    "source": "https://infosys.beckhoff.com/content/1033/tcplclib_tc2_dali/142757387.html",
+    "adc_period_ms": 5,
+    "per_gear_target_interval_ms": 50,
+    "deferred_verification": "100ms idle or1000ms observation deadline",
+    "rate": "Preserved independently per gear",
+    "configuration": "Read before write; addressed double STORE and readback; one attempt per gear/start"
+  },
+  "native": {
+    "fade_output": "Addressed fade configuration: 86 checks OK; pair timing, DTR, readback, isolation and failures\n",
+    "adc_output": "41 ADC adapter checks passed; register doubles, no hardware\n",
+    "pot_output": "Progressive potentiometer ADC: 12481 checks OK; filtering, calibration, hysteresis and timing\n",
+    "local_output": "Local selection switches: 82 checks OK; independent retention, pot OFF, snapshots, failures and fade\n",
+    "status": "native tests passed; no HIL",
+    "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4442; fault positions: 200\n",
+    "capture_output": "P3 real target ISR/register doubles: 58000 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n",
+    "capture_limits": "Actual target ISR with register doubles; not a hardware peripheral/interrupt latency simulation",
+    "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "sources": {
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_commission.c": "f33017b8f04f2ea81bfdbf07fbedd8d202da0ea687b78b0d972610f84c6842bb",
+      "tests/firmware-p3/test_p3.c": "e4ea7571086cbf83c348a3e54ef2045d0a9315c3b79a16840f98422815f2cd89",
+      "tests/firmware-p3/test_fade.c": "17d859ebd2f4d90041938b8ed28c4baa8cf0a72caa66f7b27cff617e41c52202",
+      "tests/firmware-p3/test_adc.c": "265e7f2cd34231d5253de0dc33656ef947ddec66e74db0119ca7152e3453b840",
+      "firmware/bench/p3/p3_adc.c": "295ae437846de801cfe5ed967c99faa9465c2e6c49526da57c9572a909329c19",
+      "firmware/bench/p3/p3_adc.h": "9b9be47bad0af8ffcab1c0748f615d6d3bc45060b279ea7c0257122ad4d3475a",
+      "tests/firmware-p3/test_capture.c": "2977ecf039dd1eefc05de9144a202f8872d4f207078f8e529933f0ba0db4939d",
+      "tests/firmware-p3/test_local.c": "7dd77ced992a8add5fca0a1bde924ea7120eef3d5c74874341f423065625944e",
+      "firmware/bench/p3/p3_local.c": "967bc0c7ec7763bac182a5a45888434ec53d2d4dc3b32ed564b134a48ca8e5ce",
+      "firmware/bench/p3/p3_pot.c": "5e29aa37a31aea46089a776389595217e74284f707613dccea248230c49194a1",
+      "tests/firmware-p3/test_pot.c": "4f5d985be7348f76029ad3709f17681aafa966d82d38539a09d4f879755e1449",
+      "firmware/bench/p3/p3_pot.h": "5febcab4cc8623fdd4be31349b386fc8f90be3eacc0b29eaf9cef473f2638e3c",
+      "firmware/bench/p3/p3_local.h": "6a2f744992375dc326927e3425422e19bec5d553ec85e7eb4929bfb8f644b8f5",
+      "firmware/bench/p3/p3_target.c": "4f201f3e98fefb7c3f8ced29a961a556ac83d99ae08a03af63de0f4926841b52",
+      "firmware/bench/p3/p3.h": "f3152b8693697c889f6ac8e7d99df3849d579e82e8e992ca111729c8a17476ef",
+      "tools/test_p3.py": "1d55257a71f7500b887e13001cbcc00009379cb0c4e63adb00dd1bd0a9d9ec01"
+    }
+  },
+  "cubeide": {
+    "Local_Debug": {
+      "status": "CubeIDE Local_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/Local_Debug",
+      "artifact": "firmware/stm32/Local_Debug/smarthouse_bridge_local.elf",
+      "sha256": "983f6ff87cbc35f5190d19d6d22283060003e08add122a265cdd428ca06e556d",
+      "build_summaries": [
+        "22:10:28 Build Finished. 0 errors, 0 warnings. (took 564ms)",
+        "22:10:29 Build Finished. 0 errors, 0 warnings. (took 425ms)",
+        "22:10:33 Build Finished. 0 errors, 0 warnings. (took 2s.839ms)"
+      ]
+    },
+    "P3_Debug": {
+      "status": "CubeIDE P3_Debug built; no hardware accessed",
+      "objects": [
+        "P3_Bench/p3_adc.o",
+        "P3_Bench/p3_commission.o",
+        "P3_Bench/p3_local.o",
+        "P3_Bench/p3_pot.o",
+        "P3_Bench/p3_protocol.o",
+        "P3_Bench/p3_runtime.o",
+        "P3_Bench/p3_target.o",
+        "P3_Common/startup_stm32f103c8tx.o",
+        "P3_Common/system_stm32f1xx.o"
+      ],
+      "configuration": "smarthouse_bridge/P3_Debug",
+      "artifact": "firmware/stm32/P3_Debug/smarthouse_bridge_p3.elf",
+      "sha256": "f0be69606a7768fa7624c49fd347bea8e4d841d5ec06e15c3132fac2101f1f54",
+      "build_summaries": [
+        "22:10:59 Build Finished. 0 errors, 0 warnings. (took 457ms)",
+        "22:11:00 Build Finished. 0 errors, 0 warnings. (took 576ms)",
+        "22:11:03 Build Finished. 0 errors, 0 warnings. (took 2s.585ms)"
+      ]
+    }
+  },
+  "pending": [
+    "Cargar Local_Debug y comprobar fade_code=1/fade_result=1 en ambos canales",
+    "Comparar suavidad y seguimiento del pote; nominal no equivale a duración medida",
+    "Verificar retención al deseleccionar y adopción al reseleccionar"
+  ],
+  "hardware_operated_by_agent": false,
+  "commit_push_performed": false
+}
