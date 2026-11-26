@@ -93,7 +93,7 @@ def main():
     for test in tests:
         exe = out / (test.stem + (".exe" if os.name == "nt" else ""))
         test_flags=[]
-        if test.stem=='test_phy':
+        if test.stem in ('test_phy','test_host_pa3','test_irq_priority'):
             test_flags=['-DSTM32F103xB','-I',str(ROOT/'firmware/stm32/Drivers/CMSIS/Include'),'-I',str(ROOT/'firmware/stm32/Drivers/CMSIS/Device/ST/STM32F1xx/Include')]
         command = [cc, *args.cc_arg, *flags, *test_flags, *map(str, sources), *[str(ROOT / "firmware/bench/p3" / n) for n in ("p3_pot.c","p3_commission.c","p3_protocol.c")], str(test), "-o", str(exe)]
         subprocess.run(command, check=True)

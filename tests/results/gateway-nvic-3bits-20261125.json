@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-25",
+  "increment": 146,
+  "requires_increment": 145,
+  "user_observed": {
+    "cubeide_gateway_build_errors": 0,
+    "compare_sections": {
+      ".isr_vector": "matched",
+      ".text": "matched"
+    },
+    "clock_hz": 8000000,
+    "panic": 1,
+    "iterations": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "backtrace": [
+      "shb_board_panic(1)",
+      "xPortStartScheduler port.c:340",
+      "vTaskStartScheduler",
+      "shb_tasks_start",
+      "main"
+    ],
+    "ucMaxPriorityValue": "0xE0",
+    "ucMaxSysCallPriority": "0x40",
+    "address_0xE000E400": "0xE0",
+    "pa3": {
+      "version": 1,
+      "all_counters": 0
+    }
+  },
+  "cause": "Old 0x50 contains bit 0x10 outside the observed 0xE0 priority mask.",
+  "prepared_change": {
+    "explicit_bank_profile_bits": 3,
+    "kernel": "0xE0",
+    "max_syscall": "0xA0",
+    "dali_tim2": "0x00",
+    "pa3_dma": "0xC0",
+    "pa3_usart2": "0xE0",
+    "vendor_files_hash_verified_unchanged": 56,
+    "assertions_retained": true,
+    "identity_limit": "Readback does not establish manufacturer or exact MCU model."
+  },
+  "software_validation": {
+    "native_output": [
+      "Bridge C/Python reference, lengths and corruption: 147 checks OK",
+      "Principal core: 53285 checks OK; ETS A/B, selection, bounded relative ramps, observations, KVT and feedback (simulated)",
+      "Executor/physical input mapping: 44 checks OK; synthetic gear only",
+      "PA3 register doubles: 453 checks OK",
+      "Measured NVIC 0xE0 regression: 50 checks OK; FreeRTOS and PA3 priorities coherent (register doubles)",
+      "RTOS DMA/capture backend: 2065 checks OK; 256 responses, wrap, stale echo, timeout, overflow, idle release (register doubles)",
+      "Four production task bodies: 79430 checks OK; static allocation, mapping, local priority, TX_CON, backpressure, fault isolation (doubles)"
+    ],
+    "compiler": "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)",
+    "native_source_hashes_match": true,
+    "python_root_tests_passed": 28,
+    "arm": {
+      "tool": "Clang 23.1.6 + LLD",
+      "sha256": "f6dd365397e86277ec4bb90e71ce1546ff02fd7c1feaf2efc0c43de2dbd40621",
+      "flash_span_bytes": 20220,
+      "reserved_ram_span_bytes": 13528,
+      "free_ram_bytes": 6952,
+      "heap_symbols_linked": [],
+      "limits": "Same temporary LLD linker adaptations and vendor warning suppression as increment145. No HIL.",
+      "binary_delivered": false
+    }
+  },
+  "physical_corrected_boot": "pending CubeIDE rebuild, load and user readings",
+  "next_acceptance": "With ESP32 separated and DALI source/drivers unplugged: matched, clock8MHz, panic0, four advancing iterations.",
+  "pending": [
+    "PA3 physical exchange",
+    "READY/ERROR and physical KVT",
+    "KNX to LED acceptance"
+  ],
+  "source_sha256": {
+    "firmware/stm32/Platform/STM32F103/FreeRTOSConfig.h": "0c985c849192626cd193ca694ab3d80e589067d794eb758f4243c235cf3a6f54",
+    "firmware/stm32/Platform/STM32F103/board.c": "cb15383e1c478e8f5b9e1d5c94f043401c71490275d20c5b7de3ed342f375b5c",
+    "firmware/stm32/Platform/STM32F103/host_pa3.c": "d7c226fdcf35515834cba18a0c4e9a9311bec04cb436f6b827740d22c49bc347",
+    "tests/firmware/test_host_pa3.c": "332a85bf3f65c2d0655e52a99e377322f85a86d159b91083c52ace5ec5ad2f7f",
+    "tests/firmware/test_phy.c": "58a427efe484442d04b8f5b12b9796da369ba52b56b72eeb98532cabc036c330",
+    "tools/test_firmware_core.py": "b1754fe40951cbe850c95b26cef04c8a9b18f4492fcdd8507c31bed292d4885a",
+    "firmware/stm32/Platform/STM32F103/irq_priority.h": "f56de833048f15bf6928bf860b7d486f641d1789416438c3066c74096639b615",
+    "tests/firmware/test_irq_priority.c": "2353a563adebe62a2c6763d3a25b354241ef581f64d4fe9c6af319ad96ec092e"
+  }
+}

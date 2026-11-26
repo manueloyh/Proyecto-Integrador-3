@@ -7,8 +7,8 @@ void shb_board_panic(uint32_t reason);
 uint32_t shb_board_millis(void);
 P3Port shb_board_dali(void);
 void shb_board_inputs(uint32_t now, bool *j1, bool *j2);
-/* Physical ESP32/PA3 transport intentionally offline until its separate implementation.
- * Session means a verified link/READY, not merely bytes or a TCP connection. */
+/* PA3 diagnostic peer is polled here; application session stays offline until
+ * READY/ERROR and KVT transport are implemented and verified. */
 bool shb_board_host_session(uint32_t *epoch,uint16_t *source);
 size_t shb_board_host_read(uint8_t *bytes,size_t capacity);
 bool shb_board_host_write(const uint8_t *bytes,size_t length);

@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-25",
+  "stage": "USB compatibility correction",
+  "known_defects": [
+    "bytearray.startswith unsupported",
+    "bytearray deletion unsupported"
+  ],
+  "tests": "27 root Python tests passed; full USB loop and restricted bytearray regression",
+  "physical_result": "Pending user roundtrip/probe",
+  "files": {
+    "main.py": "547e80d0b9db64bea974d60caefdb3350f679f08ffc111cdc1ad308d8ae046c9",
+    "esp32_bridge_wire.py": "8f49323bb27e184f813a441f19470572b3649f87677720bd41171ced8590a475",
+    "esp32_bridge_probe.py": "6ceb82bb42ba309ad50623083d6f0e88a07829ea4e620db1207c21311c21707a"
+  }
+}

@@ -4,6 +4,8 @@
 #include "p3_adc.h"
 #include "FreeRTOS.h"
 #include "task.h"
+#include "host_pa3.h"
+#include "irq_priority.h"
 /* Hardware envelope reused from P3. CH4 is a compare deadline, not TI3 capture.
  * Priority-0 ISR never calls FreeRTOS. All waits below yield only Task_DALI.
  * PA8 idle HIGH; no WFI; no TIM1/TIM2 debug freeze; full SWJ retained. */
@@ -26,7 +28,7 @@ static void release(void) {
     GPIOA->BSRR=1u<<8; collect=false;
 }
 void shb_board_panic(uint32_t reason) {
-    __disable_irq(); release(); g_shb_rtos.panic=reason;
+    __disable_irq(); release(); shb_pa3_stop(); g_shb_rtos.panic=reason;
     for(;;) __NOP();
 }
 static void capture_arm(void) {
@@ -73,7 +75,7 @@ bool shb_board_init(void) {
     capture_arm();
     TIM2->DIER = TIM_DIER_CC3IE;
     TIM2->CR1 = TIM_CR1_CEN;
-    NVIC_SetPriority(TIM2_IRQn, 0);
+    shb_nvic_set_priority(TIM2_IRQn, SHB_IRQ_DALI_PRIORITY);
     NVIC_EnableIRQ(TIM2_IRQn);
     GPIOC->BSRR = 1u << 13;
     GPIOC->CRH = (GPIOC->CRH & ~(15u << 20)) | (2u << 20);
@@ -81,7 +83,7 @@ bool shb_board_init(void) {
     /* External PCB pull-ups; PA0/PA1 floating inputs, not analog. */
     GPIOA->CRL = (GPIOA->CRL & ~255u) | 0x44u;
     p3_adc_init(0);
-    return true;
+    return shb_pa3_init(SystemCoreClock);
 }
 
 static void edge(uint16_t us,uint8_t high) {
@@ -167,6 +169,9 @@ void shb_board_inputs(uint32_t now,bool *j1,bool *j2) {
     p3_adc_tick(&g_p3_pot,now);
     *j1=(GPIOA->IDR&1u)==0; *j2=(GPIOA->IDR&2u)==0;
 }
-bool shb_board_host_session(uint32_t *epoch,uint16_t *source) { *epoch=0;*source=0;return false; }
+bool shb_board_host_session(uint32_t *epoch,uint16_t *source) {
+    shb_pa3_poll(shb_board_millis(),SystemCoreClock,g_shb_rtos.ready_mask,g_shb_rtos.host_online);
+    *epoch=0;*source=0;return false;
+}
 size_t shb_board_host_read(uint8_t *bytes,size_t capacity) { (void)bytes;(void)capacity;return 0; }
 bool shb_board_host_write(const uint8_t *bytes,size_t length) { (void)bytes;(void)length;return false; }

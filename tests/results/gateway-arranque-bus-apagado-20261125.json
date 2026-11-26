@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-25",
+  "increment": 146,
+  "source": "User-pasted GDB g_shb_rtos after the NVIC correction and reload instructions",
+  "observed": {
+    "version": 1,
+    "iterations": [1322, 1322, 5296, 796],
+    "queue_full": [0, 0, 0],
+    "queue_peak": [1, 0, 0],
+    "stack_free_words": [170, 318, 264, 392],
+    "ready_mask": 0,
+    "host_online": 0,
+    "host_epoch": 0,
+    "invalid_frames": 0,
+    "tx_timeouts": 0,
+    "tx_negative": 0,
+    "dali_operations": 10,
+    "dali_expired": 0,
+    "stale_results": 0,
+    "feedback_dropped": 0,
+    "commands_rejected": 0,
+    "dali_last_result": [4, 4],
+    "dali_phase": [0, 0],
+    "dali_faults": [5, 5],
+    "panic": 0
+  },
+  "interpretation": "All four task bodies have executed and the previous priority assertion no longer blocks this observed run. DALI result4 is P3_IO_ERROR, consistent with the instructed unpowered bus setup.",
+  "instructed_setup": "24V supply and both drivers unplugged, ESP32 separated, STM32 powered only via the verified ST-Link arrangement.",
+  "limits": [
+    "One snapshot. Counter advancement over a second interval is not yet supplied.",
+    "The latest reply does not include a new SystemCoreClock reading or ELF hash.",
+    "No PA3 exchange, application KNX session, DALI actuation or endurance acceptance is inferred."
+  ],
+  "next": "Read advancing counters, then power everything off before wiring ESP32 G27 to J7.2 and GND to J7.1. Power STM32 first, ESP32 second and query --peer twice with DALI power still off."
+}

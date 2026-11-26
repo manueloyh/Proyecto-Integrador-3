@@ -1769,3 +1769,135 @@ Se cotejan los79 hashes de entradas del reporte141 y los28 hashes de FreeRTOS up
 La revisión automática rechaza la lectura de credencial Git para consultar Actions por el riesgo de acceder al token; esa acción no se ejecuta ni se reintenta por otro mecanismo. Continúan commit/push normales autorizados; se comprueba la publicación contra la referencia main remota. El estado del workflow remoto debe revisarse en GitHub, no se declara aprobado por la regresión local.
 
 El ensayo Gateway_Debug en placa, inversión física, medidas RTOS y PA3/ESP32/READY siguen pendientes. No se inicia OpenOCD ni se programa hardware. Las fotografías ofrecidas por el usuario todavía no se recibieron ni se usan como prueba. El commit de esta entrada y el historial de main identifican la entrega publicada.
+
+## 143 — 2026-11-25 — Preparación del ESP32 y comprobación USB pendiente
+
+El usuario instala ETS6 Demo y KNX Virtual 2.6.1 en su laptop, configura KliX D4
+1.0.1, CH4 A y CH5 B con las seis GAs y descarga dirección/aplicación. Informa
+ON/OFF/subir/bajar/STOP en direcciones correctas. La captura muestra destinos y
+origen 1.0.1; los valores de datapoint se sustentan en su informe y en136–139.
+
+Pide continuar KNX hacia LED físico con ESP32. esptool5.7.0 del usuario detecta
+ESP32-D0WD-V3 rev3.1, WROOM-32 y Flash4MB; foto de placa con G27 disponible. El
+CP210x se identifica en COM3. Se explica que Gateway_Debug sigue con host offline.
+
+Se prepara firmware/esp32_bridge/main.py para MicroPython y el módulo compartido
+software/esp32_bridge_wire.py, con script de comprobación USB y guía de carga.
+INFO identifica el puente sin inicializar el GPIO del peer. EXCHANGE es prototipo
+por turnos con UART2/G27 open drain38400, eco y correlación. Falta implementar el
+peer STM32/PA3 y cerrar READY/ERROR/composición Python antes de conectarlo o
+atribuir control KNX del LED. No se entrega un reemplazo de Gateway_Debug aquí.
+
+Herramientas: PlatformIO descarga Arduino/toolchain pero los ejecutables Xtensa
+no pueden iniciarse en esta sesión de Windows. Dos intentos Zig nativos terminan
+con error de ejecución y TinyCC es rechazado por reubicación DLL. Se cambia a
+MicroPython oficial v1.26.1 precompilado. El primer pip falla por permisos en
+caché temporal; se resuelve con temporales en work y sin caché. Una expectativa
+CRC escrita incorrectamente se corrige al cotejar el cálculo independiente.
+Se retiran exclusivamente fuentes nuevas del intento nativo abandonado.
+
+Verificación final de software: 25 pruebas Python raíz aprobadas, incluidas siete
+nuevas de framing, CRC cruzado, entrada fragmentada/corrupta, identidad del código
+real y eco/respuesta/nonce viejo con dobles. La imagen oficial de1734416bytes
+se revisa con esptool image-info, ESP32/4MB/DIO y checksum interno de bootloader
+válido. SHA256 6b5272b6edd15fc4d1627ec559a27a5d5a7b86e5ea7f8013941eb10c877edd4e.
+Los binarios/herramientas quedan locales. Evidencia de equipo y puertos aportada
+por el usuario. No se flashea desde el asistente ni se energiza hardware; la
+comprobación USB en la placa queda pendiente de salida del usuario.
+
+## 144 — 2026-11-25 — Corrección de compatibilidad MicroPython tras timeout USB
+
+El usuario informa borrado y escritura correctos de MicroPython en su ESP32 de
+4MB por COM3. Instala los archivos y el probe termina con TimeoutError sin
+respuesta válida. La salida no contiene la excepción interna del ESP32.
+
+Revisión del código entregado identifica dos incompatibilidades ciertas con
+MicroPython v1.26.1: bytearray no ofrece startswith y no admite borrado de ítems
+ni slices. Están presentes en main.py y en el parser compartido y pueden impedir
+el recorrido de INFO. Se sustituyen los buffers de entrada por bytes acotados y
+recortes mediante slicing. No se atribuye al error una causa física ni se exige
+regrabar la imagen base por este fallo de aplicación.
+
+La suite anterior solo probaba partes del flujo en CPython. Se agrega regresión
+con bytearray restringido y ejecución completa del bucle USB real con stdin,
+stdout, poll y reloj dobles. Rechaza línea hex inválida y responde a INFO con
+CRC, secuencia y nonce correctos. El probe conserva mensajes de arranque/REPL
+para incluirlos en futuros timeouts. 27 pruebas raíz aprobadas.
+
+Se entrega paquete corregido con main.py, esp32_bridge_wire.py y probe. La
+validación final consiste en copiarlos, ejecutar un roundtrip de framing en el
+MicroPython real, resetear y obtener USB OK. Resultado físico corregido pendiente
+del usuario. STM32 y DALI permanecen fuera de este ensayo.
+
+## 145 — 2026-11-25 — USB ESP32 aprobado y peer PA3 preparado
+
+El usuario devuelve USB OK SHB-ESP32/1;GPIO27;38400;8N1;OD con la corrección144.
+Se acredita ida/vuelta USB de identidad en su ESP32. Se implementa en Gateway_Debug
+el peer de diagnóstico por PA3, pendiente de ensayo físico, para avanzar con las
+alimentaciones DALI apagadas. El control de aplicación/READY no se habilita.
+
+Nuevo framing C equivalente al módulo Python, USART2_RX y TX open drain por
+TIM3_UP/DMA1Ch3/BSRR en PA3; ring128, guardia10ms tras recepción, watchdog80ms,
+retorno a entrada/reposo alto y diagnóstico g_shb_pa3. Task_KNX sirve el peer al
+consultar sesión, conservando retorno offline. Las solicitudes diagnósticas
+solo leen campos y eco de correlación; no alteran objetivos, direcciones ni fade.
+Se actualizan helper GDB, probe PC con --peer y guía de alimentación/cableado.
+
+Verificación nativa con Clang23:147 checks framing y451 PA3 con registros dobles,
+53285 núcleo,44 ejecutor,2065 PHY DALI y79430 cuerpos reales de tareas aprobados.
+Regresión P3:4442 protocolo,58000 captura,82 selección,12481 pote,41 ADC y86 fade.
+Se agrega prueba de decodificación del status peer a la suite Python,28 pruebas
+raíz aprobadas. El paquete de fuentes se valida aplicándolo sobre una copia
+temporal de los archivos base y comparando su contenido con la entrega.
+
+Herramientas: GCC CubeIDE no inicia en esta sesión por reubicación DLL; Zig no
+puede compilar el smoke test. Se descarga LLVM mingw oficial y se ejecutan las
+pruebas nativas. Se compilan todas las fuentes Cortex-M3 y se enlaza con LLD,
+usando copia temporal equivalente del linker por orden MEMORY/ORIGIN y READONLY.
+Advertencia nueva de Clang sobre variable FreeRTOS sin uso se suprime solo en
+el build temporal del proveedor, sin editarlo. Enlace sin heap:20216B Flash,
+13524B RAM reservada y6956B libres; ELF comprobación SHA256
+0b5475b4c01b7f21857f9770d955732e5f1da812017bc155ad1ea71874f626d5.
+Se prepara parche para compilar el ELF normal en CubeIDE del usuario.
+
+No hay programación, conexión física ni energización por parte del asistente.
+Primer ensayo previsto: MCU primero, ESP32 después, fuente24V/drivers apagados,
+dos cables G27↔J7.2 y GND↔J7.1 colocados previamente con todas las fuentes
+retiradas. CPU corriendo y dos consultas --peer. Resultado físico pendiente.
+
+## 146 — 2026-11-25 — Primer arranque y prioridades NVIC medidas
+
+El usuario confirma Gateway_Debug compilado con0 errores y .isr_vector/.text matched. Al ejecutar: reloj8000000, panic=1 y las cuatro iterations en cero. bt identifica xPortStartScheduler en port.c:340, llamado desde vTaskStartScheduler/shb_tasks_start/main. g_shb_pa3.version=1 y contadores cero. No se conectó ESP32 ni se habilitó KNX.
+
+En frame1, ucMaxPriorityValue=0xE0, ucMaxSysCallPriority=0x40 y lectura de0xE000E400=0xE0. La máscara observada muestra3 bits frente a4 de la configuración y CMSIS ST. configMAX_SYSCALL_INTERRUPT_PRIORITY antiguo0x50 incluye un bit no implementado y falla la condición del kernel. No se identifica el fabricante/modelo real por este dato.
+
+Se prepara perfil de banco explícito irq_priority.h con3 bits compartido por FreeRTOS y prioridades de periféricos. Kernel7/0xE0, umbral5/0xA0, DMA PA3 6/0xC0, USART2 7/0xE0 y TIM2 DALI0/0x00. Helper escribe el byte NVIC de las IRQ externas, conservando sin editar CMSIS ni kernel y manteniendo configASSERT. Las prioridades de arbitraje DMA no cambian. Revalidar el perfil al sustituir el módulo.
+
+Verificación:50 checks nuevos de prioridades con registros dobles,453 de PA3,147 framing,53285 núcleo,44 ejecutor,2065 PHY y79430 cuerpos de tareas.28 pruebas Python aprobadas. Compilación/enlace Cortex-M3 con Clang/LLD aprobados; las restricciones del build temporal son las del incremento145. El parche incremental y el reporte conservan fuentes/evidencia. Trabajo preparado en un árbol temporal de validación para entregar sobre el repositorio de la laptop, sin alterar preferencias personales del checkout de referencia ni publicar.
+
+Pendiente al entregar el parche: aplicar146 sobre145, Clean/Build en CubeIDE, cargar y exigir matched, luego panic=0 y cuatro iterations crecientes con fuente24V/drivers desenchufados y ESP32 separado. La conexión PA3, READY/ERROR/KVT físico y KNX hacia LED siguen pendientes.
+
+Actualización posterior del usuario: g_shb_rtos muestra panic=0, iterations={1322,1322,5296,796}, queue_full={0,0,0} y stack_free={170,318,264,392} palabras. Las cuatro tareas ya ejecutaron en la placa y el bloqueo anterior no aparece en esta lectura. DALI registra10 operaciones, resultados{4,4}=IO_ERROR, fases{0,0} y fallos{5,5}, compatibles con el bus apagado indicado. ready_mask=0 y host_online=0. Se conserva la salida completa en tests/results/gateway-arranque-bus-apagado-20261125.json. Esta única muestra no acredita aún avance entre dos lecturas, reloj tras la corrección, enlace PA3 o KNX hacia LED. Próximo paso: comprobar avance y luego cablear dos hilos con todas las fuentes retiradas para dos consultas peer con DALI aún apagado.
+
+## 147 — 2026-11-25 — Cierre y commit local para retomar el26/11
+
+El usuario no llegó a ejecutar la última prueba y solicita commitear el avance.
+Se guardan las fuentes de los incrementos143–146, evidencia USB, diagnóstico
+PA3, corrección NVIC, pruebas y la lectura real del arranque con panic=0.
+CONTINUAR, contexto maestro y docs/reports/cierre-sesion-20261125.md identifican
+qué se observó y qué falta. La segunda muestra de contadores y la primera
+consulta --peer permanecen pendientes. No se atribuye cableado ni actuación KNX.
+
+Antes del commit se ejecutan en el checkout real las28 pruebas Python raíz y
+la suite C:147 framing,53285 núcleo,44 ejecutor,453 PA3,50 NVIC,2065 PHY y79430
+cuerpos de tareas, todas aprobadas. Se conserva el reporte de esta ejecución
+en tests/results/cierre-software-20261125.json. Las cifras ARM y las limitaciones
+de Clang/LLD conservan su evidencia del146; no se afirma una nueva carga física.
+
+Se prepara commit local en main por autorización del usuario, con staging de
+rutas explícitas. Preferencias personales .settings, .project de raíz y
+productos generados permanecen fuera. No se solicita ni realiza publicación
+al remoto. Para retomar: confirmar reloj/avance, cablear con todas las fuentes
+retiradas, alimentar STM32 antes que ESP32 y ejecutar dos consultas --peer con
+fuente24V y drivers desenchufados. READY/ERROR y KNX hacia LED siguen después.
+Se indicó apagar el banco al cerrar; la confirmación de apagado no se recibió.

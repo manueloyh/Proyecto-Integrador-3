@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 #include "stm32f1xx.h"
 static RCC_TypeDef test_rcc;
 static GPIO_TypeDef test_a,test_b,test_c;
@@ -10,6 +11,9 @@ static TIM_TypeDef test_tim1,test_tim2;
 static DMA_TypeDef test_dma;
 static DMA_Channel_TypeDef test_channel5;
 static DBGMCU_TypeDef test_debug;
+static NVIC_Type test_nvic;
+#undef NVIC
+#define NVIC (&test_nvic)
 #undef RCC
 #undef GPIOA
 #undef GPIOB
@@ -40,6 +44,12 @@ static DBGMCU_TypeDef test_debug;
 #define NVIC_ClearPendingIRQ(irq) ((void)(irq))
 uint32_t SystemCoreClock=8000000u;
 void SystemCoreClockUpdate(void) {}
+/* This test isolates DALI; the PA3 backend has its own register-double test. */
+bool shb_pa3_init(uint32_t hz) { return hz==8000000u; }
+void shb_pa3_stop(void) {}
+void shb_pa3_poll(uint32_t now,uint32_t hz,uint32_t ready,uint32_t online) {
+    (void)now;(void)hz;(void)ready;(void)online;
+}
 #include "../../firmware/stm32/Platform/STM32F103/board.c"
 volatile ShbRtosStatus g_shb_rtos;
 volatile P3Adc g_p3_adc;

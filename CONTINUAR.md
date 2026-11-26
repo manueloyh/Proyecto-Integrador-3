@@ -1,8 +1,41 @@
 # Continuidad para el equipo y Codex
 
+> **Cierre147 — 25/11/2026:** usuario pide guardar el avance y retomar el26/11.
+> USB ESP32 confirmado y Gateway_Debug ejecutó las cuatro tareas con panic=0
+> después de corregir el perfil NVIC medido de3 bits. No se ejecutó la última
+> prueba: segunda lectura de reloj/contadores y enlace físico ESP32↔STM32.
+> No considerar probado el cableado ni las consultas --peer. READY/ERROR/KVT
+> físico y KNX hacia LED siguen pendientes. [Cierre y pasos para retomar](docs/reports/cierre-sesion-20261125.md).
+
+> **Resultado posterior a146,25/11/2026:** usuario devuelve panic=0 y cuatro
+> iterations no nulas {1322,1322,5296,796}, queue_full={0,0,0}, stack libre
+> {170,318,264,392} palabras. El bloqueo de prioridad anterior no aparece en
+> esta ejecución. DALI ready_mask=0, resultados {4,4}=IO_ERROR y fallos {5,5},
+> compatibles con el ensayo indicado sin alimentación DALI. Segunda muestra de
+> contadores, reloj tras corrección y peer físico aún pendientes. Ver
+> [lectura original](tests/results/gateway-arranque-bus-apagado-20261125.json).
+
+> **Bloqueo de arranque y corrección preparada (146, 25/11/2026):** usuario
+> confirma build CubeIDE Gateway_Debug con0 errores y .isr_vector/.text matched.
+> Al ejecutar: reloj8MHz, panic=1, iterations={0,0,0,0}; bt apunta a port.c:340.
+> Lecturas detenidas ucMaxPriorityValue=0xE0, ucMaxSysCallPriority=0x40 y
+> IRQ0 en0xE000E400=0xE0. Se prepara perfil explícito de3 bits para esta placa,
+> compartido por FreeRTOS y prioridades IRQ PA3/DALI. Pruebas de software y
+> enlace ARM aprobados; nueva carga y arranque físico pendientes. Ver
+> [diagnóstico y corrección](docs/firmware/prioridades-nvic.md).
+
+> **Estado del enlace (145, 25/11/2026):** usuario confirma `USB OK` con
+> `SHB-ESP32/1;GPIO27;38400;8N1;OD` en su WROOM-32/CP210x COM3 tras la corrección144.
+> Gateway_Debug incorpora un peer de diagnóstico PA3, con framing C/Python y
+> backend USART2 RX + TIM3/DMA TX open drain probados con dobles. Compilación
+> Cortex-M3 comprobada con Clang; build CubeIDE de la laptop y ensayo físico
+> pendientes. [Guía PA3](docs/firmware/enlace-pa3.md),
+> [evidencia](tests/results/pa3-diagnostico-software-20261125.json).
+> READY/ERROR, transporte KVT físico y KNX hacia LED siguen pendientes.
+
 > **Estado actual (141, 24/11/2026):** Gateway_Debug integra cuatro tareas FreeRTOS estáticas, tres colas, ADC y ejecutor DALI con TIM1/DMA y captura TIM2 CH3. J1/PA0 selecciona B1 y J2/PA1 selecciona A0 por inversión física solicitada; Local_Debug comparte el mapping. Núcleo, orquestación y backend aprobados con dobles; builds ARM/CubeIDE y regresiones aprobados. Falta ensayo físico del nuevo target; PA3/ESP32 y READY/ERROR siguen offline. [Guía RTOS](docs/firmware/rtos-principal.md), [ADR0006](docs/decisions/0006-tareas-y-ejecutor-dali.md), [reporte](tests/results/rtos-dali-integracion-software-20261124.json).
 
-**Trabajo actual:** ensayar Gateway_Debug en placa con OFF inicial, ready_mask=3, cuatro tareas y switches invertidos; registrar colas, stack y fallos. Después implementar half duplex PA3/ESP32 y contrato READY/ERROR con fixtures C/Python antes del ensayo KNX↔LED. La compuerta host no se fuerza abierta. Local_Debug/P3_Debug siguen de referencia.
+**Trabajo actual:** con146 cargado y tareas ya observadas, confirmar reloj y avance de las cuatro iterations. Después terminar debug/OpenOCD, retirar todas las alimentaciones para conectar ESP32 G27 a J7.2 y GND a J7.1. Alimentar STM32 primero y ESP32 después y consultar --peer dos veces desde el script del repositorio. Fuente24V y drivers permanecen desenchufados. READY/ERROR/KVT físico y la campaña KNX hacia LED siguen pendientes. Local_Debug/P3_Debug permanecen de referencia.
 
 **Cierre para sincronizar (142):** [sesión del24/11](docs/reports/cierre-sesion-20261124.md) resume selección local, mapping ETS y la integración RTOS publicada con esta entrega. La base0249502 fue revisada y se reutilizó selectivamente; no fusionarla para reemplazar el trabajo actual. Mapping básico cerrado; transporte PA3/ESP32, contrato READY/ERROR y ensayo del principal siguen pendientes.
 

@@ -1,5 +1,14 @@
 # SmartHome Bridge / SHBRIDGE V1.0 — Contexto maestro para Codex
 
+> **Cierre147 — 25/11/2026:** USB del ESP32 WROOM-32 confirmado por identidad.
+> Gateway_Debug se cargó y, tras corregir el perfil NVIC por máscara medida0xE0,
+> el usuario informó panic=0 y cuatro tareas ejecutadas. El diagnóstico PA3 está
+> implementado y probado en software, sin consulta física --peer todavía.
+> Por falta de tiempo se posterga la última prueba para el26/11. READY/ERROR,
+> transporte KVT físico y KNX hacia LED siguen pendientes. El perfil de3 bits
+> corresponde al módulo medido; no identifica por sí solo su fabricante/modelo.
+> Ver [cierre](../docs/reports/cierre-sesion-20261125.md) y [CONTINUAR](../CONTINUAR.md).
+
 > **Actualización de cierre142 — 24/11/2026:** entrega conjunta con selección/retención local y pote progresivo; J1/PA0→B1 y J2/PA1→A0 por montaje. Mapping ETS confirmado: A CH4=2/14/3 y B CH5=6/7/8 bajo0/0. Gateway_Debug integra cuatro tareas FreeRTOS estáticas, ADC y ejecutor DALI, con builds y pruebas de software aprobados. El target principal y la inversión aún necesitan ensayo en placa; PA3/ESP32 y READY/ERROR permanecen offline. [Cierre vigente](../docs/reports/cierre-sesion-20261124.md), [guía RTOS](../docs/firmware/rtos-principal.md) y [CONTINUAR](../CONTINUAR.md) prevalecen para el estado actual. Los apartados históricos conservan su alcance temporal.
 
 > **Actualización de cierre 2026-11-11:** banco P3 físico independiente en el proyecto CubeIDE existente, con OpenOCD externo y GDB Hardware Debugging. Un LCM-40DA, LED desconectado: scan, negativos/recuperación, asignación 0→1→0 y respuesta tras cortes aprobados por salidas del usuario; A queda en 0. RX secuencial TIM2 CH3 corrige capturas duales duplicadas. Ver [cierre](../docs/reports/cierre-sesion-20261111.md), [resultados](../tests/results/P3-UN-DRIVER-20261111.md) y bitácora 028 en adelante. B y coexistencia pendientes; osciloscopio reservado al compañero; iluminación/térmica y gateway V1/UART/B1 no validados por este banco. La arquitectura Python/KVT no cambió. La publicación de este cierre se solicita a main; los apartados anteriores conservan su alcance histórico.

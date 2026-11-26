@@ -10,3 +10,7 @@ define gateway_inputs
   p g_p3_pot
   p g_p3_adc
 end
+
+define gateway_peer_status
+  p g_shb_pa3
+end

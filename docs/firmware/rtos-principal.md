@@ -1,5 +1,14 @@
 # Firmware principal: cuatro tareas y ejecutor DALI
 
+Actualización147 del25/11/2026: el usuario cargó Gateway_Debug, detectó panic=1
+en la comprobación de prioridades de FreeRTOS y midió máscara NVIC0xE0. Con
+el perfil de3 bits de [la corrección146](prioridades-nvic.md), informó cuatro
+tareas ejecutadas y panic=0. La lectura se tomó en la etapa indicada con DALI
+apagado; ready_mask=0 y no se acredita actuación DALI del principal. PA3 dispone
+de un diagnóstico preparado, pendiente de consulta física. READY/ERROR/KVT y
+la aplicación KNX siguen offline. [Cierre vigente](../reports/cierre-sesion-20261125.md).
+El estado fechado24/11 a continuación es histórico.
+
 Estado del 24/11/2026, bitácora141. `Gateway_Debug` es una configuración nueva del proyecto CubeIDE existente. Se compiló y se probó su lógica con dobles; **todavía no se cargó ni verificó en placa**. El enlace físico ESP32↔PA3 y READY/ERROR siguen pendientes. No se declara KNX↔LED completo validado.
 
 ## Entradas y comportamiento

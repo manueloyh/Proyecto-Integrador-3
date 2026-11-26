@@ -68,7 +68,7 @@ def main():
         run([compiler.parent/('arm-none-eabi-objcopy'+suffix),'-O',fmt,elf,OUT/('shbridge_v1.'+extension)])
     report = {'target':'V1 CMSIS + FreeRTOS V11.1.0','flash':text+data,'reserved_ram':data+bss,
         'ram_uncommitted':20480-data-bss,'elf_sha256':hashlib.sha256(elf.read_bytes()).hexdigest(),
-        'status':'Compiled only. DALI/local enabled after verified startup OFF; host/PA3 offline. No HIL.',
+        'status':'Compiled only. DALI/local enabled after verified startup OFF; PA3 diagnostics enabled, host application offline. No HIL.',
         'configuration':hashlib.sha256((ROOT/'firmware/board_profile.h').read_bytes()).hexdigest(),
         'compiler':subprocess.check_output([str(compiler),'--version'],text=True).splitlines()[0],
         'sources':{p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},

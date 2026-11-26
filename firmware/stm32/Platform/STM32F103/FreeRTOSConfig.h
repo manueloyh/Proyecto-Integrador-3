@@ -1,6 +1,7 @@
 #ifndef FREERTOS_CONFIG_H
 #define FREERTOS_CONFIG_H
 #include <stdint.h>
+#include "irq_priority.h"
 extern uint32_t SystemCoreClock;
 void shb_board_panic(uint32_t reason);
 #define configUSE_PREEMPTION 1
@@ -23,11 +24,11 @@ void shb_board_panic(uint32_t reason);
 #define configUSE_16_BIT_TICKS 0
 #define configUSE_TRACE_FACILITY 0
 #define configUSE_NEWLIB_REENTRANT 0
-#define configPRIO_BITS 4
-#define configLIBRARY_LOWEST_INTERRUPT_PRIORITY 15
-#define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY 5
-#define configKERNEL_INTERRUPT_PRIORITY (15 << 4)
-#define configMAX_SYSCALL_INTERRUPT_PRIORITY (5 << 4)
+#define configPRIO_BITS SHB_IRQ_PRIORITY_BITS
+#define configLIBRARY_LOWEST_INTERRUPT_PRIORITY SHB_IRQ_LOWEST_PRIORITY
+#define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY SHB_IRQ_MAX_SYSCALL_PRIORITY
+#define configKERNEL_INTERRUPT_PRIORITY SHB_IRQ_RAW(configLIBRARY_LOWEST_INTERRUPT_PRIORITY)
+#define configMAX_SYSCALL_INTERRUPT_PRIORITY SHB_IRQ_RAW(configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY)
 #define INCLUDE_vTaskDelay 1
 #define INCLUDE_vTaskDelayUntil 1
 #define INCLUDE_uxTaskGetStackHighWaterMark 1

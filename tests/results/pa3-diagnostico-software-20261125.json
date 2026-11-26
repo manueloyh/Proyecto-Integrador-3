@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-25",
+  "base_commit": "ac3c4022c94c3aa16847674309deb2640ea61623",
+  "scope": "Diagnostic ESP32/STM32 PA3 only. Application session stays offline.",
+  "observed_by_user": {
+    "usb": "USB OK: SHB-ESP32/1;GPIO27;38400;8N1;OD",
+    "physical_pa3": "pending",
+    "physical_knx_dali": "pending"
+  },
+  "software": {
+    "python_root_tests": 28,
+    "native_firmware": [
+      "Bridge C/Python reference, lengths and corruption: 147 checks OK",
+      "Principal core: 53285 checks OK; ETS A/B, selection, bounded relative ramps, observations, KVT and feedback (simulated)",
+      "Executor/physical input mapping: 44 checks OK; synthetic gear only",
+      "PA3 register doubles: 451 checks OK",
+      "RTOS DMA/capture backend: 2065 checks OK; 256 responses, wrap, stale echo, timeout, overflow, idle release (register doubles)",
+      "Four production task bodies: 79430 checks OK; static allocation, mapping, local priority, TX_CON, backpressure, fault isolation (doubles)"
+    ],
+    "native_p3": {
+      "fade_output": "Addressed fade configuration: 86 checks OK; pair timing, DTR, readback, isolation and failures\n",
+      "adc_output": "41 ADC adapter checks passed; register doubles, no hardware\n",
+      "pot_output": "Progressive potentiometer ADC: 12481 checks OK; filtering, calibration, hysteresis and timing\n",
+      "local_output": "Local selection switches: 82 checks OK; independent retention, pot OFF, snapshots, failures and fade\n",
+      "output": "P3 native: protocol, 256 reply values, wrap/jitter, commissioning and injected failures OK\nChecks: 4442; fault positions: 200\n",
+      "capture_output": "P3 real target ISR/register doubles: 58000 checks OK; 256 values, wrap, polarity, equal CCRs, overcapture and recorded bad trace\n"
+    },
+    "compiler": "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)",
+    "source_hashes_match_native_reports": true,
+    "arm_compile_and_link": {
+      "compiler": "Clang 23.1.6 + LLD, Cortex-M3",
+      "elf_sha256": "0b5475b4c01b7f21857f9770d955732e5f1da812017bc155ad1ea71874f626d5",
+      "flash_bytes": 20216,
+      "reserved_ram_bytes": 13524,
+      "free_ram_bytes": 6956,
+      "heap_symbols_linked": false,
+      "cubeide_gcc_laptop_build": "pending",
+      "limits": [
+        "Installed GCC cannot start in this tool session (DLL relocation).",
+        "LLD used a temporary linker copy with MEMORY before ORIGIN and without GNU READONLY annotation.",
+        "One new Clang vendor warning suppressed for upstream FreeRTOS files only.",
+        "Verification ELF is not included in the source delivery. CubeIDE builds the acceptance image.",
+        "No flash, wiring, voltages, UART timing, stack high-water or hardware operation validated here."
+      ]
+    }
+  },
+  "expected_first_hardware_test": {
+    "power": "24V source and both drivers unplugged throughout. Wire with all USB disconnected.",
+    "connection": [
+      "ESP32 G27 -> J7.2",
+      "ESP32 GND -> J7.1"
+    ],
+    "power_order": "STM32 first, ESP32 USB second. Remove ESP32 USB before STM32 power.",
+    "query": "python esp32_bridge_probe.py --port COM3 --peer",
+    "clock_hz": 8000000,
+    "ready_mask_bus_off": 0,
+    "host_online": 0,
+    "rx_errors": 0,
+    "tx_errors": 0,
+    "note": "First tx_frames may be 0. A repeat should advance rx_frames and tx_frames."
+  },
+  "source_sha256": {
+    "firmware/esp32_bridge/main.py": "547e80d0b9db64bea974d60caefdb3350f679f08ffc111cdc1ad308d8ae046c9",
+    "firmware/stm32/App/Protocol/bridge_wire.c": "88b24879f97c89e77da1c092dca0ede8fb8b4baefc15d1ccbf51882c7e8e0f8d",
+    "firmware/stm32/App/Protocol/bridge_wire.h": "0b0a7a020d31283928091c7af4379c063ebf9f6c13efc8e5a879cc1aae837b21",
+    "firmware/stm32/Platform/STM32F103/board.c": "829656bca0ac73b192006012008dab07c3dff91e740b307848a599bef9ed9c87",
+    "firmware/stm32/Platform/STM32F103/board.h": "865901c691f01e211769934ac61a591a42204c41af41b5613761a9f649d4f4d8",
+    "firmware/stm32/Platform/STM32F103/host_pa3.c": "4de1a6d218c771c0c6fc3773f3659982f6859e666f8b104e48d98d68d66301a1",
+    "firmware/stm32/Platform/STM32F103/host_pa3.h": "529387bd93a2f075a67ffe8104b5c1d9186b7bdb196a21604e0285a3063f83da",
+    "software/esp32_bridge_probe.py": "4966d7a680da998c8659923e9b3d6b19552197ea2bb8f70caa8d2b6bf8ff6b52",
+    "software/esp32_bridge_wire.py": "8f49323bb27e184f813a441f19470572b3649f87677720bd41171ced8590a475",
+    "tests/firmware/test_bridge_wire.c": "9c36f79c9c8948f435e5eb44eb191ddce693efd39d15e72b16d212d624baf38c",
+    "tests/firmware/test_host_pa3.c": "8aba2715b235a4d7ad2129898c3ae08afd43d48205eea516efd74bbdaf46977b",
+    "tests/firmware/test_phy.c": "b005502f392a312acd915369aeeb8bd2a61009e88a31149db2ddcb035e0b624e",
+    "tests/unit/test_esp32_bridge.py": "ae5c8f8d451a72e2469b183e7cdeed5d41c8961502f30e756a08024338c7bbfe",
+    "tools/download_esp32_firmware.py": "51a4e7fa6687ed4ec816d008c068278b7ca2f21a48a8a7b26eca35d00293a39e",
+    "tools/build_firmware_v1.py": "2b465ef035b7fea4c3f555b9f9e7e6bc0a0c65619c7fbea5dce0e7f879258880",
+    "tools/test_firmware_core.py": "04b19b89d94df68394fc7c8533a4b3e3c78fee7015679af26d4e210e5f807803"
+  }
+}
