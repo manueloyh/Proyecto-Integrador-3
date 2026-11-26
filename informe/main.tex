@@ -2,17 +2,14 @@
 \documentclass[12pt,a4paper,oneside]{report}
 \input{configuracion/preambulo}
 \input{configuracion/datos}
+\hypersetup{pdftitle={\nombreProyecto\space-- \tituloInforme}}
 
 \begin{document}
 \hypersetup{pageanchor=false}
 \input{preliminares/portada}
 \pagenumbering{Roman}
 \hypersetup{pageanchor=true}
-\input{preliminares/resumen}
 \tableofcontents
-\listoffigures
-\listoftables
-\input{preliminares/glosario}
 \clearpage
 \pagenumbering{arabic}
 
@@ -30,7 +27,10 @@
 \input{capitulos/12_conclusiones}
 
 \bibliographystyle{ieeetr}
+\begingroup
+\raggedright
 \bibliography{bibliografia/referencias}
+\endgroup
 \appendix
 \input{anexos/documentacion}
 \input{anexos/esquematicos}

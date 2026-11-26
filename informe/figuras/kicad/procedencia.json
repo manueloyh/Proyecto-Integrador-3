@@ -71,8 +71,9 @@
       "mirrored": true
     },
     "pcb-3d.png": {
-      "sha256": "94eabe843543da245105a59495d8e3d7b45efebb4bd52ef4a21b72d752c84ace",
-      "kind": "KiCad 3D render; installed assembly not verified"
+      "sha256": "804ec33635b751f149245d6258046c8bb808cc81814a15b0914c5bd6ca830203",
+      "kind": "KiCad 3D render; installed assembly not verified",
+      "view": "orthographic top"
     }
   },
   "limits": "Design views, not assembly photographs or new electrical verification."

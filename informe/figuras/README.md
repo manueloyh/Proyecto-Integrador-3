@@ -8,10 +8,15 @@ mantener resolución suficiente y registrar placa, fecha y condiciones.
 Cada figura debe tener leyenda, referencia en el texto y procedencia. No usar
 capturas de una versión histórica para ilustrar una revisión distinta.
 
+El capítulo de montaje reserva dos fotos. Guardar la vista general como
+`montaje-vista-general.jpg` y el detalle del LED y su disipador como
+`montaje-detalle-led.jpg` en esta carpeta. Al recompilar, cada foto
+reemplaza automáticamente su recuadro.
+
 ## Exportaciones KiCad incorporadas
 
 `kicad/` contiene cuatro esquemáticos en PDF vectorial, las caras superior
-e inferior del PCB en PDF y una vista 3D en PNG de 1800 x 1200 píxeles.
+e inferior del PCB en PDF y un render 3D desde arriba en PNG.
 Están referenciados desde el capítulo 5 y el apéndice de esquemáticos.
 
 Origen: `hardware/kicad/SHBRIDGE1.0`, revisión seleccionada en el ADR 0001.
@@ -29,7 +34,8 @@ Se requiere `pdftoppm` en PATH o mediante `--pdftoppm`. Agregar `--render-3d`
 para regenerar también el PNG, que tarda más. Los originales temporales
 y las vistas de revisión quedan en `informe/build/kicad-export/`.
 
-Para la vista 3D se utiliza una sola de las variantes de U1, con zócalos y
+El render usa una proyección ortográfica superior con fondo transparente,
+recortada alrededor del PCB. Se muestra una sola variante de U1, con zócalos y
 pines SWD verticales (`YAAJ_BluePill_PinSockets_V_SWD_cp.wrl`). El script
 selecciona ese modelo en una copia temporal de la placa. Si falta el
 archivo, consultar `tools/restore_bluepill_models.py` para recuperarlo.

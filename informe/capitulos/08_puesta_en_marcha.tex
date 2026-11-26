@@ -2,9 +2,43 @@
 \chapter{Implementación física y puesta en marcha}
 \label{cap:montaje}
 \section{Montaje y configuración real}
-\pendiente{Registrar placa, componentes instalados, jumpers, alimentaciones,
-cableado, driver y LED mediante fotos identificadas. No inferir el montaje
-real únicamente de la BOM.}
+El banco de control local reúne la placa SmartHome Bridge, dos drivers
+LCM-40DA y sus cargas LED. Los drivers comparten el bus DALI. En la
+configuración ensayada, J1 controla el equipo A, J2 controla el equipo B
+y J3 ajusta el brillo de los canales encendidos~\cite{cierre_banco_nov19}.
+Para la demostración integrada añadimos un ESP8266 entre el PC y la
+STM32. El tramo hacia la STM32 usó UART \emph{half-duplex}.
+Las figuras~\ref{fig:montaje_general} y~\ref{fig:montaje_led} reservan
+la vista general y el detalle de montaje de los LED.
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{figuras/montaje-vista-general.jpg}{%
+  \includegraphics[width=0.93\linewidth,height=52mm,keepaspectratio]{montaje-vista-general.jpg}%
+}{%
+  \fbox{\parbox[c][40mm][c]{0.91\linewidth}{\centering
+    \textbf{Foto pendiente}\\[3pt]
+    Vista general del banco de ensayo\\
+    Placa, drivers, mandos locales y cableado}}%
+}
+\caption{Vista general del montaje del banco DALI.}
+\label{fig:montaje_general}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{figuras/montaje-detalle-led.jpg}{%
+  \includegraphics[width=0.93\linewidth,height=52mm,keepaspectratio]{montaje-detalle-led.jpg}%
+}{%
+  \fbox{\parbox[c][40mm][c]{0.91\linewidth}{\centering
+    \textbf{Foto pendiente}\\[3pt]
+    Detalle de un LED montado\\
+    Módulo, fijación y disipador}}%
+}
+\caption{Detalle del módulo LED y su fijación al disipador.}
+\label{fig:montaje_led}
+\end{figure}
+
 \section{Instrumentación y procedimiento}
 \pendiente{Documentar instrumentos, conexiones y secuencia reproducible.
 Resolver y registrar el método de medida del bus antes de agregar nuevas
@@ -13,5 +47,7 @@ capturas; las masas de los instrumentos pueden unir dominios separados.}
 \pendiente{Referenciar carga, ELF, perfil y comprobaciones previas de P3
 y Local\_Debug. Mantener las instrucciones operativas detalladas en anexos.}
 \section{Preparación del escenario con dos drivers}
-\pendiente{Confirmar direcciones, alimentación y disipación antes del ensayo
-conjunto. No asumir la dirección ni el estado inicial del segundo equipo.}
+El ensayo conjunto registró A en la dirección corta 0 y B en la 1,
+con diez respuestas válidas por equipo~\cite{banco_dali_dos}.
+Las observaciones del montaje durante la demostración se describen en
+la sección~\ref{sec:mediciones_banco}.

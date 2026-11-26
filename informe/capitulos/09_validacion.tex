@@ -2,23 +2,94 @@
 \chapter{Validación y resultados}
 \label{cap:validacion}
 \section{Método y condiciones de ensayo}
-\pendiente{Fijar revisión de código, equipo, montaje, instrumentos, método,
-criterio de aceptación y archivos de evidencia por ensayo.}
+Primero probamos el transporte KNX con ETS y KNX Virtual en el PC.
+En el banco físico usamos P3\_Debug para consultar y accionar los
+drivers LCM-40DA, y Local\_Debug para probar los mandos conectados a la
+placa. Verificamos las respuestas DALI mediante los registros del
+firmware y la actuación de los LED por observación. Los registros de
+cada ensayo conservan la configuración y las evidencias
+disponibles~\cite{ensayos_knx_nov,pruebas_p3_nov11,cierre_banco_nov19}.
 \section{Pruebas de software y transporte KNX}
-\pendiente{Resumir regresiones y pruebas KNX registradas, indicando su alcance.
-Una confirmación KNX de enlace no demuestra actuación DALI.}
+En el banco con KNX Virtual y ETS comprobamos que el adaptador del PC
+recibía las órdenes de encendido y apagado en \texttt{0/0/2} y
+publicaba ambos estados en \texttt{0/0/3}. Los registros permiten
+comprobar la dirección, el valor y la integridad de las tramas
+KVT. Este ensayo corresponde al adaptador del
+PC~\cite{ensayos_knx_nov}.
+
+En una ejecución falló la prueba de vencimiento del plazo de
+confirmación. Al repetir el grupo de sesión, pasaron las 25 pruebas.
+Una ejecución posterior de la batería completa dio 205 de
+205~\cite{cierre_banco_nov19}.
 \section{Direccionamiento y recuperación DALI}
-\pendiente{Usar el registro P3 del 11/11/2026: scan, cambio 0--1--0,
-retención tras los cortes informados, ausencia de bus y recuperación.}
+El 11 de noviembre, con un LCM-40DA, recorrimos las 64 direcciones
+cortas y obtuvimos una respuesta en la dirección 0. Cambiamos la
+dirección de 0 a 1 y luego la restauramos a 0. El driver respondió
+diez veces en cada verificación posterior a los cortes ensayados.
+Al quitar alimentación al bus, el firmware registró un error de
+transporte y no obtuvo respuestas. Tras restablecer la fuente,
+recibió diez respuestas válidas~\cite{pruebas_p3_nov11}.
+
+Luego ampliamos el banco a dos drivers en las direcciones 0 y 1.
+Cada uno respondió a las diez consultas dirigidas a su
+dirección~\cite{banco_dali_dos}.
 \section{Control local y regulación de iluminación}
-\pendiente{Separar ON/OFF observado de la verificación exacta de nivel.
-Conservar los antecedentes pedido 160/lectura 159 y pedido 180/lectura 176,
-sin adjudicar una causa todavía no demostrada.}
-\section{Caracterización eléctrica y térmica}
-\pendiente{Incluir tensiones y formas de onda medidas, condiciones de carga,
-temperaturas y sus incertidumbres. No reemplazar mediciones con cálculos nominales.}
-\section{Dos drivers e integración completa}
-\pendiente{Ejecutar y registrar coexistencia, control y recorrido KNX--DALI
-cuando el montaje y las interfaces estén disponibles.}
-\section{Cumplimiento de requisitos}
-\pendiente{Completar la matriz de aceptación y señalar los ensayos pendientes.}
+Probamos los dos interruptores con ambos drivers conectados. J1
+encendió y apagó el driver de dirección 0, y J2 hizo lo mismo con el
+de dirección 1. Con el potenciómetro de J3 observamos regulación
+progresiva en los canales encendidos. Las lecturas filtradas en los
+extremos fueron 28 y 2003 cuentas del ADC. El firmware quedó
+calibrado entre 30 y 2000 cuentas~\cite{cierre_banco_nov19}.
+
+En dos pulsos de nivel previos, pedimos 160 y leímos 159, y pedimos
+180 y leímos 176. La causa de esas diferencias quedó sin
+determinar~\cite{cierre_banco,cierre_banco_nov19}.
+La entrada directa acondicionada quedó sin ensayar con una señal externa.
+
+\section{Mediciones eléctricas y observación térmica}
+\label{sec:mediciones_banco}
+En el primer banco se registraron 3,3~V entre TP5 y TP6, en la
+alimentación lógica. Una captura posterior mostró actividad de
+transmisión en TP7, con retorno al nivel alto de reposo. La captura
+aporta evidencia cualitativa porque quedaron sin confirmar las
+condiciones de medida necesarias para cuantificar amplitudes y
+tiempos~\cite{pruebas_p3_nov11,captura_tp7}.
+
+En la demostración final medimos una tensión media de aproximadamente
+18~V entre los terminales \texttt{DALI\_A} y \texttt{DALI\_B}.
+En la interfaz con optoemuladores observamos pulsos con la forma
+esperada para la codificación Manchester.
+Durante el funcionamiento la placa no mostró calentamiento evidente.
+Los LED se calentaron levemente y las placas de disipación permitieron
+mantener el montaje en funcionamiento durante la demostración. La
+evaluación térmica fue cualitativa.
+
+\IfFileExists{evidencias/mediciones-dali.tex}{%
+  \input{evidencias/mediciones-dali.tex}%
+}{%
+  \pendiente{Adjuntar el registro de la lectura de 18~V y las capturas
+  Manchester con sus condiciones de medición, si se conservaron.}%
+}
+
+\section{Demostración integrada KNX--DALI}
+\label{sec:ensayo_integrado}
+En la demostración final usamos un ESP8266 como puente entre el PC y
+la STM32. El tramo entre ambos microcontroladores usó una UART
+\emph{half-duplex}. El cierre fue funcional e incluyó el recorrido
+de las órdenes hacia los drivers y el retorno de estados hacia KNX.
+
+\paragraph{Orden KNX hacia DALI.}
+\IfFileExists{evidencias/knx-a-dali.tex}{%
+  \input{evidencias/knx-a-dali.tex}%
+}{%
+  \pendiente{Adjuntar un extracto del log de la orden en ETS y la
+  actuación del driver DALI seleccionado.}%
+}
+
+\paragraph{Estado DALI hacia KNX.}
+\IfFileExists{evidencias/dali-a-knx.tex}{%
+  \input{evidencias/dali-a-knx.tex}%
+}{%
+  \pendiente{Adjuntar un extracto de la consulta y respuesta DALI y el
+  telegrama de estado recibido en el objeto KNX correspondiente.}%
+}

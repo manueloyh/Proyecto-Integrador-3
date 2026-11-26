@@ -2,8 +2,61 @@
 \chapter{Conclusiones y trabajo futuro}
 \label{cap:conclusiones}
 \section{Cumplimiento de objetivos}
-\pendiente{Redactar al cerrar los resultados. Responder a cada objetivo
-original con evidencia y límites explícitos.}
+Diseñamos y fabricamos la placa SHBRIDGE1.0 con entradas
+acondicionadas, fuente DALI propia con limitación de corriente y una
+interfaz para transmitir y recibir en el bus. La placa permitió
+alimentar el bus y comunicarse con dos drivers comerciales en el
+mismo montaje~\cite{lectura_esquematicos,banco_dali_dos}.
+
+Comprobamos la transmisión y la recepción de tramas Manchester al
+consultar los drivers. En el banco demostramos dos formas de control.
+Con los mandos físicos, la placa puede accionar y regular los canales
+de forma autónoma. Con el puente integrado, recibe órdenes de KNX
+Virtual y devuelve estados a ese entorno. La
+sección~\ref{sec:ensayo_integrado} describe ambos sentidos del
+intercambio~\cite{banco_dali_dos,cierre_banco_nov19}.
+
+Con esos ensayos cumplimos el objetivo general del prototipo en el
+banco. La entrada directa con señal externa quedó sin ensayar y la
+evaluación térmica fue cualitativa.
+
+Los esquemas, las fuentes de firmware y del adaptador KNX, las
+guías de banco y los registros de ensayo se conservan en el
+repositorio para reproducir las pruebas descritas en el
+capítulo~\ref{cap:validacion}.
 \section{Trabajo futuro}
-\pendiente{Priorizar las extensiones y tareas pendientes que surjan de la
-validación, separándolas de las funciones ya demostradas.}
+\paragraph{Implementación completa de KNX.}
+La ampliación de mayor impacto funcional sería conectar SmartHome
+Bridge directamente a una instalación KNX TP1, sin depender del PC
+para el transporte durante el funcionamiento. Es también la mejora
+más compleja, porque requiere incorporar la interfaz física, ejecutar
+la pila KNX en el equipo, configurar sus objetos de grupo desde ETS y
+validar el intercambio de órdenes y estados con dispositivos reales.
+
+\paragraph{Integración en una sola placa.}
+Una nueva revisión podría montar el STM32 directamente en el PCB e
+incorporar un ST-LINK para programación y depuración por SWD. Si se
+conserva el enlace PC--STM32, la revisión puede sacar TX y RX a pines
+separados, con una referencia de masa común. La placa también
+podría integrar una fuente aislada de 24~V y bornes para distribuir la
+alimentación de red de 220~V CA y la tierra de protección a los equipos
+del montaje. Esto reduciría el cableado externo. La integración
+requeriría diseñar y verificar la separación entre la red y los
+circuitos de baja tensión, las protecciones y la continuidad de la
+tierra de protección.
+
+\paragraph{Automatización residencial y acceso remoto.}
+Con una plataforma de mayor capacidad de procesamiento y memoria,
+SmartHome Bridge podría centralizar escenas, horarios y automatizaciones
+de la vivienda a partir de los estados y eventos de los dispositivos
+conectados. Una conexión opcional a la nube permitiría consultar
+estados y enviar órdenes a distancia mediante acceso autenticado.
+Los interruptores, el potenciómetro y las automatizaciones locales
+seguirían disponibles aunque se perdiera la conexión a Internet.
+
+\section{Mejoras del montaje de demostración}
+Para futuras demostraciones proponemos fijar la placa, los drivers y
+los LED a una base común, identificar cada canal y disponer los
+interruptores y el potenciómetro en una posición accesible. Un soporte
+para los LED y sus placas de disipación facilitaría ver los cambios
+de iluminación y repetir el montaje de forma consistente.

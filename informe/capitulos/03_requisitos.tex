@@ -1,16 +1,40 @@
 % !TeX root = ../main.tex
 \chapter{Requisitos y criterios de aceptación}
 \label{cap:requisitos}
-\section{Requisitos funcionales}
-\pendiente{Asignar identificadores estables a las funciones del anteproyecto:
-órdenes KNX, control DALI, entradas locales y política de arbitraje.}
-\section{Requisitos eléctricos, temporales y de interfaz}
-\pendiente{Definir magnitudes y límites con su fuente. Distinguir límites
-de componentes, parámetros elegidos y valores todavía por verificar.}
-\section{Errores y recuperación}
-\pendiente{Definir el comportamiento observable ante pérdida de bus,
-reinicio y datos inválidos. El contrato binario READY/ERROR permanece pendiente.}
-\section{Trazabilidad y aceptación}
-\pendiente{Construir una matriz requisito--ensayo--evidencia--estado.
-Cada aceptación necesita un umbral y un método anteriores a la conclusión.
-Los resultados y archivos concretos se incorporan al capítulo de validación.}
+
+\section{Control y monitoreo}
+Desde ETS se debe poder encender, apagar y regular cada driver DALI
+mediante las direcciones de grupo asignadas. En el sentido inverso,
+el sistema debe consultar el estado de cada driver y publicar el valor
+en el objeto KNX correspondiente. La aceptación consiste en seguir
+una orden hasta el equipo seleccionado y cotejar el estado mostrado en
+ETS con el que devuelve el driver~\cite{anteproyecto_shb}.
+
+El mando local debe funcionar con el PC desconectado. Cada interruptor
+debe accionar su canal de forma independiente, y el potenciómetro debe
+regular el nivel de los canales encendidos. También se debe verificar
+la respuesta a la entrada directa acondicionada. Con el enlace KNX
+activo, el ensayo debe confirmar la prioridad cuando coinciden una
+acción local y una de red sobre el mismo
+canal~\cite{anteproyecto_shb,adr_fw}.
+
+\section{Enlace y condiciones de funcionamiento}
+Para el tramo serie entre el puente ESP8266 y la STM32 elegimos
+UART \emph{half-duplex} con un hilo de datos compartido. La especificación
+KVT~v1 define las tramas en ambos sentidos. Los ensayos de enlace deben
+comprobar su integridad y verificar que el sistema
+descarte mensajes inválidos sin accionar los drivers. Quedan por
+definir el contrato de arranque y error y por verificar la recuperación
+tras un reinicio. Ante una pérdida del bus DALI, el controlador debe
+informar el error y recuperar la comunicación al restablecer la
+alimentación~\cite{adr_kvt,pruebas_p3_nov11}.
+
+La caracterización eléctrica requiere medir las alimentaciones bajo
+carga, la tensión diferencial del bus y la limitación de corriente de
+la fuente DALI. Las capturas se comparan con los niveles y tiempos de
+referencia, incluido el semibit nominal de $416{,}7~\mu$s. Para
+caracterizar el comportamiento térmico, se comparan las temperaturas
+bajo carga con los límites de los componentes
+~\cite{microchip_dali,ti_dali_ref}. El capítulo~\ref{cap:electronica}
+presenta los valores de diseño y los puntos de prueba. El
+capítulo~\ref{cap:validacion} recoge las mediciones y observaciones de banco.

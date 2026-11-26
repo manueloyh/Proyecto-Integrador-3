@@ -1,18 +1,16 @@
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
-\pendiente{Redactar al cerrar la validación: problema, solución, método,
-resultados cuantificados y límites. Este espacio no presenta como terminado
-el puente completo. Preparar también la versión en inglés si la entrega la requiere.}
+SmartHome Bridge es un prototipo que comunica KNX Virtual con un bus
+DALI físico y permite controlar la iluminación mediante mandos locales.
+Diseñamos una placa con STM32, fuente de bus propia, interfaz DALI y
+entradas acondicionadas. En la demostración final usamos un ESP8266
+como puente entre el PC y la STM32 mediante UART \emph{half-duplex}.
 
-\textbf{Palabras clave propuestas:} domótica, KNX, DALI, STM32, iluminación.
+Los dos drivers LCM-40DA compartieron el bus y cada uno respondió a
+las diez consultas dirigidas. Verificamos el mando local y mostramos
+el recorrido de las órdenes y los estados entre KNX y DALI.
+La observación térmica fue cualitativa y la entrada directa con
+señal externa quedó sin ensayar.
 
-\section*{Estado de este borrador}
-Este documento organiza el informe y comienza la redacción del diseño
-electrónico. Los valores calculados describen el circuito de la revisión
-SHBRIDGE1.0; no sustituyen mediciones de la placa. Las notas ``Por completar''
-son instrucciones de redacción y deben resolverse antes de la entrega.
-
-La referencia documental inicial es \texttt{\revisionFuentes}. Los ensayos
-disponibles corresponden a utilidades de banco y al control local con un
-driver; la integración física KNX--DALI, el segundo driver, la aceptación
-térmica y la regulación exacta de nivel conservan tareas abiertas.
+\textbf{Palabras clave}\par
+Domótica, KNX, DALI, STM32, iluminación.

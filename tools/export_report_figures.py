@@ -85,11 +85,18 @@ def render_board(cli, board):
         shutil.copyfile(board.with_suffix('.kicad_pro'), render_pcb.with_suffix('.kicad_pro'))
         staged = render_pcb.with_suffix('.png')
         run([cli, 'pcb', 'render', '--width', '1800', '--height', '1200',
-             '--quality', 'high', '--background', 'opaque', '--rotate', '35,0,25',
+             '--quality', 'high', '--background', 'transparent', '--side', 'top',
              '-o', staged, render_pcb])
         with Image.open(staged) as image:
             image.verify()
-        staged.replace(OUT / 'pcb-3d.png')
+        with Image.open(staged) as image:
+            bounds = image.getchannel('A').getbbox()
+            if bounds is None:
+                raise RuntimeError('Empty 3D render')
+            left, top, right, bottom = bounds
+            margin = 32
+            cropped = image.crop((left - margin, top - margin, right + margin, bottom + margin))
+            cropped.save(OUT / 'pcb-3d.png')
 
 
 def main():
@@ -148,7 +155,8 @@ def main():
     render = OUT / 'pcb-3d.png'
     if render.exists():
         figures[render.name] = {'sha256': hashlib.sha256(render.read_bytes()).hexdigest(),
-                                'kind': 'KiCad 3D render; installed assembly not verified'}
+                                'kind': 'KiCad 3D render; installed assembly not verified',
+                                'view': 'orthographic top'}
     if source_hashes() != before:
         raise RuntimeError('KiCad sources changed during export; review before using these figures')
     manifest = {'kicad': subprocess.check_output([args.kicad_cli, 'version'], text=True).strip(),

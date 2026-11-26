@@ -40,9 +40,10 @@ tectonic --synctex --keep-logs --keep-intermediates --outdir build main.tex
 | --- | --- |
 | `configuracion/datos.tex` | Título, integrantes, tutores, fecha y revisión documental. |
 | `configuracion/preambulo.tex` | Paquetes, tipografía y formato compartido. |
-| `preliminares/` | Portada, resumen y siglas. |
+| `preliminares/portada.tex` | Portada del informe. |
 | `capitulos/` | Un archivo por capítulo, numerado en orden de lectura. |
 | `figuras/` | Diagramas editables y figuras utilizadas. |
+| [EVIDENCIAS-PENDIENTES.md](EVIDENCIAS-PENDIENTES.md) | Espacios del informe, archivos esperados y tareas de cierre. |
 | `bibliografia/referencias.bib` | Bibliografía compartida. |
 | `anexos/` | Documentación de apoyo y reproducción. |
 
@@ -59,18 +60,19 @@ TX/RX, entradas, conectores y testpoints. Se basa en
 seleccionada por el ADR 0001. Incluye un diagrama vectorial y cálculos
 nominales explícitamente separados de las mediciones pendientes.
 
-El resto contiene el índice y consignas visibles **Por completar**, no
-capítulos terminados. Orden sugerido para continuar:
+El [registro de evidencias pendientes](EVIDENCIAS-PENDIENTES.md) indica
+dónde incorporar logs, fotos y datos de configuración. Orden sugerido
+para continuar:
 
-1. Confirmar los objetivos originales en el capítulo 1 y completar la matriz
-   de requisitos del capítulo 3.
+1. Revisar los objetivos y criterios de aceptación de los capítulos 1 y 3
+   al incorporar los ensayos de integración.
 2. Revisar el capítulo 5 contra los componentes instalados; agregar fichas
    primarias, tolerancias, PCB y justificaciones de dimensionamiento.
 3. Completar arquitectura y software desde sus fuentes actuales, separando
    P3, Local_Debug y V1. Mantener pendiente el contrato binario READY/ERROR.
-4. Poblar validación con evidencias existentes; dejar dos drivers, integración
-   completa, dimming exacto y aceptación térmica pendientes hasta ensayarlos.
-5. Cerrar discusión, conclusiones y resumen después de evaluar los objetivos.
+4. Incorporar los logs y mediciones de la demostración integrada a los
+   espacios reservados en el capítulo 9.
+5. Completar la discusión y el apéndice de reproducción con esos registros.
 
 ## Cómo editar y ampliar
 

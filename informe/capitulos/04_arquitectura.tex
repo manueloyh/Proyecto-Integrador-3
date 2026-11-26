@@ -2,14 +2,28 @@
 \chapter{Arquitectura del sistema}
 \label{cap:arquitectura}
 \section{Distribución de responsabilidades}
-La arquitectura objetivo asigna al PC el transporte y la adaptación de
-KNX. El STM32 interpreta telegramas, direcciones de grupo y tipos de dato,
-resuelve el arbitraje con las entradas locales y genera las operaciones
-DALI. Esta distribución no implica que la integración física completa
-ya esté validada.
+En el PC, KNX Virtual simula la instalación y KNXBridge adapta sus
+telegramas. En la demostración, un ESP8266 enlaza el PC con la STM32.
+En la arquitectura prevista, la STM32 interpreta las direcciones de
+grupo y los tipos de dato, arbitra entre las órdenes de red y los
+mandos locales, y genera las operaciones DALI.
 \section{Interfaces y flujo de información}
-\pendiente{Dibujar el recorrido PC--UART--STM32--DALI y las entradas locales.
-Identificar interfaces implementadas, propuestas y ensayadas.}
+Las órdenes y los estados recorren el enlace en sentidos opuestos.
+Entre el ESP8266 y la STM32, la UART \emph{half-duplex} usa una línea
+de datos compartida. Los interruptores y el potenciómetro entran
+directamente a la STM32.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+PC & \(\longleftrightarrow\) & ESP8266 &
+\(\overset{\text{\scriptsize UART half-duplex}}{\longleftrightarrow}\) & STM32
+ \(\longleftrightarrow\) bus DALI
+\end{tabular}
+\end{center}
+
+KVT~v1 define el transporte lógico de telegramas entre el software
+del PC y el firmware~\cite{adr_kvt}. La
+sección~\ref{sec:ensayo_integrado} describe el alcance de la demostración.
 \section{Decisiones y límites de integración}
 \pendiente{Relacionar los ADR con las decisiones de arquitectura. Separar
 el firmware objetivo, las utilidades P3 y Local\_Debug y cualquier trabajo
