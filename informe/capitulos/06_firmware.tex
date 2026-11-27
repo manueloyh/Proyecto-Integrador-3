@@ -2,6 +2,8 @@
 \chapter{Firmware del microcontrolador}
 \label{cap:firmware}
 
+Este capítulo documenta el perfil que se probó con la ESP32 y MicroPython el 26 de noviembre. La demostración con ESP8266 mencionada en otros capítulos corresponde a la configuración registrada por el equipo para esa presentación. Los parámetros y resultados de prueba de este capítulo se refieren al montaje con ESP32. \cite{firmware_validacion_pa3,firmware_validacion_knx}
+
 \section{Perfiles y criterios de diseño}
 
 El firmware debía controlar dos luminarias DALI de forma independiente, mantener el control local cuando la PC estuviera desconectada y responder a órdenes de KNX Virtual. La placa existente fijaba los pines disponibles y exponía una sola señal entre la STM32 y la ESP32. El diseño también debía respetar los tiempos de DALI mientras se atendían las entradas y el enlace serie.
@@ -16,7 +18,7 @@ Un bucle cooperativo también podía atender las entradas y los protocolos con m
 
 \section{Temporización y verificación DALI}
 
-El gateway conserva el reloj de 8\,MHz y la temporización probada en P3. DALI requiere semibits nominales de aproximadamente 417\,$\mu$s. El tick de FreeRTOS, de 1\,ms, es demasiado grueso para generarlos y además las tareas pueden ser interrumpidas. Se eligió temporizador y DMA para transmitir por PA8. Para recibir por PB10 se usa captura de flancos con TIM2 CH3. TIM2 CH4 programa el armado de la captura al finalizar la transmisión sin esperar a que vuelva a ejecutarse la tarea DALI. Se reutilizó la captura de un solo canal del banco, adecuada al pin de recepción de la placa. Esto reserva temporizadores y DMA, a cambio de desacoplar los tiempos de bit de la planificación de tareas. \cite{stm32_rm0008,firmware_banco,firmware_principal}
+El gateway conserva el reloj de 8\,MHz y la temporización probada en P3. DALI requiere semibits nominales de aproximadamente 417\,$\mu$s. El tick de FreeRTOS, de 1\,ms, es demasiado grueso para generarlos y además las tareas pueden ser interrumpidas. Se eligió temporizador y DMA para transmitir por PA8. Para recibir por PB10 se usa captura de flancos con TIM2 CH3. TIM2 CH4 programa el armado de la captura al finalizar la transmisión sin esperar a que vuelva a ejecutarse la tarea DALI. Se reutilizó la captura de un solo canal del banco, adecuada al pin de recepción de la placa. Esto reserva temporizadores y DMA, a cambio de desacoplar los tiempos de bit de la planificación de tareas. \cite{st_rm0008,firmware_banco,firmware_principal}
 
 Cada driver se inicializa por separado. Se solicita OFF, se comprueba el nivel observado y se consultan los límites y el estado antes de habilitar ese canal. La consigna, el nivel enviado y el nivel leído son estados distintos. Por ejemplo, enviar una trama de nivel indica que el firmware realizó la transmisión. Una consulta posterior permite verificar que el driver reporta el nivel esperado, considerando el fade. Las revisiones por canal evitan que una consulta anterior confirme una consigna más nueva. Con un fallo se invalida la observación del canal afectado y se reintenta su inicialización. La respuesta del driver es la evidencia disponible para el feedback KNX. La verificación del flujo luminoso requeriría una medición adicional. \cite{firmware_principal}
 

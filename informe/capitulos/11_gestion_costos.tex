@@ -2,8 +2,67 @@
 \chapter{Gestión del proyecto y costos}
 \label{cap:gestion}
 \section{Planificación y distribución del trabajo}
-\pendiente{Recuperar planificación inicial, responsabilidades y cambios
-relevantes a partir de registros del equipo.}
+El anteproyecto organizó el trabajo en etapas de diseño, fabricación,
+puesta en marcha, desarrollo e integración. Asignó el hardware a
+Manuel Oyharzabal, el firmware y el software a Hernán Ochoteco, y la
+simulación KNX, la integración y la validación a Agustina Crosa. El
+equipo compartió las tareas de revisión y
+documentación~\cite{anteproyecto_shb}.
+
+Tras recibir las placas, pasamos de verificar el direccionamiento y
+la recuperación con un driver a ensayar dos equipos y el mando local.
+Las pruebas separadas del bus DALI y de KNX Virtual sirvieron de
+referencia para la demostración integrada con el ESP8266
+~\cite{pruebas_p3_nov11,banco_dali_dos,cierre_banco_nov19,ensayos_knx_nov}.
+
 \section{Materiales y costos}
-\pendiente{Distinguir compras realizadas, materiales disponibles y estimaciones.
-Registrar moneda, fecha, cantidad, proveedor y evidencia de cada importe.}
+En el lote de cinco placas de JLCPCB (tabla~\ref{tab:costo_placas}),
+cada placa ensamblada costó USD~19,56 antes del envío y USD~27,09 con
+envío. Estos costos excluyen el módulo STM32 y la fuente externa de
+24~V~\cite{factura_jlcpcb_shb}. Para una revisión con ambos integrados,
+estimamos USD~25 por placa sin envío.
+
+\begin{table}[!htbp]
+\centering
+\caption{Desglose del pedido de cinco placas ensambladas.}
+\label{tab:costo_placas}
+\begin{tabularx}{0.85\textwidth}{@{}Yr@{}}
+\toprule
+Concepto & Importe (USD) \\
+\midrule
+Cinco placas ensambladas & 97,82 \\
+Envío & 47,61 \\
+Descuento de envío & $-10{,}00$ \\
+\textbf{Total del pedido} & \textbf{135,43} \\
+Componentes prepagados & $-3{,}70$ \\
+\textbf{Importe de la factura} & \textbf{131,73} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\subsection{Materiales del montaje}
+La tabla~\ref{tab:costo_montaje} reúne las compras adicionales al
+pedido de las placas~\cite{planilla_compras_shb}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Costos de los materiales comprados para el montaje.}
+\label{tab:costo_montaje}
+\begin{tabularx}{\textwidth}{@{}YYrrr@{}}
+\toprule
+Material & Proveedor & Cant. & Costo unitario & Subtotal \\
+\midrule
+LED Edison de 24 W & Tienda Montevideo & 1 & USD 11,00 & USD 11,00 \\
+Driver Mean Well LCM-40DA & Tienda Montevideo & 1 & USD 30,00 & USD 30,00 \\
+Plafón & Sodimac & 2 & UYU 151 & UYU 302 \\
+Placa de MDF & Plakards (Mercado Libre) & 1 & UYU 990 & UYU 990 \\
+Conector de cinco entradas WG5030 & Fivisa & 5 & USD 1,54 & USD 7,70 \\
+Caja estanca & NAF MF Shop (Mercado Libre) & 1 & UYU 231 & UYU 231 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Subtotal en USD}} & \textbf{USD 48,70} \\
+\multicolumn{4}{@{}l}{\textbf{Subtotal en UYU}} & \textbf{UYU 1\,523} \\
+\bottomrule
+\end{tabularx}
+\end{table}

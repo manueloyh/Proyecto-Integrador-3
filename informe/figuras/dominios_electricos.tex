@@ -1,20 +1,48 @@
 \begin{tikzpicture}[
-  block/.style={draw=azulInforme,rounded corners=2pt,align=center,
-    text width=30mm,minimum height=13mm,font=\small},
-  flow/.style={-{Latex[length=2mm]},thick,draw=azulInforme},
-  signal/.style={Latex-Latex,dashed,draw=azulInforme,thick}]
-\node[block] (mcu) at (0,0) {J5: 5 V\\Bluepill: 3,3 V};
-\node[block] (supply) at (8,0) {J4: 24 V\\D2 + U2};
-\node[block] (iso) at (4,-2) {U3 / U4\\TX / RX};
-\node[block] (bus) at (8,-2) {DALI\_A / DALI\_B\\J6 + interfaz física};
-\node[block] (lim) at (8,-4) {Q3 + R14\\Retorno limitado};
-\draw[signal] (mcu.south) |- (iso.west);
-\draw[signal] (iso.east) -- (bus.west);
-\draw[flow] (supply) -- node[right,font=\scriptsize] {DALI\_A} (bus);
-\draw[flow] (bus) -- node[right,font=\scriptsize] {DALI\_B} (lim);
-\node[align=center,font=\small,text width=34mm] at (0,-3.5)
-  {Referencia lógica:\\GND\_MCU};
-\node[align=center,font=\small,text width=34mm] at (4,-4)
-  {Referencia de fuente:\\GND\_DALI};
-\draw[flow] (lim.west) -- (5.8,-4);
+  block/.style={draw=azulInforme,fill=azulInforme!5,rounded corners=2pt,
+    align=center,text width=27mm,minimum height=10mm,font=\small},
+  terminal/.style={block,minimum height=25mm},
+  heading/.style={anchor=west,font=\small\bfseries,text=azulInforme},
+  wirelabel/.style={font=\footnotesize,inner sep=2pt,align=center},
+  power/.style={-{Latex[length=2mm]},thick,draw=azulInforme},
+  signal/.style={power,dashed}]
+
+\node[heading] at (0,0) {a) Alimentación de la lógica};
+\node[block] (usb) at (1.55,-0.85) {J5\\USB de 5 V};
+\node[block] (jp) at (7,-0.85) {JP7\\Puente de 5 V};
+\node[block] (logic) at (12.45,-0.85) {Bluepill (U1)\\Regula a 3,3 V};
+\draw[power] (usb) -- (jp);
+\draw[power] (jp) -- (logic);
+\node[wirelabel,anchor=east] at (14,-1.65) {Masa lógica \texttt{GND\_MCU}};
+
+\node[heading] at (0,-2.05) {b) Circuito de alimentación del bus DALI};
+\node[terminal] (source) at (1.55,-3.82) {Fuente externa\\de 24 V};
+\node[block] (reg) at (7,-3.17) {Protección D2\\Regulador U2};
+\node[block] (limit) at (7,-4.47) {Limitador\\Q3 + R14};
+\node[terminal] (gear) at (12.45,-3.82) {Driver DALI\\Equipo externo};
+\draw[power] (source.east |- reg.west) --
+  node[wirelabel,above] {J4.2 (+24 V)} (reg.west);
+\draw[power] (reg.east) --
+  node[wirelabel,above] {J6.1\\\texttt{DALI\_A}} (gear.west |- reg.east);
+\draw[power] (gear.west |- limit.east) --
+  node[wirelabel,below] {J6.2\\\texttt{DALI\_B}} (limit.east);
+\draw[power] (limit.west) --
+  node[wirelabel,below] {J4.1\\\texttt{GND\_DALI}} (source.east |- limit.west);
+
+\node[heading] at (0,-5.6) {c) Señales que cruzan entre dominios};
+\node[terminal] (mcu) at (1.55,-7.2) {Bluepill\\Dominio lógico};
+\node[block] (tx) at (7,-6.55) {Aislador U3\\Transmisión};
+\node[block] (rx) at (7,-7.85) {Aislador U4\\Recepción};
+\node[terminal] (phy) at (12.45,-7.2) {Interfaz física\\Bus DALI (J6)};
+\draw[signal] (mcu.east |- tx.west) --
+  node[wirelabel,above=2pt] {PA8 (TX)} (tx.west);
+\draw[signal] (tx.east) -- (phy.west |- tx.east);
+\draw[signal] (phy.west |- rx.east) -- (rx.east);
+\draw[signal] (rx.west) --
+  node[wirelabel,below=2pt] {PB10 (RX)} (mcu.east |- rx.west);
+
+\draw[power] (3.45,-9.1) -- (4.3,-9.1)
+  node[wirelabel,right=2pt] {Alimentación};
+\draw[signal] (8.2,-9.1) -- (9.05,-9.1)
+  node[wirelabel,right=2pt] {Señal};
 \end{tikzpicture}

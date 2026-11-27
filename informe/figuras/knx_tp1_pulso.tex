@@ -1,0 +1,24 @@
+\begin{tikzpicture}[
+  x=1.1cm, y=1cm,
+  every node/.style={font=\small},
+  traza/.style={line width=1pt},
+  guia/.style={thin, dashed, draw=black!45}]
+
+\node[anchor=east,align=right] at (-0.13,0) {Nivel\\de reposo};
+\draw[guia] (0,0) -- (10.2,0);
+\foreach \x in {0,3.4,6.8,10.2}
+  \draw[guia] (\x,-0.79) -- (\x,0.78);
+\foreach \x/\bit in {1.7/1,5.1/0,8.5/1}
+  \node[font=\small\bfseries] at (\x,1.07) {Bit \bit};
+
+\draw[traza] (0,0) -- (3.4,0) -- (3.4,-0.63) -- (4.54,-0.63)
+  -- (4.54,0.51)
+  .. controls (4.99,0.34) and (5.35,0.03) .. (6.8,0)
+  -- (10.2,0);
+
+\node[anchor=north] at (3.97,-0.78) {Caída activa};
+\node[anchor=west] at (4.82,0.62) {Compensación};
+\draw[{Latex[length=1.6mm]}-{Latex[length=1.6mm]},thin]
+  (6.8,-1.14) -- node[below] {$\approx 104\,\mu\mathrm{s}$} (10.2,-1.14);
+\draw[-{Latex[length=1.8mm]}] (0,-1.67) -- (10.2,-1.67) node[right] {$t$};
+\end{tikzpicture}

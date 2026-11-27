@@ -1,18 +1,214 @@
 % !TeX root = ../main.tex
 \chapter{Fundamentos y alternativas}
 \label{cap:fundamentos}
+
 \section{Control de iluminación y domótica}
-\pendiente{Presentar el caso de uso y las magnitudes de control.}
+Un protocolo de comunicación fija cómo se representan, transmiten e
+interpretan los mensajes. Las normas de KNX y DALI especifican esas
+reglas para que los equipos compatibles de distintos fabricantes
+puedan intercambiar órdenes y datos~\cite{knx_panorama,dali_norma}.
+
+En un sistema de iluminación automatizado, una entrada inicia una
+acción, el controlador decide cómo responder y el driver regula la
+energía que entrega a la luminaria. Un sensor de presencia, por
+ejemplo, puede iniciar la misma acción que un pulsador. El controlador
+también puede combinar esa entrada con un horario o con la luz natural
+disponible~\cite{knx_panorama,dali_sistemas}.
+
+Para evaluar cada acción conviene registrar tres magnitudes: la
+\emph{consigna} enviada al driver, el \emph{estado o nivel} leído en una
+consulta DALI y el \emph{efecto luminoso} observado en la carga. Un
+telegrama transmitido da evidencia de la orden. Una respuesta de estado
+informa el valor que reporta el equipo. Una medición de iluminancia, en
+lux, describe la luz que llega a un punto de medida. Una comparación de
+niveles con un luxómetro requiere mantener la posición del sensor, la
+geometría y la contribución de la luz ambiental.
+
 \section{KNX y entorno de desarrollo}
-\pendiente{Explicar direcciones de grupo, DPT, telegramas y el rol de
-ETS y KNX Virtual. Incorporar fuentes primarias y distinguir simulación de red física.}
+Una red KNX conecta sensores, mandos y actuadores para automatizar
+distintas funciones del edificio. Una escena de salida, por ejemplo,
+puede apagar las luces, bajar las persianas y ajustar la
+climatización. Los dispositivos que intervienen se vinculan por su
+función en la instalación~\cite{knx_panorama}.
+
+\subsection{Protocolo y bus KNX TP1}
+KNX define el formato de sus telegramas, su direccionamiento y el
+significado de los datos. Admite distintos medios de comunicación,
+como par trenzado, radio e IP. KNX TP1 es la variante cableada por
+par trenzado. La parte ISO/IEC~14543-3-6 especifica la capa física y
+la capa de enlace para ese medio~\cite{knx_panorama,iso_knx_tp,weinzierl_knx_tp}.
+
+En TP1, el mismo par polarizado lleva la alimentación de corriente
+continua para la electrónica de los nodos y los telegramas a
+9600~bit/s. La fuente de línea entrega alrededor de 30~V. Cada
+bit 0 provoca una caída breve de tensión, seguida por un pulso de
+compensación. Para un bit 1, la tensión permanece en el nivel de
+reposo. La figura~\ref{fig:knx_tp1_pulso} ilustra cómo esos pulsos
+se superponen a la continua~\cite{abb_knx_fuente,st_knx_tp,weinzierl_knx_tp}.
+
+\begin{figure}[!htbp]
+\centering
+\input{figuras/knx_tp1_pulso}
+\caption{Tensión entre los hilos del bus KNX TP1 para los bits 1, 0
+y 1. Traza idealizada a partir de la forma de onda de
+referencia~\cite{st_knx_tp}.}
+\label{fig:knx_tp1_pulso}
+\end{figure}
+
+La fuente de línea incorpora una bobina de desacoplamiento que deja
+pasar la continua y evita que la fuente amortigüe los pulsos. El
+nodo necesita un transceptor KNX para generar y detectar esas
+variaciones en el bus y convertirlas a niveles lógicos para el
+microcontrolador. También necesita una pila de comunicación que
+gestione cuándo transmitir en el medio compartido, el direccionamiento
+y los plazos de confirmación. Esas tareas son las que añade una
+conexión física a KNX TP1~\cite{abb_knx_fuente,st_knx_tp,weinzierl_knx_tp}.
+
+\subsection{Objetos, direcciones de grupo y tipos de dato}
+La dirección individual identifica al dispositivo dentro de la
+topología. Las direcciones de grupo enlazan sus objetos de comunicación
+según la función que comparten. Por ejemplo, un pulsador escribe en el
+grupo de mando de una luminaria y el objeto asociado del actuador
+interpreta esa operación. Otro grupo puede recibir el estado devuelto
+por el actuador. Las operaciones de grupo distinguen escritura, lectura
+y respuesta~\cite{knx_group_objects}.
+
+El tipo de dato del punto, o DPT (\emph{Datapoint Type}), define cómo
+interpretar el valor. DPT~1.001 representa un mando binario con
+\texttt{0} para apagado y \texttt{1} para encendido. DPT~5.001
+representa una escala de 0 a 100\,\% codificada en un octeto, con 0 y
+255 en los extremos. El significado se obtiene de la configuración
+de la dirección de grupo y sus objetos~\cite{knx_dpt}. Estos son
+ejemplos de semántica KNX. El mapeo final del prototipo debe fijar
+los objetos, direcciones y tipos de dato efectivos de cada canal.
+
+\subsection{ETS, KNX Virtual y el enlace con el controlador}
+ETS configura la topología, los parámetros y los enlaces entre objetos
+de grupo. KNX Virtual reproduce una instalación en software y ofrece
+una interfaz de túnel KNX/IP para conectar herramientas y clientes.
+Esto permite generar y observar telegramas de grupo con dispositivos
+virtuales en el banco de PC~\cite{knx_ets,knx_virtual}.
+
+KNXBridge es el adaptador del PC y está escrito en Python.
+Intercambia mensajes con KNX Virtual en formato cEMI, que representa
+indicaciones, solicitudes y confirmaciones de enlace. Para enviar
+una indicación al microcontrolador, el adaptador la convierte en
+un telegrama KNX TP lógico completo y lo encapsula en KVT~v1, el
+formato de transporte del proyecto. El telegrama conserva el origen,
+el destino, la operación, los datos y el byte de comprobación.
+El microcontrolador interpreta el contenido y decide la operación
+DALI~\cite{anteproyecto_shb,adr_kvt}.
+
 \section{DALI}
-\pendiente{Describir alimentación del bus, direccionamiento, Manchester,
-tramas, consultas, órdenes y niveles de regulación utilizados. Referenciar
-la documentación técnica aplicable sin afirmar certificación del prototipo.}
+En la serie IEC~62386, la parte~101 define los requisitos del
+sistema, la parte~102 los de los equipos que alimentan las luminarias
+y la parte~103 los de los dispositivos de control. Estas reglas
+permiten regular luminarias de forma individual o por grupo, recuperar
+escenas con niveles predefinidos y consultar estados. Con los
+dispositivos correspondientes, un sistema DALI también puede ajustar
+el color, responder a sensores de presencia o iluminancia y supervisar
+el alumbrado de emergencia~\cite{dali_norma,dali_sistemas,dali_diseno_iluminacion}.
+
+\subsection{Dispositivos y bus DALI}
+El controlador de aplicación toma decisiones y envía órdenes. Los
+equipos que reciben esas órdenes y suministran potencia a la fuente
+luminosa se denominan \emph{control gear}. En el banco, la placa
+SmartHome Bridge es el controlador e incorpora la fuente del bus.
+Los LCM-40DA cumplen la función de \emph{control gear}. La parte~207 de
+IEC~62386 trata los requisitos
+particulares para drivers de módulos LED~\cite{dali_roles,iec_dali_led}.
+
+El par DALI transporta órdenes y respuestas. Su fuente mantiene el
+nivel alto en reposo, típicamente a 16~V. Para transmitir, el circuito
+de salida toma corriente del bus y baja la tensión del par. La fuente
+limita esa corriente. La suma de las corrientes máximas de las fuentes
+de un bus es de hasta 250~mA. En nuestro montaje, la fuente del bus se
+destina a la señalización. Cada LCM-40DA tiene su propia alimentación
+y entrega la potencia a los LED. La sección~\ref{sec:fuente_dali}
+detalla el diseño de la fuente del
+bus~\cite{dali_guia,ti_dali_ref,meanwell_lcm40da}.
+
+La dirección corta de un driver va de 0 a 63. Una orden puede
+destinarse a un equipo, a un grupo o a todo el bus mediante difusión.
+En el banco se usaron las direcciones 0 y 1
+~\cite{dali_guia,cierre_banco_nov19}.
+
+\subsection{Manchester, tramas y consultas}
+A 1200 bit/s, un bit ocupa nominalmente $833{,}3~\mu$s y un semibit
+$416{,}7~\mu$s. En el bus DALI, cada bit Manchester cambia de nivel en
+el centro. El flanco ascendente representa un 1 y el descendente un
+0. La figura~\ref{fig:manchester_dali} muestra los dos bits aislados
+y una secuencia de ejemplo. En la unión de dos ceros aparece un
+flanco adicional que prepara el nivel alto del siguiente bit
+~\cite{microchip_manchester}.
+
+\begin{figure}[!htbp]
+\centering
+\input{figuras/manchester_dali}
+\caption{Codificación Manchester en el bus DALI. Los trazos representan
+los niveles alto y bajo y la duración nominal de los bits.}
+\label{fig:manchester_dali}
+\end{figure}
+
+La trama directa que usamos para comandar los drivers lleva dos
+octetos, uno de dirección y otro de datos o comando. Cuando la
+operación solicita una respuesta, la trama de retorno contiene un
+octeto de datos. Ambas incluyen condiciones de inicio y fin. El
+receptor distingue una respuesta válida de una trama mal formada
+o de la ausencia de respuesta~\cite{microchip_dali}.
+
+Una consulta dirigida puede devolver información como presencia,
+estado o nivel actual. El significado del octeto devuelto depende de
+la consulta. En el controlador, la capa física adapta niveles
+eléctricos entre el bus y la lógica. Los temporizadores y el firmware
+generan los semibits y reconstruyen el dato recibido. Esa separación
+permite evaluar por un lado la forma de onda y por otro el significado
+de la trama.
+
+\subsection{Nivel de arco y transición de brillo}
+La operación \emph{Direct Arc Power Control} (DAPC) envía una consigna
+de nivel al equipo. El valor 0 apaga, los códigos 1 a 254 representan
+niveles y 255 se reserva como \emph{MASK}. La curva logarítmica
+nominal se puede expresar como fracción del nivel máximo,
+\begin{equation}
+  P_{\mathrm{rel}}(n)=10^{3(n-254)/253},
+  \qquad n=1,\ldots,254 .
+  \label{eq:dali_curva_nominal}
+\end{equation}
+Por ejemplo, 128 corresponde a aproximadamente 3,2\,\% en esa curva.
+El código solicitado pasa además por los límites de nivel del driver.
+La duración de la transición depende del \emph{fade time} configurado.
+El porcentaje nominal de la curva expresa el nivel relativo de arco.
+La respuesta óptica del conjunto driver--LED se establece mediante
+medición~\cite{beckhoff_dali_curva,beckhoff_dali_dapc,meanwell_lcm40da}.
+
 \section{Drivers y cargas LED}
-\pendiente{Justificar selección del LCM-40DA, corriente de salida y
-necesidad de disipación del LED con las fichas exactas de los componentes.}
+Un driver de corriente constante ajusta su tensión de salida para
+mantener la corriente seleccionada dentro de su intervalo de
+operación. Para elegir la corriente de trabajo se comparan los
+escalones del driver con la corriente admisible del módulo LED y con
+su intervalo de tensión directa. Para dos cargas del mismo tipo,
+también interesa registrar la configuración de cada driver y las
+condiciones del montaje. Los LCM-40DA usados en el banco ofrecen
+control DALI y selección por interruptores DIP. El banco inicial
+documentó la selección de 350~mA
+~\cite{meanwell_lcm40da,cierre_banco,cierre_banco_nov19}.
+
+La potencia eléctrica del LED se estima como $V_F I_F$. Una parte
+sale como radiación y el resto se disipa como calor. El camino térmico
+incluye la unión del LED, el sustrato, la interfaz térmica, el
+disipador y el aire. Una caracterización del banco requiere identificar
+el módulo exacto, su límite de temperatura y el punto de medida que
+define el fabricante. La temperatura del disipador aporta contexto
+para la evaluación térmica, junto con la temperatura ambiente, la
+potencia y la duración del ensayo~\cite{ti_led_thermal}.
+
 \section{Alternativas y elección de la solución}
-\pendiente{Comparar opciones consideradas con criterios verificables:
-funcionalidad, disponibilidad, costo y complejidad de integración.}
+En KNX TP1, los pulsos se superponen a la tensión continua que
+alimenta la electrónica de los nodos. En nuestro montaje, el par
+DALI se usa para la comunicación. La fuente fija el nivel de reposo
+y la interfaz conmuta entre alto y bajo para formar los bits Manchester.
+Elegimos concentrar el diseño electrónico en la fuente y la interfaz
+del bus DALI. KNX Virtual nos permitió trabajar con las órdenes y los
+estados de KNX desde el PC. Dejamos la conexión a una línea física KNX
+TP1 para una ampliación del prototipo~\cite{anteproyecto_shb}.

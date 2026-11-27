@@ -95,12 +95,19 @@ def main():
         ",".join(str(b) for b in bytes.fromhex(v['hex'])) + "};" for v in control_vectors)+"\n")
     evidence.append(control_fixture)
     tests = sorted((ROOT / 'tests/firmware').glob('test_*.c'))
+    cmsis = ROOT / "firmware/stm32/Drivers/CMSIS"
     results = []
     for test in tests:
         exe = out / (test.stem + (".exe" if os.name == "nt" else ""))
         test_flags=[]
         if test.stem in ('test_phy','test_host_pa3','test_irq_priority'):
-            test_flags=['-DSTM32F103xB','-I',str(ROOT/'firmware/stm32/Drivers/CMSIS/Include'),'-I',str(ROOT/'firmware/stm32/Drivers/CMSIS/Device/ST/STM32F1xx/Include')]
+            # Register doubles use 32-bit ARM CMSIS headers on the native host.
+            # Keep -Werror for the project and treat the vendor headers as system includes.
+            test_flags = [
+                "-DSTM32F103xB",
+                "-isystem", str(cmsis / "Include"),
+                "-isystem", str(cmsis / "Device/ST/STM32F1xx/Include"),
+            ]
         command = [cc, *args.cc_arg, *flags, *test_flags, *map(str, sources), *[str(ROOT / "firmware/bench/p3" / n) for n in ("p3_pot.c","p3_commission.c","p3_protocol.c")], str(test), "-o", str(exe)]
         subprocess.run(command, check=True)
         result = subprocess.run([str(exe)], capture_output=True, text=True, timeout=30)

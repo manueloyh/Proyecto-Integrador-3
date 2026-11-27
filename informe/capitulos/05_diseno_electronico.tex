@@ -2,47 +2,37 @@
 \chapter{Diseño electrónico y dimensionamiento}
 \label{cap:electronica}
 
-\section{Criterios de diseño y revisión utilizada}
-La placa SHBRIDGE1.0 reúne un módulo Bluepill, tres entradas locales,
-la interfaz física DALI y una fuente propia para el bus. Este capítulo
-describe el circuito de las cuatro hojas activas: \texttt{01\_Inputs},
-\texttt{02\_MCU}, \texttt{03\_DALI\_Interface} y \texttt{04\_POWER}.
-La selección corresponde a la revisión recuperada del 7 de septiembre
-de 2026; una hoja histórica denominada \texttt{04\_DALI\_PSU} no integra
-esa jerarquía~\cite{lectura_esquematicos}.
-
-Las cuatro hojas se reproducen, sin el marco y con sus márgenes blancos
-recortados, en el apéndice~\ref{anexo:esquematicos}. Las figuras conservan
-el contenido vectorial exportado desde KiCad y permiten ampliar las
-referencias y los valores en el PDF.
-
-El análisis documental cotejó esquema, netlist y PCB: encontró
-55 componentes de esquema y 135 pads conectados con correspondencia de
-redes y valores~\cite{verificacion_inicial}. Este cotejo permite vincular
-los cálculos con una revisión concreta, pero no identifica por sí solo
-todos los componentes efectivamente soldados ni sus prestaciones medidas.
+\section{Criterios de diseño}
+La placa portadora SHBRIDGE1.0 reúne el módulo Bluepill (U1), tres
+entradas locales, la interfaz física DALI y la fuente del bus.
+Dividimos el esquemático en cuatro hojas según la función de cada
+bloque: entradas, microcontrolador, interfaz DALI y alimentación.
+Los cuatro esquemáticos del diseño se muestran en el
+apéndice~\ref{anexo:esquematicos}~\cite{lectura_esquematicos}.
 
 La separación de alimentaciones organiza el diseño: la lógica trabaja
 a 3,3 V y el bus se alimenta desde una fuente externa de 24 V.
-U3 y U4 transfieren las señales entre ambos dominios. La
-figura~\ref{fig:dominios} resume esta distribución; los siguientes
-apartados desarrollan los caminos de energía y de señal.
+La figura~\ref{fig:dominios} separa tres recorridos. En (a), J5
+alimenta la Bluepill, cuyo regulador interno genera 3,3 V. En (b),
+la corriente sale hacia el bus por \texttt{DALI\_A} y regresa por
+\texttt{DALI\_B}, Q3 y R14 hasta el negativo de la fuente de 24 V.
+En (c), U3 comunica las órdenes de la Bluepill al bus y U4 lleva
+las respuestas del bus a la Bluepill.
 
 \begin{figure}[htbp]
 \centering
 \input{figuras/dominios_electricos}
-\caption{Dominios eléctricos de SHBRIDGE1.0. Las flechas de alimentación
-indican el camino positivo; el retorno del bus atraviesa Q3 y R14.
-El bloque U3/U4 representa el cruce de señales entre dominios.}
+\caption[Alimentación y señales de SHBRIDGE1.0]{Alimentación y señales
+de SHBRIDGE1.0. El panel (b) muestra la conexión DALI de un driver
+como ejemplo.}
 \label{fig:dominios}
 \end{figure}
 
 \section{Alimentación del microcontrolador y dominios eléctricos}
 En el circuito previsto, J5 recibe 5 V por Micro-USB y JP7 conecta esa
-tensión al pin de 5 V del módulo Bluepill. La regulación a 3,3 V pertenece
-al módulo, representado como U1 en la carrier. Las líneas D+, D$-$ e ID
-de J5 no están conectadas; por ello, ese conector no implementa un enlace
-de datos con el PC.
+tensión al pin de 5 V del módulo Bluepill. U1 regula esa tensión a
+3,3 V. J5 se usa para alimentación. Sus líneas D+, D$-$ e ID quedan
+sin conexión.
 
 La alimentación del bus ingresa por J4.2, positivo de 24 V, y J4.1,
 \texttt{GND\_DALI}. No existe un camino de alimentación desde esos
@@ -100,12 +90,11 @@ Un modelo orientativo del umbral es
 \begin{equation}
  I_{\mathrm{lim}}\approx\frac{V_{\mathrm{BE,Q2}}}{R14}.
 \end{equation}
-Si se adopta $V_{\mathrm{BE,Q2}}=0{,}65$ V para el cálculo,
-$I_{\mathrm{lim}}\approx0{,}167$ A. El resultado depende de la tensión
-base--emisor, la temperatura y los componentes instalados; no expresa
-un límite medido o garantizado. Se utiliza el valor de 3,9 $\Omega$
-del PCB y de la netlist nueva, en lugar del valor histórico de
-3,92 $\Omega$ presente en otra netlist~\cite{lectura_esquematicos}.
+Con $V_{\mathrm{BE,Q2}}=0{,}65$ V, la corriente límite estimada es de
+0,167 A. Su valor real depende de la tensión base--emisor, la
+temperatura y los componentes instalados. El cálculo usa los
+3,9 $\Omega$ del diseño SHBRIDGE1.0. Una lista de conexiones archivada
+indicaba 3,92 $\Omega$~\cite{lectura_esquematicos}.
 
 Con esa misma hipótesis, la potencia en R14 sería
 \begin{equation}
@@ -196,19 +185,22 @@ un capacitor de 1 $\mu$F después de una resistencia serie de
 
 \begin{table}[htbp]
 \centering
-\caption{Componentes del acondicionamiento local. El jumper RC abierto
-retira el capacitor sin interrumpir la señal principal.}
+\caption{Componentes de las entradas locales.}
 \label{tab:entradas}
 \small
-\begin{tabularx}{\textwidth}{@{}lYYYY@{}}
+\begin{tabularx}{\textwidth}{@{}lYYYYl@{}}
 \toprule
-Canal & Pull-up 10 k/1 k & Serie 1 k & Selector / RC & Pin MCU \\
+Canal & Pull-up (10 k$\Omega$ / 1 k$\Omega$) & Serie (1 k$\Omega$) &
+Selector de pull-up & Jumper y capacitor & Pin MCU \\
 \midrule
-J1 & R1 / R2 & R3 & JP1 / JP2+C1 & PA0 \\
-J2 & R4 / R5 & R6 & JP3 / JP4+C2 & PA1 \\
-J3 & R7 / R8 & R9 & JP5 / JP6+C3 & PA4 \\
+J1 & R1 / R2 & R3 & JP1 & JP2 y C1 & PA0 \\
+J2 & R4 / R5 & R6 & JP3 & JP4 y C2 & PA1 \\
+J3 & R7 / R8 & R9 & JP5 & JP6 y C3 & PA4 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip
+\raggedright Al abrir el jumper del filtro se desconecta el
+capacitor y la señal sigue llegando al microcontrolador.
 \end{table}
 
 Un contacto seco cerrado conecta la entrada a masa y produce un nivel
@@ -235,14 +227,17 @@ La configuración de los selectores debe corresponder al tipo de entrada
 que se evalúe.
 
 \section{Conexiones del microcontrolador y puntos de prueba}
-La tabla~\ref{tab:pines} resume las conexiones funcionales de la carrier.
-J7 expone solamente recepción del host: su pin 1 es
-\texttt{GND\_MCU} y el pin 2 llega a PA3 mediante R20 de 1 k$\Omega$.
-R21 de 10 k$\Omega$ mantiene el reposo alto. Esta conexión es UART
-lógica de 3,3 V; no es una interfaz eléctrica KNX TP1 ni RS-232.
-PA2 permanece sin conexión funcional en la carrier, de modo que el
-retorno al host exige resolver la conexión física antes de validar
-la bidireccionalidad.
+La tabla~\ref{tab:pines} resume las conexiones de la placa portadora.
+En la placa actual, J7.1 es \texttt{GND\_MCU} y J7.2 llega a PA3
+(USART2 RX) mediante R20 de 1 k$\Omega$. R21 de 10 k$\Omega$ mantiene
+la línea en alto en reposo. En la demostración, el ESP8266 y la STM32
+se comunicaron por UART \emph{half-duplex}, con un hilo de datos
+compartido y una referencia de masa.
+
+El modo de un hilo del USART de la STM32F103 usa el pin TX para
+transmitir y recibir. Si se utiliza USART2 sin remapeo, ese pin es
+PA2~\cite{st_rm0008,st_stm32f103}. El pin usado en la demostración
+debe registrarse junto con la configuración del enlace.
 
 \begin{table}[htbp]
 \centering
@@ -255,8 +250,7 @@ Función & Pin STM32 & Conexión o recurso \\
 Entrada local 1/2/3 & PA0 / PA1 / PA4 & J1 / J2 / J3 \\
 DALI TX & PA8 & U3; recurso TIM1 CH1 \\
 DALI RX & PB10 & U4; recurso TIM2 CH3 remapeado \\
-Recepción del host & PA3 & J7, USART2 RX \\
-TX del host propuesto & PA2 & Sin conexión en la carrier \\
+Entrada serie en la placa & PA3 & J7.2, USART2 RX \\
 Depuración SWD & PA13 / PA14 & Acceso desde el módulo \\
 \bottomrule
 \end{tabularx}
@@ -264,8 +258,7 @@ Depuración SWD & PA13 / PA14 & Acceso desde el módulo \\
 
 \begin{table}[htbp]
 \centering
-\caption{Puntos de prueba de la revisión de PCB. Cada referencia de
-medida debe respetar el dominio correspondiente.}
+\caption{Puntos de prueba del PCB.}
 \label{tab:testpoints}
 \begin{tabularx}{\textwidth}{@{}llY@{}}
 \toprule
@@ -281,28 +274,29 @@ TP7 & DALI\_TX & Señal lógica de transmisión \\
 TP8 & DALI\_RX & Señal lógica de recepción \\
 \bottomrule
 \end{tabularx}
+\par\smallskip
+\raggedright La referencia de medida corresponde al dominio del
+punto de prueba.
 \end{table}
 
-\section{Diseño de PCB y verificaciones pendientes}
+\section{Diseño y verificación del PCB}
 La figura~\ref{fig:pcb_3d} muestra una representación del diseño con los
 modelos 3D disponibles. Sirve para ubicar el módulo, los conectores y las
 áreas del circuito; no documenta el estado de montaje de una placa física.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{kicad/pcb-3d.png}
-\caption[Representación 3D de la placa SHBRIDGE1.0]{Representación 3D
-de SHBRIDGE1.0 generada desde el PCB de trabajo en KiCad 10.0.6.
+\includegraphics[width=0.87\linewidth]{kicad/pcb-3d.png}
+\caption[Vista superior del modelo 3D de SHBRIDGE1.0]{Vista superior
+del modelo 3D de SHBRIDGE1.0 generada en KiCad 10.0.6.
 Para U1 se muestra un módulo Bluepill con zócalos y pines SWD verticales.
 La posición de los jumpers corresponde a la representación del diseño.}
 \label{fig:pcb_3d}
 \end{figure}
 
-La correspondencia documental entre esquema y PCB proporciona una base
-para localizar redes, componentes y puntos de prueba. Los testpoints son
-pads de la placa; no representan piezas adicionales de la BOM.
-El tab y el pin OUT del LM317 pertenecen a la salida del regulador,
-por lo que su cobre no debe interpretarse como masa.
+Dejamos puntos de prueba accesibles en el PCB para observar las
+alimentaciones y las señales de transmisión y recepción. El tab y el
+pin OUT del LM317 comparten la zona de cobre de salida del regulador.
 
 Las figuras~\ref{fig:pcb_superior} y~\ref{fig:pcb_inferior} muestran el
 cobre, la serigrafía y el contorno de cada cara. La vista inferior se
@@ -310,27 +304,176 @@ presenta mirando desde abajo. Las zonas se rellenaron para la exportación
 sin guardar cambios en el archivo del PCB. Estas vistas son de consulta
 para el informe y no constituyen archivos de fabricación.
 
-\begin{figure}[p]
+\subsection{Construcción y criterios de ruteo}
+La placa tiene un contorno nominal de $121 \times 95$ mm, medido entre
+los ejes del rectángulo de \texttt{Edge.Cuts}, y cuatro orificios de
+fijación no metalizados de 3,2 mm. El apilado define FR-4, 1,6 mm de
+espesor total y dos capas de cobre de 35 $\mu$m. El paquete de fabricación
+archivado informa $121{,}05 \times 95{,}05$ mm al incluir el trazo de
+0,05 mm del perfil~\cite{expediente_shb}.
+
+Dos capas permiten resolver las conexiones entre los módulos y las
+borneras, hacer cambios de cara en los cruces y conservar superficies
+de retorno en la cara inferior. La figura~\ref{fig:pcb_superior} muestra
+las entradas junto a J1--J3, el módulo en el centro y la etapa DALI
+junto a J4 y J6. En la cara inferior, las zonas separadas ofrecen
+retornos para cada dominio sin requerir capas de plano internas.
+La tabla~\ref{tab:pcb_reglas} resume las clases del proyecto. El ancho
+de 0,80 mm reduce la resistencia serie del recorrido de potencia DALI;
+0,25 mm facilita la conexión de las señales y de las ramas de menor
+corriente. El PCB incluye un tramo de 0,25 mm en \texttt{GND\_DALI}.
+La separación de cobre al borde configurada es de 0,50 mm.
+
+\begin{table}[htbp]
 \centering
-\includegraphics[width=0.94\linewidth]{kicad/pcb-superior.pdf}
+\caption{Clases de red del PCB.}
+\label{tab:pcb_reglas}
+\begin{tabularx}{\textwidth}{@{}lrrY@{}}
+\toprule
+Clase & Pista (mm) & Separación (mm) & Aplicación \\
+\midrule
+Default & 0,25 & 0,20 & Entradas locales, UART y señales lógicas DALI \\
+MCU\_POWER & 0,50 & 0,20 & Alimentaciones de 5 V y 3,3 V \\
+DALI\_POWER & 0,80 & 0,25 & Entrada de 24 V, par DALI y retorno de potencia \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Separación entre dominios}
+El retorno de la lógica ocupa una zona \texttt{GND} en \texttt{B.Cu}.
+El retorno \texttt{GND\_DALI} tiene zonas propias en ambas caras. La
+zona \texttt{DALI\_A} en \texttt{F.Cu} amplía el cobre conectado al
+terminal de salida de U2 y ayuda a repartir su calor. Entre los lados
+de entrada y salida de U3/U4, un área de restricción en ambas capas
+excluye pistas, vías y rellenos de cobre. El cruce de señales se
+realiza por los encapsulados de los aisladores~\cite{ti_isom8110}.
+
+En el diseño del PCB, las separaciones mínimas registradas entre
+dominios fueron de aproximadamente 2,16 mm en la cara superior y
+1,61 mm en la inferior. Entre pads enfrentados del aislador se
+registraron 4,5 mm~\cite{expediente_shb}.
+La evaluación del aislamiento del conjunto también depende de las
+fuentes, el montaje y las condiciones de uso.
+
+\subsection{Componentes y montaje documentado}
+En el banco se registró un módulo Bluepill colocado en la placa portadora,
+la alimentación lógica por el depurador con J5 sin cable y JP7 abierto,
+la entrada de 24 V por J4 y el bus DALI por J6. Los ensayos del 16 y 17 de
+noviembre registran dos drivers en el mismo bus, A en dirección 0 y B en
+dirección 1, y el control con los switches conectados a J1 y J2.
+El expediente identifica los drivers del banco como Mean Well LCM-40DA.
+La ficha de Mean Well documenta su selección de corriente de salida y
+la interfaz DALI~\cite{banco_shb_20261119,meanwell_lcm40da}.
+
+La placa prevé seis borneras de dos vías y paso de 5,08 mm para
+J1--J4, J6 y J7. La referencia compatible documentada es Phoenix
+Contact 1715721~\cite{expediente_shb,phoenix_1715721}. La BOM de
+compra lista dos zócalos LXWCONN de 20 posiciones a 2,54 mm, SCK1
+y SCK2, sobre las dos filas de U1, y el receptáculo Micro-USB Molex
+1050170001 para J5~\cite{bom_shb,molex_105017}. El registro de banco
+acredita las conexiones usadas. La identificación comercial de las
+borneras y los zócalos queda limitada a la documentación de diseño
+y compra.
+
+\begin{table}[htbp]
+\centering
+\caption{Referencias de diseño de los semiconductores y criterios de consulta.}
+\label{tab:pcb_semiconductores}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Ref. & Componente de diseño o compra & Parámetro consultado \\
+\midrule
+U1 & Bluepill con STM32F103C8T6 previsto &
+La ficha de ST especifica 2,0 a 3,6 V para la alimentación digital
+del microcontrolador~\cite{st_stm32f103}. \\
+U2 & TI LM317DCYR, SOT-223 &
+Referencia ajustable y salida común al pin OUT y al
+tab~\cite{ti_lm317}. \\
+U3/U4 & TI ISOM8110DFGR, SOIC-4 &
+CTR de 100 a 155\% a $I_F=5$ mA y $V_{CE}=5$ V. El punto de
+ensayo difiere del punto nominal de recepción~\cite{ti_isom8110}. \\
+U5 & Nexperia PSSI2021SAY,115, SOT-353 &
+Corriente programada con R19. La ficha da aproximadamente
+1,12 mA para 560 $\Omega$ en régimen de regulación~\cite{nexperia_pssi}. \\
+D2 & Diodes Inc. 1N5819HW-7-F &
+Schottky de 40 V de tensión inversa repetitiva~\cite{diodes_1n5819}. \\
+D3 & onsemi DF10S en la lista de compra &
+La hoja de interfaz identifica DF10S1. El encapsulado, fabricante y
+orden de pads deben corresponder a la pieza de
+montaje~\cite{onsemi_df10s,onsemi_df10s1}. \\
+D4 & onsemi BZX84C3V0LT1G, SOT-23 &
+$V_Z$ de 2,8 a 3,2 V a 5 mA. El umbral real depende de la
+corriente y de las demás caídas de la cadena~\cite{onsemi_bzx}. \\
+Q2--Q4 & Diodes Inc. FMMT620TA, SOT-23 &
+La ficha especifica 80 V de $V_{CEO}$ y 625 mW en régimen
+permanente en el montaje de ensayo del fabricante~\cite{diodes_fmmt620}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La documentación recuperada deja sin identificar por marcado el puente D3
+y los transistores del lote ensayado. El candidato NSS1C201LT1G tiene
+su propia ficha y condiciones térmicas~\cite{onsemi_nss}. Los cálculos
+que siguen se refieren a los valores del esquema y la BOM histórica.
+
+\subsection{Tolerancias y márgenes de diseño}
+La BOM de compra especifica R10, R11, R14 y R19 al 1\%.
+Para la ecuación~\ref{eq:lm317}, la hoja de TI indica
+$V_{\mathrm{ref}}$ de 1,20 a 1,30 V dentro de sus condiciones de
+regulación e $I_{\mathrm{ADJ}}$ típico de 50 $\mu$A y máximo de
+100 $\mu$A~\cite{ti_lm317}. Con resistencias nominales, el valor
+calculado es 18,60 V. Combinando extremos de resistencias y referencia,
+y usando 0 a 100 $\mu$A como hipótesis para el término de ajuste,
+se obtiene un intervalo de cálculo de 17,37 a 19,87 V entre
+\texttt{DALI\_A} y \texttt{GND\_DALI}.
+
+Con 24 V nominales y una caída de 0,45 V tomada como hipótesis para D2,
+en el extremo de salida de 19,87 V quedan unos 3,68 V entre entrada
+y salida de U2. Esto deja 0,68 V frente a los 3 V mínimos de la
+condición de caracterización citada. Los 0,45 V corresponden al
+máximo de ficha a 1 A y 25~$^\circ$C~\cite{diodes_1n5819}. El
+margen real depende de la tolerancia de la fuente, la carga y la
+temperatura. R11 aporta unos 5,21 mA al punto nominal. La carga
+mínima de U2 depende de su diferencial de entrada y salida, por lo
+que interesa comprobar también la regulación con el bus descargado.
+
+Para el limitador, mantener $V_{\mathrm{BE,Q2}}=0{,}65$ V y variar
+solo R14 al 1\% da aproximadamente 165 a 168 mA. La variación de
+$V_{\mathrm{BE,Q2}}$ con corriente y temperatura queda fuera de ese
+intervalo. Los 0,108 W nominales de R14 representan el 43\% de los
+0,25 W de la referencia de compra antes de aplicar reducción térmica.
+Si la salida del regulador se mantiene alrededor de 18,6 V con el
+bus a tensión diferencial casi nula y el limitador a 167 mA,
+Q3 podría disipar cerca de 3 W de forma instantánea. La comparación
+con la ficha del FMMT620 exige considerar el área segura de operación,
+la duración y repetición de pulsos y el cobre disponible. Para U2,
+un diferencial de 5 V a 170 mA representa 0,85 W. Son escenarios
+de cálculo para interpretar las mediciones térmicas, no resultados de banco.
+
+En recepción, los 1,12 mA nominales de U5 se comparan con la corriente
+de aproximadamente 1 mA que requiere R18 al llevar PB10 cerca de
+masa. El resultado depende de la transferencia de U4 a baja corriente.
+La tolerancia de R19 aporta solo una parte de la dispersión. El
+margen de detección también depende de la caída en D3, del zener a esa
+corriente y de la tensión mínima para que U5 regule. La verificación
+de niveles del bus y de PB10 pertenece al
+capítulo~\ref{cap:validacion}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[height=0.50\textheight]{kicad/pcb-superior.pdf}
 \caption[PCB visto desde la cara superior]{PCB visto desde la cara
 superior: F.Cu, F.Silkscreen y Edge.Cuts. Exportación vectorial con cobre
 en gris y serigrafía en negro de la revisión de trabajo SHBRIDGE1.0.}
 \label{fig:pcb_superior}
 \end{figure}
 
-\begin{figure}[p]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.94\linewidth]{kicad/pcb-inferior.pdf}
+\includegraphics[height=0.50\textheight]{kicad/pcb-inferior.pdf}
 \caption[PCB visto desde la cara inferior]{PCB visto desde la cara
 inferior: B.Cu, B.Silkscreen y Edge.Cuts. La exportación se refleja
 horizontalmente para representar la observación desde ese lado.}
 \label{fig:pcb_inferior}
 \end{figure}
-
-\pendiente{Incorporar dimensiones, justificación de capas,
-criterios de ruteo, separación entre dominios y revisión final ERC/DRC.
-Confirmar conectores y componentes montados. Agregar fichas primarias de
-los componentes efectivamente instalados, tolerancias y márgenes de diseño.
-Las mediciones eléctricas y térmicas se presentan en el
-capítulo~\ref{cap:validacion}, evitando duplicar sus resultados aquí.}
