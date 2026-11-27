@@ -127,5 +127,53 @@ class BridgeFrames(unittest.TestCase):
             self.assertEqual(response, [expected])
 
 
+    def test_gpio_mode_must_not_disconnect_uart_output(self):
+        # ESP-IDF gpio_output_enable() selects ordinary GPIO output. Pin.init
+        # calls it, so doing it after UART setup disconnects UART TX from G27.
+        for operation, peer_reply in ((2, False), (2, True), (3, False), (3, True)):
+            with self.subTest(operation=operation, peer_reply=peer_reply):
+                state = {"route": None, "open_drain": False}
+
+                class FakeClock:
+                    now = 0
+                    def ticks_ms(self): return self.now
+                    def ticks_diff(self, left, right): return left - right
+                    def sleep_ms(self, duration): self.now += duration
+
+                class FakePin:
+                    OPEN_DRAIN = 7
+                    PULL_UP = 1
+                    def __init__(self, pin, mode, *, pull, value):
+                        self.level = value  # A released, pulled-up isolated pad.
+                        state["route"] = "gpio"
+                        state["open_drain"] = mode == self.OPEN_DRAIN
+                    def value(self): return self.level
+
+                class FakeUART:
+                    def __init__(self, *args, **kwargs):
+                        self.buffer = bytearray()
+                        state["route"] = "uart"
+                    def read(self, length=None):
+                        length = len(self.buffer) if length is None else length
+                        data = bytes(self.buffer[:length])
+                        del self.buffer[:length]
+                        return data or None
+                    def write(self, data):
+                        if state["route"] == "uart" and state["open_drain"]:
+                            self.buffer.extend(data)
+                            if peer_reply:
+                                self.buffer.extend(encode(operation | 0x80, 1, 2, b"reply"))
+                        return len(data)
+                    def txdone(self): return True
+
+                with patch.dict(sys.modules, {"machine": types.SimpleNamespace(UART=FakeUART, Pin=FakePin),
+                                              "time": FakeClock()}):
+                    response = Parser().feed(app.Bridge().exchange((operation, 1, 2, bytes(range(41)) if operation == 3 else b"")))
+                expected = (operation | 0x80, 1, 2, b"reply") if peer_reply else (0xe2, 1, 2, b"\x04")
+                self.assertEqual(response, [expected])
+                self.assertTrue(state["open_drain"])
+                self.assertEqual(state["route"], "uart")
+
+
 if __name__ == "__main__":
     unittest.main()

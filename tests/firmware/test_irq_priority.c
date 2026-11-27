@@ -19,6 +19,8 @@ int main(void) {
     CHECK(((5u << 4) & ~measured_mask)!=0);
     CHECK(((5u << 4) & measured_mask)==0x40);
     CHECK(configPRIO_BITS==3);
+    /* The preemptible diagnostic callback must actually be enabled. */
+    CHECK(configUSE_IDLE_HOOK==1);
     CHECK(configMAX_SYSCALL_INTERRUPT_PRIORITY==0xa0);
     CHECK(configKERNEL_INTERRUPT_PRIORITY==0xe0);
     CHECK((configMAX_SYSCALL_INTERRUPT_PRIORITY & ~measured_mask)==0);

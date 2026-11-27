@@ -1,5 +1,9 @@
 # SHBRIDGE V1 — Arquitectura de sistema y contrato de implementación STM32
 
+> Estado158: READY/KVT y control normal de ambas luces aceptados. [ADR0008](../decisions/0008-dimming-mantenido-knx-virtual.md) define el modo mantenido explícito para el demo; ETS sigue16pasos. La propuesta157 de100% en ETS fue descartada al inspeccionar opciones reales. Ver reporte158.
+
+> Actualización157: B1 se concreta en [ADR0007](../decisions/0007-ready-error-kvt-pa3.md), perfil READY/ERROR y KVT sobre PA3. Los payloads y límites de ese ADR prevalecen sobre la reserva histórica de este documento. Switching físico A/B probado; dimming completo ETS100% pendiente.
+
 > Actualización141 (24/11/2026): [ADR0006](../decisions/0006-tareas-y-ejecutor-dali.md) y [guía RTOS](../firmware/rtos-principal.md) describen el target compilado de cuatro tareas, ejecutor DALI y asignación física J1→B/J2→A. El esquema histórico de TOGGLE/bandas/pines no reemplaza esas decisiones. PA3/ESP32 y READY/ERROR siguen pendientes.
 Revisión A · 2026-11-09 · Base de código: `main` / `130f46f`.
 

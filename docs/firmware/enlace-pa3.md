@@ -1,5 +1,17 @@
 # Enlace de diagnóstico ESP32 y STM32 por PA3
 
+> Estado158: READY/ERROR y KVT operativo; switching A/B y dimming/STOP confirmados por el usuario. [Guía](knx-virtual-serial.md) y [política de botones ADR0008](../decisions/0008-dimming-mantenido-knx-virtual.md). Puente indefinido activo; no lanzar otro dueño de COM6. Las notas de pendientes siguientes son históricas.
+
+> Estado157: op03/83 transporta KVT con control READY/ERROR según [ADR0007](../decisions/0007-ready-error-kvt-pa3.md); op02 conserva diagnóstico. Ya cargado en ambas placas; switching A/B confirmado. [Guía](knx-virtual-serial.md). Dimming completo pendiente de paso ETS100%.
+
+> **Estado156,26/11/2026:** diagnóstico físico aceptado con timeout normal250ms. Se cargó Gateway_Debug corregido:24solicitudes/respuestas sin errores;20mediciones PC de82–101ms y dos probes después de reiniciar ESP32. El escaneo de pilas se mueve de Task_DALI al idle (una pila/250ms) para evitar demorar Task_KNX. No se cambia baudrate ni ventana ESP32. [Reporte156](../../tests/results/pa3-latencia-corregida-20261126.json). READY/ERROR/KVT y sesión KNX siguen pendientes. Los estados fechados anteriores conservan su alcance histórico.
+
+> Resultado155,26/11/2026: enlace bidireccional observado con tres respuestas STM1 en591–677ms al usar una ventana de2s solo en RAM ESP32. El timeout normal250ms todavía falla; no declarar aceptada esa configuración. Flash Gateway_Debug matched, cuatro tareas avanzando, panic0. Falta perfilar la latencia y el error RX inicial. [Reporte155](../../tests/results/pa3-swd-latencia-20261126.json).
+
+> Investigación152,26/11/2026: USB COM6 y archivos de la ESP32 verificados. El primer peer causa3 se repitió sin aislamiento confirmado; el usuario aclara que G27 aún tenía cable. Se aplica corrección ESP32 Pin antes de UART porque el orden anterior desconecta TX de la matriz GPIO (observado198→256). No se cambian STM32, baudrate, framing ni ventanas. Después de confirmar G27 libre, la corrección en RAM pasó tres ensayos y main.py quedó actualizado/verificado. Dos --peer aislados posteriores pasaron el eco y terminaron en el timeout esperado del STM32 ausente. Retomar ahora la reconexión; peer STM32 aún pendiente. [Detalles](../../firmware/esp32_bridge/README.md).
+
+> Actualización150,26/11/2026: reloj y avance de cuatro tareas confirmados148; control local autónomo de ambos drivers y nuevo sentido horario aceptados149–150. El diagnóstico PA3 es ahora el siguiente ensayo. Todavía no se recibió salida --peer. Las notas de pendientes de cierre147 y de paquetes/parches siguientes son antecedentes.
+
 Estado al cierre147: el usuario informó ejecución de las cuatro tareas y panic=0
 con la corrección146. La segunda muestra de contadores y las consultas --peer
 no se ejecutaron por falta de tiempo. No hay aceptación física del enlace PA3.
@@ -40,16 +52,17 @@ Paquetes de aplicación siguen sin admitirse en esta etapa.
 
 ## Aplicar fuentes y compilar
 
-El paquete STM32 incluye STM32_PA3.patch y los scripts de PC. Abrir PowerShell en
-la raíz del repositorio que usa CubeIDE y aplicar primero git apply --check a la
-ruta del parche. Si aprueba, ejecutar git apply con la misma ruta. Ante conflicto,
-conservar el diagnóstico y resolver la versión antes de continuar.
+Las fuentes143–146 y los scripts ya están incorporados a main desde3d2dfea.
+Con el checkout actualizado no reaplicar STM32_PA3.patch ni otros parches del
+paquete histórico. El usuario ya cargó Gateway_Debug, comprobó reloj/tareas y
+probó control local con el nuevo sentido del pote. No se requiere otra carga
+únicamente para ejecutar el diagnóstico PA3 existente.
 
 En CubeIDE refrescar F5 y seleccionar Gateway_Debug. Clean/Build debe compilar
 App/Protocol/bridge_wire.c y Platform/STM32F103/host_pa3.c, además de las fuentes
 anteriores. El archivo esperado sigue siendo Gateway_Debug/smarthouse_bridge_gateway.elf.
 El perfil existente Gateway OpenOCD usa ese ELF. Comprobar coincidencia de
-.isr_vector y .text al cargarlo. El build CubeIDE de la laptop está pendiente.
+.isr_vector y .text al cargarlo. La carga y el funcionamiento local posteriores se registran en148–150; la consulta --peer física sigue pendiente.
 
 ## Estados de alimentación para preparar el cableado
 
@@ -75,11 +88,13 @@ etapa, retirar toda alimentación antes de colocar los dos cables anteriores.
 Al volver a alimentar, STM32 primero y ESP32 después. Antes de retirar potencia
 de STM32, retirar el USB de ESP32 para evitar aplicar señal a una MCU apagada.
 
-Dejar correr Gateway_Debug con F8 para que se ejecute Task_KNX y su servicio de
-peer. El probe se ejecuta con CPU corriendo, desde la carpeta de sus scripts:
+Gateway_Debug puede correr autónomo, con BOOT0=0 y reinicio después de cerrar
+debug/OpenOCD; no es necesario depurar mientras se prueba el montaje. Si se usa
+depurador, reanudar con F8. El probe necesita CPU corriendo. Desde la raíz del
+repositorio (COM3 fue el puerto observado; usar el actual):
 
 ```powershell
-python esp32_bridge_probe.py --port COM3 --peer
+python .\software\esp32_bridge_probe.py --port COM3 --peer
 ```
 
 Esperado STM32 OK con clock_hz=8000000, host_online=0, rx_errors=tx_errors=0 y
@@ -88,7 +103,7 @@ su contador se toma antes de transmitirla. La repetición debe aumentar contador
 ready_mask=0 es esperable con el bus y los drivers sin alimentación; conservar
 los fallos DALI de esa condición como diagnóstico y no exigir ready_mask3 aquí.
 
-Capturar salida completa de dos consultas y, al terminar, gateway_peer_status.
+Capturar salida completa de dos consultas. Si hay depurador disponible, consultar además gateway_peer_status al terminar.
 Si hay error, conservar contadores/fase antes de resetear. Esta prueba verifica
 el transporte de diagnóstico. La aceptación KNX hacia los LED requerirá cerrar
 la sesión y ejecutar la campaña funcional con las alimentaciones preparadas.

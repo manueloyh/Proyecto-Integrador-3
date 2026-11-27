@@ -8,7 +8,7 @@ typedef struct {
     uint32_t ready_mask,host_online,host_epoch,invalid_frames,tx_timeouts,tx_negative;
     uint32_t dali_operations,dali_expired,stale_results,feedback_dropped,commands_rejected;
     uint32_t dali_last_result[2],dali_phase[2],dali_faults[2];
-    uint32_t panic;
+    uint32_t panic,init_done_mask,init_failed_mask;
 } ShbRtosStatus;
 extern volatile ShbRtosStatus g_shb_rtos;
 extern ShbGateway g_shb_gateway; /* Debug observation only; Task_Gateway owns it. */

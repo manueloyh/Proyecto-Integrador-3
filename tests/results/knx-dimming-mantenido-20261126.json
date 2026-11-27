@@ -1,0 +1,283 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 158,
+  "predecessor": "tests/results/ready-kvt-integracion-20261126.json",
+  "decision": "docs/decisions/0008-dimming-mantenido-knx-virtual.md",
+  "problem": "User confirmed A/B switching but no useful visible dimming with original finite6.25% steps.",
+  "ets_inspection": {
+    "device": "D4 KX.tp CH4",
+    "function": "Dimming -1bit feedback (black/red)",
+    "current": "16 steps",
+    "enumerated_options": [
+      "8 steps",
+      "16 steps",
+      "32 steps",
+      "64 steps"
+    ],
+    "parameter_100_percent_available": false,
+    "parameter_changed": false,
+    "download_performed": false,
+    "layout_change": "Group Monitor pane closed to expose parameters",
+    "correction_to157": "Earlier proposal to set sender100% was unsupported by actual product UI; discarded.",
+    "automation": "computer-use skill, sky app/window APIs; initial catalog/ETS6.exe launch exposed no window, user manually opened ETS6N.exe. No authentication, security or permission UI automated."
+  },
+  "mode": {
+    "macro": "SHB_KNX_VIRTUAL_HOLD_DIMMING",
+    "default": 1,
+    "profile": "explicit KNX Virtual receiver hold policy",
+    "nonzero_step": "start bounded full-range direction",
+    "stop_values": [
+      0,
+      8
+    ],
+    "full_travel_ms": 4000,
+    "off_up": "minimum then raise",
+    "off_down": "remain off",
+    "minimum_down": "stay lit at minimum",
+    "standard_finite_core_unchanged": true,
+    "finite_profile_override": "-DSHB_KNX_VIRTUAL_HOLD_DIMMING=0",
+    "pc_and_esp32_payload_opaque": true,
+    "local_priority_preserved": true,
+    "raw_ga_and_dpt_unchanged": true,
+    "limit": "Not a claim that all DPT3 commands mean100%; policy specific to this configured receiver profile."
+  },
+  "additional_recovery_fixes": [
+    "Losing READY/config while active aborts MCU context; restoring config alone cannot reopen it.",
+    "Valid or malformed ERROR, including when already closed, never elicits another ERROR; closes and returns status only."
+  ],
+  "software_tests": {
+    "native_hold": [
+      "Bridge C/Python reference, lengths and corruption: 147 checks OK",
+      "Principal core: 53285 checks OK; ETS A/B, selection, bounded relative ramps, observations, KVT and feedback (simulated)",
+      "Executor/physical input mapping: 44 checks OK; synthetic gear only",
+      "READY/ERROR session and KVT mailboxes: 148 checks OK; shared vectors, gates, replay, lease, corruption, backpressure",
+      "PA3 register doubles: 537 checks OK",
+      "Measured NVIC 0xE0 regression: 51 checks OK; FreeRTOS and PA3 priorities coherent (register doubles)",
+      "RTOS DMA/capture backend: 2065 checks OK; 256 responses, wrap, stale echo, timeout, overflow, idle release (register doubles)",
+      "Four production task bodies: 230199 checks OK; static allocation, mapping, local priority, TX_CON, backpressure, fault isolation (doubles)"
+    ],
+    "native_finite": [
+      "Bridge C/Python reference, lengths and corruption: 147 checks OK",
+      "Principal core: 53285 checks OK; ETS A/B, selection, bounded relative ramps, observations, KVT and feedback (simulated)",
+      "Executor/physical input mapping: 44 checks OK; synthetic gear only",
+      "READY/ERROR session and KVT mailboxes: 148 checks OK; shared vectors, gates, replay, lease, corruption, backpressure",
+      "PA3 register doubles: 537 checks OK",
+      "Measured NVIC 0xE0 regression: 51 checks OK; FreeRTOS and PA3 priorities coherent (register doubles)",
+      "RTOS DMA/capture backend: 2065 checks OK; 256 responses, wrap, stale echo, timeout, overflow, idle release (register doubles)",
+      "Four production task bodies: 295254 checks OK; static allocation, mapping, local priority, TX_CON, backpressure, fault isolation (doubles)"
+    ],
+    "finite_compiler_args": [
+      "cc",
+      "-DSHB_KNX_VIRTUAL_HOLD_DIMMING=0"
+    ],
+    "knx_python": {
+      "count": 219,
+      "result": "OK",
+      "seconds": 7.821
+    },
+    "root_python": {
+      "count": 32,
+      "result": "OK",
+      "seconds": 0.219
+    },
+    "scope": "No physical fault injection; native doubles cover loss/lease/replay/corruption/queues and both dimming policies."
+  },
+  "build_and_deploy": {
+    "configuration": "Gateway_Debug",
+    "cubeide_errors": 0,
+    "cubeide_warnings": 0,
+    "memory": {
+      "flash": 22204,
+      "reserved_ram": 14736,
+      "ram_uncommitted": 5744,
+      "elf_sha256": "a063b975743cc12960470b6866eed596ffe20a7dab384109d9e3ab7ec4d0287f",
+      "heap_linked": false
+    },
+    "flash_backup": "build/ready-kvt/flash-157-before-hold.bin",
+    "flash_verification": "OpenOCD Verified OK, reset to run",
+    "flash_warning": "Adding extra erase range0x080056c0..0x080057ff",
+    "esp32_files_changed_in158": false,
+    "ets_changed": false
+  },
+  "physical": {
+    "ready_epoch": 1598187383,
+    "tunnel": "1.0.255",
+    "initial_done": 3,
+    "initial_failed": 0,
+    "user_observation": "Sí, funciona en ambas",
+    "question_answered": "Con esta versión, ¿A y B cambian de brillo al mantener BR↑/BR↓ y dejan de regular al soltar?",
+    "accepted": [
+      "A/B switching confirmed in157",
+      "A/B maintained dimming and release stop confirmed in158"
+    ],
+    "live_read": {
+      "scope": "live non-atomic SWD reads; no halt/reset",
+      "states": [
+        {
+          "channel": 0,
+          "ready": 1,
+          "selected": 0,
+          "relative_active": 0,
+          "target": 0,
+          "sent": 0,
+          "position": 0,
+          "observed": 0,
+          "relative_start": 610,
+          "relative_end": 6400,
+          "relative_duration_ms": 3619
+        },
+        {
+          "channel": 1,
+          "ready": 1,
+          "selected": 0,
+          "relative_active": 0,
+          "target": 149,
+          "sent": 149,
+          "position": 1,
+          "observed": 149,
+          "relative_start": 0,
+          "relative_end": 0,
+          "relative_duration_ms": 0
+        }
+      ],
+      "rtos": {
+        "iterations": [
+          90745,
+          88025,
+          90753,
+          83328
+        ],
+        "queue_full": [
+          0,
+          0,
+          0
+        ],
+        "stack_free": [
+          156,
+          172,
+          252,
+          384
+        ],
+        "ready_mask": 3,
+        "host_online": 1,
+        "host_epoch": 1598187383,
+        "dali_faults": [
+          0,
+          0
+        ],
+        "panic": 0,
+        "init_done": 3,
+        "init_failed": 0
+      },
+      "pa3": {
+        "version": 1,
+        "rx_bytes": 13590,
+        "rx_frames": 886,
+        "tx_frames": 886,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "invalid_frames": 0,
+        "tx_busy": 0,
+        "last_sequence": 886,
+        "last_nonce": 1598187383
+      }
+    },
+    "read_limit": "Non-atomic SWD memory read without halt/reset; timestamp precedes final user confirmation, not a full trace of both final optical tests.",
+    "trace_extract": {
+      "scope": "bounded snapshot of an actively growing trace; analysis only, no PC application mapping",
+      "commands": [
+        {
+          "monotonic": 2671108.3362485,
+          "ga": 14,
+          "inline_value": 13,
+          "kvt_hex": "a55a0101000900bc1001000ee1008d30bbf0"
+        },
+        {
+          "monotonic": 2671108.7275951,
+          "ga": 14,
+          "inline_value": 8,
+          "kvt_hex": "a55a0101010900bc1001000ee10088359e5c"
+        },
+        {
+          "monotonic": 2671109.3671026,
+          "ga": 2,
+          "inline_value": 1,
+          "kvt_hex": "a55a0101020900bc10010002e10081301738"
+        },
+        {
+          "monotonic": 2671112.3707336,
+          "ga": 14,
+          "inline_value": 13,
+          "kvt_hex": "a55a0101030900bc1001000ee1008d3024f5"
+        },
+        {
+          "monotonic": 2671117.3557861,
+          "ga": 14,
+          "inline_value": 8,
+          "kvt_hex": "a55a0101040900bc1001000ee10088353f52"
+        },
+        {
+          "monotonic": 2671119.9394427,
+          "ga": 2,
+          "inline_value": 0,
+          "kvt_hex": "a55a0101050900bc10010002e10080314c13"
+        },
+        {
+          "monotonic": 2671127.6453006,
+          "ga": 6,
+          "inline_value": 1,
+          "kvt_hex": "a55a0101060900bc10010006e100813441fc"
+        },
+        {
+          "monotonic": 2671129.8008105,
+          "ga": 7,
+          "inline_value": 13,
+          "kvt_hex": "a55a0101070900bc10010007e1008d39a5c1"
+        },
+        {
+          "monotonic": 2671134.0362753,
+          "ga": 7,
+          "inline_value": 8,
+          "kvt_hex": "a55a0101080900bc10010007e100883c167d"
+        },
+        {
+          "monotonic": 2671135.0031998,
+          "ga": 6,
+          "inline_value": 0,
+          "kvt_hex": "a55a0101090900bc10010006e1008035b2cc"
+        }
+      ],
+      "feedback_by_ga": {
+        "3": 195,
+        "8": 178
+      },
+      "tx_con_by_status": {
+        "0": 373
+      }
+    }
+  },
+  "bridge_left_running": {
+    "explicit_user_request": true,
+    "bounded_seconds": null,
+    "epoch": 1598187383,
+    "port": "COM6",
+    "trace": "build/ready-kvt/hold-trace.jsonl",
+    "execution_session": 1380,
+    "no_second_port_owner": true
+  },
+  "remaining": [
+    "Broader physical campaign for MCU reset, USB loss, lease expiry and DALI failure while host active. Native failure tests passed.",
+    "No optical/thermal/frequency certification or claim of universal KNX interoperability.",
+    "No new GA for absolute brightness/validity/fault beyond mapping already configured."
+  ],
+  "publication": "No commit or push requested/performed.",
+  "source_sha256": {
+    "firmware/stm32/App/Config/bench_mapping.h": "922e7608bcf91b6d65b850c33724fdfe2ee393f2f9eb56afde865c2de484dacf",
+    "firmware/stm32/App/Tasks/app_tasks.c": "8b2cbe02b868195014da48f6a8b3a1c3be8c1e4aba9fcc9681cfe5746e3b612c",
+    "firmware/stm32/App/Services/host_control.c": "307bc193607cc69646f9700452aaead9d20a4cb001366ae0b6ed7137208151a9",
+    "tests/firmware/test_tasks.c": "7258a8218e3ca3e9c01e2c89ea4d1ae3cb47be14346864abb7cb13be04c4421a",
+    "tests/firmware/test_host_control.c": "a9d44f2ab644a7abc8a7299f2400ea1bdd53d7cd6f21f0988b8a1564899dff6f",
+    "KNXBridge/serial_gateway.py": "ad48b4310b73835f062f2f1ab18e8a98640c8170203f743fc7467471d1d3d19f",
+    "software/knx_serial_bridge.py": "fa54a7d551e559b3714e7aeee27986918ef145ebdf0a2254faf354ba002bc11c"
+  }
+}

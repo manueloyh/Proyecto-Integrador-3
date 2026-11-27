@@ -229,7 +229,7 @@ static void run_local(P3Port port) {
         p3_local_init(&g_p3_local[i], milliseconds, i);
         g_p3_local[i].fade_code=P3_LOCAL_FADE_CODE;
     }
-    p3_pot_init(&g_p3_pot, P3_POT_DEFAULT_MIN, P3_POT_DEFAULT_MAX, false);
+    p3_pot_init(&g_p3_pot, P3_POT_DEFAULT_MIN, P3_POT_DEFAULT_MAX, P3_POT_DEFAULT_REVERSED);
     g_p3.state=P3_BUSY; /* exclusive local ownership; GDB bench requests blocked */
     /* PA0/PA1 are floating inputs with the board pull-ups selected by JP1/JP3. */
     GPIOA->CRL = (GPIOA->CRL & ~0xffu) | 0x44u;

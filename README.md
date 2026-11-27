@@ -2,21 +2,22 @@
 
 Prototipo académico de Ingeniería en Electrónica y Telecomunicaciones, Universidad ORT Uruguay.
 
-Para retomar el trabajo o dar contexto a otro Codex: **[CONTINUAR.md](CONTINUAR.md)** (actualizado el24/11/2026), con decisiones, resultados reales, incidencias y próximos pasos.
+Para operar el montaje, seguí la **[guía de puesta en marcha](docs/firmware/knx-virtual-serial.md)**. El **[referencia del firmware y tabla DALI–KNX](docs/firmware/referencia-firmware.md)** reúne arquitectura, decisiones de diseño, código y pruebas. [CONTINUAR.md](CONTINUAR.md) reúne el estado técnico para el equipo.
 
 SmartHome Bridge combina **control local** (contactos, reóstatos y analógicas acondicionadas) con un **gateway lógico KNX↔DALI**. La STM32 interpreta KNX y realiza el mapeo; el PC transporta/adapta mensajes y presenta estados. El bus DALI y su fuente/PHY son reales; KNX TP1 físico y certificación quedan fuera del alcance.
 
 ```mermaid
 flowchart LR
   K[KNX Virtual] <-->|KNXnet/IP| P[PC / Python]
-  P <-->|KVT v1 / UART física pendiente| M[STM32 / cuatro tareas FreeRTOS]
+  P <-->|KVT v1 sobre USB serie| E[ESP32]
+  E <-->|UART half duplex por J7| M[STM32 / cuatro tareas FreeRTOS]
   L[Entradas locales] --> M
   M <-->|PA8 TX / PB10 RX| D[PHY y bus DALI]
   D <--> G[Equipo DALI real]
   P --> V[UI de estados prevista]
 ```
 
-El perfil principal **Gateway_Debug** integra cuatro tareas estáticas y ejecutor DALI, con J1→B1/J2→A0. Compilado y probado con dobles; ensayo físico y transporte PA3/ESP32/READY pendientes. [Guía y pruebas](docs/firmware/rtos-principal.md).
+El perfil principal **Gateway_Debug** integra cuatro tareas estáticas y ejecutor DALI, con J1→B1/J2→A0. El banco confirmó switching y dimming mantenido con STOP en las dos luces desde KNX Virtual. [Guía y pruebas](docs/firmware/rtos-principal.md).
 
 ## Escribir el informe
 
@@ -42,9 +43,9 @@ Leer [SHBRIDGE V1 — Arquitectura y contrato de implementación STM32](docs/arc
 
 - Fuentes KiCad recuperadas del árbol local del 07/09, sin mezclar PCB y hojas de otras instantáneas. No son una nueva liberación de fabricación.
 - Proyecto STM32: Debug/Release conservan el PWM recibido. P3_Debug agrega el banco DALI: un LCM probado en scan, errores/recuperación y asignación 0→1→0 con retención tras los cortes informados. A queda en 0, LED desconectado; gateway/FreeRTOS productivos separados.
-- Interfaz Python incorporada en [`KNXBridge/`](KNXBridge/README.md): KVT v1, conversión TP/cEMI, transceiver RX/TX y enlace host en memoria. Pruebas de software registradas en su [bitácora](KNXBridge/BITACORA.md); integración física pendiente. Ver [ADR 0003](docs/decisions/0003-integracion-knxbridge-kvt.md).
+- Interfaz Python incorporada en [`KNXBridge/`](KNXBridge/README.md): KVT v1, conversión TP/cEMI, transceiver RX/TX y enlace host en memoria. Las pruebas de software y la integración física por ESP32 están registradas en su [bitácora](KNXBridge/BITACORA.md). Ver [ADR 0003](docs/decisions/0003-integracion-knxbridge-kvt.md).
 - Captura KNX ON/OFF disponible en `tests/fixtures/prueba.xml`; no acredita integración con STM32/DALI.
-- Integración UART, contrato de errores hacia STM32 y retorno físico MCU→PC pendientes. J7 sólo conecta RX a PA3; PA2 está libre en la carrier.
+- J7 conecta PA3 y GPIO27 para el ida y vuelta UART half duplex. READY/ERROR y KVT operan sobre ese enlace. La campaña física de recuperación ante cortes sigue pendiente.
 - USB J5 sólo alimenta. La UI prevista muestra estados; las órdenes de demostración nacen en KNX Virtual o entradas locales.
 
 ## Organización
@@ -67,7 +68,7 @@ La carpeta recibida `SmartHome Bridge/` permanece intacta y está excluida de Gi
 
 ## Núcleo del firmware principal
 
-firmware/stm32/App incorpora selección local por equipo, brillo progresivo, dimming KNX relativo y mapping A2/14/3-B6/7/8 bajo0/0, con KVT/TP y feedback desde observaciones válidas. El recorrido4s/rango fue elegido por el usuario.53285 comprobaciones nativas y compilación de6 módulos Cortex-M3 aprobadas; falta enlazar tareas/periféricos, PA3/ESP32 y READY para generar el target principal cargable. [Integración y pruebas](docs/firmware/nucleo-principal.md), [evidencia](tests/results/nucleo-principal-software-20261124.json).
+firmware/stm32/App incorpora selección local por equipo, brillo progresivo, dimming KNX relativo y mapping A2/14/3-B6/7/8 bajo0/0, con KVT/TP y feedback desde observaciones válidas. El recorrido completo es de 4 s. El núcleo pasó 53.285 comprobaciones nativas y la compilación de seis módulos Cortex-M3. El perfil Gateway_Debug enlaza las tareas, los periféricos y el transporte PA3/ESP32. [Integración y pruebas](docs/firmware/nucleo-principal.md), [evidencia](tests/results/nucleo-principal-software-20261124.json).
 
 ## Firmware de prueba P3
 

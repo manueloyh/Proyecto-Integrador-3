@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 151,
+  "source": "user PowerShell output",
+  "port": "COM6",
+  "observations": [
+    {
+      "command": "python .\\software\\esp32_bridge_probe.py --port COM6",
+      "result": "ModuleNotFoundError: No module named serial",
+      "scope": "Probe could not import its PC dependency; no serial transaction established"
+    },
+    {
+      "command": "python .\\software\\esp32_bridge_probe.py --port COM6",
+      "result": "PermissionError13 / WinError5 Access is denied",
+      "user_context": "Arduino was open; subsequent attempt succeeded",
+      "scope": "Port opening was denied before protocol exchange"
+    },
+    {
+      "command": "python .\\software\\esp32_bridge_probe.py --port COM6",
+      "result": "USB OK: SHB-ESP32/1;GPIO27;38400;8N1;OD",
+      "scope": "ESP32 USB identity roundtrip accepted on COM6"
+    },
+    {
+      "command": "python .\\software\\esp32_bridge_probe.py --port COM6 --peer",
+      "result": "RuntimeError: Bridge reports: UART echo/TX error",
+      "interpretation": "PC parsed ESP32 E2 with cause3. Current ESP32 code shares that cause between a short UART write, TX-done timeout100ms, and a mismatching/incomplete echo. Exact branch and echo bytes were not reported."
+    }
+  ],
+  "not_established": [
+    "STM32 peer response",
+    "Which cause3 branch occurred",
+    "Hardware damage or a specific root cause"
+  ],
+  "planned_isolation": "With all supplies removed, disconnect G27->J7.2. Power only ESP32 by USB and rerun --peer. Cause4 STM32 timeout would show local TX/echo passed; cause3 would show the issue persists without the STM32 data line. Not executed yet.",
+  "firmware_changes": "none"
+}

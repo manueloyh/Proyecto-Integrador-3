@@ -13,7 +13,7 @@ Cada switch habilita la edición del driver correspondiente con un único potenc
 | Inactivo | Activo | Edita A; B conserva la suya |
 | Activo | Activo | Edita ambas según el MIN/MAX propio de cada driver |
 
-La asignación del montaje es J1/PA0→B, dirección corta1; J2/PA1→A, dirección0 (inversión solicitada el24/11/2026 por el montaje físico); J3/PA4/ADC1_IN4→pote común. Se conserva calibración 30..2000, promedio de cuatro conversiones y sentido configurable. Las consignas se retienen en RAM durante la ejecución. El arranque/reset mantiene la política OFF y apertura inicial requerida; no se escribe el nivel en Flash al bajar un switch.
+La asignación del montaje es J1/PA0→B, dirección corta1; J2/PA1→A, dirección0 (inversión solicitada el24/11/2026 por el montaje físico); J3/PA4/ADC1_IN4→pote común. Se conserva calibración 30..2000, promedio de cuatro conversiones y sentido configurable. Desde149,26/11/2026, reversed=true por el montaje real: horario aumenta brillo y antihorario llega a OFF; no cambia la calibración ADC. Las consignas se retienen en RAM durante la ejecución. El arranque/reset mantiene la política OFF y apertura inicial requerida; no se escribe el nivel en Flash al bajar un switch.
 
 ## Apagado y regulación progresiva
 

@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 157,
+  "contract": "docs/decisions/0007-ready-error-kvt-pa3.md",
+  "implementation": {
+    "kvt_v1_unchanged": true,
+    "kvt_application_payload_max": 32,
+    "sb_operations": "03/83, plus unchanged02/82diagnostic",
+    "mandatory_status_bytes": 19,
+    "max_reply_payload_bytes": 60,
+    "max_reply_wire_bytes": 75,
+    "session": "HELLO->READY->ACTIVATE; epoch32/SEQ32 per exchange; source=actual tunnelIA",
+    "lease_ms": 3000,
+    "esp32_timeout_ms": 250,
+    "queues": "one MCU KVT frame each direction, PC8output/1TXrequest",
+    "retries": false,
+    "automatic_replay": false,
+    "automatic_reconnect_application": false,
+    "mapping_owner": "STM32",
+    "local_priority_preserved": true
+  },
+  "tests": {
+    "native": [
+      "Bridge C/Python reference, lengths and corruption: 147 checks OK",
+      "Principal core: 53285 checks OK; ETS A/B, selection, bounded relative ramps, observations, KVT and feedback (simulated)",
+      "Executor/physical input mapping: 44 checks OK; synthetic gear only",
+      "READY/ERROR session and KVT mailboxes: 143 checks OK; shared vectors, gates, replay, lease, corruption, backpressure",
+      "PA3 register doubles: 537 checks OK",
+      "Measured NVIC 0xE0 regression: 51 checks OK; FreeRTOS and PA3 priorities coherent (register doubles)",
+      "RTOS DMA/capture backend: 2065 checks OK; 256 responses, wrap, stale echo, timeout, overflow, idle release (register doubles)",
+      "Four production task bodies: 80482 checks OK; static allocation, mapping, local priority, TX_CON, backpressure, fault isolation (doubles)"
+    ],
+    "knx_python": {
+      "count": 219,
+      "result": "OK",
+      "seconds": 9.598
+    },
+    "root_python": {
+      "count": 32,
+      "result": "OK",
+      "seconds": 0.388
+    },
+    "shared_vectors": "tests/fixtures/kvt-v1/control-profile1.json",
+    "cubeide": {
+      "flash": 22044,
+      "reserved_ram": 14736,
+      "ram_uncommitted": 5744,
+      "elf_sha256": "e7366d3fbed7fea9e9e7b8590d5eee609f683c199dee87f6582d8f5483f4e4ee",
+      "heap_linked": false
+    },
+    "first_physical_issue": "Initial CONNECTING event incorrectly invalidated the PC session. Fixed using CONNECTED-seen tracking; new regression includes CONNECTING before CONNECTED. No application commands sent by failed first run.",
+    "setup_issues": [
+      "First KNX suite invoked from repo root could not import flat KNX modules; reran from KNXBridge as instructed.",
+      "One patch invoked with paths relative to wrong cwd did not apply; corrected from repo root before retest."
+    ]
+  },
+  "deployment": {
+    "stm32_programmed": true,
+    "flash_backup": "build/ready-kvt/flash-before.bin (65536bytes, ignored)",
+    "verify": "OpenOCD Verified OK then reset",
+    "flash_warning": "Adding extra erase range0x08005620..0x080057ff",
+    "esp32_main_backed_up_and_readback_equal": true,
+    "esp32_main_sha256": "5df100d363cf847c21a57064b2863b9e8fc106dcd2d2b973c09e8838557b3430",
+    "micropython_and_wire_unchanged": true
+  },
+  "physical": {
+    "passive_ready": {
+      "epoch": 765906342,
+      "tunnel": "1.0.255",
+      "done": 3,
+      "failed": 0,
+      "exchanges": 55,
+      "duration_seconds": 5,
+      "application_rx": 0,
+      "application_tx": 0
+    },
+    "bounded_live_run": {
+      "epoch": 534020718,
+      "exchanges": 1844,
+      "rx_delivered_to_sink": 17,
+      "tx_accepted": 94,
+      "tx_ok": 93,
+      "confirm_errors": 0,
+      "timeouts": 0,
+      "ignored_confirmations": 1,
+      "local_errors": 2,
+      "scope": "one TX not confirmed at session close; do not count as delivered/verified success"
+    },
+    "user_confirmed": "Prender y apagar funciona en ambos, subir y bajar brillo no",
+    "bridge_left_running": {
+      "requested_by_user": true,
+      "finite_timeout": false,
+      "epoch": 1151308536,
+      "tunnel": "1.0.255",
+      "trace": "build/ready-kvt/dimming-trace.jsonl"
+    },
+    "dimming": {
+      "user_repeat": "Hice esa secuencia pero no dimmea",
+      "captured_ga": 14,
+      "captured_values": [
+        "0x0d",
+        "0x08",
+        "0x05",
+        "0x00"
+      ],
+      "interpretation": "DPT3.007 StepCode5 requests6.25% of range, finite250ms at4000ms full travel, not continuous while held. Keep semantics; configure D4 step100%(StepCode1) for full-range motion until BREAK.",
+      "live_swd": {
+        "host_active": 1,
+        "states": [
+          {
+            "channel": 0,
+            "minimum": 149,
+            "maximum": 254,
+            "ready": 1,
+            "selected": 0,
+            "on_valid": 1,
+            "level_valid": 1,
+            "relative_active": 0,
+            "target": 216,
+            "sent": 216,
+            "position": 4084,
+            "observed_level": 216,
+            "relative_start": 4503,
+            "relative_end": 4103,
+            "relative_started_ms": 843008,
+            "relative_duration_ms": 250
+          },
+          {
+            "channel": 1,
+            "minimum": 149,
+            "maximum": 254,
+            "ready": 1,
+            "selected": 0,
+            "on_valid": 1,
+            "level_valid": 1,
+            "relative_active": 0,
+            "target": 0,
+            "sent": 0,
+            "position": 0,
+            "observed_level": 0,
+            "relative_start": 1,
+            "relative_end": 401,
+            "relative_started_ms": 492889,
+            "relative_duration_ms": 250
+          }
+        ],
+        "scope": "live non-atomic SWD read without halt/reset"
+      },
+      "scope": "Non-atomic RAM read while CPU runs, no halt/reset. A target=sent=observed216 at read. Both local selections0. This does not replace the user optical report.",
+      "ets_change": "pending: sky launch of ETS by catalog id and explicit installed exe exposed no targetable window; user asked to open ETS/project for inspection.",
+      "primary_reference": "https://support.knx.org/hc/nl/article_attachments/15392631105682"
+    }
+  },
+  "pending": [
+    "Inspect/change ETS D4 CH4/CH5 step to100%, download and verify resulting codes09/01 with break08/00, then optical dimming/STOP test.",
+    "Physical reset/lease fault-injection not performed while user-requested indefinite bridge remains active; native recovery tests passed.",
+    "Switch/pot local physical regression after new gateway load not separately reported.",
+    "No claim of complete KNX/lighting acceptance until dimming configuration verified."
+  ],
+  "publication": "not committed/pushed; not requested",
+  "source_sha256": {
+    "KNXBridge/host_control.py": "175c0269abf31b209d39e7f1e20a5a11d12f383ffed4355190a0e1a2c5bf2f8d",
+    "KNXBridge/serial_gateway.py": "ad48b4310b73835f062f2f1ab18e8a98640c8170203f743fc7467471d1d3d19f",
+    "KNXBridge/knx_transceiver.py": "1a73118be32fa3f5d65266031b9e9a82765e07f54e4a998d0d4a7db5e7bb24da",
+    "software/esp32_transport.py": "e6a111b57d4708b32dda290d1c2960bc4c747c566c57c4c95f5f2ea03473cd19",
+    "software/knx_serial_bridge.py": "fa54a7d551e559b3714e7aeee27986918ef145ebdf0a2254faf354ba002bc11c",
+    "firmware/stm32/App/Services/host_control.c": "d262da0bf51e0b481b7ca3914987bc736a3e19a4f3098e88052f5658b25605b0",
+    "firmware/stm32/Platform/STM32F103/host_pa3.c": "688d1033b3e0dff901cfbf4b48b51b4965f81ca644b502751a9372a7fd3e5b2d"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 155,
+  "kind": "physical diagnostic; SWD reads and ESP32 RAM-only extended timeout",
+  "flash_verification": {
+    "configuration": "Gateway_Debug",
+    "isr_vector": "matched 0x08000000..0x0800010c",
+    "text": "matched 0x08000110..0x08004e58",
+    "program_or_reset_stm32": false
+  },
+  "first_probe_before": {
+    "rx_bytes": 0,
+    "rx_frames": 0,
+    "rx_errors": 3,
+    "tx_frames": 0
+  },
+  "first_probe_after": {
+    "rx_bytes": 14,
+    "rx_frames": 0,
+    "rx_errors": 4,
+    "tx_frames": 0
+  },
+  "first_ring_contents_hex": "42010201000000844a7482003ced",
+  "first_ring_interpretation": "14 bytes retained; initial sync 53 absent. Exact UART hardware error subtype not captured; do not assert FE/ORE or resistor failure.",
+  "ram_trace": {
+    "sequence_201": "valid STM1 reply, sequence and nonce matched",
+    "sequence_202": "normal 250 ms timeout; later SWD shows both requests parsed",
+    "status_after_two": {
+      "rx_bytes": 44,
+      "rx_frames": 2,
+      "tx_frames": 1,
+      "rx_errors": 4,
+      "tx_errors": 0
+    }
+  },
+  "later_swd": {
+    "clock_hz": 8000000,
+    "iterations": [
+      93571,
+      118592,
+      667130,
+      118081
+    ],
+    "panic": 0,
+    "rx_bytes": 89,
+    "rx_frames": 5,
+    "tx_frames": 5,
+    "rx_errors": 4,
+    "tx_errors": 0,
+    "tx_busy": 0,
+    "ready_mask": 3,
+    "host_online": 0,
+    "dali_last_result": [
+      1,
+      1
+    ],
+    "dali_faults": [
+      0,
+      0
+    ]
+  },
+  "extended_window_ms": 2000,
+  "extended_window_persistent": false,
+  "extended_responses": [
+    {
+      "sequence": 301,
+      "nonce": 649789741,
+      "elapsed_ms": 661,
+      "payload_hex": "53544d3100127a00030000000000000004000000000000000600000005000000",
+      "status": {
+        "clock_hz": 8000000,
+        "ready_mask": 3,
+        "host_online": 0,
+        "rx_errors": 4,
+        "tx_errors": 0,
+        "rx_frames": 6,
+        "tx_frames": 5
+      }
+    },
+    {
+      "sequence": 302,
+      "nonce": 649789742,
+      "elapsed_ms": 677,
+      "payload_hex": "53544d3100127a00030000000000000004000000000000000700000006000000",
+      "status": {
+        "clock_hz": 8000000,
+        "ready_mask": 3,
+        "host_online": 0,
+        "rx_errors": 4,
+        "tx_errors": 0,
+        "rx_frames": 7,
+        "tx_frames": 6
+      }
+    },
+    {
+      "sequence": 303,
+      "nonce": 649789743,
+      "elapsed_ms": 591,
+      "payload_hex": "53544d3100127a00030000000000000004000000000000000800000007000000",
+      "status": {
+        "clock_hz": 8000000,
+        "ready_mask": 3,
+        "host_online": 0,
+        "rx_errors": 4,
+        "tx_errors": 0,
+        "rx_frames": 8,
+        "tx_frames": 7
+      }
+    }
+  ],
+  "limits": [
+    "Elapsed times are complete ESP32 Bridge.exchange wall time, not direct USART or task scheduling latency.",
+    "Three extended-window responses are physical bidirectional evidence, not acceptance of the production 250 ms timeout.",
+    "An earlier receive error remains unexplained; its counter stayed at 4 in these three replies.",
+    "ready_mask=3 is firmware state, not a new physical measurement of bus voltage or power.",
+    "The error-path hardware breakpoint never triggered during its bounded trial; no subtype was captured.",
+    "GDB initial PC=0 and unavailable backtrace do not prove execution at address zero; OpenOCD halt reports valid Flash PCs and task counters advanced."
+  ],
+  "diagnostic_side_effects": [
+    "OpenOCD source profile closes server on GDB detach; temporary run overrode detach event to keep server for multiple snapshots.",
+    "mpremote RAM run left ESP32 in REPL; two subsequent normal probes saw their op2 requests echoed (Unexpected reply 0x2). Restarted only ESP32 to restore saved main.py; normal probes then again reported STM32 timeout.",
+    "A bounded UART error breakpoint trial did not stop at the breakpoint. Removed temporary debug connection and resumed target.",
+    "After extended-window RAM trial, restarted only ESP32; no persistent file change in this increment."
+  ],
+  "artifacts_ignored": "build/pa3-swd-inspection/",
+  "next": "Profile STM32 receive-to-reply scheduling and first-byte receive error, then retain a justified bounded timeout and pass two ordinary --peer queries. Do not declare KNX READY/ERROR/KVT or end-to-end LED acceptance.",
+  "publication": "not committed or pushed in this increment"
+}

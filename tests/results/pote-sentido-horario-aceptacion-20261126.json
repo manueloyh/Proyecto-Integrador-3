@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 150,
+  "source": "user report following reload of reversed-pot Gateway_Debug",
+  "quote": "Funcionó perfecto, ahora sube el brillo en sentido horario.",
+  "accepted": "Clockwise rotation increases brightness after software inversion",
+  "previous_acceptance": "Autonomous switching/dimming of both DALI drivers reported in149 before reversal",
+  "scope_limits": [
+    "No new numeric DALI readback, photometry or thermal measurement supplied",
+    "No ESP32/PA3 peer transaction reported",
+    "No KNX-to-physical-LED test reported"
+  ],
+  "next": "Physical diagnostic ESP32 GPIO27 <-> carrier J7.2/PA3 with J7.1 GND MCU; DALI source/drivers off, then two --peer queries with STM32 running autonomously if preferred",
+  "publication": "Local documentation only; no new firmware, flash, commit or push in this increment"
+}

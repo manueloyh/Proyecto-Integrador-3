@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 153,
+  "source": "user PowerShell output and assistant RAM UART capture over COM6",
+  "user_result": "Two --peer invocations after reconnection return Bridge reports: STM32 timeout",
+  "user_confirmations": {
+    "stm32": "Powered, BOOT0=0, autonomous; no paused debugger",
+    "debug_connection": "Powered directly from the carrier, without ST-Link",
+    "last_loaded_configuration": "Gateway_Debug",
+    "reset": "User reports resetting STM32 before the RAM capture"
+  },
+  "ram_trace": {
+    "device_files_changed": false,
+    "requests": 2,
+    "transmitted_bytes_per_request": 15,
+    "received": "The same15-byte local echo for each request; no additional UART bytes captured in the normal250ms peer wait or added100ms observation",
+    "pin_state": "HIGH; UART2 TX route198; open-drain1",
+    "lines": [
+      "RESULT [(226, 201, 648675529, b'\\x04')]",
+      "PAD 1 route 198 OD 1",
+      "RESULT [(226, 202, 648675530, b'\\x04')]",
+      "PAD 1 route 198 OD 1",
+      "('TX', 371060, 15, b'53420102c9000000c900aa2600a2bd')",
+      "('RX', 371064, b'53420102c9000000c900aa2600a2bd')",
+      "('TX', 371434, 15, b'53420102ca000000ca00aa2600347e')",
+      "('RX', 371439, b'53420102ca000000ca00aa2600347e')"
+    ]
+  },
+  "interpretation": "Local ESP32 TX/echo remains accepted with the connected setup. No STM32 reply bytes were observed. This does not establish whether the request reached PA3, was parsed, or whether STM32 code transmitted; those internal counters were not read.",
+  "next": "Power off before resistance checks: GPIO27->J7.2 approx0ohm; ESP32 GND->J7.1 approx0ohm; J7.2->Bluepill PA3 approx1kohm through R20. If paths are sound, use a temporary SWD connection to inspect g_shb_pa3 and execution state.",
+  "firmware_changes": "none in this increment",
+  "pending": "Physical PA3 peer acceptance; READY/ERROR/KVT and KNX-to-real-LED"
+}

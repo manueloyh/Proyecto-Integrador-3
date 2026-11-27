@@ -1,0 +1,41 @@
+{
+  "profile": 1,
+  "adr": "0007",
+  "vectors": [
+    {
+      "name": "hello",
+      "type": 5,
+      "seq": 1,
+      "payload": "0101ff10",
+      "hex": "a55a01050104000101ff106555"
+    },
+    {
+      "name": "ready_closed",
+      "type": 5,
+      "seq": 1,
+      "payload": "01810103000300000000",
+      "hex": "a55a0105010a00018101030003000000008d74"
+    },
+    {
+      "name": "activate",
+      "type": 5,
+      "seq": 2,
+      "payload": "0103",
+      "hex": "a55a0105020200010317a0"
+    },
+    {
+      "name": "ready_active",
+      "type": 5,
+      "seq": 2,
+      "payload": "01810303000300000000",
+      "hex": "a55a0105020a00018103030003000000008e34"
+    },
+    {
+      "name": "error_session",
+      "type": 4,
+      "seq": 255,
+      "payload": "010300ff",
+      "hex": "a55a0104ff0400010300fff86e"
+    }
+  ]
+}

@@ -15,6 +15,8 @@
  * confirmed by the user on 2026-11-19. Board-specific, recalibrate if changed. */
 #define P3_POT_DEFAULT_MIN 30u
 #define P3_POT_DEFAULT_MAX 2000u
+/* Mounted knob: ADC rises counterclockwise; clockwise must increase brightness. */
+#define P3_POT_DEFAULT_REVERSED true
 
 typedef struct {
     uint32_t version, adc_min, adc_max, reversed;

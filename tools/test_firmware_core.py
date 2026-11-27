@@ -88,6 +88,12 @@ def main():
                           value,len(frame),",".join(str(x) for x in frame)))
     header.append("};\n#define ETS_VECTOR_COUNT (sizeof(ets_vectors)/sizeof(ets_vectors[0]))\n")
     (out / "ets_vectors.h").write_text("\n".join(header), encoding="utf-8")
+    control_fixture = ROOT / 'tests/fixtures/kvt-v1/control-profile1.json'
+    control_vectors = json.loads(control_fixture.read_text())['vectors']
+    (out/'host_control_vectors.h').write_text("\n".join(
+        "static const unsigned char control_" + v['name'] + "[]={" +
+        ",".join(str(b) for b in bytes.fromhex(v['hex'])) + "};" for v in control_vectors)+"\n")
+    evidence.append(control_fixture)
     tests = sorted((ROOT / 'tests/firmware').glob('test_*.c'))
     results = []
     for test in tests:

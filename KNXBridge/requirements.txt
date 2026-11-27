@@ -1,1 +1,2 @@
 xknx==3.20.0
+pyserial==3.5

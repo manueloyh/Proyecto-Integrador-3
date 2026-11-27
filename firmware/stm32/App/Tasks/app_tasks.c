@@ -33,6 +33,8 @@ static uint8_t gateway_storage[24*sizeof(GatewayEvent)],dali_storage[4*sizeof(Sh
 static StaticTask_t tcb[4],idle_tcb;
 static StackType_t stack_inputs[192],stack_knx[384],stack_gateway[320],stack_dali[512],idle_stack[128];
 static TaskHandle_t handles[4];
+static uint32_t stack_sample_ms;
+static unsigned stack_sample_index;
 static ShbKvtParser parser;
 static bool knx_online,session_publish_pending,tx_wait,tx_fault;
 static uint32_t knx_epoch,tx_started;
@@ -53,13 +55,14 @@ void shb_tasks_init(void) {
     memset(outputs,0,sizeof(outputs)); memset(output_pending,0,sizeof(output_pending));
     memset(submitted,0,sizeof(submitted)); memset(query_pending,0,sizeof(query_pending));
     ready_mask=0; input_sample_ms=0; session_epoch=0; session_online=false;
+    stack_sample_ms=0; stack_sample_index=0;
     knx_online=session_publish_pending=tx_wait=tx_fault=result_pending=false; knx_epoch=0;
     host_snapshot=(HostSnapshot){0};
     next_seq=0; memset(&parser,0,sizeof(parser));
     g_shb_rtos=(ShbRtosStatus){.version=1};
     configASSERT(shb_gateway_init(&g_shb_gateway,disabled,SHB_RELATIVE_TRAVEL_MS));
     shb_inputs_init(&inputs); shb_dali_init(&executor,shb_board_dali());
-    p3_pot_init(&g_p3_pot,P3_POT_DEFAULT_MIN,P3_POT_DEFAULT_MAX,false);
+    p3_pot_init(&g_p3_pot, P3_POT_DEFAULT_MIN, P3_POT_DEFAULT_MAX, P3_POT_DEFAULT_REVERSED);
     gateway_queue=xQueueCreateStatic(24,sizeof(GatewayEvent),gateway_storage,&gateway_qcb);
     dali_queue=xQueueCreateStatic(4,sizeof(ShbActuation),dali_storage,&dali_qcb);
     knx_queue=xQueueCreateStatic(8,sizeof(Feedback),knx_storage,&knx_qcb);
@@ -105,7 +108,7 @@ void shb_knx_step(uint32_t now) {
         session_publish_pending=false;
     }
     if(!online) return;
-    if(tx_fault) return; /* Stay closed until a new verified session. */
+    if(tx_fault) { shb_board_host_abort(); return; } /* Require a fresh verified session. */
     uint8_t bytes[64]; size_t n=shb_board_host_read(bytes,sizeof(bytes));
     if(n) shb_kvt_feed(&parser,bytes,n,now,receive,&now);
     shb_kvt_poll(&parser,now,receive,&now);
@@ -160,9 +163,12 @@ void shb_gateway_step(uint32_t now) {
                 ShbActuation query={id,g_shb_gateway.config[id].address,s->target,s->revision};
                 if(send(dali_queue,&query,1)) { query_pending[id]=true; query_revision[id]=s->revision; }
             } else {
+                uint8_t relative=c->value;
+                if(SHB_KNX_VIRTUAL_HOLD_DIMMING && c->object==SHB_CMD_RELATIVE && (relative&7u))
+                    relative=(uint8_t)((relative&8u)|1u);
                 ShbResult result=c->object==SHB_CMD_ONOFF?
                     shb_gateway_onoff(&g_shb_gateway,id,c->value!=0,now):
-                    shb_gateway_relative(&g_shb_gateway,id,c->value,now);
+                    shb_gateway_relative(&g_shb_gateway,id,relative,now);
                 if(result!=SHB_OK) ++g_shb_rtos.commands_rejected;
             }
         } else {
@@ -226,6 +232,10 @@ void shb_dali_step_task(uint32_t now) {
     ShbDaliEvent e;
     if(shb_dali_step(&executor,now,&e)) {
         unsigned id=e.request.channel;
+        if((e.kind==SHB_DALI_PROFILE || e.kind==SHB_DALI_FAULT) && !(g_shb_rtos.init_done_mask & (1u<<id))) {
+            if(e.kind==SHB_DALI_FAULT) g_shb_rtos.init_failed_mask|=1u<<id;
+            g_shb_rtos.init_done_mask|=1u<<id;
+        }
         g_shb_rtos.dali_last_result[id]=e.kind==SHB_DALI_FAULT?e.result:P3_OK;
         if(e.kind==SHB_DALI_FAULT) ++g_shb_rtos.dali_faults[id];
         deferred_result=(GatewayEvent){.kind=EV_DALI,.dali=e};
@@ -238,7 +248,6 @@ static void input_task(void *p) { (void)p; for(;;) { shb_inputs_step(shb_board_m
 static void knx_task(void *p) { (void)p; for(;;) { shb_knx_step(shb_board_millis()); vTaskDelay(1); } }
 static void gateway_task(void *p) { (void)p; for(;;) { shb_gateway_step(shb_board_millis()); vTaskDelay(1); } }
 static void dali_task(void *p) { (void)p; for(;;) { shb_dali_step_task(shb_board_millis());
-    for(unsigned i=0;i<4;++i) g_shb_rtos.stack_free[i]=uxTaskGetStackHighWaterMark(handles[i]);
     vTaskDelay(1); } }
 void shb_tasks_start(void) {
     shb_tasks_init();
@@ -248,6 +257,18 @@ void shb_tasks_start(void) {
     handles[3]=xTaskCreateStatic(dali_task,"Task_DALI",512,0,3,stack_dali,&tcb[3]);
     for(unsigned i=0;i<4;++i) configASSERT(handles[i]);
     vTaskStartScheduler(); shb_board_panic(2);
+}
+/* High-water scans are linear in unused stack size. At 8 MHz, scanning all
+ * four every DALI iteration can keep priority-2 Inputs/KNX from running.
+ * Idle is preemptible by every application task; sample only one stack per
+ * 250 ms, without catch-up work after an interval with no idle time. */
+void vApplicationIdleHook(void) {
+    uint32_t now=shb_board_millis();
+    if(now-stack_sample_ms<250u) return;
+    stack_sample_ms=now;
+    unsigned i=stack_sample_index;
+    g_shb_rtos.stack_free[i]=uxTaskGetStackHighWaterMark(handles[i]);
+    stack_sample_index=(i+1u)%4u;
 }
 void vApplicationGetIdleTaskMemory(StaticTask_t **t,StackType_t **s,uint32_t *n) { *t=&idle_tcb; *s=idle_stack; *n=128; }
 void vApplicationStackOverflowHook(TaskHandle_t h,char *name) { (void)h;(void)name;shb_board_panic(3); }

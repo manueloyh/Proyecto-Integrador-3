@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 154,
+  "source": "user multimeter report after instructed power-off",
+  "raw_user_report": "los de la esp32 dan 6 ohms, el de j7.2 con A3 me da al rededor de 1k efectivamente.",
+  "reported_paths": [
+    {
+      "between": "ESP32 GPIO27 and J7.2",
+      "approx_ohms": 6
+    },
+    {
+      "between": "ESP32 GND and J7.1",
+      "approx_ohms": 6
+    },
+    {
+      "between": "J7.2 and Bluepill A3/PA3",
+      "approx_ohms": 1000
+    }
+  ],
+  "scope": "User plural interpreted as both ESP32 cable paths; approximate values, not instrument logs. Lead/contact resistance was not separately measured.",
+  "interpretation": "Conducting cable paths and J7.2->PA3 resistance consistent with series R20. These readings do not prove UART signal levels, timing or STM32 reception.",
+  "next": "Prepare temporary SWD connection to read g_shb_pa3 after a peer request without flashing or forcing READY. Since user now powers MCU from the carrier, ST-Link should share only GND/SWDIO/SWCLK for this setup, not add a parallel 3.3V/5V supply. All wiring changes with supplies removed; DALI/drivers stay off.",
+  "hardware_actions_by_assistant": "none; no ST-Link connection, OpenOCD or target halt performed in this increment"
+}

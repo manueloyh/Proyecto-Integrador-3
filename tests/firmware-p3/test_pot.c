@@ -95,6 +95,25 @@ int main(void) {
     CHECK(pot.percent==50 && p3_pot_level(&pot,149,254)==202);
     CHECK(p3_pot_level(&pot,100,230)==165);
 
+    /* Mounted profile: same measured ADC endpoints, opposite useful direction. */
+    p3_pot_init(&pot,P3_POT_DEFAULT_MIN,P3_POT_DEFAULT_MAX,P3_POT_DEFAULT_REVERSED);
+    CHECK(pot.reversed==1);
+    for (unsigned i=0;i<4;++i) p3_pot_sample(&pot,measured_low[i]);
+    CHECK(pot.ready && pot.filtered==28 && pot.percent==100 && !pot.output_off);
+    CHECK(p3_pot_output(pot.committed_position,pot.output_off,149,254)==254);
+    CHECK(p3_pot_output(pot.committed_position,pot.output_off,100,230)==230);
+    for (unsigned i=0;i<4;++i) p3_pot_sample(&pot,measured_high[i]);
+    CHECK(pot.filtered==2003 && pot.percent==0 && pot.output_off);
+    CHECK(p3_pot_output(pot.committed_position,pot.output_off,149,254)==0);
+    CHECK(p3_pot_output(pot.committed_position,pot.output_off,100,230)==0);
+    /* Hysteresis still applies after reversing the normalized position. */
+    settle(&pot,1970); CHECK(pot.output_off);
+    settle(&pot,1940); CHECK(!pot.output_off);
+    settle(&pot,1957); CHECK(!pot.output_off);
+    settle(&pot,1961); CHECK(pot.output_off);
+    settle(&pot,1957); CHECK(pot.output_off);
+    settle(&pot,1940); CHECK(!pot.output_off);
+
     /* Nominal 1k rheostat calibration saturates valid readings at both ends. */
     p3_pot_init(&pot, 100, 2100, false);
     settle(&pot, 0);

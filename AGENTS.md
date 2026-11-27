@@ -8,9 +8,9 @@
 - No editar ni reorganizar `SmartHome Bridge/`; es material original excluido de seguimiento.
 - No mezclar instantáneas KiCad. La jerarquía activa termina en `04_POWER.kicad_sch`; `04_DALI_PSU` es histórico.
 - No modificar BOM/CPL/Gerbers, sustituciones, polaridad D3 o componentes para resolver contradicciones sin orden específica.
-- PA8 TX DALI activo bajo, reposo alto; PB10 RX invertido. J5 sólo alimentación. J7 sólo RX; PA2 no tiene retorno funcional existente.
+- PA8 TX DALI activo bajo, reposo alto; PB10 RX invertido. J5 sólo alimentación. J7 lleva PA3 para el enlace bidireccional de un hilo; PA2 no tiene retorno funcional en la placa.
 - Respetar GND, GND_DALI y DALI_B separados, y las condiciones de medición documentadas.
-- PC transporta/adapta KNX; STM32 interpreta y mapea a DALI. El software incorporado conserva KVT v1 y TP lógico completo según ADR 0003; UART física y contrato de errores hacia STM32 siguen pendientes. No adoptar NCN5121 ni otro framing por inferencia.
+- PC transporta/adapta KNX; STM32 interpreta y mapea a DALI. El software incorporado conserva KVT v1 y TP lógico completo según ADR 0003; El perfil READY/ERROR y KVT sobre PA3 se rige por ADR0007; ver bitácora158 para alcance físico y pendientes. No adoptar NCN5121 ni otro framing por inferencia.
 - Para `KNXBridge/`, leer sus instrucciones, contexto y bitácora; mantener la separación entre regresión de software y validación experimental.
 - No reemplazar firmware existente sin revisarlo. No generar semibits con el tick ni `vTaskDelay`.
 - Fuentes de aplicación originales permanecen funcionalmente sin cambios en el commit de organización inicial.

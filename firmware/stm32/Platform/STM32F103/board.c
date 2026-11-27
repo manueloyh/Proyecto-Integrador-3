@@ -170,8 +170,14 @@ void shb_board_inputs(uint32_t now,bool *j1,bool *j2) {
     *j1=(GPIOA->IDR&1u)==0; *j2=(GPIOA->IDR&2u)==0;
 }
 bool shb_board_host_session(uint32_t *epoch,uint16_t *source) {
-    shb_pa3_poll(shb_board_millis(),SystemCoreClock,g_shb_rtos.ready_mask,g_shb_rtos.host_online);
-    *epoch=0;*source=0;return false;
+    uint32_t now=shb_board_millis();
+    ShbHostSnapshot status={(uint8_t)g_shb_rtos.init_done_mask,(uint8_t)g_shb_rtos.init_failed_mask,
+        3u,(g_shb_rtos.init_done_mask & ~g_shb_rtos.ready_mask) & 3u};
+    shb_control_tick(&g_shb_host,now,status);
+    shb_pa3_poll(now,SystemCoreClock,g_shb_rtos.ready_mask,g_shb_rtos.host_online);
+    *epoch=g_shb_host.epoch; *source=g_shb_host.source;
+    return shb_control_online(&g_shb_host);
 }
-size_t shb_board_host_read(uint8_t *bytes,size_t capacity) { (void)bytes;(void)capacity;return 0; }
-bool shb_board_host_write(const uint8_t *bytes,size_t length) { (void)bytes;(void)length;return false; }
+void shb_board_host_abort(void) { shb_control_abort(&g_shb_host,SHB_HOST_TX_UNCERTAIN); }
+size_t shb_board_host_read(uint8_t *bytes,size_t capacity) { return shb_control_read(&g_shb_host,bytes,capacity); }
+bool shb_board_host_write(const uint8_t *bytes,size_t length) { return shb_control_write(&g_shb_host,bytes,length); }

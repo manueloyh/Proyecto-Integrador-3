@@ -1,5 +1,13 @@
 # Puente ESP32 y primera comprobación USB
 
+> Estado158: ambas luces responden a ON/OFF, dimming mantenido y STOP desde KNX Virtual, confirmado por el usuario. El modo mantenido está solo en STM32 (ADR0008); ESP32 conserva reenvío opaco03/83 y timeout250ms. [Guía](../../docs/firmware/knx-virtual-serial.md). Puente COM6 activo indefinidamente por pedido del usuario.
+
+> Estado157: main.py añade reenvío opaco03/83 para KVT/control, conservando02/82 y timeout250ms. Sin interpretación de GA/DPT/DALI/READY en ESP32. [Puente real](../../docs/firmware/knx-virtual-serial.md), [ADR0007](../../docs/decisions/0007-ready-error-kvt-pa3.md). Archivo cargado/verificado; switching A/B confirmado, dimming completo pendiente de configuración ETS.
+
+> **Estado156,26/11/2026:** ESP32↔PA3 confirmado físicamente con el main.py guardado y timeout original250ms:24intercambios correctos, RX/TX sin errores; serie de20 medida desde PC en82–101ms y reinicio ESP32 verificado. La corrección está en el diagnóstico de pilas del firmware STM32; no se amplía el timeout ni se cambia ESP32 en156. [Reporte](../../tests/results/pa3-latencia-corregida-20261126.json). READY/ERROR/KVT y KNX hacia LED aún pendientes. Las notas anteriores son históricas.
+
+> Actualización152,26/11/2026: se leyeron main.py y esp32_bridge_wire.py de COM6 y coincidían exactamente con la versión del repo anterior a este cambio. Se confirma un defecto: crear Pin.OPEN_DRAIN después de UART reasigna su matriz de salida a GPIO. Se corrige inicializando Pin antes de UART;29 tests raíz aprobados. Después de la confirmación del usuario de G27 libre, tres pruebas en RAM pasaron el eco y main.py corregido quedó guardado y verificado por hash. Dos probes normales aislados terminan en STM32 timeout, esperado sin peer. Falta probar reconexión STM32. El usuario aclaró que G27 todavía tenía un cable durante la repetición previa. No declarar válido el peer por esa prueba.
+
 Entrega local del 25 de noviembre de 2026 sobre ac3c402. Placa informada por el
 usuario ESP32-WROOM-32, ESP32-D0WD-V3 revisión 3.1, Flash 4 MB y CP210x en COM3.
 
@@ -67,8 +75,7 @@ USB usa 115200 8N1 y líneas ASCII SB1 seguidas de una trama hexadecimal y newli
 Se conserva acceso al REPL por interrupción para actualizar la aplicación con
 mpremote. La parte UART2 propuesta usa GPIO27 como RX/TX, 38400 8N1 y open drain.
 GPIO27 está rotulado G27 en la foto del usuario. Velocidad, pin y envolvente son
-nuevas decisiones de este incremento. El pad se configura al primer EXCHANGE,
-mediante UART hardware y Pin.OPEN_DRAIN con entrada habilitada. El comportamiento
+nuevas decisiones de este incremento. El pad se configura al primer EXCHANGE: primero Pin.OPEN_DRAIN con entrada/pull-up y salida liberada; después UART hardware. No llamar Pin.init con modo de salida después de UART: ESP-IDF gpio_output_enable reasigna la matriz a GPIO y desconecta TX. El comportamiento
 del pad/eco y sus tiempos deben validarse en banco antes de conectar PA3.
 
 El PC será maestro, con una solicitud en vuelo. El puente verifica reposo alto
@@ -104,3 +111,10 @@ Referencias
 - https://docs.micropython.org/en/v1.26.0/reference/mpremote.html
 - https://docs.micropython.org/en/v1.26.0/esp32/quickref.html
 - https://github.com/micropython/micropython/blob/v1.26.1/ports/esp32/machine_pin.c
+
+
+## Investigación del orden GPIO/UART — 152
+
+Referencias primarias: [MicroPython v1.26.1 Pin.init](https://github.com/micropython/micropython/blob/v1.26.1/ports/esp32/machine_pin.c), [ESP-IDF5.4.2 gpio_output_enable](https://github.com/espressif/esp-idf/blob/v5.4.2/components/esp_driver_gpio/src/gpio.c#L193-L198) y [selección de señales ESP32](https://github.com/espressif/esp-idf/blob/v5.4.2/components/soc/esp32/include/soc/gpio_sig_map.h). UART2 TX usa señal198 y GPIO normal256. En lecturas reales por COM6, UART dejaba out_sel198 y el Pin posterior lo cambiaba a256; invirtiendo el orden persistía198 y open drain permanecía1. No se obtuvo eco: G27 se leía bajo y el usuario confirmó que aún tenía un cable. Eso impide atribuir la falta de eco solo al código o dar la prueba por aislada.
+
+Las pruebas temporales corrieron en RAM con mpremote, sin escribir archivos de la ESP32. Los dos originales están respaldados en build ignorado. El main.py corregido ya se guardó persistentemente y se verificó por SHA256 después de validar en RAM con G27 libre. Dos probes normales posteriores superaron TX/eco y terminaron en timeout del peer ausente. Reanudar ahora la prueba con J7 conectado y registrar el resultado. No modificar MicroPython ni borrar Flash para esta corrección.

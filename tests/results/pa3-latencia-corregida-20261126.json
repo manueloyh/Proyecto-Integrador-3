@@ -1,0 +1,460 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 156,
+  "scope": "Physical PA3 diagnostic transport with unchanged production ESP32 timeout250ms; not KNX application",
+  "cause": {
+    "mechanism": "Priority3 Task_DALI scanned all four stacks via uxTaskGetStackHighWaterMark each loop, competing with priority2 Inputs/KNX at8MHz. Linear stack diagnostic work delayed reception service and response scheduling.",
+    "baseline_flash": "text matched 0x08000110..0x08004e58",
+    "baseline_pc_sample_count": 12,
+    "baseline_samples_inside_high_water_scan": 6,
+    "baseline_iteration_before": [
+      125258,
+      199178,
+      1071898,
+      199034
+    ],
+    "baseline_iteration_after": [
+      125691,
+      200293,
+      1077470,
+      200149
+    ],
+    "baseline_last_parsed_to_tx_start_ticks": 70,
+    "previous_extended_window_exchange_ms": [
+      661,
+      677,
+      591
+    ],
+    "limits": "12 intrusive SWD samples are not a statistical CPU utilization estimate. Prior600ms values are complete RAM Bridge.exchange duration, not the same measurement boundary as the new PC USB roundtrip."
+  },
+  "fix": {
+    "owner": "preemptible FreeRTOS Idle hook",
+    "interval_ms": 250,
+    "stacks_per_invocation": 1,
+    "round_robin_channels": 4,
+    "catch_up_burst": false,
+    "high_priority_task_scan": false,
+    "configUSE_IDLE_HOOK": 1,
+    "other_application_tasks": 4,
+    "uart_baud": 38400,
+    "esp32_timeout_ms": 250,
+    "stm32_turnaround_min_ms": 10,
+    "stm32_tx_watchdog_ms": 80,
+    "changed_firmware_files": [
+      "firmware/stm32/App/Tasks/app_tasks.c",
+      "firmware/stm32/Platform/STM32F103/FreeRTOSConfig.h"
+    ],
+    "esp32_persistent_change": false,
+    "knx_session_opened": false
+  },
+  "regression": {
+    "changed_tests": [
+      "tests/firmware/test_tasks.c",
+      "tests/firmware/test_irq_priority.c"
+    ],
+    "bad_behavior_injection": "Reinserted old four-stack scan into real DALI task wrapper temporarily; native regression fails at stack_calls==0. Source restored byte-for-byte in finally; full suite rerun passed.",
+    "checks": "Actual task wrapper under saturated result queue; no critical section around scan; one stack per250ms, round robin, repeated idle calls, missed idle interval without catch-up, unsigned tick wrap, actual config enables idle hook.",
+    "native_results": [
+      "Bridge C/Python reference, lengths and corruption: 147 checks OK",
+      "Principal core: 53285 checks OK; ETS A/B, selection, bounded relative ramps, observations, KVT and feedback (simulated)",
+      "Executor/physical input mapping: 44 checks OK; synthetic gear only",
+      "PA3 register doubles: 453 checks OK",
+      "Measured NVIC 0xE0 regression: 51 checks OK; FreeRTOS and PA3 priorities coherent (register doubles)",
+      "RTOS DMA/capture backend: 2065 checks OK; 256 responses, wrap, stale echo, timeout, overflow, idle release (register doubles)",
+      "Four production task bodies: 80481 checks OK; static allocation, mapping, local priority, TX_CON, backpressure, fault isolation (doubles)"
+    ],
+    "native_compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "limitations": "Native doubles do not emulate ARM scheduling or physical GPIO timings."
+  },
+  "build": {
+    "configuration": "Gateway_Debug",
+    "tool": "STM32CubeIDE1.19.0 headless + GNU Tools STM32",
+    "errors": 0,
+    "warnings": 0,
+    "memory": {
+      "flash": 20424,
+      "reserved_ram": 13328,
+      "ram_uncommitted": 7152,
+      "elf_sha256": "093baffa450e501f9cc3af97bb9c965d5ac099a52b09f4e0e7147fda6249bb4d",
+      "heap_linked": false
+    },
+    "idle_hook_linked": true,
+    "initial_validation_note": "First CubeIDE compile succeeded but post-build validation required ARM_GCC_BIN. Reran with installed GNU tools path and passed memory/no-heap validation.",
+    "vendor_modified": false
+  },
+  "deployment": {
+    "programmed_stm32": true,
+    "openocd": "Programming Finished; Verified OK; Resetting Target",
+    "reset_after_flash": true,
+    "warning": "Adding extra erase range0x08004fcc..0x08004fff (page padding reported by OpenOCD)",
+    "flash_readback": {
+      "isr_vector": "matched 0x08000000..0x0800010c",
+      "text": "matched 0x08000110..0x08004e98"
+    },
+    "target_left_running": true,
+    "openocd_left_running": false,
+    "esp32_restart_test": true,
+    "esp32_files_changed": false
+  },
+  "normal_probe_logs": {
+    "normal-peer-1.log": "STM32 OK: clock_hz=8000000 ready_mask=3 host_online=0 rx_errors=0 tx_errors=0 rx_frames=1 tx_frames=0\nPeer transport observed; KNX session remains closed in this stage.",
+    "normal-peer-2.log": "STM32 OK: clock_hz=8000000 ready_mask=3 host_online=0 rx_errors=0 tx_errors=0 rx_frames=2 tx_frames=1\nPeer transport observed; KNX session remains closed in this stage.",
+    "after-esp32-restart-1.log": "STM32 OK: clock_hz=8000000 ready_mask=3 host_online=0 rx_errors=0 tx_errors=0 rx_frames=23 tx_frames=22\nPeer transport observed; KNX session remains closed in this stage.",
+    "after-esp32-restart-2.log": "STM32 OK: clock_hz=8000000 ready_mask=3 host_online=0 rx_errors=0 tx_errors=0 rx_frames=24 tx_frames=23\nPeer transport observed; KNX session remains closed in this stage."
+  },
+  "normal_production_series": {
+    "window_esp32_ms": 250,
+    "client_measured_roundtrip": true,
+    "temporary_esp32_code": false,
+    "requests": [
+      {
+        "sequence": 501,
+        "nonce": 1865564510,
+        "elapsed_ms": 86.883,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 3,
+          "tx_frames": 2
+        }
+      },
+      {
+        "sequence": 502,
+        "nonce": 1655107625,
+        "elapsed_ms": 89.679,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 4,
+          "tx_frames": 3
+        }
+      },
+      {
+        "sequence": 503,
+        "nonce": 1599277278,
+        "elapsed_ms": 92.476,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 5,
+          "tx_frames": 4
+        }
+      },
+      {
+        "sequence": 504,
+        "nonce": 520586765,
+        "elapsed_ms": 84.046,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 6,
+          "tx_frames": 5
+        }
+      },
+      {
+        "sequence": 505,
+        "nonce": 506329474,
+        "elapsed_ms": 86.602,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 7,
+          "tx_frames": 6
+        }
+      },
+      {
+        "sequence": 506,
+        "nonce": 1039817940,
+        "elapsed_ms": 84.78,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 8,
+          "tx_frames": 7
+        }
+      },
+      {
+        "sequence": 507,
+        "nonce": 3390862574,
+        "elapsed_ms": 88.417,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 9,
+          "tx_frames": 8
+        }
+      },
+      {
+        "sequence": 508,
+        "nonce": 1735428799,
+        "elapsed_ms": 100.941,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 10,
+          "tx_frames": 9
+        }
+      },
+      {
+        "sequence": 509,
+        "nonce": 1047462980,
+        "elapsed_ms": 87.345,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 11,
+          "tx_frames": 10
+        }
+      },
+      {
+        "sequence": 510,
+        "nonce": 2058116606,
+        "elapsed_ms": 90.01,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 12,
+          "tx_frames": 11
+        }
+      },
+      {
+        "sequence": 511,
+        "nonce": 82420859,
+        "elapsed_ms": 85.607,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 13,
+          "tx_frames": 12
+        }
+      },
+      {
+        "sequence": 512,
+        "nonce": 1425600723,
+        "elapsed_ms": 86.792,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 14,
+          "tx_frames": 13
+        }
+      },
+      {
+        "sequence": 513,
+        "nonce": 4173834917,
+        "elapsed_ms": 83.773,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 15,
+          "tx_frames": 14
+        }
+      },
+      {
+        "sequence": 514,
+        "nonce": 977728312,
+        "elapsed_ms": 87.433,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 16,
+          "tx_frames": 15
+        }
+      },
+      {
+        "sequence": 515,
+        "nonce": 1872474160,
+        "elapsed_ms": 94.088,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 17,
+          "tx_frames": 16
+        }
+      },
+      {
+        "sequence": 516,
+        "nonce": 3104877914,
+        "elapsed_ms": 84.849,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 18,
+          "tx_frames": 17
+        }
+      },
+      {
+        "sequence": 517,
+        "nonce": 1991098863,
+        "elapsed_ms": 89.765,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 19,
+          "tx_frames": 18
+        }
+      },
+      {
+        "sequence": 518,
+        "nonce": 350010313,
+        "elapsed_ms": 92.974,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 20,
+          "tx_frames": 19
+        }
+      },
+      {
+        "sequence": 519,
+        "nonce": 2446477197,
+        "elapsed_ms": 82.644,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 21,
+          "tx_frames": 20
+        }
+      },
+      {
+        "sequence": 520,
+        "nonce": 2426859286,
+        "elapsed_ms": 82.105,
+        "status": {
+          "clock_hz": 8000000,
+          "ready_mask": 3,
+          "host_online": 0,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_frames": 22,
+          "tx_frames": 21
+        }
+      }
+    ],
+    "minimum_ms": 82.105,
+    "maximum_ms": 100.941,
+    "mean_ms": 88.06
+  },
+  "final_swd": {
+    "clock_hz": 8000000,
+    "iterations_first": [
+      109766,
+      109694,
+      109768,
+      108668
+    ],
+    "iterations_second": [
+      110705,
+      110633,
+      110707,
+      109608
+    ],
+    "stack_free_words": [
+      162,
+      222,
+      258,
+      384
+    ],
+    "stack_sample_ms_first": 109750,
+    "stack_sample_ms_second": 110500,
+    "stack_index_first": 3,
+    "stack_index_second": 2,
+    "ready_mask": 3,
+    "host_online": 0,
+    "panic": 0,
+    "queue_full": [
+      0,
+      0,
+      0
+    ],
+    "rx_bytes": 360,
+    "rx_frames": 24,
+    "tx_frames": 24,
+    "rx_errors": 0,
+    "tx_errors": 0,
+    "invalid_frames": 0,
+    "tx_busy": 0,
+    "last_received_ms": 80339,
+    "last_tx_started_ms": 80349,
+    "dali_operations": 6,
+    "dali_last_result": [
+      1,
+      1
+    ],
+    "dali_faults": [
+      0,
+      0
+    ]
+  },
+  "limits": [
+    "Initial RX error from155 did not recur in24requests or after ESP32 restart; exact original error subtype remains unknown.",
+    "20 roundtrips include PC serial/USB and ESP32 processing, not isolated STM32 latency.",
+    "No new physical switch/pot movement, LED optical or thermal measurements; native functional regressions passed.",
+    "READY/ERROR/KVT transport and KNX-to-LED session remain pending; host_online0 is expected for this diagnostic increment.",
+    "No commit or push requested/performed."
+  ],
+  "source_sha256": {
+    "firmware/stm32/App/Tasks/app_tasks.c": "2d7527d4d952e5b35f8d6194d2691643f73823e79bb7dfe403c290d9c492a09f",
+    "firmware/stm32/Platform/STM32F103/FreeRTOSConfig.h": "b7f194073c6823af28a4b8231c980c46201fef6176aa76bf63daeec4951ec67c",
+    "tests/firmware/test_tasks.c": "db0bf847c86a0e8813f683d6c169014245dc4c90fe65541035e406fc69613c85",
+    "tests/firmware/test_irq_priority.c": "a143268a92a2b1c0a71dad920e937c729f847ec0d667bf22117d0b7b8c9d973e"
+  },
+  "ignored_artifacts": "build/pa3-latency/"
+}

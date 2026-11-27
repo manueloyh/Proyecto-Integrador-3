@@ -27,12 +27,14 @@ class Bridge:
         operation, sequence, session, payload = frame
         def error(code):
             return encode(0xe2, sequence, session, bytes([code]))
-        if operation != 2 or not session:
+        if operation not in (2, 3) or not session:
             return error(1)
         if self.uart is None:
+            # Pin mode setup selects ordinary GPIO output in ESP-IDF. Do it
+            # first; UART must own the output matrix route after initialization.
+            self.pin = machine.Pin(27, machine.Pin.OPEN_DRAIN, pull=machine.Pin.PULL_UP, value=1)
             self.uart = machine.UART(2, baudrate=38400, tx=27, rx=27,
                                      rxbuf=512, txbuf=256, timeout=0, timeout_char=0)
-            self.pin = machine.Pin(27, machine.Pin.OPEN_DRAIN, pull=machine.Pin.PULL_UP, value=1)
         start = time.ticks_ms()
         high_since = start
         while time.ticks_diff(time.ticks_ms(), start) < 20:
@@ -70,7 +72,7 @@ class Bridge:
             if data:
                 for response in parser.feed(data):
                     op, seq, nonce, answer = response
-                    if op == 0x82 and seq == sequence and nonce == session:
+                    if op == (operation | 0x80) and seq == sequence and nonce == session:
                         return encode(op, seq, nonce, answer)
             time.sleep_ms(1)
         return error(4)

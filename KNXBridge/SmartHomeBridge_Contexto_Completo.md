@@ -1,5 +1,9 @@
 # SmartHome Bridge / SHBRIDGE V1.0 — Contexto maestro para Codex
 
+> **Actualización158:** READY/ERROR y transporte KVT físico implementados; usuario acepta switching A/B y dimming mantenido/STOP. [ADR0007](../docs/decisions/0007-ready-error-kvt-pa3.md), [ADR0008](../docs/decisions/0008-dimming-mantenido-knx-virtual.md), [reporte158](../tests/results/knx-dimming-mantenido-20261126.json). D4 ETS solo ofrece8/16/32/64; se conserva16 y se habilita una política mantenida explícita en el receptor, no una modificación universal de DPT. El modo finito permanece. Puente COM6 abierto indefinidamente por petición del usuario. La propuesta157 de cambiar ETS a100% se descarta por no existir esa opción.
+
+> **Actualización157,26/11/2026:** se cierra el perfil READY/ERROR mediante [ADR0007](../docs/decisions/0007-ready-error-kvt-pa3.md) y se integra KVT físico ESP32/PA3. Python sigue siendo transceiver/transportador, STM32 interpreta y actúa. Switching A/B visual confirmado; dimming completo pendiente de configurar en ETS paso100% (el demo envía6,25%). [Guía](../docs/firmware/knx-virtual-serial.md), [evidencia](../tests/results/ready-kvt-integracion-20261126.json). Estados históricos reservados/pendientes de TYPE04/05 no reemplazan este contrato.
+
 > **Cierre147 — 25/11/2026:** USB del ESP32 WROOM-32 confirmado por identidad.
 > Gateway_Debug se cargó y, tras corregir el perfil NVIC por máscara medida0xE0,
 > el usuario informó panic=0 y cuatro tareas ejecutadas. El diagnóstico PA3 está

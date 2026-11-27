@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 152,
+  "port": "COM6",
+  "device_file_comparison_before_fix": [
+    {
+      "file": "main.py",
+      "read": true,
+      "size": 4150,
+      "expected_size": 4150,
+      "sha256": "547e80d0b9db64bea974d60caefdb3350f679f08ffc111cdc1ad308d8ae046c9",
+      "expected_sha256": "547e80d0b9db64bea974d60caefdb3350f679f08ffc111cdc1ad308d8ae046c9",
+      "exact_match": true,
+      "match_ignoring_CRLF": true
+    },
+    {
+      "file": "esp32_bridge_wire.py",
+      "read": true,
+      "size": 2007,
+      "expected_size": 2007,
+      "sha256": "8f49323bb27e184f813a441f19470572b3649f87677720bd41171ced8590a475",
+      "expected_sha256": "8f49323bb27e184f813a441f19470572b3649f87677720bd41171ced8590a475",
+      "exact_match": true,
+      "match_ignoring_CRLF": true
+    }
+  ],
+  "runtime": "MicroPython v1.26.1 on 2025-09-11; Generic ESP32 module with ESP32; Pin.OPEN_DRAIN=7 (read over USB)",
+  "isolation_correction": "User clarified G27 still had a cable during the purported isolated repeat. Initial instrumented RAM trace returned cause2 line busy and pad read0. User subsequently confirmed only USB connected and G27 completely free before successful fixed-RAM trials.",
+  "confirmed_defect": {
+    "old_order": "UART then Pin.OPEN_DRAIN",
+    "register_evidence": "GPIO_FUNC27_OUT_SEL_CFG signal198 after UART changed to256 after Pin; open-drain bit remained1",
+    "fix": "Initialize Pin.OPEN_DRAIN with pull-up/released output first, then UART so its output-matrix routing remains active",
+    "scope": "Defect confirmed in the project application; not an allegation of damaged hardware or a validated STM32 link"
+  },
+  "ram_fixed_application": {
+    "persisted_files": false,
+    "trials": 3,
+    "outcome": "E2 cause4 STM32 timeout in all three; expected without peer",
+    "verified": "15-byte writes and equal received echo; pad1, UART2 route198, open-drain1",
+    "evidence_lines": [
+      "RAM_RESULT [(226, 101, 101, b'\\x04')]",
+      "PAD 1 out_sel 198 od 1",
+      "RAM_RESULT [(226, 102, 102, b'\\x04')]",
+      "PAD 1 out_sel 198 od 1",
+      "RAM_RESULT [(226, 103, 103, b'\\x04')]",
+      "PAD 1 out_sel 198 od 1",
+      "('WRITE', 21732, 15, b'53420102650000006500000000ae67')",
+      "('READ', 21737, b'53420102650000006500000000ae67')",
+      "('WRITE', 22005, 15, b'5342010266000000660000000038a4')",
+      "('READ', 22010, b'5342010266000000660000000038a4')",
+      "('WRITE', 22277, 15, b'534201026700000067000000004ae5')",
+      "('READ', 22282, b'534201026700000067000000004ae5')"
+    ]
+  },
+  "persistent_update": {
+    "file": "main.py only",
+    "backup": "Original files retained under ignored build/esp32-device-inspection",
+    "device_hashes": {
+      "main.py": "544bac23f23f2808fc4323462c81b74e992884a5acf5d6ad8b8f070897fa50c3",
+      "esp32_bridge_wire.py": "8f49323bb27e184f813a441f19470572b3649f87677720bd41171ced8590a475"
+    },
+    "verified_after_copy": true,
+    "micropython_image_replaced": false,
+    "wire_module_replaced": false,
+    "usb_probe": "USB OK: SHB-ESP32/1;GPIO27;38400;8N1;OD",
+    "normal_isolated_peer_probes": 2,
+    "outcome": "Both returned STM32 timeout instead of UART echo/TX error; GPIO27 free, no STM32 peer attached"
+  },
+  "software_tests": {
+    "command": "python -B -m unittest discover -s tests/unit -q",
+    "count": 29,
+    "status": "passed",
+    "regression": "New pin-matrix double fails against old order; succeeds against new order, both with fake response and expected no-peer timeout"
+  },
+  "pending": [
+    "Reconnect G27/J7.2 and GND/J7.1 with all power removed",
+    "Two physical STM32 --peer replies",
+    "READY/ERROR and application KVT/KNX integration"
+  ],
+  "input_sha256": {
+    "firmware/esp32_bridge/main.py": "544bac23f23f2808fc4323462c81b74e992884a5acf5d6ad8b8f070897fa50c3",
+    "software/esp32_bridge_wire.py": "8f49323bb27e184f813a441f19470572b3649f87677720bd41171ced8590a475",
+    "software/esp32_bridge_probe.py": "4966d7a680da998c8659923e9b3d6b19552197ea2bb8f70caa8d2b6bf8ff6b52",
+    "tests/unit/test_esp32_bridge.py": "6621246ba2a9463a82b88765b45ec303f16e9386290a3f4a782692d3d3f5b4b4"
+  },
+  "primary_references": [
+    "https://github.com/micropython/micropython/blob/v1.26.1/ports/esp32/machine_pin.c",
+    "https://github.com/espressif/esp-idf/blob/v5.4.2/components/esp_driver_gpio/src/gpio.c#L193-L198",
+    "https://github.com/espressif/esp-idf/blob/v5.4.2/components/soc/esp32/include/soc/gpio_sig_map.h",
+    "https://docs.micropython.org/en/v1.26.0/reference/mpremote.html"
+  ]
+}

@@ -1,5 +1,11 @@
 # Firmware principal: cuatro tareas y ejecutor DALI
 
+> Estado158: control KNX Virtual físico A/B aceptado en ON/OFF y dimming mantenido/STOP. Task_Gateway aplica la política explícita del demo (ADR0008); núcleo finito, cuatro tareas, prioridad local e idle conservados. [Reporte158](../../tests/results/knx-dimming-mantenido-20261126.json). Requiere pruebas físicas adicionales de recuperación/fallos antes de ampliar la aceptación.
+
+> Estado157: Task_KNX conecta control READY/ERROR y KVT a PA3; Task_DALI publica primer intento done/failed. Cuatro tareas se conservan. [ADR0007](../decisions/0007-ready-error-kvt-pa3.md) y [guía](knx-virtual-serial.md). Switching A/B físico aceptado; dimming ETS100% pendiente.
+
+> **Estado156,26/11/2026:** Gateway_Debug cargado y verificado en placa; cuatro tareas avanzan, panic0 y diagnóstico PA3 normal aceptado en24intercambios. El control local autónomo y sentido horario fueron aceptados en149–150. Ahora el diagnóstico de pilas se ejecuta desde idle, una pila cada250ms, para evitar la inanición causada por escanear las cuatro en cada vuelta de Task_DALI. [Reporte156](../../tests/results/pa3-latencia-corregida-20261126.json). READY/ERROR/KVT y KNX hacia LED siguen pendientes; los estados anteriores son históricos.
+
 Actualización147 del25/11/2026: el usuario cargó Gateway_Debug, detectó panic=1
 en la comprobación de prioridades de FreeRTOS y midió máscara NVIC0xE0. Con
 el perfil de3 bits de [la corrección146](prioridades-nvic.md), informó cuatro
@@ -19,9 +25,9 @@ Estado del 24/11/2026, bitácora141. `Gateway_Debug` es una configuración nueva
 | J2 / PA1 | A | 0 | Selección de edición de A |
 | J3 / PA4 / ADC1_IN4 | Compartido | Ambos seleccionados | Brillo progresivo y OFF |
 
-Se invierte únicamente la asignación de switches por pedido del usuario tras armar el dispositivo. `firmware/board_profile.h` es la referencia compartida por Local_Debug y Gateway_Debug. No se cambian polaridad activa baja, conexiones, direcciones DALI, GAs ni sentido del pote. La nueva asignación está comprobada en software; falta confirmación física.
+Se invierte únicamente la asignación de switches por pedido del usuario tras armar el dispositivo. `firmware/board_profile.h` es la referencia compartida por Local_Debug y Gateway_Debug. La asignación141 conserva polaridad activa baja, conexiones, direcciones DALI y GAs. El usuario confirma funcionamiento local autónomo de ambos canales en149. Desde149 se invierte además el sentido lógico del pote para que el giro horario aumente brillo; el usuario confirma en150 que el giro horario aumenta brillo tras la carga.
 
-Seleccionar adopta el pote actual; deseleccionar conserva la última consigna, incluido OFF. Sin seleccionados, el pote no cambia las luces. Calibración30..2000, media de cuatro muestras, histéresis16, OFF≤82/ON≥123 sobre0..4095 y antirrebote30ms. Al arrancar o recuperarse un canal se exige apertura antes de seleccionarlo. No se guarda la consigna en Flash.
+Seleccionar adopta el pote actual; deseleccionar conserva la última consigna, incluido OFF. Sin seleccionados, el pote no cambia las luces. Calibración30..2000 y P3_POT_DEFAULT_REVERSED=true (horario aumenta; antihorario llega a OFF), media de cuatro muestras, histéresis16, OFF≤82/ON≥123 sobre0..4095 y antirrebote30ms. Al arrancar o recuperarse un canal se exige apertura antes de seleccionarlo. No se guarda la consigna en Flash.
 
 ## Dueños y comunicación
 
@@ -90,3 +96,5 @@ El build CLI usa `ARM_GCC_BIN`; la verificación Gateway de CubeIDE usa la misma
 El [reporte141](../../tests/results/rtos-dali-integracion-software-20261124.json) contiene resultados y hashes. `test_tasks.c` ejecuta los cuerpos reales de las cuatro tareas con colas/scheduler/driver dobles; `test_phy.c` ejercita el backend real con registros dobles. No simulan el cambio de contexto Cortex-M3 ni acreditan tiempos eléctricos, prioridades efectivas o margen de stack bajo carga real.
 
 Ensayo pendiente: cargar Gateway_Debug, confirmar cuatro iteraciones crecientes, `panic=0`, `ready_mask=3`, host cerrado y OFF inicial observado; J2 selecciona A, J1 selecciona B; retención y reselección con pote; ambos seleccionados siguen el pote y al mínimo quedan OFF. Registrar ADC, colas, stack y errores. Comprobar independencia al desconectar un equipo únicamente en un montaje preparado para ello. La continuidad eléctrica bajo carga y fade/STOP óptico necesitan banco. Después implementar PA3/ESP32, contrato READY/ERROR y fixtures C/Python antes del ensayo extremo a extremo KNX.
+
+Desde156, `configUSE_IDLE_HOOK=1`: `vApplicationIdleHook` actualiza una entrada de `stack_free` cada250ms, alternando las cuatro tareas. El dato puede permanecer0 hasta el primer turno o conservar su última muestra si no hay tiempo ocioso. No se escanean pilas desde Task_DALI; la supervisión es de prioridad idle, sin espera ni ráfaga para compensar intervalos perdidos. El kernel y los temporizadores de señal permanecen intactos.

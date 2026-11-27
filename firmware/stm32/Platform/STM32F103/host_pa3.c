@@ -9,7 +9,7 @@
  * USART2 and DMA IRQs only move bounded data; neither calls FreeRTOS APIs. */
 #define PA3 (1u << 3)
 #define RX_SIZE 128u
-#define REPLY_BYTES 47u
+#define REPLY_BYTES SHB_BRIDGE_FRAME
 static volatile uint8_t rx_data[RX_SIZE];
 static volatile unsigned rx_read,rx_write;
 static volatile bool rx_fault;
@@ -19,6 +19,7 @@ static bool waiting;
 static ShbBridgeFrame pending;
 static ShbBridgeParser parser;
 volatile ShbPa3Status g_shb_pa3;
+ShbHostControl g_shb_host;
 
 static void receive_mode(void) {
     TIM3->DIER = 0; TIM3->CR1 = 0; DMA1_Channel3->CCR = 0;
@@ -29,6 +30,7 @@ static void receive_mode(void) {
     g_shb_pa3.tx_busy = 0;
 }
 void shb_pa3_stop(void) {
+    shb_control_abort(&g_shb_host,SHB_HOST_DISCONNECTED);
     TIM3->DIER = 0; TIM3->CR1 = 0; DMA1_Channel3->CCR = 0;
     USART2->CR1 = 0;
     GPIOA->BSRR = PA3;
@@ -49,6 +51,7 @@ bool shb_pa3_init(uint32_t clock_hz) {
     rx_read = rx_write = 0; rx_fault = waiting = false;
     memset(&parser,0,sizeof(parser));
     g_shb_pa3 = (ShbPa3Status){.version=1};
+    shb_control_init(&g_shb_host);
     receive_mode();
     shb_nvic_set_priority(USART2_IRQn,SHB_IRQ_PA3_UART_PRIORITY); NVIC_EnableIRQ(USART2_IRQn);
     shb_nvic_set_priority(DMA1_Channel3_IRQn,SHB_IRQ_PA3_DMA_PRIORITY); NVIC_EnableIRQ(DMA1_Channel3_IRQn);
@@ -71,7 +74,9 @@ void DMA1_Channel3_IRQHandler(void) {
     if (!(status & (DMA_ISR_TCIF3 | DMA_ISR_TEIF3))) return;
     DMA1->IFCR = DMA_IFCR_CGIF3;
     if (!g_shb_pa3.tx_busy) return;
-    if ((status & DMA_ISR_TEIF3) || DMA1_Channel3->CNDTR != 0) ++g_shb_pa3.tx_errors;
+    if ((status & DMA_ISR_TEIF3) || DMA1_Channel3->CNDTR != 0) {
+        ++g_shb_pa3.tx_errors; shb_control_abort(&g_shb_host,SHB_HOST_TX_UNCERTAIN);
+    }
     else ++g_shb_pa3.tx_frames;
     receive_mode();
 }
@@ -85,9 +90,10 @@ static void transmit(uint32_t now,uint32_t clock,uint32_t ready,uint32_t online)
     const uint32_t values[]={clock,ready,online,g_shb_pa3.rx_errors,g_shb_pa3.tx_errors,
                              g_shb_pa3.rx_frames,g_shb_pa3.tx_frames};
     for (unsigned i=0;i<7;++i) store32(response.payload+4+4*i,values[i]);
+    if(pending.operation==3) shb_control_exchange(&g_shb_host,&pending,now,&response);
     uint8_t encoded[SHB_BRIDGE_FRAME];
     size_t length=shb_bridge_encode(&response,encoded);
-    if (length!=REPLY_BYTES) { ++g_shb_pa3.tx_errors; return; }
+    if (!length || length>REPLY_BYTES) { ++g_shb_pa3.tx_errors; return; }
     unsigned index=0;
     for (size_t i=0;i<length;++i) {
         tx_words[index++]=PA3<<16; /* Start LOW. */
@@ -112,16 +118,18 @@ static void transmit(uint32_t now,uint32_t clock,uint32_t ready,uint32_t online)
     __enable_irq();
 }
 void shb_pa3_poll(uint32_t now,uint32_t clock,uint32_t ready,uint32_t online) {
+    shb_control_tick(&g_shb_host,now,g_shb_host.status);
     if (g_shb_pa3.tx_busy) {
         if (now-tx_started>=80u) {
             __disable_irq(); receive_mode(); __enable_irq();
-            ++g_shb_pa3.tx_errors;
+            ++g_shb_pa3.tx_errors; shb_control_abort(&g_shb_host,SHB_HOST_TX_UNCERTAIN);
         }
         return;
     }
     if (rx_fault) {
         __disable_irq(); rx_read=rx_write; rx_fault=false; __enable_irq();
         parser.used=0; waiting=false;
+        shb_control_abort(&g_shb_host,SHB_HOST_BAD_REQUEST);
         return;
     }
     if (waiting) {
@@ -133,7 +141,7 @@ void shb_pa3_poll(uint32_t now,uint32_t clock,uint32_t ready,uint32_t online) {
         ShbBridgeFrame frame;
         if (!shb_bridge_feed(&parser,byte,now,&frame)) continue;
         ++g_shb_pa3.rx_frames;
-        if (frame.operation!=2 || !frame.session || frame.length!=0) {
+        if (!frame.session || !((frame.operation==2 && frame.length==0) || (frame.operation==3 && frame.length<=SHB_KVT_FRAME))) {
             ++g_shb_pa3.invalid_frames; continue;
         }
         pending=frame; waiting=true; received_ms=now;

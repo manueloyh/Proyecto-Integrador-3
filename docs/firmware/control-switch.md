@@ -1,6 +1,8 @@
 # Control local por selección de luz y potenciómetro
 
-Local_Debug usa los switches como selección de edición. J1 selecciona A, dirección 0; J2 selecciona B, dirección 1. El pote de J3 regula y apaga únicamente los equipos seleccionados. Al bajar un switch se retiene su última consigna. Al volver a subirlo adopta el pote actual, aunque no se haya movido. El23/11 el usuario informa respuesta rápida en placa, pero cambios de brillo a saltos. El perfil130 agrega fade corto; está probado en software y compilado, pendiente de comparar en placa. No se recibió una comprobación completa de selección/retención ni readback del nuevo fade. [Decisión vigente](../decisions/0005-control-local-por-seleccion.md).
+> Actualización149,26/11/2026: el usuario confirma switching/dimming autónomo en ambos canales de Gateway_Debug. Se prepara inversión del pote para aumentar brillo en sentido horario: P3_POT_DEFAULT_REVERSED=true, compartido con Local_Debug. El extremo antihorario pasa a OFF. Pruebas de software y builds se registran en149; el usuario confirma en150 que el giro horario ya aumenta brillo tras la carga. No hace falta cambiar el cableado ni recalibrar30..2000.
+
+Local_Debug usa los switches como selección de edición. J1 selecciona B, dirección1; J2 selecciona A, dirección0 (asignación vigente desde141 por el montaje físico). El pote de J3 regula y apaga únicamente los equipos seleccionados. Al bajar un switch se retiene su última consigna. Al volver a subirlo adopta el pote actual, aunque no se haya movido. El23/11 el usuario informa respuesta rápida en placa, pero cambios de brillo a saltos. El perfil130 agrega fade corto; está probado en software y compilado, pendiente de comparar en placa. No se recibió una comprobación completa de selección/retención ni readback del nuevo fade. [Decisión vigente](../decisions/0005-control-local-por-seleccion.md).
 
 > Actualización141: por el montaje del dispositivo, J1 ahora selecciona B1 y J2 selecciona A0. Se comparte esta asignación con [Gateway_Debug](rtos-principal.md). Inversión probada en software; ensayo físico pendiente. Los apartados históricos conservan sus resultados anteriores.
 
@@ -106,7 +108,7 @@ python -B tools/test_p3.py --cc cc
 
 Con Zig se puede usar --cc RUTA_AL_ZIG --cc-arg cc. La suite comprueba protocolo, captura, ADC, histéresis OFF, selección/retención y fade. El primer plano serializa las transacciones y conserva los límites de frecuencia, las consultas periódicas y la recuperación por equipo.
 
-En Local_Debug pausado, local_pot_adc 1015 selecciona una lectura simulada de mitad del intervalo. Reanudar para procesarla; solo los equipos seleccionados la adoptan. local_pot_adc 30 simula el extremo OFF y local_pot_adc 2000 el máximo. local_pot_real vuelve a PA4. El cambio de fuente requiere cuatro conversiones nuevas; se mantienen las consignas mientras faltan muestras válidas.
+En Local_Debug pausado, local_pot_adc 1015 selecciona una lectura simulada de mitad del intervalo. Reanudar para procesarla; solo los equipos seleccionados la adoptan. Desde149, local_pot_adc 2000 simula el extremo OFF y local_pot_adc 30 el máximo (reversed=1). local_pot_real vuelve a PA4. El cambio de fuente requiere cuatro conversiones nuevas; se mantienen las consignas mientras faltan muestras válidas.
 
 ## Antecedentes del modo anterior
 

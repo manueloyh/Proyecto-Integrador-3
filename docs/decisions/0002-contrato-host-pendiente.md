@@ -1,5 +1,7 @@
 # ADR 0002: KVT v1 como base documental del contrato host
 
+> Actualización157: [ADR0007](0007-ready-error-kvt-pa3.md) cierra READY/ERROR para el perfil KVT sobre PA3; el texto de pendientes siguiente es histórico. Pruebas y límites en bitácora157.
+
 ## Actualización tras incorporar las fuentes Python — 2026-10-22
 
 El [ADR 0003](0003-integracion-knxbridge-kvt.md) y la [bitácora activa](../../KNXBridge/BITACORA.md) registran la implementación ahora presente en `KNXBridge/`: KVT v1, parser incremental, conversores, RX/TX con confirmaciones y enlace de bytes en memoria. Se mantienen UART física, errores locales hacia STM32 y validación experimental del adaptador como pendientes.

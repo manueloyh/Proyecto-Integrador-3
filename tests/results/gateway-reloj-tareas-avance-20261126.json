@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-26",
+  "bitacora": 148,
+  "source": "user-provided GDB output; assistant did not operate or measure the board",
+  "SystemCoreClock": 8000000,
+  "first_status": {
+    "version": 1,
+    "iterations": [
+      1294,
+      1294,
+      5266,
+      795
+    ],
+    "queue_full": [
+      0,
+      0,
+      0
+    ],
+    "queue_peak": [
+      1,
+      0,
+      0
+    ],
+    "stack_free": [
+      170,
+      318,
+      264,
+      392
+    ],
+    "ready_mask": 0,
+    "host_online": 0,
+    "host_epoch": 0,
+    "invalid_frames": 0,
+    "tx_timeouts": 0,
+    "tx_negative": 0,
+    "dali_operations": 10,
+    "dali_expired": 0,
+    "stale_results": 0,
+    "feedback_dropped": 0,
+    "commands_rejected": 0,
+    "dali_last_result": [
+      4,
+      4
+    ],
+    "dali_phase": [
+      0,
+      0
+    ],
+    "dali_faults": [
+      5,
+      5
+    ],
+    "panic": 0
+  },
+  "second_iterations": [
+    2570,
+    2570,
+    10422,
+    1571
+  ],
+  "second_panic": 0,
+  "iteration_order": [
+    "Inputs",
+    "KNX",
+    "Gateway",
+    "DALI"
+  ],
+  "iteration_delta": [
+    1276,
+    1276,
+    5156,
+    776
+  ],
+  "pause": {
+    "signal": "SIGINT",
+    "pc": "0x080036c8",
+    "function": "prvTaskCheckFreeStackSpace",
+    "file": "Middlewares/FreeRTOS/tasks.c",
+    "line": 6311,
+    "interpretation": "consistent with requested debugger suspension; no panic in user output"
+  },
+  "accepted": [
+    "software clock value 8MHz",
+    "all four task iteration counters advanced between samples",
+    "panic remained zero",
+    "no full queues in first snapshot"
+  ],
+  "not_validated": [
+    "electrical oscillator frequency",
+    "DALI startup with bus/drivers powered",
+    "physical switch mapping and progressive dimming under Gateway_Debug",
+    "ESP32/PA3 peer and KNX end-to-end"
+  ],
+  "bench_condition": "DALI bus/drivers instructed off; IO_ERROR4 and ready_mask0 compatible with that condition, not evidence of an energized DALI failure",
+  "next_step": "Prioritize DALI startup and local switching/dimming before ESP32, per user steering"
+}

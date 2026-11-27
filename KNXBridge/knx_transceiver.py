@@ -209,6 +209,18 @@ class KnxTransceiver:
                     logger.exception("Error limpiando un arranque XKNX fallido")
                 raise
 
+    def discard_pending_rx(self) -> None:
+        """Discard startup indications while the owner's application gate is closed.
+
+        Same event loop only; no await between this call and enabling that gate.
+        Does not reset SEQ, consume confirmations or alter mapping.
+        """
+        if self._queue is not None:
+            while not self._queue.empty():
+                self._queue.get_nowait()
+                self._queue.task_done()
+                self.rx.dropped += 1
+
     async def stop(self) -> None:
         if self._loop is not None and self._loop is not asyncio.get_running_loop():
             raise RuntimeError("Cerrar desde el mismo event loop")
