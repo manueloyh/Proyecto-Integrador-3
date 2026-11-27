@@ -2,52 +2,150 @@
 \chapter{Implementación física y puesta en marcha}
 \label{cap:montaje}
 \section{Montaje y configuración real}
-El banco de control local reúne la placa SmartHome Bridge, dos drivers
-LCM-40DA y sus cargas LED. Los drivers comparten el bus DALI. En la
-configuración ensayada, J1 controla el equipo A, J2 controla el equipo B
-y J3 ajusta el brillo de los canales encendidos~\cite{cierre_banco_nov19}.
-Para la demostración integrada añadimos un ESP8266 entre el PC y la
-STM32. El tramo hacia la STM32 usó UART \emph{half-duplex}.
-Las figuras~\ref{fig:montaje_general} y~\ref{fig:montaje_led} reservan
-la vista general y el detalle de montaje de los LED.
+El banco reúne la placa SHBRIDGE1.0 con un módulo STM32F103, dos drivers
+LCM-40DA con sus cargas LED, dos selectores y un potenciómetro. Ambos
+drivers comparten el bus DALI y conservan las direcciones cortas
+comisionadas: A en 0 y B en 1. La fuente externa de 24\,V alimenta el
+circuito de bus de la placa; la alimentación lógica de 5\,V corresponde
+al módulo STM32. Los drivers suministran la potencia de los LED.
+\cite{lectura_esquematicos,banco_dali_dos}
 
-\begin{figure}[htbp]
+Para la demostración integrada se añadió un ESP32-WROOM con MicroPython
+entre el PC y la STM32. La tabla~\ref{tab:conexiones_banco} resume las
+interfaces del montaje. La masa compartida por el enlace serie es la
+masa lógica; no se utiliza como retorno del bus DALI.
+
+\begin{table}[htbp]
 \centering
+\caption{Conexiones funcionales del montaje ensayado.}
+\label{tab:conexiones_banco}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Interfaz & Conexión y función \\
+\midrule
+Alimentación lógica & J5 y JP7 según la guía de montaje; una sola fuente de 5\,V para el módulo. \\
+Fuente de bus & Entrada de 24\,V por J4, con la polaridad del esquema; salida DALI en J6. \\
+PC--ESP32 & USB mediante CP210x, 115.200\,bit/s, 8N1; COM6 en el ensayo final. \\
+ESP32--STM32 & GPIO27 a J7.2/PA3 y GND a J7.1; UART de un hilo, 38.400\,bit/s, 8N1 y drenador abierto. \\
+Selección B & J1/PA0, contacto a masa; selecciona el equipo de dirección 1. \\
+Selección A & J2/PA1, contacto a masa; selecciona el equipo de dirección 0. \\
+Regulación local & J3/PA4, reóstato a masa con pull-up de 1\,k$\Omega$; el giro horario aumenta la consigna. \\
+Depuración & SWD por PA13, PA14 y masa lógica. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los cambios de cableado se realizan con USB, ST-Link, fuente de 24\,V
+y alimentaciones de los drivers retirados. Cuando la placa alimenta
+el módulo, la conexión SWD no añade otra salida de 3,3 o 5\,V del
+ST-Link. Se mantienen separados GND lógico, GND\_DALI y DALI\_B.
+El bus y sus equipos pueden presentar un encendido transitorio al
+recibir alimentación; el OFF verificado del firmware no sustituye
+el aislamiento de las fuentes durante el montaje.
+\cite{lectura_esquematicos,firmware_operacion}
+
 \IfFileExists{figuras/montaje-vista-general.jpg}{%
-  \includegraphics[width=0.93\linewidth,height=52mm,keepaspectratio]{montaje-vista-general.jpg}%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=0.93\linewidth,height=65mm,keepaspectratio]{montaje-vista-general.jpg}
+  \caption{Vista general del montaje del banco DALI.}
+  \label{fig:montaje_general}\end{figure}
 }{%
-  \fbox{\parbox[c][40mm][c]{0.91\linewidth}{\centering
-    \textbf{Foto pendiente}\\[3pt]
-    Vista general del banco de ensayo\\
-    Placa, drivers, mandos locales y cableado}}%
+  La fotografía general del banco queda identificada como evidencia
+  pendiente en el anexo~\ref{sec:cierre_documental}; las vistas de PCB
+  del capítulo~\ref{cap:electronica} representan el diseño y no sustituyen
+  una fotografía del montaje usado.%
 }
-\caption{Vista general del montaje del banco DALI.}
-\label{fig:montaje_general}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
 \IfFileExists{figuras/montaje-detalle-led.jpg}{%
-  \includegraphics[width=0.93\linewidth,height=52mm,keepaspectratio]{montaje-detalle-led.jpg}%
-}{%
-  \fbox{\parbox[c][40mm][c]{0.91\linewidth}{\centering
-    \textbf{Foto pendiente}\\[3pt]
-    Detalle de un LED montado\\
-    Módulo, fijación y disipador}}%
-}
-\caption{Detalle del módulo LED y su fijación al disipador.}
-\label{fig:montaje_led}
-\end{figure}
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=0.93\linewidth,height=65mm,keepaspectratio]{montaje-detalle-led.jpg}
+  \caption{Módulo LED y fijación al disipador.}
+  \label{fig:montaje_led}\end{figure}
+}{}
 
-\section{Instrumentación y procedimiento}
-\pendiente{Documentar instrumentos, conexiones y secuencia reproducible.
-Resolver y registrar el método de medida del bus antes de agregar nuevas
-capturas; las masas de los instrumentos pueden unir dominios separados.}
+\section{Entorno de desarrollo y operación}
+El firmware se mantiene en el proyecto CubeIDE del repositorio, sin
+crear una copia independiente de sus fuentes. El ensayo de integración
+registró STM32CubeIDE 1.19.0 y el perfil Gateway\_Debug. P3\_Debug y
+Local\_Debug se conservan para aislar el bus y los mandos. El firmware
+integrado usa FreeRTOS V11.1.0. El ESP32 conserva MicroPython
+ESP32\_GENERIC v1.26.1 y los archivos \texttt{main.py} y
+\texttt{esp32\_bridge\_wire.py}. \cite{firmware_principal,firmware_esp32}
+
+En el PC se utilizan ETS6, KNX Virtual y el adaptador Python, con
+XKNX 3.20.0 y pyserial 3.5 fijados en el archivo de dependencias.
+El proyecto ETS identificado en la guía se denomina
+\textit{KV v2.5 - demo}; ese nombre no acredita la versión del ejecutable
+KNX Virtual. El número de versión completo de ETS y la configuración
+exportada de la entrega deben incorporarse al anexo de reproducción.
+\cite{firmware_operacion}
+
 \section{Programación y verificación inicial}
-\pendiente{Referenciar carga, ELF, perfil y comprobaciones previas de P3
-y Local\_Debug. Mantener las instrucciones operativas detalladas en anexos.}
-\section{Preparación del escenario con dos drivers}
-El ensayo conjunto registró A en la dirección corta 0 y B en la 1,
-con diez respuestas válidas por equipo~\cite{banco_dali_dos}.
-Las observaciones del montaje durante la demostración se describen en
-la sección~\ref{sec:mediciones_banco}.
+La STM32 se programa con ST-Link y OpenOCD utilizando el ELF generado
+para Gateway\_Debug. Antes de atribuir un resultado al firmware se
+verifican las secciones \texttt{.isr\_vector} y \texttt{.text} contra
+el ejecutable seleccionado. Después se deja correr la CPU y se
+comprueban \texttt{SystemCoreClock=8000000}, el avance de los cuatro
+contadores de tareas y \texttt{panic=0}. Una CPU detenida por el
+depurador no puede atender el enlace.
+
+La compilación de integración del 26 de noviembre registró cero
+errores y cero advertencias, y la carga terminó con verificación
+correcta. Su hash y el uso de memoria se conservan en el reporte de
+ensayo. El arranque autónomo utiliza BOOT0 en 0. Estas verificaciones
+acreditan la imagen y su ejecución; la actuación de las luces requiere
+las pruebas funcionales posteriores. \cite{firmware_validacion_knx}
+
+\section{Procedimiento de ensayo integrado}
+La preparación y el ensayo se organizan en los siguientes pasos;
+los comandos detallados se remiten al anexo A y a las guías vigentes.
+
+\begin{enumerate}
+\item Con todas las fuentes retiradas, comprobar las conexiones de
+  señal, masas, carga LED y disipación. Confirmar las direcciones 0 y 1
+  sin volver a comisionar innecesariamente los drivers.
+\item Preparar el bus y los dos drivers antes del arranque funcional
+  de la STM32. Dejar ambos selectores locales liberados. Si la
+  inicialización comenzó sin bus disponible, reiniciar la STM32 con
+  el banco preparado y repetir la comprobación de estado.
+\item Verificar ejecución autónoma de Gateway\_Debug. Con el puerto
+  libre, la consulta USB identifica la ESP32; la consulta de peer
+  comprueba el recorrido hasta la STM32. Ninguna de las dos prueba
+  por sí sola la aplicación KNX o la emisión de luz.
+\item Abrir KNX Virtual con D4 configurado y liberar el túnel de ETS.
+  Ejecutar el puente Python y esperar la sincronización. En el ensayo
+  final se registraron dirección de túnel 1.0.255, primeros intentos
+  terminados en ambos canales y ninguno fallido.
+\item Probar ON y OFF en A y B por separado. Mantener y soltar las
+  órdenes de regulación en ambos sentidos. Registrar telegrama,
+  driver seleccionado, observación de la luz y estado publicado.
+\item Para comprobar el arbitraje, seleccionar una luz localmente
+  y contrastar las órdenes dirigidas a esa luz y a la otra. Este paso
+  define parte de la campaña física pendiente; su criterio ya se
+  verifica con dobles en software.
+\item Para cerrar con las luces apagadas, liberar ambos selectores,
+  enviar OFF a A y B y comprobar el resultado antes de cerrar el
+  puente. Cerrar la sesión cancela las rampas remotas, pero no genera
+  un apagado general.
+\end{enumerate}
+
+El ensayo conjunto anterior obtuvo diez respuestas válidas por
+dirección con ambos equipos conectados. Los ensayos de integración
+posteriores añaden el recorrido de aplicación completo, con el
+alcance descrito en el capítulo~\ref{cap:validacion}.
+\cite{banco_dali_dos,firmware_validacion_knx}
+
+\section{Instrumentación y límites de la medida}
+Los registros disponibles combinan lecturas de depuración, trazas
+del PC, consultas DALI, observaciones visuales y medidas eléctricas
+puntuales. Los contadores SWD leídos en vivo no son una instantánea
+atómica. Las pausas del depurador pueden modificar los tiempos de
+respuesta y deben declararse cuando se utilicen para medir.
+
+La captura histórica de TP7 confirma actividad de transmisión de
+forma cualitativa. La lectura media de aproximadamente 18\,V y la
+observación de pulsos Manchester no incluyen en este borrador un
+registro completo de instrumento, escala y carga. Se conservan con
+ese alcance. Antes de obtener nuevas capturas deben definirse las
+referencias y el método de medida para no unir dominios separados
+mediante las masas del instrumental.
+\cite{captura_tp7,firmware_validacion_pa3}

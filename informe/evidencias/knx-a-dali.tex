@@ -1,0 +1,41 @@
+La selección de la traza del ensayo E07 contiene comandos para las
+cuatro direcciones de control de las dos luces. La
+tabla~\ref{tab:extracto_comandos_knx} reproduce sus valores útiles.
+En las órdenes binarias, 1 solicita encendido y 0 apagado. En el
+perfil mantenido, \texttt{0D} inicia subida y \texttt{08} detiene
+la actualización de la consigna. El frame recibido conserva el
+StepCode original; la política de rampa se aplica en la STM32.
+
+\begin{table}[htbp]
+\centering
+\caption{Valores capturados en el extracto del ensayo E07.}
+\label{tab:extracto_comandos_knx}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Luz & Dirección de grupo & Valor & Operación \\
+\midrule
+A & 0/0/2 & 1 / 0 & Encender / apagar \\
+A & 0/0/14 & \texttt{0D} / \texttt{08} & Subir / detener \\
+B & 0/0/6 & 1 / 0 & Encender / apagar \\
+B & 0/0/7 & \texttt{0D} / \texttt{08} & Subir / detener \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Por ejemplo, se conservaron las siguientes tramas KVT completas de
+ON de A y OFF de B, en ese orden:
+
+\begingroup\small
+\begin{verbatim}
+a55a0101020900bc10010002e10081301738
+a55a0101090900bc10010006e1008035b2cc
+\end{verbatim}
+\endgroup
+
+La aceptación de actuación independiente y de regulación en ambos
+sentidos proviene de la observación del usuario registrada en E06 y
+E07. Este extracto aporta el contenido recibido y no mide el instante
+de cambio de la luz. Los valores de bajada y ambas formas de Break
+también forman parte de las regresiones del perfil. Los archivos
+originales conservan el alcance de cada evidencia.
+\cite{firmware_validacion_sesion,firmware_validacion_knx,firmware_dimming}

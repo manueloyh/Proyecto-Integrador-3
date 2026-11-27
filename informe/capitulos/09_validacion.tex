@@ -5,7 +5,8 @@
 Primero probamos el transporte KNX con ETS y KNX Virtual en el PC.
 En el banco físico usamos P3\_Debug para consultar y accionar los
 drivers LCM-40DA, y Local\_Debug para probar los mandos conectados a la
-placa. Verificamos las respuestas DALI mediante los registros del
+placa. Finalmente integramos el perfil Gateway\_Debug con el ESP32-WROOM
+y el adaptador Python. Verificamos las respuestas DALI mediante los registros del
 firmware y la actuación de los LED por observación. Los registros de
 cada ensayo conservan la configuración y las evidencias
 disponibles~\cite{ensayos_knx_nov,pruebas_p3_nov11,cierre_banco_nov19}.
@@ -17,10 +18,24 @@ comprobar la dirección, el valor y la integridad de las tramas
 KVT. Este ensayo corresponde al adaptador del
 PC~\cite{ensayos_knx_nov}.
 
-En una ejecución falló la prueba de vencimiento del plazo de
+En una ejecución histórica falló la prueba de vencimiento del plazo de
 confirmación. Al repetir el grupo de sesión, pasaron las 25 pruebas.
 Una ejecución posterior de la batería completa dio 205 de
 205~\cite{cierre_banco_nov19}.
+
+Para el cierre del 26 de noviembre, la regresión ampliada registró
+219 pruebas Python de KNX y 32 de transporte en la raíz aprobadas.
+También se aprobaron las suites C de framing, dominio, ejecutor,
+sesión, PA3, prioridades, PHY y cuerpos de tareas, tanto con la política
+mantenida como con los pasos finitos. Estas pruebas usan dobles;
+no constituyen por sí solas validación del planificador ARM ni de
+los niveles eléctricos. \cite{firmware_validacion_knx}
+
+La revisión documental del 27 de noviembre reprodujo las dos suites
+Python, con 219 y 32 resultados aprobados, y las ocho suites C de
+ambas políticas de regulación. El registro conserva los comandos,
+las fuentes y el alcance sin nuevos ensayos de hardware.
+\cite{revision_informe_20261127}
 \section{Direccionamiento y recuperación DALI}
 El 11 de noviembre, con un LCM-40DA, recorrimos las 64 direcciones
 cortas y obtuvimos una respuesta en la dirección 0. Cambiamos la
@@ -34,12 +49,22 @@ Luego ampliamos el banco a dos drivers en las direcciones 0 y 1.
 Cada uno respondió a las diez consultas dirigidas a su
 dirección~\cite{banco_dali_dos}.
 \section{Control local y regulación de iluminación}
-Probamos los dos interruptores con ambos drivers conectados. J1
+En los ensayos previos con Local\_Debug probamos los dos interruptores
+con ambos drivers conectados. J1
 encendió y apagó el driver de dirección 0, y J2 hizo lo mismo con el
 de dirección 1. Con el potenciómetro de J3 observamos regulación
 progresiva en los canales encendidos. Las lecturas filtradas en los
 extremos fueron 28 y 2003 cuentas del ADC. El firmware quedó
 calibrado entre 30 y 2000 cuentas~\cite{cierre_banco_nov19}.
+
+El montaje integral del 26 de noviembre usa una asignación posterior:
+J1 selecciona B, dirección 1, y J2 selecciona A, dirección 0. Al
+seleccionar una luz, adopta el potenciómetro; al deseleccionarla,
+retiene la consigna. El usuario confirmó el control local autónomo
+de ambas y luego aceptó el sentido horario de aumento de brillo.
+Esta asignación es la documentada en los capítulos 4 y 6; no se
+extrapola el funcionamiento de los primeros ensayos ON/OFF de switches.
+\cite{firmware_principal}
 
 En dos pulsos de nivel previos, pedimos 160 y leímos 159, y pedimos
 180 y leímos 176. La causa de esas diferencias quedó sin
@@ -67,29 +92,110 @@ evaluación térmica fue cualitativa.
 \IfFileExists{evidencias/mediciones-dali.tex}{%
   \input{evidencias/mediciones-dali.tex}%
 }{%
-  \pendiente{Adjuntar el registro de la lectura de 18~V y las capturas
-  Manchester con sus condiciones de medición, si se conservaron.}%
+  El registro instrumental de esa lectura y las capturas con escala
+  no están adjuntos a este borrador. El dato se conserva como
+  observación informada de la demostración y no como caracterización
+  eléctrica completa.%
 }
 
 \section{Demostración integrada KNX--DALI}
 \label{sec:ensayo_integrado}
-En la demostración final usamos un ESP8266 como puente entre el PC y
+En la demostración final usamos un ESP32-WROOM como puente entre el PC y
 la STM32. El tramo entre ambos microcontroladores usó una UART
 \emph{half-duplex}. El cierre fue funcional e incluyó el recorrido
 de las órdenes hacia los drivers y el retorno de estados hacia KNX.
+
+El registro del 26 de noviembre distingue dos aceptaciones: switching
+independiente en A y B, y luego regulación mantenida hacia arriba y
+hacia abajo con parada al soltar. La segunda se obtuvo con el perfil
+explícito del ADR 0008, sin cambiar el paso de 16 de D4. La imagen
+Gateway\_Debug fue compilada con cero errores y cero advertencias,
+programada y verificada. \cite{firmware_validacion_knx,firmware_dimming}
+
+La lectura SWD en vivo de ese ensayo mostró \texttt{ready\_mask=3},
+\texttt{host\_online=1}, \texttt{panic=0}, ambos canales sin fallos y
+886 tramas PA3 recibidas y transmitidas, sin errores de RX, TX o formato
+en esa muestra. Al tratarse de una lectura no atómica, estos contadores
+no se presentan como una captura simultánea ni como medición óptica.
+La instantánea de la traza contenía feedback en 0/0/3 y 0/0/8 y
+373 confirmaciones TX\_CON positivas.
+
+Se conserva la advertencia del ensayo anterior: una transmisión quedó
+sin confirmar al cierre, junto con una confirmación ignorada y dos
+errores locales. No se cuenta esa transmisión como éxito. La operación
+normal aceptada no cierra la campaña física de recuperación ante
+reinicio, desconexión USB, vencimiento de sesión o fallo DALI.
+\cite{firmware_validacion_knx,firmware_validacion_sesion}
 
 \paragraph{Orden KNX hacia DALI.}
 \IfFileExists{evidencias/knx-a-dali.tex}{%
   \input{evidencias/knx-a-dali.tex}%
 }{%
-  \pendiente{Adjuntar un extracto del log de la orden en ETS y la
-  actuación del driver DALI seleccionado.}%
+  El reporte del ensayo conserva los valores de la traza; su extracto
+  debe acompañar la versión de entrega.%
 }
 
 \paragraph{Estado DALI hacia KNX.}
 \IfFileExists{evidencias/dali-a-knx.tex}{%
   \input{evidencias/dali-a-knx.tex}%
 }{%
-  \pendiente{Adjuntar un extracto de la consulta y respuesta DALI y el
-  telegrama de estado recibido en el objeto KNX correspondiente.}%
+  El reporte conserva los contadores de feedback; falta adjuntar
+  una secuencia correlacionada de consulta, respuesta y estado.%
 }
+
+\section{Resultado por requisito}
+La tabla~\ref{tab:resultados_requisitos} relaciona los criterios del
+capítulo~\ref{cap:requisitos} con el alcance de los resultados. Los
+identificadores E01--E08 remiten al índice del anexo A. La categoría
+funcional indica aceptación en el banco descrito y no certificación
+normativa o caracterización completa.
+
+\begin{longtable}{@{}P{0.08\linewidth}P{0.56\linewidth}P{0.29\linewidth}@{}}
+\caption{Estado de los requisitos al cierre de este borrador.}
+\label{tab:resultados_requisitos}\\
+\toprule
+ID & Resultado documentado & Estado y evidencia \\
+\midrule
+\endfirsthead
+\toprule
+ID & Resultado documentado & Estado y evidencia \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R01 & PCB fabricado; la fuente y la interfaz de la placa permiten comunicar con los drivers del banco. & Funcional. Esquemas, E01 y E02; caracterización en R11. \\
+R02 & A=0 y B=1 responden con ambos conectados; diez consultas por dirección y switching independiente posterior. & Funcional. E02, E06 y E07. \\
+R03 & Control local autónomo aceptado en ambos; sentido horario confirmado; calibración y retención cubiertas por software. & Funcional. E03, E04 y E08; ampliar ensayos de extremos. \\
+R04 & La prioridad local por canal y las órdenes al canal restante pasan en los cuerpos reales de tareas con dobles. & Software verificado, campaña física mixta pendiente. E08. \\
+R05 & El usuario confirma ON/OFF independiente desde KNX Virtual en A y B. & Funcional. E06 y E07. \\
+R06 & El usuario confirma regulación al mantener y parada al soltar en ambas; el recorrido lógico es 4\,s. & Funcional para el perfil ADR 0008. E07. \\
+R07 & Feedback en ambas direcciones de estado y 373 confirmaciones positivas en la instantánea. & Retorno registrado; correlación por operación pendiente. E07. \\
+R08 & Intercambios normales PA3 y sesión real aceptados; corrupción, épocas, secuencias y colas cubiertas en software. & Enlace normal y software verificados. E05--E08. \\
+R09 & Recuperación DALI ensayada en P3; cierres y lease cubiertos con dobles. & Parcial. E01 y E08; falta campaña física integrada. \\
+R10 & La placa dispone del acondicionamiento de entrada, sin ensayo de señal externa documentado. & Pendiente. \\
+R11 & Lecturas eléctricas puntuales, pulsos cualitativos y observación térmica; cálculos nominales separados. & Parcial. Faltan medidas bajo carga, tiempos y temperaturas trazables. \\
+\end{longtable}
+
+\section{Campaña pendiente de robustez y caracterización}
+La siguiente etapa debe ejecutar cada condición por separado y
+conservar configuración, instante del fallo, reacción y recuperación.
+Se propone comprobar reinicio de STM32 durante sesión activa,
+reinicio de ESP32, pérdida de USB, interrupción del túnel KNX,
+vencimiento de lease y pérdida o restitución del bus o de un driver.
+Los criterios incluyen cierre de la sesión afectada, descarte de
+órdenes antiguas, cancelación de rampas remotas y nueva apertura
+explícita del host. La continuidad local se evalúa solo en los
+canales DALI que permanezcan disponibles.
+
+El cierre de comunicación no equivale a apagado automático de las
+luces y una operación DALI ya admitida puede completar su ejecución.
+Los ensayos deben registrar ese comportamiento sin atribuir al
+prototipo una función de apagado de seguridad no implementada.
+La coincidencia de acciones locales y remotas, los límites de
+regulación y la entrada directa requieren sus propios casos físicos.
+
+La caracterización cuantitativa debe añadir tensión de bus bajo
+carga, corriente límite, tiempos de trama y respuesta, evolución
+térmica con duración definida y relación entre consigna y nivel
+luminoso. Estos ensayos se mantienen separados de las regresiones
+de software y de la aceptación visual de la demostración.

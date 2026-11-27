@@ -4,6 +4,14 @@ Proyecto LaTeX del informe de Proyecto Integrador 3. El documento principal
 es `main.tex`; el formato A4, los márgenes y el estilo bibliográfico IEEE son
 una base de trabajo, pendiente de contrastar con la pauta institucional.
 
+**Borrador 1 — 27/11/2026.** Incluye resumen, objetivos y criterios,
+fundamentos, arquitectura, diseño electrónico, firmware, software PC,
+montaje, validación, discusión, costos, conclusiones y anexos. La matriz
+R01–R11 y el índice E01–E08 distinguen aceptación funcional, comprobación
+de software y ensayos pendientes. El PDF se genera en `build/main.pdf`;
+la copia para revisión se denomina
+`build/SmartHome_Bridge_Informe_Tecnico_Borrador_1.pdf`.
+
 ## Abrir y compilar en esta PC
 
 1. Abrir `informe.code-workspace` con VS Code. Mantiene la configuración del
@@ -48,8 +56,15 @@ tectonic --synctex --keep-logs --keep-intermediates --outdir build main.tex
 | `anexos/` | Documentación de apoyo y reproducción. |
 
 Los nombres de integrantes y tutores se recuperaron del anteproyecto; revisar
-los metadatos antes de entregar. La revisión documental inicial es main
-`ed44bec`, no una declaración de firmware cargado o de hardware validado.
+los metadatos antes de entregar. La revisión documental actual contrasta
+la arquitectura y el firmware con main `fedcac0` (27/11/2026). Las
+referencias de carga y ensayo corresponden a los registros del 26/11,
+no a una nueva comprobación de hardware durante esta revisión.
+
+Los capítulos 4, 6 y 7 describen el montaje con **ESP32-WROOM** confirmado
+por el equipo: Gateway_Debug, cuatro tareas FreeRTOS, enlace PA3,
+READY/ERROR/KVT y regulación mantenida de ambas luces. La recuperación
+física ante fallas y las mediciones cuantitativas siguen pendientes.
 
 ## Dónde empezar a escribir
 
@@ -68,11 +83,13 @@ para continuar:
    al incorporar los ensayos de integración.
 2. Revisar el capítulo 5 contra los componentes instalados; agregar fichas
    primarias, tolerancias, PCB y justificaciones de dimensionamiento.
-3. Completar arquitectura y software desde sus fuentes actuales, separando
-   P3, Local_Debug y V1. Mantener pendiente el contrato binario READY/ERROR.
-4. Incorporar los logs y mediciones de la demostración integrada a los
-   espacios reservados en el capítulo 9.
-5. Completar la discusión y el apéndice de reproducción con esos registros.
+3. Revisar los capítulos de arquitectura, firmware y software ya
+   desarrollados contra la configuración final de entrega. READY/ERROR
+   está implementado bajo ADR 0007; el modo mantenido sigue ADR 0008.
+4. Completar las evidencias que faltan: el capítulo 9 ya incluye los
+   valores de órdenes capturados y el alcance de los contadores de retorno.
+5. Cerrar los puntos del anexo A: fotos, export ETS, correlación por
+   operación, caracterización y campaña física pendiente.
 
 ## Cómo editar y ampliar
 

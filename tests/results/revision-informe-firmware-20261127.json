@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-27",
+  "scope": "Revisión documental de arquitectura, firmware y software PC; regresiones en PC; sin nuevas acciones de hardware",
+  "source_revision": "fedcac045daf51576a219c1139019b32f979ff7a",
+  "origin_main_at_review": "fedcac045daf51576a219c1139019b32f979ff7a",
+  "synchronization": "Fetch realizado por el usuario; fast-forward local desde 3d2dfea a fedcac0",
+  "presentation_bridge": {
+    "model": "ESP32-WROOM",
+    "basis": "Confirmación explícita del usuario el 27/11/2026"
+  },
+  "historical_physical_evidence": [
+    "tests/results/pa3-latencia-corregida-20261126.json",
+    "tests/results/ready-kvt-integracion-20261126.json",
+    "tests/results/knx-dimming-mantenido-20261126.json"
+  ],
+  "changes": [
+    "Capítulo 4: arquitectura implementada, diagrama, responsabilidades, mapping y ADR 0007/0008",
+    "Capítulo 6: arranque, tareas, memoria estática, temporización DALI, entradas, sesión y diagnóstico Idle",
+    "Capítulo 7: adaptador PC, dependencias, conversión TP/cEMI, KVT/SB, colas y ejecución",
+    "Corrección ESP8266 a ESP32-WROOM y actualización de requisitos, montaje, validación y trazabilidad",
+    "Conservación de incertidumbre de TX al cierre del ensayo 157 y de pendientes físicos"
+  ],
+  "python_regressions": [
+    {
+      "cwd": ".",
+      "command": "python -B -m unittest discover -s tests/unit -q",
+      "passed": 32,
+      "failed": 0,
+      "duration_seconds": 0.183
+    },
+    {
+      "cwd": "KNXBridge",
+      "command": "python -B -m unittest discover -s tests -q",
+      "passed": 219,
+      "failed": 0,
+      "duration_seconds": 12.627
+    }
+  ],
+  "native_regressions": {
+    "compiler": "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)",
+    "held_profile": {
+      "define": "SHB_KNX_VIRTUAL_HOLD_DIMMING=1 (default)",
+      "result": "native software tests passed; no HIL",
+      "checks": [
+        "Bridge C/Python reference, lengths and corruption: 147 checks OK",
+        "Principal core: 53285 checks OK; ETS A/B, selection, bounded relative ramps, observations, KVT and feedback (simulated)",
+        "Executor/physical input mapping: 44 checks OK; synthetic gear only",
+        "READY/ERROR session and KVT mailboxes: 148 checks OK; shared vectors, gates, replay, lease, corruption, backpressure",
+        "PA3 register doubles: 537 checks OK",
+        "Measured NVIC 0xE0 regression: 51 checks OK; FreeRTOS and PA3 priorities coherent (register doubles)",
+        "RTOS DMA/capture backend: 2065 checks OK; 256 responses, wrap, stale echo, timeout, overflow, idle release (register doubles)",
+        "Four production task bodies: 230199 checks OK; static allocation, mapping, local priority, TX_CON, backpressure, fault isolation (doubles)"
+      ]
+    },
+    "finite_profile": {
+      "define": "SHB_KNX_VIRTUAL_HOLD_DIMMING=0",
+      "result": "native software tests passed; no HIL",
+      "checks": [
+        "Bridge C/Python reference, lengths and corruption: 147 checks OK",
+        "Principal core: 53285 checks OK; ETS A/B, selection, bounded relative ramps, observations, KVT and feedback (simulated)",
+        "Executor/physical input mapping: 44 checks OK; synthetic gear only",
+        "READY/ERROR session and KVT mailboxes: 148 checks OK; shared vectors, gates, replay, lease, corruption, backpressure",
+        "PA3 register doubles: 537 checks OK",
+        "Measured NVIC 0xE0 regression: 51 checks OK; FreeRTOS and PA3 priorities coherent (register doubles)",
+        "RTOS DMA/capture backend: 2065 checks OK; 256 responses, wrap, stale echo, timeout, overflow, idle release (register doubles)",
+        "Four production task bodies: 295254 checks OK; static allocation, mapping, local priority, TX_CON, backpressure, fault isolation (doubles)"
+      ]
+    },
+    "sources_sha256": {
+      "firmware/stm32/App/Domain/brightness.c": "5b22852c8b9766ba47bc4e6801b9927fb819f793ccf7319fa375b07741683dee",
+      "firmware/stm32/App/Domain/gateway.c": "8309c86a48dec069278a311e95fda588d31045211418d40926e8124f5312f7dc",
+      "firmware/stm32/App/Protocol/bridge_wire.c": "88b24879f97c89e77da1c092dca0ede8fb8b4baefc15d1ccbf51882c7e8e0f8d",
+      "firmware/stm32/App/Protocol/knx_mapping.c": "680e5ca1ac04cd34ddf28cd767a08eab6849aa08b30e6281cfc78f310ed48b92",
+      "firmware/stm32/App/Protocol/knx_protocol.c": "c0ef03b6d92d155c9912690b11080266b5e71eae2ea6bfd99f04b00bea50dedb",
+      "firmware/stm32/App/Protocol/kvt.c": "6afe5d814f0050af94b0044b9722ca2917c3520926610914ee7962461ce6b728",
+      "firmware/stm32/App/Services/dali_executor.c": "a87e47ea5482cce82236c6df541346d988b4067e1f356825659c5f7bd08fac19",
+      "firmware/stm32/App/Services/host_control.c": "fa868efd8f97de9e75e6bd4cf3f2a4477b8765584f62f29513318f41e8de891b",
+      "firmware/stm32/App/Services/host_ingress.c": "cbf59ff3858a89f91d252daba7dc937558040817eb6c1ec475e762837682099e",
+      "firmware/stm32/App/Services/local_inputs.c": "62fe77c8f3f10e43ce98d4bc1235a907bf6d051661aaa6b4911b3b7e47656895",
+      "firmware/stm32/App/Config/bench_mapping.h": "ebf437667800244e4e7982fb39bbddb254c2b1952da11b8fc8ae5d815434201f",
+      "firmware/stm32/App/Domain/brightness.h": "1a4b4364edf1f00a5759176732e7c35442921ab172d96cb4e01d099047dac55f",
+      "firmware/stm32/App/Domain/gateway.h": "9bbc19f25872175e208f62d0bbb358d6e028c9e60af681a94018099f07682830",
+      "firmware/stm32/App/Protocol/bridge_wire.h": "0b0a7a020d31283928091c7af4379c063ebf9f6c13efc8e5a879cc1aae837b21",
+      "firmware/stm32/App/Protocol/knx_mapping.h": "fdab79f97310a2369cc8d2f0bcae2d7a06ff13b54bd7619559b681eaaaeca185",
+      "firmware/stm32/App/Protocol/knx_protocol.h": "cf4415c29b769a88ad2190ed171fc33776df42788a4912026cdd51ef67a175e5",
+      "firmware/stm32/App/Protocol/kvt.h": "fb9fab035dc8ce8c4e13183ae29b9ac59f6c32b4c950435f7b7a553fe7e8de3d",
+      "firmware/stm32/App/Services/dali_executor.h": "37d29ac3df4a446aedebab2775fd5e9b07061ef35aa962a7240b41b4deb7bfb4",
+      "firmware/stm32/App/Services/host_control.h": "9ced1fe210df3038af272d237708cbf4a467e5c09490fd00c77efbbfe8449da6",
+      "firmware/stm32/App/Services/host_ingress.h": "284860e64b174e89e5b03ce43c32cb44cbb420966bc8f13c211e2ea68378c4c2",
+      "firmware/stm32/App/Services/local_inputs.h": "5e90cf1264fa412cc33548b151881ffe1e974c1b82f869a6f9931b02384469a0",
+      "firmware/stm32/App/Tasks/app_tasks.h": "ea625594c6952b4edaf8e630b4bce3bd59cb75a7029c964d463de607cf4266a1",
+      "tests/firmware/test_bridge_wire.c": "9c36f79c9c8948f435e5eb44eb191ddce693efd39d15e72b16d212d624baf38c",
+      "tests/firmware/test_core.c": "2d52fcf375b4a557305816b07485a4375db4314a6912ed3c179580eacda5e477",
+      "tests/firmware/test_executor.c": "1a5bcca847bafd10af5b6f5906027ff4433662f7c65bbf534ed2edc29bda1315",
+      "tests/firmware/test_host_control.c": "7198af8b556223e95b3bb9f86e22fb727cc46ee0ee0dd4b5201c8a925270fbc5",
+      "tests/firmware/test_host_pa3.c": "457ae6acc91f9818372317aea40cb1f098e44801cb684e57ae35fe06563a9f92",
+      "tests/firmware/test_irq_priority.c": "5fa620680177743660a5fc19b2cf47f66f3b0887c2f2f255747a60772871d505",
+      "tests/firmware/test_phy.c": "aee061a90325c45aee39c090ea56c83c14ebb83941c3ebb8d889682be202c796",
+      "tests/firmware/test_tasks.c": "70eda97e82502c5b3925d7f59fb522dc6c64583546c8805f2dd67f6fb81950a6",
+      "tests/results/ets-a-relativo-20261124.json": "7db9412e9bad9c9015f0063ebb6584de4f46abe3d02b11f1a221d270330e7555",
+      "tests/results/ets-b-relativo-20261124.json": "f009ef90ab581c31a9c1b37cef4a169505fb0c72309d11d63f8dbb0cd97a334f",
+      "tests/fixtures/kvt-v1/control-profile1.json": "a44550aa14b1d083d337c19e296e64e470d9bffc075f112f148fd7766d65d131",
+      "firmware/stm32/App/Tasks/app_tasks.c": "b6a81cb267e77baa74eb6880d1e575eb18ed003b593e6e3f670b8349cf49c180",
+      "firmware/stm32/Platform/STM32F103/board.c": "c218de716a808e03e71bfa1ac07350bf2234c8976217f90ac252b35b29391766",
+      "firmware/stm32/Platform/STM32F103/board.h": "2f268388ec769d9942d867973b91b5cca268051abddaa0049f0c46fe8455a359",
+      "firmware/stm32/Platform/STM32F103/FreeRTOSConfig.h": "ccdbb0708aa4c7d4d9b48a0587510ce435c9ea45733cc70a4deb856550dbe64c",
+      "firmware/stm32/Platform/STM32F103/host_pa3.c": "1badc8fbe73426941e099f77f5fcf77936c8ab9be3ac5352c09541017abc5344",
+      "firmware/stm32/Platform/STM32F103/host_pa3.h": "4129dd8baca5ab77ba4489e789c2ebe50b90eae8586f933466efebcfa5cd57d4",
+      "firmware/stm32/Platform/STM32F103/irq_priority.h": "f56de833048f15bf6928bf860b7d486f641d1789416438c3066c74096639b615",
+      "firmware/stm32/Platform/STM32F103/main_v1.c": "9d153df27c946000bd75bc4f7280ebddf5ef1fbea3d8e40f34fcae162d3d1b34",
+      "tests/firmware/fakes/FreeRTOS.h": "85a4e94d04bb3154867dcf104070daec11a6601e3adc3db066999a87eaf1310d",
+      "tests/firmware/fakes/gear.h": "27cce0780fd6af3e47a5aa90e269c46dfd7e62a37b023adb83d6adf98d0e8a02",
+      "tests/firmware/fakes/queue.h": "93bd09770116bd3a2450b1d1ba5c4928141773fe87c985a4f28e769f8a12159e",
+      "tests/firmware/fakes/task.h": "a5e3542a82bc8ab7d06f9bcb20a0158fc96182da488cbf185ef3c79ec15e0b07",
+      "firmware/board_profile.h": "3198cf758112fad33b6c4ed396da6ce7d31ede5a5cf2e9441dff7ed499fe9d81",
+      "firmware/bench/p3/p3_commission.c": "c6a7357926def95f92563e4552e1808cd8fcd9d1cf7e21f28e6f096a3fa24de5",
+      "firmware/bench/p3/p3_protocol.c": "109394b5f9ed627b9114e5527b72a18e14919e08e62702f8880f2792277fc05e",
+      "firmware/bench/p3/p3_pot.c": "f5e3f28cef354dad45ca5e884a9ff51502c7206d94fab7f4116f9ea3db92ad42",
+      "firmware/bench/p3/p3_pot.h": "d7d411ba9f8e177e6e97474e838e19a0355836a634b6534324ba5c6ee3f6535e",
+      "tools/test_firmware_core.py": "f26ccfc6602ceece636fdf05f999f559b2093162899b17ee2b599743083c4c25"
+    }
+  },
+  "latex": {
+    "entrypoint": "informe/main.tex",
+    "engine": "Tectonic",
+    "exit_code": 0,
+    "pdf_pages": 52,
+    "pdf_sha256": "69fe08bcf3c0aa97568b089c204a2e1185bdabdfe508c7f9785173a295686f65",
+    "tex_warnings": 0,
+    "unresolved_references": 0,
+    "overfull_boxes": 0,
+    "visual_review": "52 páginas renderizadas: inspección general; diagrama, tabla de tareas y comando PC revisados a mayor resolución",
+    "remaining_content": "Fotografías, extractos de trazas, condiciones instrumentales y apartados de reproducción conservan marcadores pendientes",
+    "runtime_warning": "Fontconfig: Cannot load default config file. No impidió compilar; tipografía y caracteres revisados en el PDF."
+  },
+  "resolved_attempts": [
+    "unittest quedó inicialmente bloqueado durante la creación de asyncio en el entorno restringido; se interrumpieron solo las sesiones propias. Tras habilitar red, las dos suites completas pasaron.",
+    "Primera compilación sin caché no pudo obtener el bundle. Se descargaron los paquetes con permiso de red.",
+    "Se corrigió conflicto de flechas TikZ con babel español habilitando la biblioteca babel y un comando que excedía el margen. Compilación final sin advertencias TeX."
+  ],
+  "local_preferences_preserved": true,
+  "hardware_actions": [],
+  "limits": [
+    "No se abrió COM, no se usó SWD ni se cargó firmware durante esta revisión.",
+    "Los resultados físicos citados pertenecen al 26/11 y no son ensayos nuevos.",
+    "Pendientes: campaña física de reset/USB/lease/DALI, caracterización óptica/térmica y entrada directa con señal externa.",
+    "Escenas y objetos KNX adicionales siguen sin implementar/configurar según corresponda.",
+    "Sin commit ni push de esta revisión documental."
+  ]
+}

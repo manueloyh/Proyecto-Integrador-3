@@ -10,7 +10,7 @@
 \usepackage{booktabs,tabularx,array,longtable}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,babel}
 \usepackage{fancyhdr}
 \usepackage{caption}
 \usepackage[nottoc,notlof,notlot,notindex]{tocbibind}
@@ -26,6 +26,7 @@
 \setlength{\emergencystretch}{2em}
 \renewcommand{\arraystretch}{1.18}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \captionsetup{font=small,labelfont=bf}
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}

@@ -1,5 +1,20 @@
 # Continuidad para el equipo y Codex
 
+> **Borrador del informe — 27/11/2026:** se desarrolla el informe técnico
+> en `informe/`, con resumen, matriz de requisitos y resultados,
+> puesta en marcha, extractos reales de E07 y anexo de reproducción.
+> Las fotos, export ETS, correlación por operación y ensayos faltantes
+> quedan identificados al cierre del anexo A. El usuario solicita crear
+> un pull request al terminar la revisión del borrador.
+
+> **Revisión documental — 27/11/2026:** checkout actualizado por fast-forward
+> a main/origin/main `fedcac0`, después del fetch del usuario. El informe
+> contrasta los capítulos 4, 6 y 7 con el código y ADR 0007/0008; el equipo
+> confirma **ESP32-WROOM** como puente de la presentación. Se incorporan
+> los resultados 156–158 y se separan del trabajo pendiente. Esta revisión
+> no abre COM, carga firmware ni realiza ensayos físicos nuevos. Ver
+> [informe](informe/README.md) y [regresiones y revisión](tests/results/revision-informe-firmware-20261127.json).
+
 > **Operación y código:** [puesta en marcha autónoma](docs/firmware/knx-virtual-serial.md) y [referencia del firmware, tabla DALI–KNX y propuesta de escenas](docs/firmware/referencia-firmware.md). La propuesta de efectos todavía no está implementada.
 
 > **Avance158 — 26/11/2026:** READY/ERROR/KVT integrados y cargados; usuario confirma switching A/B y ahora dimming mantenido/STOP en ambas. ETS D4 solo ofrece8/16/32/64pasos: se conserva16 sin descarga. Perfil explícito SHB_KNX_VIRTUAL_HOLD_DIMMING=1 (ADR0008), recorrido lógico4s, modo finito disponible con flag0 y probado. En ese ensayo se dejó el puente COM6 abierto, con traza build/ready-kvt/hold-trace.jsonl. [Guía](docs/firmware/knx-virtual-serial.md), [reporte158](tests/results/knx-dimming-mantenido-20261126.json).
