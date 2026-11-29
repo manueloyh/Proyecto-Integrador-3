@@ -82,22 +82,11 @@ de la dirección de grupo y sus objetos~\cite{knx_dpt}. Estos son
 ejemplos de semántica KNX. El mapeo final del prototipo debe fijar
 los objetos, direcciones y tipos de dato efectivos de cada canal.
 
-\subsection{ETS, KNX Virtual y el enlace con el controlador}
-ETS configura la topología, los parámetros y los enlaces entre objetos
-de grupo. KNX Virtual reproduce una instalación en software y ofrece
-una interfaz de túnel KNX/IP para conectar herramientas y clientes.
-Esto permite generar y observar telegramas de grupo con dispositivos
-virtuales en el banco de PC~\cite{knx_ets,knx_virtual}.
-
-KNXBridge es el adaptador del PC y está escrito en Python.
-Intercambia mensajes con KNX Virtual en formato cEMI, que representa
-indicaciones, solicitudes y confirmaciones de enlace. Para enviar
-una indicación al microcontrolador, el adaptador la convierte en
-un telegrama KNX TP lógico completo y lo encapsula en KVT~v1, el
-formato de transporte del proyecto. El telegrama conserva el origen,
-el destino, la operación, los datos y el byte de comprobación.
-El microcontrolador interpreta el contenido y decide la operación
-DALI~\cite{anteproyecto_shb,adr_kvt}.
+\subsection{Entorno KNX del prototipo}
+El prototipo usa KNXnet/IP para intercambiar telegramas con una
+instalación simulada. El capítulo~\ref{cap:pc} explica la función
+de ETS6 y KNX Virtual en el banco, y cómo el adaptador convierte
+los mensajes cEMI del túnel para transportarlos a la STM32.
 
 \section{DALI}
 En la serie IEC~62386, la parte~101 define los requisitos del

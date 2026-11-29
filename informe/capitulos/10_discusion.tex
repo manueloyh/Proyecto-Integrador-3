@@ -18,9 +18,7 @@ Con el potenciómetro se observó una variación progresiva de la luz.
 Las diferencias puntuales entre los niveles solicitados y leídos
 impiden inferir la precisión a lo largo de todo el rango. Para
 caracterizarla, conviene comparar la consigna con el nivel devuelto
-una vez estabilizada la transición. El alcance de los ensayos de
-mando local se limita a interruptores y potenciómetro. La entrada
-directa con señal externa requiere un ensayo propio.
+una vez estabilizada la transición.
 
 Los 18~V corresponden a la tensión media medida entre
 \texttt{DALI\_A} y \texttt{DALI\_B}. El intervalo calculado de
@@ -32,9 +30,7 @@ eléctricos y térmicos requiere capturas con escala,
 mediciones de la limitación de corriente bajo carga controlada y
 temperaturas registradas con la carga y la duración del ensayo.
 
-La reproducción de la prueba integrada requiere conservar la
-configuración de ETS, las versiones de firmware y los registros
-correlacionados de la orden, la actuación y el retorno de estado. El
-alcance de KNX corresponde al entorno virtual. La conexión a un bus
-KNX TP1 físico se plantea como trabajo futuro en el
-capítulo~\ref{cap:conclusiones}.
+La traza integrada acredita tráfico KNX de ida y vuelta. Para
+determinar si un indicador refleja una operación concreta, hace
+falta correlacionar la respuesta del driver con el telegrama que
+la publica, como se especifica en el anexo~\ref{sec:cierre_documental}.

@@ -47,7 +47,7 @@ En la prueba con transporte simulado de55 ms por trama, ambos niveles se enviaro
 
 ## Carga en CubeIDE
 
-1. Usar el proyecto existente firmware/stm32, smarthouse_bridge, sin copiarlo a otro workspace ni regenerar el .ioc.
+1. Usar el proyecto existente Software/firmware/stm32, smarthouse_bridge, sin copiarlo a otro workspace ni regenerar el .ioc.
 2. Refrescar F5 y activar **Local_Debug**. Clean/Build. Imagen **Local_Debug/smarthouse_bridge_local.elf**.
 3. Usar **smarthouse_bridge Local OpenOCD**, GDB Hardware Debugging y servidor externo localhost:3333. El perfil se puede generar con el comando siguiente. Generarlo no conecta la placa.
 

@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-FW = ROOT / 'firmware/stm32'
+FW = ROOT / 'Software/firmware/stm32'
 OUT = ROOT / 'build/stm32-v1'
 
 def run(args):
@@ -32,17 +32,17 @@ def main():
     includes = [platform, kernel/'include',kernel/'portable/GCC/ARM_CM3',
         FW/'Drivers/CMSIS/Device/ST/STM32F1xx/Include',FW/'Drivers/CMSIS/Include']
     includes += [p for p in (FW/'App').iterdir() if p.is_dir()]
-    includes += [ROOT/'firmware/bench/p3']
+    includes += [ROOT/'Software/firmware/bench/p3']
     sources = sorted((FW/'App').rglob('*.c')) + sorted(platform.glob('*.c'))
     sources += [kernel/name for name in ('tasks.c','queue.c','list.c','portable/GCC/ARM_CM3/port.c')]
-    sources += [ROOT/'firmware/bench/p3'/name for name in ('p3_protocol.c','p3_commission.c','p3_pot.c','p3_adc.c')]
+    sources += [ROOT/'Software/firmware/bench/p3'/name for name in ('p3_protocol.c','p3_commission.c','p3_pot.c','p3_adc.c')]
     sources += [FW/'Core/Src/system_stm32f1xx.c',FW/'Core/Startup/startup_stm32f103c8tx.s']
     OUT.mkdir(parents=True,exist_ok=True)
     flags = ['-mcpu=cortex-m3','-mthumb','-mfloat-abi=soft','-Os','-g3',
         '-ffunction-sections','-fdata-sections','--specs=nano.specs']
     objects = []
     for source in sources:
-        target = OUT / source.relative_to(ROOT/'firmware').with_suffix('.o')
+        target = OUT / source.relative_to(ROOT/'Software/firmware').with_suffix('.o')
         target.parent.mkdir(parents=True,exist_ok=True)
         args = [compiler,*flags]
         if source.suffix == '.c':
@@ -69,14 +69,14 @@ def main():
     report = {'target':'V1 CMSIS + FreeRTOS V11.1.0','flash':text+data,'reserved_ram':data+bss,
         'ram_uncommitted':20480-data-bss,'elf_sha256':hashlib.sha256(elf.read_bytes()).hexdigest(),
         'status':'Compiled only. DALI/local enabled after verified startup OFF; PA3 diagnostics enabled, host application offline. No HIL.',
-        'configuration':hashlib.sha256((ROOT/'firmware/board_profile.h').read_bytes()).hexdigest(),
+        'configuration':hashlib.sha256((ROOT/'Software/firmware/board_profile.h').read_bytes()).hexdigest(),
         'compiler':subprocess.check_output([str(compiler),'--version'],text=True).splitlines()[0],
         'sources':{p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
         'inputs':{p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
                   for p in sorted(set([*sources, *(FW/'App').rglob('*.h'), *platform.glob('*.h'),
                       *(kernel/'include').glob('*.h'),kernel/'portable/GCC/ARM_CM3/portmacro.h',
-                      kernel/'UPSTREAM.json',platform/'gateway.ld',Path(__file__),*(ROOT/'firmware/bench/p3').glob('*.h'),
-                      ROOT/'firmware/board_profile.h']))}}
+                      kernel/'UPSTREAM.json',platform/'gateway.ld',Path(__file__),*(ROOT/'Software/firmware/bench/p3').glob('*.h'),
+                      ROOT/'Software/firmware/board_profile.h']))}}
     (OUT/'build-report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(memory)
     print('V1 built. NOT flashed or HIL-validated. Read docs/firmware/rtos-principal.md before use.')

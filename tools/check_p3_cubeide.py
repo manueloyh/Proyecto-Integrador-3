@@ -20,12 +20,12 @@ def main():
     started=time.time()
     command=[a.ide,'--launcher.suppressErrors','-nosplash','-application',
              'org.eclipse.cdt.managedbuilder.core.headlessbuild','-data',a.workspace,
-             '-import',str(ROOT/'firmware/stm32'),'-cleanBuild','smarthouse_bridge/'+a.configuration,'-no-indexer']
+             '-import',str(ROOT/'Software/firmware/stm32'),'-cleanBuild','smarthouse_bridge/'+a.configuration,'-no-indexer']
     result=subprocess.run(command,capture_output=True,text=True,errors='replace',timeout=240)
     log=result.stdout+'\n'+result.stderr
     (out/'headless-build.log').write_text(log,encoding='utf-8')
     errors=[line for line in log.splitlines() if re.search(r'\berror:|Unhandled option|Build Failed',line,re.I)]
-    elf=ROOT/'firmware/stm32'/a.configuration/('smarthouse_bridge_p3.elf' if a.configuration=='P3_Debug' else 'smarthouse_bridge_gateway.elf' if a.configuration=='Gateway_Debug' else 'smarthouse_bridge_local.elf')
+    elf=ROOT/'Software/firmware/stm32'/a.configuration/('smarthouse_bridge_p3.elf' if a.configuration=='P3_Debug' else 'smarthouse_bridge_gateway.elf' if a.configuration=='Gateway_Debug' else 'smarthouse_bridge_local.elf')
     for line in log.splitlines():
         if any(s in line for s in ['Build Finished','Build Failed','Finished building target','text\t','error:','Unhandled option']):print(line)
     if result.returncode or errors or not elf.is_file() or elf.stat().st_mtime<started-2:
@@ -35,7 +35,7 @@ def main():
     expected={'P3_Bench/p3_adc.o','P3_Bench/p3_pot.o','P3_Bench/p3_local.o','P3_Bench/p3_commission.o','P3_Bench/p3_protocol.o','P3_Bench/p3_runtime.o',
               'P3_Bench/p3_target.o','P3_Common/system_stm32f1xx.o','P3_Common/startup_stm32f103c8tx.o'}
     if a.configuration=='Gateway_Debug':
-        fw=ROOT/'firmware/stm32'
+        fw=ROOT/'Software/firmware/stm32'
         expected={p.relative_to(fw).with_suffix('.o').as_posix() for p in [*(fw/'App').rglob('*.c'),*(fw/'Platform/STM32F103').glob('*.c')]}
         expected.update('Middlewares/FreeRTOS/'+n+'.o' for n in ['tasks','queue','list','portable/GCC/ARM_CM3/port'])
         expected.update('Gateway_Common/'+n+'.o' for n in ['system_stm32f1xx','startup_stm32f103c8tx','p3_protocol','p3_commission','p3_pot','p3_adc'])

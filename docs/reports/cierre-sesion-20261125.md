@@ -70,7 +70,7 @@ Los tests con dobles no sustituyen las pruebas físicas pendientes.
    detenga la CPU, ejecutar desde la raíz del repositorio dos veces:
 
    ```powershell
-   python .\software\esp32_bridge_probe.py --port COM3 --peer
+   python .\Software/python\esp32_bridge_probe.py --port COM3 --peer
    ```
 
 5. Conservar ambas salidas. Esperar STM32 OK, reloj8000000, errores RX/TX0 y

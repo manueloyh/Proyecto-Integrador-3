@@ -16,7 +16,7 @@ Fecha: 2026-11-11. Se revisó el checkout local de Obligatorio en modo lectura; 
 
 ## Cambio aplicado
 
-En firmware/bench/p3/p3_target.c se sustituye AFIO_MAPR_SWJ_CFG_JTAGDISABLE por AFIO_MAPR_SWJ_CFG_RESET. El remapeo TIM2 sigue siendo partial remap 2, ahora expresado con su constante del proveedor. Se enmascara el campo SWJ antes de escribirlo porque su lectura no se usa para preservar configuración. Esto coincide con la política de depuración de HAL_MspInit de Obligatorio.
+En Software/firmware/bench/p3/p3_target.c se sustituye AFIO_MAPR_SWJ_CFG_JTAGDISABLE por AFIO_MAPR_SWJ_CFG_RESET. El remapeo TIM2 sigue siendo partial remap 2, ahora expresado con su constante del proveedor. Se enmascara el campo SWJ antes de escribirlo porque su lectura no se usa para preservar configuración. Esto coincide con la política de depuración de HAL_MspInit de Obligatorio.
 
 Según RM0008, el valor anterior mantiene SWD habilitado: no sería correcto afirmar que P3 apagaba ambos puertos ni que esta comparación demuestra la causa. Full SWJ elimina una diferencia que no necesita el banco y permite una comprobación acotada. HSE, temporización y commissioning permanecen iguales.
 

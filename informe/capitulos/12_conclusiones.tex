@@ -3,39 +3,21 @@
 \label{cap:conclusiones}
 \section{Cumplimiento de objetivos}
 Diseñamos y fabricamos la placa SHBRIDGE1.0 con entradas
-acondicionadas, fuente DALI propia con limitación de corriente y una
-interfaz para transmitir y recibir en el bus. La placa permitió
-alimentar el bus y comunicarse con dos drivers comerciales en el
-mismo montaje~\cite{lectura_esquematicos,banco_dali_dos}.
+acondicionadas, fuente de bus con limitación de corriente y una
+interfaz DALI de transmisión y recepción. En el banco, la placa
+se comunicó con dos LCM-40DA en el mismo bus y permitió controlarlos
+desde los mandos físicos de forma autónoma. Con el puente integrado,
+KNX Virtual accionó A y B de manera independiente y se observó
+regulación mantenida y parada al soltar en ambos canales. El retorno
+registrado y su alcance se detallan en la
+sección~\ref{sec:ensayo_integrado}. \cite{banco_dali_dos,firmware_validacion_knx}
 
-Comprobamos la transmisión y la recepción de tramas Manchester al
-consultar los drivers. En el banco demostramos dos formas de control.
-Con los mandos físicos, la placa puede accionar y regular los canales
-de forma autónoma. Con el puente integrado, recibe órdenes de KNX
-Virtual y devuelve estados a ese entorno. La
-sección~\ref{sec:ensayo_integrado} describe ambos sentidos del
-intercambio~\cite{banco_dali_dos,cierre_banco_nov19}.
+El prototipo demostró el control local y remoto en las condiciones
+del banco. La matriz de resultados deja identificadas las
+verificaciones parciales de arbitraje, retorno de estado, recuperación
+y caracterización. Las fuentes, esquemas y registros del anexo A
+permiten reproducir la configuración ensayada.
 
-La integración final del 26 de noviembre añadió una sesión real por
-PA3 y aceptación visual de ON/OFF y regulación mantenida con parada
-al soltar en A y B. El reparto de responsabilidades permitió mantener
-la lógica de aplicación en la STM32 y conservar el PC y la ESP32 como
-adaptadores de transporte. El perfil de regulación responde al
-comportamiento acordado para los botones de KNX Virtual.
-\cite{firmware_validacion_knx,firmware_dimming}
-
-Con esos ensayos demostramos el funcionamiento del recorrido
-KNX Virtual--DALI y del mando local en el banco. La matriz de resultados
-del capítulo~\ref{cap:validacion} conserva las verificaciones parciales:
-la entrada directa con señal externa quedó sin ensayar, la evaluación
-térmica fue cualitativa y la campaña física de recuperación integrada
-continúa pendiente. La precisión óptica y la interoperabilidad general
-no se deducen de la demostración funcional.
-
-Los esquemas, las fuentes de firmware y del adaptador KNX, las
-guías de banco y los registros de ensayo se conservan en el
-repositorio para reproducir las pruebas descritas en el
-capítulo~\ref{cap:validacion}.
 \section{Trabajo futuro}
 \paragraph{Implementación completa de KNX.}
 La ampliación de mayor impacto funcional sería conectar SmartHome
@@ -65,10 +47,3 @@ conectados. Una conexión opcional a la nube permitiría consultar
 estados y enviar órdenes a distancia mediante acceso autenticado.
 Los interruptores, el potenciómetro y las automatizaciones locales
 seguirían disponibles aunque se perdiera la conexión a Internet.
-
-\section{Mejoras del montaje de demostración}
-Para futuras demostraciones proponemos fijar la placa, los drivers y
-los LED a una base común, identificar cada canal y disponer los
-interruptores y el potenciómetro en una posición accesible. Un soporte
-para los LED y sus placas de disipación facilitaría ver los cambios
-de iluminación y repetir el montaje de forma consistente.

@@ -7,7 +7,7 @@ una base de trabajo, pendiente de contrastar con la pauta institucional.
 **Borrador 1 — 27/11/2026.** Incluye resumen, objetivos y criterios,
 fundamentos, arquitectura, diseño electrónico, firmware, software PC,
 montaje, validación, discusión, costos, conclusiones y anexos. La matriz
-R01–R11 y el índice E01–E08 distinguen aceptación funcional, comprobación
+de requisitos y el índice E01–E08 distinguen aceptación funcional, comprobación
 de software y ensayos pendientes. El PDF se genera en `build/main.pdf`;
 la copia para revisión se denomina
 `build/SmartHome_Bridge_Informe_Tecnico_Borrador_1.pdf`.
@@ -74,6 +74,20 @@ TX/RX, entradas, conectores y testpoints. Se basa en
 `../docs/hardware/lectura-esquematicos.md` y en la revisión SHBRIDGE1.0
 seleccionada por el ADR 0001. Incluye un diagrama vectorial y cálculos
 nominales explícitamente separados de las mediciones pendientes.
+
+La [bitácora de desarrollo en PDF](../output/pdf/SmartHome-Bridge-Bitacora.pdf)
+se edita en [bitacora.tex](bitacora.tex), un documento LaTeX independiente
+del informe. Reproduce los dos registros Markdown íntegros y conserva
+sus originales como adjuntos. Usa LuaLaTeX con Segoe UI, Segoe UI Symbol y
+Consolas. Desde esta carpeta, ejecutar:
+
+~~~powershell
+New-Item -ItemType Directory -Force build
+latexmk -lualatex -outdir=build -jobname=SmartHome-Bridge-Bitacora bitacora.tex
+~~~
+
+El PDF regenerado queda en build/. El PDF enlazado en el repositorio
+corresponde al anexo de presentación.
 
 El [registro de evidencias pendientes](EVIDENCIAS-PENDIENTES.md) indica
 dónde incorporar logs, fotos y datos de configuración. Orden sugerido

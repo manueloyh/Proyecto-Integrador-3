@@ -1,6 +1,6 @@
 # Núcleo principal con selección local y dimming KNX
 
-El núcleo C de firmware/stm32/App implementa las decisiones comprobadas en el banco y el mapping observado en ETS el24/11/2026. Recibe eventos locales ya filtrados, telegramas KVT/TP y resultados de un ejecutor DALI; produce objetivos por equipo y feedback desde observaciones válidas. El target [Gateway_Debug](rtos-principal.md) integra ahora cuatro tareas, ADC y ejecutor DALI; su validación física y el enlace PA3/ESP32/READY siguen pendientes para controlar la placa con KNX.
+El núcleo C de Software/firmware/stm32/App implementa las decisiones comprobadas en el banco y el mapping observado en ETS el24/11/2026. Recibe eventos locales ya filtrados, telegramas KVT/TP y resultados de un ejecutor DALI; produce objetivos por equipo y feedback desde observaciones válidas. El target [Gateway_Debug](rtos-principal.md) integra ahora cuatro tareas, ADC y ejecutor DALI; su validación física y el enlace PA3/ESP32/READY siguen pendientes para controlar la placa con KNX.
 
 ## Configuración y responsabilidades
 

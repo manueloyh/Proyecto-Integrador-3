@@ -47,22 +47,12 @@ comunicación en ambos sentidos; la UART de un hilo opera por turnos.}
 \label{fig:arquitectura_integrada}
 \end{figure}
 
-El enlace GPIO27--PA3 usa J7 y una señal de datos compartida, con
-salidas de drenador abierto y formato 8N1. El protocolo organiza turnos
-de solicitud y respuesta; solo hay un intercambio pendiente. USART2
-recibe por PA3 y TIM3/DMA transmite por ese mismo pin. El bus DALI
-es compartido por ambos drivers y tiene un único ejecutor en la STM32.
-Los mandos locales entran directamente a la placa y no recorren el PC.
+J7 lleva la señal compartida GPIO27--PA3 y su referencia de
+masa. Los dos drivers comparten un bus DALI y los mandos locales
+entran directamente a la STM32. La capa física del enlace serie
+se explica en el capítulo~\ref{cap:firmware}. El capítulo~\ref{cap:pc}
+detalla cómo se transportan los telegramas y las respuestas de sesión.
 \cite{firmware_principal,firmware_transporte}
-
-Se distinguen tres representaciones del enlace: KNXnet/IP y cEMI en
-el PC; KVT v1 para transportar el telegrama KNX TP lógico completo;
-y el sobre SB para correlacionar solicitudes y respuestas físicas.
-En USB, SB se representa mediante una línea \texttt{SB1} y bytes
-hexadecimales; en la UART de un hilo se envía en binario. La sesión
-READY/ACTIVATE y sus errores viajan dentro de KVT. Ninguno de estos
-formatos sustituye la trama DALI que genera la STM32.
-\cite{adr_kvt,firmware_transporte}
 
 \begin{table}[htbp]
 \centering
@@ -97,12 +87,9 @@ los botones de KNX Virtual. Esta última es una política explícita
 del receptor del banco: no redefine los pasos DPT 3.007 para cualquier
 dispositivo KNX. \cite{adr_kvt,adr_fw,firmware_transporte,firmware_dimming}
 
-\texttt{Gateway\_Debug} es el perfil integrado descrito en este informe.
-\texttt{P3\_Debug} conserva las operaciones manuales de diagnóstico y
-comisionamiento DALI; \texttt{Local\_Debug} permite aislar las pruebas
-de mandos locales. Son perfiles del mismo proyecto, con propósitos
-distintos; sus ensayos históricos no sustituyen la validación del
-gateway completo.
+El capítulo~\ref{cap:firmware} describe el desarrollo por perfiles
+de CubeIDE. El capítulo~\ref{cap:validacion} distingue los resultados
+del banco DALI, el mando autónomo y el gateway integrado.
 
 La operación normal de las dos luces quedó aceptada visualmente:
 ON/OFF independiente, regulación mantenida y parada al soltar.

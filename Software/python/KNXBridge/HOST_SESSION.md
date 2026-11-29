@@ -1,8 +1,8 @@
 # Sesión host lógica — compuerta READY
 
-> Actualización157: el modelo lógico de este documento se compone ahora con host_control.py/serial_gateway.py y el perfil wire de [ADR0007](../docs/decisions/0007-ready-error-kvt-pa3.md). No cambia MemoryHostLink. READY y switching físico probados; estado/limitaciones en [reporte157](../tests/results/ready-kvt-integracion-20261126.json). Las referencias históricas a B1 pendiente quedan superadas para este perfil.
+> Actualización157: el modelo lógico de este documento se compone ahora con host_control.py/serial_gateway.py y el perfil wire de [ADR0007](../../../docs/decisions/0007-ready-error-kvt-pa3.md). No cambia MemoryHostLink. READY y switching físico probados; estado/limitaciones en [reporte157](../../../tests/results/ready-kvt-integracion-20261126.json). Las referencias históricas a B1 pendiente quedan superadas para este perfil.
 
-Fecha: 2026-11-09. Implementación: [host_session.py](host_session.py). Fuente arquitectónica: [sección 13 de la arquitectura V1](../docs/architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md). Pruebas: [test_host_session.py](tests/test_host_session.py).
+Fecha: 2026-11-09. Implementación: [host_session.py](host_session.py). Fuente arquitectónica: [sección 13 de la arquitectura V1](../../../docs/architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md). Pruebas: [test_host_session.py](tests/test_host_session.py).
 
 ## Estado y alcance
 

@@ -1,17 +1,17 @@
 # Interfaz KNX virtual Python
 
-> Estado158: control físico KNX Virtual→STM32→DALI aceptado por el usuario en A/B: ON/OFF, dimming mantenido y STOP. READY/ERROR/KVT: ADR0007; política específica del demo: ADR0008. [Guía operativa](../docs/firmware/knx-virtual-serial.md), [reporte](../tests/results/knx-dimming-mantenido-20261126.json). El puente está activo indefinidamente en COM6 por pedido explícito.
+> Estado158: control físico KNX Virtual→STM32→DALI aceptado por el usuario en A/B: ON/OFF, dimming mantenido y STOP. READY/ERROR/KVT: ADR0007; política específica del demo: ADR0008. [Guía operativa](../../../docs/firmware/knx-virtual-serial.md), [reporte](../../../tests/results/knx-dimming-mantenido-20261126.json). El puente está activo indefinidamente en COM6 por pedido explícito.
 
-> Estado157,26/11/2026: nuevo puente serial real con READY/ERROR y KVT sobre ESP32/PA3. [Guía de ejecución](../docs/firmware/knx-virtual-serial.md), [ADR0007](../docs/decisions/0007-ready-error-kvt-pa3.md). Switching A/B físico confirmado; dimming completo pendiente de paso ETS100%. Los apartados de implementación solo en memoria son antecedentes o describen ese módulo específico.
+> Estado157,26/11/2026: nuevo puente serial real con READY/ERROR y KVT sobre ESP32/PA3. [Guía de ejecución](../../../docs/firmware/knx-virtual-serial.md), [ADR0007](../../../docs/decisions/0007-ready-error-kvt-pa3.md). Switching A/B físico confirmado; dimming completo pendiente de paso ETS100%. Los apartados de implementación solo en memoria son antecedentes o describen ese módulo específico.
 
-Python transporta/adapta KNX; STM32 interpreta GA/DPT y realiza el mapping KNX↔DALI. Esta carpeta incorpora los avances que se desarrollaron por separado del repositorio de hardware/firmware. Ver [ADR 0003](../docs/decisions/0003-integracion-knxbridge-kvt.md).
+Python transporta/adapta KNX; STM32 interpreta GA/DPT y realiza el mapping KNX↔DALI. Esta carpeta incorpora los avances que se desarrollaron por separado del repositorio de hardware/firmware. Ver [ADR 0003](../../../docs/decisions/0003-integracion-knxbridge-kvt.md).
 
 ## Entorno y pruebas
 
 Entorno comprobado: Windows, Python 3.13.15 y XKNX 3.20.0. Desde la raíz del repositorio, en PowerShell:
 
 ```powershell
-cd KNXBridge
+cd Software/python/KNXBridge
 py -3.13 -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 .venv/Scripts/python.exe -B -m unittest discover -s tests -q

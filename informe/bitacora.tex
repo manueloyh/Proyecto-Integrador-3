@@ -1,0 +1,172 @@
+% !TeX program = lualatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[margin=19mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,booktabs}
+\usepackage{fancyhdr}
+\usepackage{fvextra}
+\usepackage{luacode}
+\usepackage{hyperref}
+\usepackage{embedfile}
+\usepackage{newunicodechar}
+
+\setsansfont{Segoe UI}
+\setmonofont{Consolas}
+\newfontfamily\simbolos{Segoe UI Symbol}
+\newunicodechar{✓}{{\simbolos ✓}}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{tinta}{HTML}{172C3A}
+\definecolor{verde}{HTML}{08746C}
+\definecolor{suave}{HTML}{EAF4F3}
+\definecolor{gris}{HTML}{46606D}
+\hypersetup{
+  pdftitle={SmartHome Bridge - Bitácora de desarrollo},
+  pdfauthor={Equipo SmartHome Bridge},
+  colorlinks=true,linkcolor=verde,urlcolor=verde,
+  bookmarksopen=false
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{verde}{\textbf{SMARTHOME BRIDGE}}}
+\fancyhead[R]{\small\textcolor{gris}{\nouppercase{\leftmark}}}
+\fancyfoot[L]{\footnotesize Proyecto Integrador 3 / Universidad ORT Uruguay}
+\fancyfoot[R]{\small\textcolor{verde}{\textbf{\thepage}}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcommand{\bitacoraprincipal}{../Software/python/KNXBridge/BITACORA.md}
+\newcommand{\registrorecuperado}{../resources/archive/import-20261022/bitacora-knx-python.md}
+\newcommand{\revisionbitacora}{8830d60685c840adfabc5d926d5317edf6056107}
+\newcommand{\registroliteral}[1]{%
+  \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere,tabsize=4]{#1}%
+}
+\newcommand{\bitacorarango}[3]{%
+  \if\relax\detokenize{#3}\relax\else
+    \pdfbookmark[2]{Entrada #3}{entrada.#3}%
+  \fi
+  \VerbatimInput[firstline=#1,lastline=#2,fontsize=\footnotesize,breaklines,
+    breakanywhere,tabsize=4]{\bitacoraprincipal}%
+}
+
+\begin{luacode*}
+function presentar_bitacora(path)
+  local primera, numero, total = 1, "", 0
+  for linea in io.lines(path) do
+    total = total + 1
+    local entrada = linea:match("^## (%d%d%d) ")
+    if entrada then
+      if total > primera then
+        tex.sprint(string.format("\\bitacorarango{%d}{%d}{%s}", primera, total - 1, numero))
+      end
+      primera, numero = total, entrada
+    end
+  end
+  if total >= primera then
+    tex.sprint(string.format("\\bitacorarango{%d}{%d}{%s}", primera, total, numero))
+  end
+end
+\end{luacode*}
+
+\begin{document}
+\color{tinta}
+\embedfile[filespec={BITACORA.md},desc={Bitácora principal original}]{\bitacoraprincipal}
+\embedfile[filespec={bitacora-knx-python.md},desc={Registro recuperado original}]{\registrorecuperado}
+\markboth{Anexo documental}{}
+\pdfbookmark[0]{Presentación}{portada}
+
+\vspace*{13mm}
+{\fontsize{31}{36}\selectfont\bfseries Bitácora de desarrollo\par}
+\vspace{3mm}
+{\Large\textcolor{gris}{SmartHome Bridge / Gateway KNX--DALI}\par}
+\vspace{10mm}
+Este anexo reúne la bitácora principal de SmartHome Bridge y el registro
+recuperado de la etapa KNX/Python. La comparación inicial contrasta los
+hitos documentados con la planificación del anteproyecto.
+
+Los dos registros se reproducen íntegros, en el orden de cada fuente.
+Se ajustan la tipografía y los saltos de página para la lectura. El PDF
+incluye ambos Markdown originales como adjuntos.
+
+\vspace{7mm}
+{\large\bfseries Contenido}
+\begin{enumerate}
+\item \hyperref[sec:plan]{Anteproyecto y Gantt frente a la ejecución}
+\item \hyperref[sec:principal]{Bitácora principal}
+\item \hyperref[sec:historico]{Registro recuperado de KNX/Python}
+\end{enumerate}
+
+\vspace{8mm}
+{\footnotesize\color{gris}
+Revisión histórica de los registros en Git
+
+\texttt{\revisionbitacora}
+\par}
+
+\clearpage
+\section{Anteproyecto y Gantt frente a la ejecución}
+\label{sec:plan}
+\markboth{Anteproyecto y cronograma}{}
+
+El anteproyecto propuso una placa con fuente e interfaz DALI propias,
+un controlador embebido y KNX simulado. El Gantt abarca del 31/08 al
+30/11/2026 y conserva el avance al 0\,\%. Las fechas previstas son de
+inicio, salvo los hitos. Las fechas de ejecución se tomaron de la
+primera evidencia disponible para el resultado descrito.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}
+  >{\raggedright\arraybackslash}p{0.24\textwidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+\rowcolor{suave}\textbf{Hito} & \textbf{Previsto} & \textbf{Registro real} & \textbf{Fuente}\\
+\midrule
+Diseño y fabricación & Esquema 14/09, PCB 21/09, Gerbers 05/10 y pedido 07/10. &
+07/09: archivos de fabricación documentados. Esa fecha acredita el paquete de archivos. &
+Expediente, §14.3\\
+KNX simulado y enlace PC & Simulador por serie desde el 05/10. &
+22/10: regresiones del adaptador. 05/11: recepción y feedback en KNX Virtual en banco aislado. &
+Entradas 001--021\\
+Firmware DALI & Firmware base desde el 05/10 y ajuste en hardware desde el 02/11. &
+11/11: escaneo, reasignación y persistencia con un driver. 16/11: respuestas de ambos en el mismo bus. &
+Entradas 028--069 y 110--111\\
+Control local & Mandos y acondicionamiento de entradas en la evolución del alcance. &
+19/11: cierre de mando de ambos drivers. 26/11: autonomía y sentido horario del potenciómetro aceptados. &
+Entradas 118 y 149--150\\
+Integración final & Integración desde el 09/11 y ensayos finales desde el 16/11. &
+24/11: tareas y ejecutor integrados. 26/11: PA3, READY/ERROR, ON/OFF, dimming y STOP en A y B. &
+Entradas 141 y 156--158\\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection*{Cambios de alcance}
+La integración añadió un puente ESP32-WROOM y el enlace PA3 de un hilo.
+El mando probado quedó en dos selectores y un potenciómetro. La
+regulación mantenida desde KNX Virtual y el feedback ON/OFF quedaron
+documentados en banco. La correlación individual del retorno, la
+recuperación integrada y la caracterización completa tienen cobertura
+parcial.
+
+\textcolor{gris}{\footnotesize Base del plan:
+\path{resources/archive/expediente-control/SHBRIDGE_Recopilacion_Maestra.md},
+§14.3 y §14.4.}
+
+\clearpage
+\section{Bitácora principal}
+\label{sec:principal}
+\markboth{Bitácora principal}{}
+\directlua{presentar_bitacora("\luaescapestring{\bitacoraprincipal}")}
+
+\clearpage
+\section{Registro recuperado de KNX/Python}
+\label{sec:historico}
+\markboth{Registro recuperado de KNX/Python}{}
+\registroliteral{\registrorecuperado}
+
+\end{document}

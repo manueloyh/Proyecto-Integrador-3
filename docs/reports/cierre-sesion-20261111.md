@@ -4,11 +4,11 @@
 
 ## Qué se entrega
 
-- firmware/bench/p3: utilidad CMSIS STM32F103C8, HSE 8 MHz, sin tráfico al arrancar; scan, assign0/1 y verify0/1 por mailbox SWD.
+- Software/firmware/bench/p3: utilidad CMSIS STM32F103C8, HSE 8 MHz, sin tráfico al arrancar; scan, assign0/1 y verify0/1 por mailbox SWD.
 - P3_Debug dentro del proyecto smarthouse_bridge existente. Originales Debug/Release/PWM conservados; no se regeneró CubeMX ni se fusionó firmware/v1-integracion-banco.
 - OpenOCD externo + perfil local **GDB Hardware Debugging**, adaptado en lectura del repo Obligatorio. Finder/generador y plantilla portables; rutas y perfiles personales fuera de Git.
 - TX TIM1/DMA y RX TIM2 CH3 secuencial, con inversión PB10. Full SWJ, sin WFI. La captura dual dio timestamps duplicados; se aplicó el antecedente documentado en Obligatorio y se probaron el ISR real y las trazas.
-- [Guía de operación actual](../firmware/banco-p3.md), [informe físico](../../tests/results/P3-UN-DRIVER-20261111.md), evidencias JSON, plan de campaña y [bitácora](../../KNXBridge/BITACORA.md). Fallos históricos y negativos deliberados se conservan.
+- [Guía de operación actual](../firmware/banco-p3.md), [informe físico](../../tests/results/P3-UN-DRIVER-20261111.md), evidencias JSON, plan de campaña y [bitácora](../../Software/python/KNXBridge/BITACORA.md). Fallos históricos y negativos deliberados se conservan.
 
 ## Resultados de banco
 

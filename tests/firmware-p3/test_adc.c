@@ -12,7 +12,7 @@ static ADC_TypeDef test_adc;
 #define RCC (&test_rcc)
 #define GPIOA (&test_gpio)
 #define ADC1 (&test_adc)
-#include "../../firmware/bench/p3/p3_adc.c"
+#include "../../Software/firmware/bench/p3/p3_adc.c"
 static unsigned checks;
 #define CHECK(x) do { ++checks; if (!(x)) { fprintf(stderr,"FAIL ADC line %d: %s\n",__LINE__,#x); return 1; } } while (0)
 static void tick(uint32_t now) { p3_adc_tick(&g_p3_pot,now); }

@@ -15,13 +15,13 @@ En el proyecto ETS «KV v2.5 - demo», el pulsador virtual **D4 (1.0.1)** usa CH
 | B | 1 | CH5 · objeto 42 | **0/0/7** | 3.007 · 4 bits | KNX → STM32 | Subir, bajar y detener la regulación del driver 1. |
 | B | 1 | CH5 · objeto 43 | **0/0/8** | 1.001 · 1 bit | STM32 → KNX | Estado ON/OFF derivado de una lectura válida del driver 1. |
 
-Los grupos de mando aceptan **GroupValueWrite**. Si llega un **GroupValueRead** a un grupo de estado, Gateway puede solicitar una nueva observación DALI y enviar **GroupValueResponse** con el resultado válido. Los indicadores de D4 reciben únicamente estado binario. Este perfil no configura grupos de brillo absoluto, diagnóstico ni escenas. En ETS, las seis direcciones se separan de los actuadores virtuales D0 y D7 para que el indicador dependa del gateway. [Mapping en firmware](../../firmware/stm32/App/Config/bench_mapping.h) · [Validación de los objetos y operaciones](../../firmware/stm32/App/Protocol/knx_mapping.c) · [Reconstrucción en ETS](knx-virtual-serial.md#ets-si-hay-que-reconstruir-la-configuración).
+Los grupos de mando aceptan **GroupValueWrite**. Si llega un **GroupValueRead** a un grupo de estado, Gateway puede solicitar una nueva observación DALI y enviar **GroupValueResponse** con el resultado válido. Los indicadores de D4 reciben únicamente estado binario. Este perfil no configura grupos de brillo absoluto, diagnóstico ni escenas. En ETS, las seis direcciones se separan de los actuadores virtuales D0 y D7 para que el indicador dependa del gateway. [Mapping en firmware](../../Software/firmware/stm32/App/Config/bench_mapping.h) · [Validación de los objetos y operaciones](../../Software/firmware/stm32/App/Protocol/knx_mapping.c) · [Reconstrucción en ETS](knx-virtual-serial.md#ets-si-hay-que-reconstruir-la-configuración).
 
 ### Ejemplos de traducción
 
 - **OFF de A**. Una escritura KNX de valor 0 en 0/0/2 produce una trama DALI dirigida al driver 0, bytes **01 00**. El apagado se verifica consultando el nivel real del driver.
 - **Dimming de B**. El valor **0D** en 0/0/7 inicia la subida en el perfil del demo. **05** inicia la bajada. **08** y **00** son Break y detienen el cambio de consigna. Gateway calcula sucesivos niveles válidos y el ejecutor envía tramas dirigidas de nivel de arco directo, **02 NN** para B, donde **NN** es el nivel.
-- **Estado de B**. Las consultas dirigidas **03 A0** y **03 90** leen el nivel real y el estado del equipo. Una observación válida permite devolver ON/OFF por 0/0/8. [Implementación de las tramas DALI](../../firmware/bench/p3/p3_commission.c).
+- **Estado de B**. Las consultas dirigidas **03 A0** y **03 90** leen el nivel real y el estado del equipo. Una observación válida permite devolver ON/OFF por 0/0/8. [Implementación de las tramas DALI](../../Software/firmware/bench/p3/p3_commission.c).
 
 El demo transmite pasos relativos de alrededor del 6 %. Con un recorrido de 4 s, aplicar cada paso literalmente limita el movimiento a unos 250 ms. Por eso Gateway_Debug habilita **SHB_KNX_VIRTUAL_HOLD_DIMMING=1** y trata un paso distinto de cero como inicio de una rampa acotada hasta el extremo. Al recibir Break, conserva la última consigna y el driver puede terminar su fade hasta ella. Bajar llega al mínimo encendido. Desde OFF, subir enciende desde ese mínimo y bajar conserva OFF. El código mantiene disponible la interpretación de pasos finitos para otros perfiles. [ADR 0008](../decisions/0008-dimming-mantenido-knx-virtual.md).
 
@@ -41,7 +41,7 @@ El demo transmite pasos relativos de alrededor del 6 %. Con un recorrido de 4 s,
 | **J7.1 y J7.2** | GND de la STM32 y señal PA3. La ESP32 conecta GND y GPIO27 respectivamente. |
 | **J6** | Bus DALI de ambos drivers. PA8 transmite y PB10 recibe en el lado STM32. |
 
-La asignación J1→B y J2→A compensa la colocación física de los switches. Las direcciones de los drivers y las direcciones de grupo KNX son independientes de esa asignación. [Perfil de placa](../../firmware/board_profile.h) · [Cableado de J7](enlace-pa3.md) · [Esquemáticos](../hardware/lectura-esquematicos.md).
+La asignación J1→B y J2→A compensa la colocación física de los switches. Las direcciones de los drivers y las direcciones de grupo KNX son independientes de esa asignación. [Perfil de placa](../../Software/firmware/board_profile.h) · [Cableado de J7](enlace-pa3.md) · [Esquemáticos](../hardware/lectura-esquematicos.md).
 
 ## Flujo detallado del firmware
 
@@ -67,7 +67,7 @@ Por ejemplo, para el mismo intento A puede tener **objetivo 180**, **nivel envia
 - **Pulsación larga KNX.** Task_Gateway inicia una rampa en la dirección recibida. El recorrido lógico completo se parametriza en 4 s. Break detiene la rampa lógica y el driver puede completar su transición. Cada nueva consigna se limita al rango leído del equipo. El apagado remoto sigue siendo una orden ON/OFF.
 - **Fallo o desconexión.** Si vence la sesión, se cancelan las rampas remotas y se conservan los controles locales en los canales operativos. Si falla un driver, DALI invalida ese canal y reintenta su inicialización. El puerto DALI sigue bajo un único ejecutor y una sesión KNX nueva empieza con otra época.
 
-[Orquestación de tareas](../../firmware/stm32/App/Tasks/app_tasks.c) · [Lógica del Gateway](../../firmware/stm32/App/Domain/gateway.c) · [Ejecutor DALI](../../firmware/stm32/App/Services/dali_executor.c).
+[Orquestación de tareas](../../Software/firmware/stm32/App/Tasks/app_tasks.c) · [Lógica del Gateway](../../Software/firmware/stm32/App/Domain/gateway.c) · [Ejecutor DALI](../../Software/firmware/stm32/App/Services/dali_executor.c).
 
 ## Arquitectura y decisiones de diseño
 
@@ -94,11 +94,11 @@ El perfil usa HSE directo a **8 MHz** y FreeRTOS con tick de **1 ms**. Se eligie
 | **Task_Gateway** | 3 | 320 palabras | Lee primero las entradas locales y el estado de la sesión. Atiende hasta ocho eventos de su cola por vuelta. Resuelve qué fuente puede controlar cada luz, mantiene el último nivel encendido y avanza las rampas según el reloj. Publica consignas por canal, descarta observaciones de revisiones anteriores y prepara el feedback válido. |
 | **Task_DALI** | 3 | 512 palabras | Consume consignas y consultas. Inicializa y atiende los drivers por turnos en el mismo bus. Envía DAPC u OFF, consulta nivel y estado, da tiempo al fade y comunica a Gateway los eventos de perfil, transmisión, observación o fallo. Si Gateway todavía no puede recibir un resultado, lo conserva antes de comenzar otra operación. |
 
-Las tres colas estáticas tienen capacidad de **24 eventos** para Gateway, **4 consultas** para DALI y **8 estados** para feedback KNX. Los buzones de entradas y objetivos mantienen el dato más reciente por canal. Esto permite que el driver siga el pote sin acumular cambios que ya perdieron vigencia. El estado de una luz se modifica en Gateway y el bus se usa desde el ejecutor DALI. [Orquestación y colas](../../firmware/stm32/App/Tasks/app_tasks.c) · [Diseño y recursos RTOS](rtos-principal.md).
+Las tres colas estáticas tienen capacidad de **24 eventos** para Gateway, **4 consultas** para DALI y **8 estados** para feedback KNX. Los buzones de entradas y objetivos mantienen el dato más reciente por canal. Esto permite que el driver siga el pote sin acumular cambios que ya perdieron vigencia. El estado de una luz se modifica en Gateway y el bus se usa desde el ejecutor DALI. [Orquestación y colas](../../Software/firmware/stm32/App/Tasks/app_tasks.c) · [Diseño y recursos RTOS](rtos-principal.md).
 
 ### Por qué se eligieron esas prioridades
 
-FreeRTOS usa planificación **preventiva** con reparto por turnos entre tareas de igual prioridad que estén listas. Un número mayor tiene preferencia. El tick es de **1 ms** y las cuatro tareas llaman a vTaskDelay(1) después de cada vuelta. Así dejan de estar listas durante la espera y el planificador puede atender las demás. Esto permite avanzar a las tareas de prioridad 2, pero no les garantiza una latencia fija si las de prioridad 3 concentran mucho trabajo. [Configuración del proyecto](../../firmware/stm32/Platform/STM32F103/FreeRTOSConfig.h) · [Prioridades y planificación en FreeRTOS](https://ecos.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/03-Task-priorities).
+FreeRTOS usa planificación **preventiva** con reparto por turnos entre tareas de igual prioridad que estén listas. Un número mayor tiene preferencia. El tick es de **1 ms** y las cuatro tareas llaman a vTaskDelay(1) después de cada vuelta. Así dejan de estar listas durante la espera y el planificador puede atender las demás. Esto permite avanzar a las tareas de prioridad 2, pero no les garantiza una latencia fija si las de prioridad 3 concentran mucho trabajo. [Configuración del proyecto](../../Software/firmware/stm32/Platform/STM32F103/FreeRTOSConfig.h) · [Prioridades y planificación en FreeRTOS](https://ecos.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/03-Task-priorities).
 
 - **Prioridad 3 para Gateway y DALI.** Gateway actualiza consignas, rampas y disponibilidad por equipo. DALI aplica esas consignas y procesa consultas en el bus compartido. Darles la misma prioridad permite que ambos avancen cuando están listos, sin establecer preferencia fija entre decidir y ejecutar.
 - **Prioridad 2 para Inputs y KNX.** Alimentan a Gateway con muestras y eventos. Inputs publica la muestra más reciente y KNX procesa mensajes de un transporte por turnos. Esta elección deja que el camino de actuación se atienda primero, siempre que su trabajo por vuelta esté acotado.
@@ -108,7 +108,7 @@ Las prioridades de tarea organizan trabajo de CPU. La generación y captura de l
 
 ### Prioridad local sobre KNX
 
-Esta es una **regla de control por luz**, implementada dentro de Task_Gateway. Gateway lee la instantánea local antes de procesar el lote de órdenes KNX. Si J2 selecciona A, cancela su rampa remota y las nuevas órdenes KNX de actuación para A se rechazan mientras dure la edición. El resultado se debe al estado de selección de A. Task_Inputs y Task_KNX tienen la misma prioridad de FreeRTOS. B sigue admitiendo órdenes remotas si está disponible y deseleccionada. Al deseleccionar A, conserva su consigna y vuelve a aceptar órdenes nuevas. [Arbitraje por canal](../../firmware/stm32/App/Domain/gateway.c).
+Esta es una **regla de control por luz**, implementada dentro de Task_Gateway. Gateway lee la instantánea local antes de procesar el lote de órdenes KNX. Si J2 selecciona A, cancela su rampa remota y las nuevas órdenes KNX de actuación para A se rechazan mientras dure la edición. El resultado se debe al estado de selección de A. Task_Inputs y Task_KNX tienen la misma prioridad de FreeRTOS. B sigue admitiendo órdenes remotas si está disponible y deseleccionada. Al deseleccionar A, conserva su consigna y vuelve a aceptar órdenes nuevas. [Arbitraje por canal](../../Software/firmware/stm32/App/Domain/gateway.c).
 
 ### Control local
 
@@ -143,7 +143,7 @@ La traducción ocurre en la **STM32** y tiene dos pasos. Primero identifica la l
 
 KNX permite que dispositivos intercambien valores por **direcciones de grupo**. En este montaje, **1.0.1** identifica individualmente al pulsador virtual D4. **0/0/2** identifica la función ON/OFF de A. Un telegrama enviado a ese grupo puede llegar a los objetos asociados en ETS. El grupo de feedback es distinto, **0/0/3**, para que el indicador de A pueda reflejar el estado reportado por el gateway. Los LCM-40DA se identifican por sus direcciones cortas DALI.
 
-El mensaje de enlace viaja por el túnel IP en formato **cEMI**. Una indicación **L_Data.ind** llega a Python cuando se recibe un telegrama. **L_Data.req** pide transmitir y **L_Data.con** informa el resultado a nivel de enlace. El cEMI de datos incluye un código de servicio, una longitud de información adicional, esa información si existe y los campos del mensaje, con bytes de control, direcciones, longitud y TPDU. Python lo adapta al siguiente formato TP lógico antes de construir KVT. En el montaje, KNX Virtual aporta el lado KNX por IP y el bus cableado de la placa es DALI. [Monitor de grupos y campos de KNX](https://support.knx.org/hc/es/articles/360018712880-Monitor-del-Bus-Monitor-de-Grupos-y-Monitor-ETS-de-Actividad-del-Bus) · [Conversión TP y cEMI](../../KNXBridge/knx_tp.py).
+El mensaje de enlace viaja por el túnel IP en formato **cEMI**. Una indicación **L_Data.ind** llega a Python cuando se recibe un telegrama. **L_Data.req** pide transmitir y **L_Data.con** informa el resultado a nivel de enlace. El cEMI de datos incluye un código de servicio, una longitud de información adicional, esa información si existe y los campos del mensaje, con bytes de control, direcciones, longitud y TPDU. Python lo adapta al siguiente formato TP lógico antes de construir KVT. En el montaje, KNX Virtual aporta el lado KNX por IP y el bus cableado de la placa es DALI. [Monitor de grupos y campos de KNX](https://support.knx.org/hc/es/articles/360018712880-Monitor-del-Bus-Monitor-de-Grupos-y-Monitor-ETS-de-Actividad-del-Bus) · [Conversión TP y cEMI](../../Software/python/KNXBridge/knx_tp.py).
 
 ~~~text
 Control (1 B) | Origen individual (2 B) | Destino (2 B) |
@@ -160,7 +160,7 @@ En el ejemplo ON de A que aparece más abajo, **BC** es el control, **10 01** co
 | **DPT 1.001** | Un bit de estado. 0 = OFF, 1 = ON. Los datos caben en el campo compacto de la TPDU. |
 | **DPT 3.007** | Cuatro bits. El bit alto indica subir o bajar y los tres inferiores codifican el paso. Paso cero significa Break. Por ejemplo, **0D** y **05** tienen el mismo paso y sentidos opuestos. **08** y **00** detienen. |
 
-El número de DPT se configura en ETS y el mapping del proyecto determina cómo interpretar los bits de cada grupo. Por eso, un cero escrito en el grupo ON/OFF significa apagar, mientras que un cero en el de dimming relativo significa detener. [Cómo ETS interpreta el DPT](https://support.knx.org/hc/en-us/articles/360018986080-Decoding-telegrams) · [Decodificador TP](../../firmware/stm32/App/Protocol/knx_protocol.c) · [Mapping de grupos](../../firmware/stm32/App/Protocol/knx_mapping.c).
+El número de DPT se configura en ETS y el mapping del proyecto determina cómo interpretar los bits de cada grupo. Por eso, un cero escrito en el grupo ON/OFF significa apagar, mientras que un cero en el de dimming relativo significa detener. [Cómo ETS interpreta el DPT](https://support.knx.org/hc/en-us/articles/360018986080-Decoding-telegrams) · [Decodificador TP](../../Software/firmware/stm32/App/Protocol/knx_protocol.c) · [Mapping de grupos](../../Software/firmware/stm32/App/Protocol/knx_mapping.c).
 
 ### DALI. Órdenes, niveles y respuestas en el bus físico
 
@@ -183,7 +183,7 @@ En una trama dirigida por dirección corta, el primer byte se calcula como **dir
 | QUERY STATUS | **01 90** | **03 90** | Devuelve un byte de estado, con flags como luz encendida, fade en curso y fallos. |
 | QUERY MAX / MIN LEVEL | **01 A1 / 01 A2** | **03 A1 / 03 A2** | Devuelve los límites que Gateway usa al calcular consignas. |
 
-Enviar DAPC u OFF por sí solo registra una transmisión. Para verificar, el ejecutor consulta **ACTUAL LEVEL** y **STATUS**. Esa respuesta permite distinguir entre una transición en curso, una consigna confirmada y un fallo. Gateway usa la observación vigente para publicar el estado KNX. [Codificación y consultas en el código](../../firmware/bench/p3/p3_commission.c) · [Verificación en el ejecutor](../../firmware/stm32/App/Services/dali_executor.c).
+Enviar DAPC u OFF por sí solo registra una transmisión. Para verificar, el ejecutor consulta **ACTUAL LEVEL** y **STATUS**. Esa respuesta permite distinguir entre una transición en curso, una consigna confirmada y un fallo. Gateway usa la observación vigente para publicar el estado KNX. [Codificación y consultas en el código](../../Software/firmware/bench/p3/p3_commission.c) · [Verificación en el ejecutor](../../Software/firmware/stm32/App/Services/dali_executor.c).
 
 ### KVT v1
 
@@ -201,7 +201,7 @@ La versión es **01**. En el perfil usado por PA3, el payload admite hasta **32 
 | **04** | ERROR | Bilateral. Lleva motivo, certeza y secuencia de referencia. Cierra la sesión operativa cuando corresponde. |
 | **05** | Control y STATUS | PC → STM32 para HELLO, QUERY, ACTIVATE y CLOSE. STM32 → PC para estado de sesión, READY y máscaras de inicialización. |
 
-[Formato KVT en C](../../firmware/stm32/App/Protocol/kvt.c) · [Contrato READY/ERROR y confirmaciones](../decisions/0007-ready-error-kvt-pa3.md).
+[Formato KVT en C](../../Software/firmware/stm32/App/Protocol/kvt.c) · [Contrato READY/ERROR y confirmaciones](../decisions/0007-ready-error-kvt-pa3.md).
 
 ### Sobre SB v1 y enlace de un hilo
 
@@ -211,7 +211,7 @@ La versión es **01**. En el perfil usado por PA3, el payload admite hasta **32 
 
 **53 42** representa SB en ASCII. SB tiene su propia longitud, secuencia y CRC. Por USB a **115.200 bit/s** cada sobre se expresa como una línea **SB1 <hexadecimal>** terminada en salto de línea. La ESP32 pasa los bytes del sobre por J7 a **38.400 bit/s, 8N1, open drain**, con un intercambio en curso. El protocolo deja la línea libre entre turnos y la ESP32 verifica su eco antes de esperar la respuesta.
 
-La operación **03** envía un KVT a la STM32 o hace un sondeo con payload vacío. La respuesta **83** incluye STATUS y, cuando corresponde, un TX_REQ o un ERROR KVT adicional. Python sondea para recoger mensajes que la STM32 tenga pendientes, ya que la STM32 responde por turnos. INFO **01** identifica la ESP32 y **02/82** se usa para el diagnóstico con la STM32. La secuencia SB de 32 bits correlaciona cada intercambio y la época identifica la sesión. En KVT, la secuencia de 8 bits correlaciona TX_REQ con TX_CON. Las tramas de control de sesión usan el byte bajo de la secuencia SB como SEQ KVT. [Formato SB en C](../../firmware/stm32/App/Protocol/bridge_wire.c) · [Transporte USB](../../software/esp32_transport.py).
+La operación **03** envía un KVT a la STM32 o hace un sondeo con payload vacío. La respuesta **83** incluye STATUS y, cuando corresponde, un TX_REQ o un ERROR KVT adicional. Python sondea para recoger mensajes que la STM32 tenga pendientes, ya que la STM32 responde por turnos. INFO **01** identifica la ESP32 y **02/82** se usa para el diagnóstico con la STM32. La secuencia SB de 32 bits correlaciona cada intercambio y la época identifica la sesión. En KVT, la secuencia de 8 bits correlaciona TX_REQ con TX_CON. Las tramas de control de sesión usan el byte bajo de la secuencia SB como SEQ KVT. [Formato SB en C](../../Software/firmware/stm32/App/Protocol/bridge_wire.c) · [Transporte USB](../../Software/python/esp32_transport.py).
 
 ### Ejemplo byte a byte. Encender A desde D4
 
@@ -228,7 +228,7 @@ A5 5A 01 01 00 09 00 | BC 10 01 00 02 E1 00 81 30 | FD 3E
 - Si Gateway recupera, por ejemplo, el nivel **180 (B4 hex)**, el ejecutor envía **00 B4**. Para nivel directo, el primer byte es la dirección corta desplazada un bit a la izquierda. A usa **00** y B **02**. Para órdenes como OFF y consultas se activa el bit bajo de ese primer byte. A usa **01** y B **03**. Así, OFF de A es **01 00** y su consulta de nivel real es **01 A0**. Si se trata del primer ON tras inicializar, el nivel de la trama será el mínimo leído.
 - Tras una observación válida, la STM32 emite **TX_REQ** con el feedback de A a **0/0/3**. Python lo convierte a **L_Data.req** y usa la dirección individual asignada por el túnel. **L_Data.con** del enlace determina TX_CON. Si el origen fue un GroupValueRead sobre el grupo de feedback, la STM32 puede responder con **GroupValueResponse** tras una consulta DALI válida.
 
-[Decodificación TP en STM32](../../firmware/stm32/App/Protocol/knx_protocol.c) · [Transceiver de la PC](../../KNXBridge/knx_transceiver.py) · [Codificación DALI](../../firmware/bench/p3/p3_commission.c).
+[Decodificación TP en STM32](../../Software/firmware/stm32/App/Protocol/knx_protocol.c) · [Transceiver de la PC](../../Software/python/KNXBridge/knx_transceiver.py) · [Codificación DALI](../../Software/firmware/bench/p3/p3_commission.c).
 
 El perfil actual admite ON/OFF, dimming relativo y feedback binario para dos equipos. Una escena KNX de un byte requeriría ampliar el mapping y sus pruebas. DALI se maneja como un bus físico separado, con sus propias direcciones cortas y confirmación por consulta.
 
@@ -236,12 +236,12 @@ El perfil actual admite ON/OFF, dimming relativo y feedback binario para dos equ
 
 | Módulo | Qué revisar |
 | --- | --- |
-| [main_v1.c](../../firmware/stm32/Platform/STM32F103/main_v1.c) y [board.c](../../firmware/stm32/Platform/STM32F103/board.c) | Arranque, reloj y periféricos. |
-| [app_tasks.c](../../firmware/stm32/App/Tasks/app_tasks.c) | Creación de tareas, colas, política de dimming del demo y ejecución del ciclo de cada tarea. |
-| [local_inputs.c](../../firmware/stm32/App/Services/local_inputs.c), [gateway.c](../../firmware/stm32/App/Domain/gateway.c) y [brightness.c](../../firmware/stm32/App/Domain/brightness.c) | Entradas, arbitraje, consignas por equipo y escala de brillo. |
-| [dali_executor.c](../../firmware/stm32/App/Services/dali_executor.c) y [helpers P3](../../firmware/bench/p3/p3_commission.c) | Inicialización, direccionamiento, comandos y consultas del driver. |
-| [host_pa3.c](../../firmware/stm32/Platform/STM32F103/host_pa3.c), [host_control.c](../../firmware/stm32/App/Services/host_control.c) y [kvt.c](../../firmware/stm32/App/Protocol/kvt.c) | Canal físico PA3, apertura de sesión y framing KVT. |
-| [main.py de ESP32](../../firmware/esp32_bridge/main.py), [knx_serial_bridge.py](../../software/knx_serial_bridge.py) y [serial_gateway.py](../../KNXBridge/serial_gateway.py) | Reenvío entre USB y PA3, arranque del puente y coordinación del túnel. |
+| [main_v1.c](../../Software/firmware/stm32/Platform/STM32F103/main_v1.c) y [board.c](../../Software/firmware/stm32/Platform/STM32F103/board.c) | Arranque, reloj y periféricos. |
+| [app_tasks.c](../../Software/firmware/stm32/App/Tasks/app_tasks.c) | Creación de tareas, colas, política de dimming del demo y ejecución del ciclo de cada tarea. |
+| [local_inputs.c](../../Software/firmware/stm32/App/Services/local_inputs.c), [gateway.c](../../Software/firmware/stm32/App/Domain/gateway.c) y [brightness.c](../../Software/firmware/stm32/App/Domain/brightness.c) | Entradas, arbitraje, consignas por equipo y escala de brillo. |
+| [dali_executor.c](../../Software/firmware/stm32/App/Services/dali_executor.c) y [helpers P3](../../Software/firmware/bench/p3/p3_commission.c) | Inicialización, direccionamiento, comandos y consultas del driver. |
+| [host_pa3.c](../../Software/firmware/stm32/Platform/STM32F103/host_pa3.c), [host_control.c](../../Software/firmware/stm32/App/Services/host_control.c) y [kvt.c](../../Software/firmware/stm32/App/Protocol/kvt.c) | Canal físico PA3, apertura de sesión y framing KVT. |
+| [main.py de ESP32](../../Software/firmware/esp32_bridge/main.py), [knx_serial_bridge.py](../../Software/python/knx_serial_bridge.py) y [serial_gateway.py](../../Software/python/KNXBridge/serial_gateway.py) | Reenvío entre USB y PA3, arranque del puente y coordinación del túnel. |
 
 ## Operación y evidencia
 
@@ -255,4 +255,4 @@ La campaña física completa de recuperación ante reset, desconexión USB, pér
 
 ## Escenas propuestas
 
-La idea es asignar una dirección KNX nueva de **control de escena DPT 18.001** y usar botones propios de KNX Virtual. Para un preset fijo, la STM32 podría ordenar **GO TO SCENE** y cada driver recuperaría su nivel guardado. Si solo una luz admite control remoto, el ejecutor dirigiría el comando a ese driver para respetar la selección local. Para un efecto, la STM32 recibiría una sola activación y calcularía los cambios de nivel dentro de Gateway, con Task_DALI como único ejecutor. Para el primer ensayo, se propuso una respiración de **6 s**, un intermitente lento de **1 s encendido y 1 s apagado**, y una orden de detener y recuperar el nivel previo. Una orden manual aceptada o una selección local cancelarían el efecto en ese canal. Los tiempos son valores iniciales para probar en banco. La función y su mapping de ETS siguen por implementar. [Propuesta detallada](como-funciona.md#propuesta-de-escenas-con-efectos).
+La idea es asignar una dirección KNX nueva de **control de escena DPT 18.001** y usar botones propios de KNX Virtual. Para un preset fijo, la STM32 podría ordenar **GO TO SCENE** y cada driver recuperaría su nivel guardado. Si solo una luz admite control remoto, el ejecutor dirigiría el comando a ese driver para respetar la selección local. Para un efecto, la STM32 recibiría una sola activación y calcularía los cambios de nivel dentro de Gateway, con Task_DALI como único ejecutor. Para el primer ensayo, se propuso una respiración de **6 s**, un intermitente lento de **1 s encendido y 1 s apagado**, y una orden de detener y recuperar el nivel previo. Una orden manual aceptada o una selección local cancelarían el efecto en ese canal. Los tiempos son valores iniciales para probar en banco. La función y su mapping de ETS siguen por implementar. Para el primer ensayo, la respiración abarcaría aproximadamente del 20 % al 70 % del recorrido útil, con consignas cada 200 ms. CH7 y CH8 de D4 son candidatos para los botones de escena si la configuración de ETS lo permite. El diseño debe conservar el último nivel manual por separado y comprobar con reloj simulado la fase, la parada y la prioridad local. [D4 KliX](https://support.knx.org/hc/en-us/articles/4505424169874-D4-KliX) · [DPT 18.001](https://support.knx.org/hc/es/article_attachments/15392631105682).

@@ -39,6 +39,6 @@ No se programó una placa, regeneró CubeMX, modificó el PHY ni afirmó certifi
 
 ## Actualización de software — 2026-11-09
 
-Después del commit documental b805659, se incorporan a publicación las fuentes/pruebas de la sesión lógica READY y su composición optativa con MemoryHostLink, el ensayo TX OFF y los registros KNX Virtual. Suite KNXBridge: 205 pruebas, OK; vectores documentales raíz: 6, OK. Ver [guía de sesión](../../KNXBridge/HOST_SESSION.md) y [bitácora](../../KNXBridge/BITACORA.md).
+Después del commit documental b805659, se incorporan a publicación las fuentes/pruebas de la sesión lógica READY y su composición optativa con MemoryHostLink, el ensayo TX OFF y los registros KNX Virtual. Suite KNXBridge: 205 pruebas, OK; vectores documentales raíz: 6, OK. Ver [guía de sesión](../../Software/python/KNXBridge/HOST_SESSION.md) y [bitácora](../../Software/python/KNXBridge/BITACORA.md).
 
 Esto supera el estado de cambios locales sin publicar descrito en la entrega documental original. B1 sigue abierto: no hay payload binario READY/ERROR, transporte UART ni firmware interoperable acreditado. No se cambia la arquitectura de hardware ni se atribuyen ensayos DALI físicos.

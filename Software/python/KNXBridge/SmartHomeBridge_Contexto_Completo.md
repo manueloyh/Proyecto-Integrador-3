@@ -1,8 +1,8 @@
 # SmartHome Bridge / SHBRIDGE V1.0 — Contexto maestro para Codex
 
-> **Actualización158:** READY/ERROR y transporte KVT físico implementados; usuario acepta switching A/B y dimming mantenido/STOP. [ADR0007](../docs/decisions/0007-ready-error-kvt-pa3.md), [ADR0008](../docs/decisions/0008-dimming-mantenido-knx-virtual.md), [reporte158](../tests/results/knx-dimming-mantenido-20261126.json). D4 ETS solo ofrece8/16/32/64; se conserva16 y se habilita una política mantenida explícita en el receptor, no una modificación universal de DPT. El modo finito permanece. Puente COM6 abierto indefinidamente por petición del usuario. La propuesta157 de cambiar ETS a100% se descarta por no existir esa opción.
+> **Actualización158:** READY/ERROR y transporte KVT físico implementados; usuario acepta switching A/B y dimming mantenido/STOP. [ADR0007](../../../docs/decisions/0007-ready-error-kvt-pa3.md), [ADR0008](../../../docs/decisions/0008-dimming-mantenido-knx-virtual.md), [reporte158](../../../tests/results/knx-dimming-mantenido-20261126.json). D4 ETS solo ofrece8/16/32/64; se conserva16 y se habilita una política mantenida explícita en el receptor, no una modificación universal de DPT. El modo finito permanece. Puente COM6 abierto indefinidamente por petición del usuario. La propuesta157 de cambiar ETS a100% se descarta por no existir esa opción.
 
-> **Actualización157,26/11/2026:** se cierra el perfil READY/ERROR mediante [ADR0007](../docs/decisions/0007-ready-error-kvt-pa3.md) y se integra KVT físico ESP32/PA3. Python sigue siendo transceiver/transportador, STM32 interpreta y actúa. Switching A/B visual confirmado; dimming completo pendiente de configurar en ETS paso100% (el demo envía6,25%). [Guía](../docs/firmware/knx-virtual-serial.md), [evidencia](../tests/results/ready-kvt-integracion-20261126.json). Estados históricos reservados/pendientes de TYPE04/05 no reemplazan este contrato.
+> **Actualización157,26/11/2026:** se cierra el perfil READY/ERROR mediante [ADR0007](../../../docs/decisions/0007-ready-error-kvt-pa3.md) y se integra KVT físico ESP32/PA3. Python sigue siendo transceiver/transportador, STM32 interpreta y actúa. Switching A/B visual confirmado; dimming completo pendiente de configurar en ETS paso100% (el demo envía6,25%). [Guía](../../../docs/firmware/knx-virtual-serial.md), [evidencia](../../../tests/results/ready-kvt-integracion-20261126.json). Estados históricos reservados/pendientes de TYPE04/05 no reemplazan este contrato.
 
 > **Cierre147 — 25/11/2026:** USB del ESP32 WROOM-32 confirmado por identidad.
 > Gateway_Debug se cargó y, tras corregir el perfil NVIC por máscara medida0xE0,
@@ -11,11 +11,11 @@
 > Por falta de tiempo se posterga la última prueba para el26/11. READY/ERROR,
 > transporte KVT físico y KNX hacia LED siguen pendientes. El perfil de3 bits
 > corresponde al módulo medido; no identifica por sí solo su fabricante/modelo.
-> Ver [cierre](../docs/reports/cierre-sesion-20261125.md) y [CONTINUAR](../CONTINUAR.md).
+> Ver [cierre](../../../docs/reports/cierre-sesion-20261125.md) y [CONTINUAR](../../../CONTINUAR.md).
 
-> **Actualización de cierre142 — 24/11/2026:** entrega conjunta con selección/retención local y pote progresivo; J1/PA0→B1 y J2/PA1→A0 por montaje. Mapping ETS confirmado: A CH4=2/14/3 y B CH5=6/7/8 bajo0/0. Gateway_Debug integra cuatro tareas FreeRTOS estáticas, ADC y ejecutor DALI, con builds y pruebas de software aprobados. El target principal y la inversión aún necesitan ensayo en placa; PA3/ESP32 y READY/ERROR permanecen offline. [Cierre vigente](../docs/reports/cierre-sesion-20261124.md), [guía RTOS](../docs/firmware/rtos-principal.md) y [CONTINUAR](../CONTINUAR.md) prevalecen para el estado actual. Los apartados históricos conservan su alcance temporal.
+> **Actualización de cierre142 — 24/11/2026:** entrega conjunta con selección/retención local y pote progresivo; J1/PA0→B1 y J2/PA1→A0 por montaje. Mapping ETS confirmado: A CH4=2/14/3 y B CH5=6/7/8 bajo0/0. Gateway_Debug integra cuatro tareas FreeRTOS estáticas, ADC y ejecutor DALI, con builds y pruebas de software aprobados. El target principal y la inversión aún necesitan ensayo en placa; PA3/ESP32 y READY/ERROR permanecen offline. [Cierre vigente](../../../docs/reports/cierre-sesion-20261124.md), [guía RTOS](../../../docs/firmware/rtos-principal.md) y [CONTINUAR](../../../CONTINUAR.md) prevalecen para el estado actual. Los apartados históricos conservan su alcance temporal.
 
-> **Actualización de cierre 2026-11-11:** banco P3 físico independiente en el proyecto CubeIDE existente, con OpenOCD externo y GDB Hardware Debugging. Un LCM-40DA, LED desconectado: scan, negativos/recuperación, asignación 0→1→0 y respuesta tras cortes aprobados por salidas del usuario; A queda en 0. RX secuencial TIM2 CH3 corrige capturas duales duplicadas. Ver [cierre](../docs/reports/cierre-sesion-20261111.md), [resultados](../tests/results/P3-UN-DRIVER-20261111.md) y bitácora 028 en adelante. B y coexistencia pendientes; osciloscopio reservado al compañero; iluminación/térmica y gateway V1/UART/B1 no validados por este banco. La arquitectura Python/KVT no cambió. La publicación de este cierre se solicita a main; los apartados anteriores conservan su alcance histórico.
+> **Actualización de cierre 2026-11-11:** banco P3 físico independiente en el proyecto CubeIDE existente, con OpenOCD externo y GDB Hardware Debugging. Un LCM-40DA, LED desconectado: scan, negativos/recuperación, asignación 0→1→0 y respuesta tras cortes aprobados por salidas del usuario; A queda en 0. RX secuencial TIM2 CH3 corrige capturas duales duplicadas. Ver [cierre](../../../docs/reports/cierre-sesion-20261111.md), [resultados](../../../tests/results/P3-UN-DRIVER-20261111.md) y bitácora 028 en adelante. B y coexistencia pendientes; osciloscopio reservado al compañero; iluminación/térmica y gateway V1/UART/B1 no validados por este banco. La arquitectura Python/KVT no cambió. La publicación de este cierre se solicita a main; los apartados anteriores conservan su alcance histórico.
 
 > **Publicación conjunta 2026-11-09:** la entrega posterior a b805659 incorpora los cambios de KNX pendientes: TX ON/OFF, registros de banco, modelo HostSession y composición protegida optativa en memoria. Suite: 205 pruebas más 6 vectores documentales, aprobados antes del commit; ver bitácora 027. Las notas anteriores de cambios locales/pendientes conservan su alcance histórico. El contrato binario READY/ERROR, UART y STM32/DALI físicos siguen pendientes.
 
@@ -1097,7 +1097,7 @@ El `SEQ` se mantiene a través de esta asociación **del lado Python**. Si se ad
 ### 12.1 Árbol histórico (según scripts mencionados)
 
 ```text
-C:\Users\herna\Documents\KNXBridge\
+C:\Users\herna\Documents\Software\python\KNXBridge\
 │
 ├── .venv/                    # entorno local; NO versionar
 ├── host_protocol.py          # implementación KVT compartida
@@ -1117,7 +1117,7 @@ Este árbol es una **lista de trabajo histórica**. No afirmar que es el conteni
 Se discutió la siguiente estructura simple como **idea de refactor**, no como algo que ya esté implementado:
 
 ```text
-KNXBridge/
+Software/python/KNXBridge/
 │
 ├── README.md
 ├── PROJECT_CONTEXT_SmartHomeBridge_Codex.md

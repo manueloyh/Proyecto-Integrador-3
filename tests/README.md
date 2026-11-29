@@ -1,13 +1,16 @@
-# Matriz de verificación
+# Pruebas y evidencias
 
-| Requisito | Procedimiento | Evidencia | Resultado |
-|---|---|---|---|
-| Fuentes coherentes | tools/verify_hardware.py | Reporte inicial | Ejecutado sobre archivos |
-| Vectores KVT documentados | tests/unit/test_kvt_documented_vectors.py | Tres frames, checks KNX, CRC y corrupción | 6 tests offline correctos |
-| Alimentación/montaje/limitador | T-HW-01 | Capturas y medidas de placa real | Pendiente |
-| Digital/ADC/local | T-IN-01 | Señales, ADC y eventos | Pendiente |
-| UART/parser/mapeo | T-UART-01 | Vectores PC y log serial | Pendiente |
-| DALI TX/RX y jitter | T-DALI-01 | Osciloscopio/analizador y FSM | Pendiente |
-| KNX/gear/retorno/concurrencia/reset | T-E2E-01 | KNX/UART/DALI correlacionados | Pendiente |
+| Carpeta | Contenido |
+| --- | --- |
+| [unit/](unit/) | Regresiones Python de framing KVT, transporte ESP32 y herramientas de banco. |
+| [firmware/](firmware/) y [firmware-p3/](firmware-p3/) | Pruebas C del gateway y P3 con dobles de hardware. |
+| [fixtures/](fixtures/) | Vectores y capturas de entrada para ensayos reproducibles. |
+| [procedures/](procedures/) | Procedimientos de banco, incluidos los ensayos que requieren hardware. |
+| [results/](results/README.md) | Registros fechados, resultados de banco y límites de cada ensayo. |
+| [integration/](integration/) y [hil/](hil/) | Alcance de los ensayos que necesitan integración o hardware en el bucle. |
 
-Los vectores XML y KVT se preservan con procedencia. Los seis tests añadidos verifican aritmética y campos de ejemplos documentados; no se declara que hayan pasado por el parser original, cuyas fuentes no se recuperaron. No hay pruebas del gateway completo. Las pruebas HIL requieren hardware y no corren en un runner común.
+Las pruebas propias de KNXBridge se ejecutan desde
+[Software/python/KNXBridge](../Software/python/KNXBridge/README.md).
+El [informe](../informe/capitulos/09_validacion.tex) distingue las
+regresiones en PC de la validación en placa. Los registros del cierre
+integrado están en [el ensayo 158](results/knx-dimming-mantenido-20261126.json).

@@ -1,6 +1,6 @@
 # Protocolos
 
-El software Python incorporado usa **KVT v1** con TP lógico completo como payload. Ver [ADR 0003](../decisions/0003-integracion-knxbridge-kvt.md), [contexto y vectores](../../KNXBridge/SmartHomeBridge_Contexto_Completo.md) y [bitácora](../../KNXBridge/BITACORA.md).
+El software Python incorporado usa **KVT v1** con TP lógico completo como payload. Ver [ADR 0003](../decisions/0003-integracion-knxbridge-kvt.md), [contexto y vectores](../../Software/python/KNXBridge/SmartHomeBridge_Contexto_Completo.md) y [bitácora](../../Software/python/KNXBridge/BITACORA.md).
 
 El [ADR 0002](../decisions/0002-contrato-host-pendiente.md) conserva el análisis histórico. Siguen pendientes UART física, dimensionamiento embebido, contrato de errores locales hacia STM32 e integración del firmware; el enlace en memoria no demuestra flow control físico.
 

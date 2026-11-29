@@ -35,15 +35,15 @@ Thumbs.db
 /hardware/kicad/libs/models/
 
 # STM32CubeIDE P3 configuration output
-/firmware/stm32/P3_Debug/
+/Software/firmware/stm32/P3_Debug/
 
 # Per-machine OpenOCD/GDB paths and generated local launch profile
 /tools/openocd/tool_paths.txt
-/firmware/stm32/*.launch
-/firmware/stm32/.settings/com.st.stm32cube.ide.mcu.sfrview.prefs
+/Software/firmware/stm32/*.launch
+/Software/firmware/stm32/.settings/com.st.stm32cube.ide.mcu.sfrview.prefs
 
 # Local bench application output
-/firmware/stm32/Local_Debug/
+/Software/firmware/stm32/Local_Debug/
 
 # Main static FreeRTOS configuration output
-/firmware/stm32/Gateway_Debug/
+/Software/firmware/stm32/Gateway_Debug/

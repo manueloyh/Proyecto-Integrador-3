@@ -1,6 +1,6 @@
 /* Execute the actual four task iteration bodies with bounded queue/gear doubles.
  * This exercises orchestration, not the ARM context switch or electrical timings. */
-#include "../../firmware/stm32/App/Tasks/app_tasks.c"
+#include "../../Software/firmware/stm32/App/Tasks/app_tasks.c"
 #include "fakes/gear.h"
 #include <stdio.h>
 #include <stdlib.h>

@@ -55,7 +55,7 @@ class Transport:
 
 class Codecs(unittest.TestCase):
     def test_shared_reference_vectors(self):
-        fixture = Path(__file__).resolve().parents[2] / "tests/fixtures/kvt-v1/control-profile1.json"
+        fixture = Path(__file__).resolve().parents[4] / "tests/fixtures/kvt-v1/control-profile1.json"
         for vector in json.loads(fixture.read_text())["vectors"]:
             raw = build_host_frame(vector["type"], vector["seq"], bytes.fromhex(vector["payload"]))
             self.assertEqual(raw.hex(), vector["hex"])

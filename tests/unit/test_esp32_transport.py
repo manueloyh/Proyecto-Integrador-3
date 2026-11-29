@@ -6,7 +6,7 @@ import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"software"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/ "Software/python"))
 from esp32_transport import SerialTransport
 from esp32_bridge_wire import encode
 

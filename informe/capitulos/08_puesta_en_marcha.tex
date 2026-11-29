@@ -10,10 +10,13 @@ circuito de bus de la placa; la alimentación lógica de 5\,V corresponde
 al módulo STM32. Los drivers suministran la potencia de los LED.
 \cite{lectura_esquematicos,banco_dali_dos}
 
-Para la demostración integrada se añadió un ESP32-WROOM con MicroPython
-entre el PC y la STM32. La tabla~\ref{tab:conexiones_banco} resume las
-interfaces del montaje. La masa compartida por el enlace serie es la
-masa lógica; no se utiliza como retorno del bus DALI.
+En el montaje de demostración fijamos la placa, los drivers y las
+luminarias a una base común. Los selectores y el potenciómetro quedaron
+accesibles para operar el conjunto. Cada LED se fijó a su propio
+disipador. La ESP32-WROOM enlaza la PC con la STM32. La
+tabla~\ref{tab:conexiones_banco} resume las conexiones. La señal
+serie usa la masa lógica como referencia y el bus DALI mantiene
+su retorno separado.
 
 \begin{table}[htbp]
 \centering
@@ -44,40 +47,43 @@ recibir alimentación; el OFF verificado del firmware no sustituye
 el aislamiento de las fuentes durante el montaje.
 \cite{lectura_esquematicos,firmware_operacion}
 
-\IfFileExists{figuras/montaje-vista-general.jpg}{%
-  \begin{figure}[htbp]\centering
-  \includegraphics[width=0.93\linewidth,height=65mm,keepaspectratio]{montaje-vista-general.jpg}
-  \caption{Vista general del montaje del banco DALI.}
-  \label{fig:montaje_general}\end{figure}
-}{%
-  La fotografía general del banco queda identificada como evidencia
-  pendiente en el anexo~\ref{sec:cierre_documental}; las vistas de PCB
-  del capítulo~\ref{cap:electronica} representan el diseño y no sustituyen
-  una fotografía del montaje usado.%
-}
-\IfFileExists{figuras/montaje-detalle-led.jpg}{%
-  \begin{figure}[htbp]\centering
-  \includegraphics[width=0.93\linewidth,height=65mm,keepaspectratio]{montaje-detalle-led.jpg}
-  \caption{Módulo LED y fijación al disipador.}
-  \label{fig:montaje_led}\end{figure}
-}{}
+La figura~\ref{fig:montaje_general} conserva dos vistas provisionales
+del panel. El frente muestra las luminarias y los mandos. El dorso
+muestra los drivers y la placa. Falta una vista posterior del montaje
+integrado en la que se vea la ESP32 y su conexión con la STM32.
 
-\section{Entorno de desarrollo y operación}
-El firmware se mantiene en el proyecto CubeIDE del repositorio, sin
-crear una copia independiente de sus fuentes. El ensayo de integración
-registró STM32CubeIDE 1.19.0 y el perfil Gateway\_Debug. P3\_Debug y
-Local\_Debug se conservan para aislar el bus y los mandos. El firmware
-integrado usa FreeRTOS V11.1.0. El ESP32 conserva MicroPython
-ESP32\_GENERIC v1.26.1 y los archivos \texttt{main.py} y
-\texttt{esp32\_bridge\_wire.py}. \cite{firmware_principal,firmware_esp32}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth,height=74mm,keepaspectratio]{montaje-frente.jpg}\\[2pt]
+\small\textbf{a) Frente.} Dos luminarias y mandos de control local.\\[6pt]
+\includegraphics[width=0.86\linewidth,height=74mm,keepaspectratio]{montaje-dorso.jpg}\\[2pt]
+\small\textbf{b) Dorso.} Dos drivers, placa SHBRIDGE1.0, caja y cableado.
+\caption{Vistas provisionales del panel del 24 de noviembre de 2026. La foto posterior se sustituirá por una toma que incluya el ESP32-WROOM.}
+\label{fig:montaje_general}
+\end{figure}
 
-En el PC se utilizan ETS6, KNX Virtual y el adaptador Python, con
-XKNX 3.20.0 y pyserial 3.5 fijados en el archivo de dependencias.
-El proyecto ETS identificado en la guía se denomina
-\textit{KV v2.5 - demo}; ese nombre no acredita la versión del ejecutable
-KNX Virtual. El número de versión completo de ETS y la configuración
-exportada de la entrega deben incorporarse al anexo de reproducción.
-\cite{firmware_operacion}
+\section{Preparación del entorno para el montaje}
+
+Para reproducir el banco se prepararon primero los dos
+microcontroladores y después la PC:
+
+\begin{description}
+\item[STM32.] En STM32CubeIDE 1.19.0 se abrió el proyecto del
+  repositorio y se seleccionó \texttt{Gateway\_Debug} para generar la
+  imagen empleada en el montaje. El capítulo~\ref{cap:firmware}
+  explica la función de cada perfil. La carga y las comprobaciones
+  iniciales se describen en la sección siguiente.
+\item[ESP32-WROOM.] Se instaló MicroPython ESP32\_GENERIC v1.26.1 y
+  se copiaron \texttt{main.py} y \texttt{esp32\_bridge\_wire.py}.
+  Al conectar el módulo por USB, la PC lo detectó como COM6.
+  Antes de iniciar el puente se dejó libre ese puerto.
+\item[PC.] En ETS6 se puso en servicio el proyecto
+  \textit{KV v2.5 - demo}. Luego se dejó abierto KNX Virtual y se
+  liberó la conexión de ETS6 para que el adaptador Python pudiera
+  usar el túnel. El capítulo~\ref{cap:pc} detalla el adaptador y
+  el anexo A documenta la configuración y los pasos de reproducción.
+\end{description}
+\cite{firmware_principal,firmware_esp32,firmware_operacion}
 
 \section{Programación y verificación inicial}
 La STM32 se programa con ST-Link y OpenOCD utilizando el ELF generado
@@ -118,21 +124,11 @@ los comandos detallados se remiten al anexo A y a las guías vigentes.
 \item Probar ON y OFF en A y B por separado. Mantener y soltar las
   órdenes de regulación en ambos sentidos. Registrar telegrama,
   driver seleccionado, observación de la luz y estado publicado.
-\item Para comprobar el arbitraje, seleccionar una luz localmente
-  y contrastar las órdenes dirigidas a esa luz y a la otra. Este paso
-  define parte de la campaña física pendiente; su criterio ya se
-  verifica con dobles en software.
 \item Para cerrar con las luces apagadas, liberar ambos selectores,
   enviar OFF a A y B y comprobar el resultado antes de cerrar el
   puente. Cerrar la sesión cancela las rampas remotas, pero no genera
   un apagado general.
 \end{enumerate}
-
-El ensayo conjunto anterior obtuvo diez respuestas válidas por
-dirección con ambos equipos conectados. Los ensayos de integración
-posteriores añaden el recorrido de aplicación completo, con el
-alcance descrito en el capítulo~\ref{cap:validacion}.
-\cite{banco_dali_dos,firmware_validacion_knx}
 
 \section{Instrumentación y límites de la medida}
 Los registros disponibles combinan lecturas de depuración, trazas
@@ -141,11 +137,9 @@ puntuales. Los contadores SWD leídos en vivo no son una instantánea
 atómica. Las pausas del depurador pueden modificar los tiempos de
 respuesta y deben declararse cuando se utilicen para medir.
 
-La captura histórica de TP7 confirma actividad de transmisión de
-forma cualitativa. La lectura media de aproximadamente 18\,V y la
-observación de pulsos Manchester no incluyen en este borrador un
-registro completo de instrumento, escala y carga. Se conservan con
-ese alcance. Antes de obtener nuevas capturas deben definirse las
-referencias y el método de medida para no unir dominios separados
-mediante las masas del instrumental.
+Para una captura usada como medición se deben registrar el punto
+de prueba, el instrumento, la escala, la carga y la condición de
+funcionamiento. El método debe conservar la separación entre
+dominios de masa. Las lecturas obtenidas y sus condiciones
+documentadas se presentan en la sección~\ref{sec:mediciones_banco}.
 \cite{captura_tp7,firmware_validacion_pa3}

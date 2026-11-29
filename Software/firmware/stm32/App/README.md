@@ -6,6 +6,6 @@ Gateway tiene un único dueño. Se intercambian mensajes y snapshots; no se tran
 
 Asignación vigente141: J1/PA0 selecciona B1, J2/PA1 selecciona A0; J3/PA4 es el pote común. No intercambiar GAs ni direcciones DALI. Local_Debug comparte la misma asignación.
 
-[Guía RTOS y ensayo pendiente](../../../docs/firmware/rtos-principal.md), [núcleo portable](../../../docs/firmware/nucleo-principal.md), [ADR0005](../../../docs/decisions/0005-control-local-por-seleccion.md), [ADR0006](../../../docs/decisions/0006-tareas-y-ejecutor-dali.md).
+[Guía RTOS y ensayo pendiente](../../../../docs/firmware/rtos-principal.md), [núcleo portable](../../../../docs/firmware/nucleo-principal.md), [ADR0005](../../../../docs/decisions/0005-control-local-por-seleccion.md), [ADR0006](../../../../docs/decisions/0006-tareas-y-ejecutor-dali.md).
 
 Compilado con ARM GCC y CubeIDE; lógica y backend probados con dobles. Esto no acredita el nuevo target en placa ni la integración KNX física. P3_Debug y Local_Debug permanecen como referencias.

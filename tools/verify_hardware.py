@@ -79,7 +79,8 @@ def check(check_import=False):
         name = record['destination']
         if check_import and (name.startswith('firmware/stm32/') or name.endswith(('.kicad_sch', '.kicad_pro'))):
             # Git normalizes text newlines; compare canonical LF digests for cross-platform checks.
-            raw = (ROOT / name).read_bytes()
+            location = 'Software/' + name if name.startswith('firmware/stm32/') else name
+            raw = (ROOT / location).read_bytes()
             expected_lf = record['sha256_lf']
             if hashlib.sha256(raw.replace(b'\r\n', b'\n')).hexdigest() != expected_lf:
                 raise ValueError(f'Fuente importada modificada: {name}')

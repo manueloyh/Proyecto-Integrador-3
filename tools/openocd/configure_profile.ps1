@@ -2,7 +2,7 @@ param([ValidateSet('P3_Debug','Local_Debug','Gateway_Debug')][string]$Configurat
 # Generate a LOCAL GDB Hardware Debugging profile; do not connect to a target.
 $ErrorActionPreference = 'Stop'
 $p3RepoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$p3ProjectRoot = Join-Path $p3RepoRoot 'firmware\stm32'
+$p3ProjectRoot = Join-Path $p3RepoRoot 'Software\firmware\stm32'
 $p3PathsFile = Join-Path $PSScriptRoot 'tool_paths.txt'
 $p3Paths = @{}
 foreach ($p3Line in [System.IO.File]::ReadAllLines($p3PathsFile)) {

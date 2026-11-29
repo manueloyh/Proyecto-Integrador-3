@@ -5,7 +5,7 @@ Flujo adaptado de tools/openocd de Obligatorio, revisado el 2026-11-11. Ese repo
 ## Preparación de esta PC
 
 1. Ejecutar **find_cubeide_tools.bat**. Detecta OpenOCD, st_scripts y GDB en C:\ST y genera tool_paths.txt local.
-2. El finder llama configure_profile.ps1: lee la plantilla, toma el ID real de P3_Debug y genera **firmware/stm32/smarthouse_bridge P3 OpenOCD.launch**, tipo **GDB Hardware Debugging**, con la ruta real de GDB. Si ya existía un perfil, guarda una copia en build/p3-debug-profile-backups antes de reemplazarlo.
+2. El finder llama configure_profile.ps1: lee la plantilla, toma el ID real de P3_Debug y genera **Software/firmware/stm32/smarthouse_bridge P3 OpenOCD.launch**, tipo **GDB Hardware Debugging**, con la ruta real de GDB. Si ya existía un perfil, guarda una copia en build/p3-debug-profile-backups antes de reemplazarlo.
 3. Refrescar el proyecto con F5; si el IDE conserva el tipo anterior, cerrar/reabrir el proyecto. Elegir el perfil bajo GDB Hardware Debugging, no bajo STM32 Cortex-M C/C++ Application.
 
 Esta preparación no inicia servidor ni conecta una placa. Rutas y perfil local están ignorados por Git; la plantilla .launch.example y scripts sí se comparten. No hay rutas personales ni versiones de instalación fijadas en la plantilla. Si CubeIDE está en otra raíz, adaptar CUBEIDE_ROOT en el finder o completar tool_paths.txt con las tres rutas y ejecutar configure_profile.ps1.
@@ -21,7 +21,7 @@ Con drivers y 24 V apagados, conectar MCU/SWD como indica la [guía P3](../../do
 5. El perfil ejecuta reset halt antes/después de cargar y compara .isr_vector y .text. Exigir matched en ambas; si difieren, detenerse antes de interpretar variables. No se compara RAM sin inicializar.
 6. Queda detenido tras reset, normalmente en Reset_Handler. Pulsar F8 para ejecutar startup y llegar a espera. Luego pausar en reposo para leer g_p3 con **Expressions** o p3_status.
 
-El perfil carga ../bench/p3/p3.gdb desde el directorio de trabajo firmware/stm32. Los comandos p3_scan, p3_assign0/1 y p3_verify0/1 reanudan y ponen un breakpoint temporal de hardware en p3_operation_finished. Al terminar, se detiene con resultado publicado y DMA liberada. No necesita Live Expressions. No pulsar Suspend durante BUSY para tomar una foto; esperar la parada final. Un solo driver físico para asignar.
+El perfil carga ../bench/p3/p3.gdb desde el directorio de trabajo Software/firmware/stm32. Los comandos p3_scan, p3_assign0/1 y p3_verify0/1 reanudan y ponen un breakpoint temporal de hardware en p3_operation_finished. Al terminar, se detiene con resultado publicado y DMA liberada. No necesita Live Expressions. No pulsar Suspend durante BUSY para tomar una foto; esperar la parada final. Un solo driver físico para asignar.
 
 ## Comprobaciones sin hardware
 

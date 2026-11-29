@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-FW = ROOT / 'firmware/stm32'
+FW = ROOT / 'Software/firmware/stm32'
 OUT = ROOT / 'build/stm32'
 HAL_SOURCES = ['hal', 'hal_cortex', 'hal_dma', 'hal_exti', 'hal_flash', 'hal_flash_ex',
                'hal_gpio', 'hal_gpio_ex', 'hal_pwr', 'hal_rcc', 'hal_rcc_ex', 'hal_tim', 'hal_tim_ex']

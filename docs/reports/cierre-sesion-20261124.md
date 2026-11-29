@@ -35,4 +35,4 @@ La consulta autenticada de GitHub Actions mediante lectura de credenciales fue r
 3. Implementar half duplex ESP32↔J7/PA3 y contrato binario READY/ERROR con fixtures C/Python. El puerto host permanece offline; no abrir READY artificialmente ni introducir TX por PA2.
 4. Probar KNX↔LED real de extremo a extremo después de esa integración. Las fotos del montaje pueden añadirse cuando el usuario las comparta; no forman parte de la evidencia actual.
 
-[Guía RTOS](../firmware/rtos-principal.md), [reporte141](../../tests/results/rtos-dali-integracion-software-20261124.json), [bitácora](../../KNXBridge/BITACORA.md).
+[Guía RTOS](../firmware/rtos-principal.md), [reporte141](../../tests/results/rtos-dali-integracion-software-20261124.json), [bitácora](../../Software/python/KNXBridge/BITACORA.md).

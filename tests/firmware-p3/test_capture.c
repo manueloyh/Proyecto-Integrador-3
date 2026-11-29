@@ -49,7 +49,7 @@ void SystemCoreClockUpdate(void) { }
 #pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
 #define main p3_unused_target_main
 #ifndef P3_TARGET_SOURCE
-#define P3_TARGET_SOURCE "../../firmware/bench/p3/p3_target.c"
+#define P3_TARGET_SOURCE "../../Software/firmware/bench/p3/p3_target.c"
 #endif
 #include P3_TARGET_SOURCE
 #undef main

@@ -11,10 +11,10 @@ Procedimiento iniciado el12/11/2026 y actualizado para ambos drivers. A=0 y B=1 
 
 ## Cargar en CubeIDE
 
-1. Con driver y fuente del bus apagados, refrescar firmware/stm32, proyecto smarthouse_bridge, y seleccionar **P3_Debug**. Hacer Clean/Build. Debug/Release siguen siendo el PWM original.
+1. Con driver y fuente del bus apagados, refrescar Software/firmware/stm32, proyecto smarthouse_bridge, y seleccionar **P3_Debug**. Hacer Clean/Build. Debug/Release siguen siendo el PWM original.
 2. Usar **GDB Hardware Debugging / smarthouse_bridge P3 OpenOCD** y un solo servidor externo. Cargar **P3_Debug/smarthouse_bridge_p3.elf**; exigir matched para .isr_vector y .text.
 3. Desde Reset_Handler/SystemInit: F8 una vez, esperar un segundo, pausar y ejecutar p3_status. Esperado state=1, command=0, clock_hz=8000000 y errores=0. p3_light_status debe mostrar version=1 de la extensión de iluminación.
-4. Si faltan macros, desde firmware/stm32 ejecutar source ../bench/p3/p3.gdb. También se necesita el ELF nuevo: el anterior no tiene iluminación.
+4. Si faltan macros, desde Software/firmware/stm32 ejecutar source ../bench/p3/p3.gdb. También se necesita el ELF nuevo: el anterior no tiene iluminación.
 5. Energizar fuente del bus y luego driver, esperar estabilización. Las macros reanudan y paran solas; no F8 ni Suspend durante la operación.
 
 ## Primera secuencia

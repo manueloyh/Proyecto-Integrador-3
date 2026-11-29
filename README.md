@@ -1,81 +1,55 @@
-# Proyecto Integrador 3 - SmartHome Bridge
+# SmartHome Bridge
 
-Prototipo académico de Ingeniería en Electrónica y Telecomunicaciones, Universidad ORT Uruguay.
+**Gateway KNX–DALI para dos luminarias con control local autónomo.**
 
-Para operar el montaje, seguí la **[guía de puesta en marcha](docs/firmware/knx-virtual-serial.md)**. El **[referencia del firmware y tabla DALI–KNX](docs/firmware/referencia-firmware.md)** reúne arquitectura, decisiones de diseño, código y pruebas. [CONTINUAR.md](CONTINUAR.md) reúne el estado técnico para el equipo.
+Proyecto Integrador 3 · Ingeniería en Electrónica y Telecomunicaciones · Universidad ORT Uruguay
 
-SmartHome Bridge combina **control local** (contactos, reóstatos y analógicas acondicionadas) con un **gateway lógico KNX↔DALI**. La STM32 interpreta KNX y realiza el mapeo; el PC transporta/adapta mensajes y presenta estados. El bus DALI y su fuente/PHY son reales; KNX TP1 físico y certificación quedan fuera del alcance.
+SmartHome Bridge conecta una instalación simulada en KNX Virtual con un bus DALI físico. Permite encender, apagar y regular cada luminaria desde KNX. Dos selectores y un potenciómetro permiten ajustar las luces desde el panel, incluso con la PC desconectada.
 
-```mermaid
+**[Informe técnico](informe/README.md)** · **[Bitácora de desarrollo en PDF](output/pdf/SmartHome-Bridge-Bitacora.pdf)** · **[Puesta en marcha](docs/firmware/knx-virtual-serial.md)**
+
+![Frente del panel de demostración con dos luminarias y mandos locales](informe/figuras/montaje-frente.jpg)
+
+*Vista frontal provisional del panel de demostración, tomada en el laboratorio el 24/11/2026.*
+
+## Cómo funciona
+
+~~~mermaid
 flowchart LR
-  K[KNX Virtual] <-->|KNXnet/IP| P[PC / Python]
-  P <-->|KVT v1 sobre USB serie| E[ESP32]
-  E <-->|UART half duplex por J7| M[STM32 / cuatro tareas FreeRTOS]
-  L[Entradas locales] --> M
-  M <-->|PA8 TX / PB10 RX| D[PHY y bus DALI]
-  D <--> G[Equipo DALI real]
-  P --> V[UI de estados prevista]
-```
+    KV["KNX Virtual · D4"] <-->|"KNXnet/IP"| PC["Adaptador Python"]
+    PC <-->|"USB serie · SB / KVT"| ESP["ESP32-WROOM"]
+    ESP <-->|"UART de un hilo · J7"| STM["STM32F103 · FreeRTOS"]
+    LOCAL["Dos selectores y un potenciómetro"] --> STM
+    STM <-->|"Bus DALI · J6"| LIGHTS["Dos drivers LCM-40DA"]
+~~~
 
-El perfil principal **Gateway_Debug** integra cuatro tareas estáticas y ejecutor DALI, con J1→B1/J2→A0. El banco confirmó switching y dimming mantenido con STOP en las dos luces desde KNX Virtual. [Guía y pruebas](docs/firmware/rtos-principal.md).
+La PC adapta los telegramas de KNX y los envía por la ESP32. La STM32 interpreta las direcciones de grupo, aplica la prioridad local por luminaria y ejecuta las órdenes DALI. El estado de los drivers vuelve a KNX Virtual como feedback ON/OFF.
 
-## Escribir el informe
+| Luz | Driver DALI | KNX Virtual | Encendido y apagado | Regulación | Estado |
+| --- | --- | --- | --- | --- | --- |
+| A | 0 | D4 CH4 | 0/0/2 | 0/0/14 | 0/0/3 |
+| B | 1 | D4 CH5 | 0/0/6 | 0/0/7 | 0/0/8 |
 
-El proyecto LaTeX está en [informe/](informe/README.md). Abrir
-`informe/informe.code-workspace` en VS Code para editar capítulos y compilar
-el PDF con Tectonic. Incluye el índice de trabajo y un primer borrador de
-diseño electrónico; los apartados pendientes están señalados explícitamente.
+## Qué se comprobó
 
-## Empezar el firmware
+- Control local autónomo de ambas luces. J2 selecciona A y J1 selecciona B. Al deseleccionar una luz conserva su consigna.
+- Encendido, apagado y regulación independiente de A y B desde KNX Virtual. Mantener pulsado cambia el brillo y soltar detiene la consigna.
+- Recepción de feedback en ambos grupos KNX y confirmaciones de enlace. La traza correlacionada por operación sigue pendiente.
+- Regresiones automatizadas del protocolo, el enlace y el firmware. La recuperación integrada ante fallos y la caracterización eléctrica, óptica y térmica tienen cobertura parcial. El alcance usa KNX Virtual y deja KNX TP1 físico y las escenas como ampliaciones.
 
-Leer [SHBRIDGE V1 — Arquitectura y contrato de implementación STM32](docs/architecture/SHBRIDGE_V1_ARQUITECTURA_FIRMWARE.md): documento de entrega del 2026-11-09 con módulos, tareas, eventos, arbitraje, protocolos, memoria, fases y pruebas. [ADR 0004](docs/decisions/0004-arquitectura-firmware-v1.md) fija su precedencia y los datos de integración que deben completarse. Debug/Release conservan la prueba PWM; P3_Debug contiene la utilidad de banco DALI validada con un equipo. El documento describe el gateway V1, separado de ese banco.
+[Ensayo integrado y sus límites](tests/results/knx-dimming-mantenido-20261126.json) · [Resultados del informe](informe/capitulos/09_validacion.tex)
 
-## Empezar por el hardware
+## Código y documentación
 
-1. [Lectura completa de los esquemáticos](docs/hardware/lectura-esquematicos.md): redes, componentes, polaridades y consecuencias para firmware.
-2. [Revisión seleccionada y procedencia](docs/decisions/0001-revision-de-trabajo.md).
-3. [Esquemáticos PDF](hardware/exports/recovered-20260907/SHBRIDGE1.0.pdf), para revisar sin KiCad.
-4. Abrir `hardware/kicad/SHBRIDGE1.0.kicad_pro` en KiCad 10.0.6.
-5. [Bitácoras nuevas y KVT](docs/reports/incorporacion-materiales-20261022.md).
-6. [Verificación inicial](docs/reports/verificacion-inicial.md) y [entorno/build](docs/firmware/entorno-y-compilacion.md).
+La carpeta [Software/](Software/README.md) reúne todo el código desarrollado.
 
-## Estado real
+| Ubicación | Contenido |
+| --- | --- |
+| [Software de PC](Software/python/README.md) | Arranque del puente, comunicación serie y adaptador KNX/Python en [KNXBridge](Software/python/KNXBridge/README.md). |
+| [Firmware STM32](Software/firmware/stm32/) | Proyecto CubeIDE. Gateway_Debug integra el sistema, Local_Debug aísla los mandos y P3_Debug sirve para pruebas y direccionamiento DALI. |
+| [Firmware ESP32](Software/firmware/esp32_bridge/README.md) | Puente USB–UART en MicroPython. |
+| [Hardware KiCad](hardware/README.md) | Esquemas, PCB y librerías de SHBRIDGE1.0. [Esquemáticos en PDF](hardware/exports/recovered-20260907/SHBRIDGE1.0.pdf). |
+| [Documentación técnica y de desarrollo](docs/README.md) | Guías, decisiones de ingeniería, bitácoras originales, comparación con el Gantt y evidencias. |
+| [Pruebas](tests/README.md) | Regresiones, vectores y procedimientos de banco. |
 
-- Fuentes KiCad recuperadas del árbol local del 07/09, sin mezclar PCB y hojas de otras instantáneas. No son una nueva liberación de fabricación.
-- Proyecto STM32: Debug/Release conservan el PWM recibido. P3_Debug agrega el banco DALI: un LCM probado en scan, errores/recuperación y asignación 0→1→0 con retención tras los cortes informados. A queda en 0, LED desconectado; gateway/FreeRTOS productivos separados.
-- Interfaz Python incorporada en [`KNXBridge/`](KNXBridge/README.md): KVT v1, conversión TP/cEMI, transceiver RX/TX y enlace host en memoria. Las pruebas de software y la integración física por ESP32 están registradas en su [bitácora](KNXBridge/BITACORA.md). Ver [ADR 0003](docs/decisions/0003-integracion-knxbridge-kvt.md).
-- Captura KNX ON/OFF disponible en `tests/fixtures/prueba.xml`; no acredita integración con STM32/DALI.
-- J7 conecta PA3 y GPIO27 para el ida y vuelta UART half duplex. READY/ERROR y KVT operan sobre ese enlace. La campaña física de recuperación ante cortes sigue pendiente.
-- USB J5 sólo alimenta. La UI prevista muestra estados; las órdenes de demostración nacen en KNX Virtual o entradas locales.
-
-## Organización
-
-| Ruta | Contenido |
-|---|---|
-| `hardware/kicad/` | Revisión de trabajo y bibliotecas locales |
-| `hardware/exports/` | PDF, netlist y comprobaciones de consulta |
-| `hardware/manufacturing/` | Sólo futuras liberaciones aprobadas |
-| `firmware/stm32/` | Proyecto existente, HAL y configuración C8 |
-| `KNXBridge/` | Interfaz Python, pruebas y bitácora; ver instrucciones de ejecución |
-| `software/` | Referencia al puente Python y alcance de la UI prevista |
-| `docs/` | Arquitectura, decisiones, esquemáticos, planificación y resultados |
-| `informe/` | Fuentes LaTeX del informe, bibliografía y configuración de edición |
-| `tests/` | Vectores, procedimientos y futuras pruebas ejecutables |
-| `resources/archive/` | Manifiestos y revisiones históricas seleccionadas |
-| `tools/` | Build portable y verificación de conectividad |
-
-La carpeta recibida `SmartHome Bridge/` permanece intacta y está excluida de Git. [Catálogo histórico](resources/archive/README.md). Repositorio privado: [manueloyh/Proyecto-Integrador-3](https://github.com/manueloyh/Proyecto-Integrador-3). Sin licencia global elegida ni autorización general para redistribuir documentos de terceros. Equipo/roles y colaboradores por confirmar.
-
-## Núcleo del firmware principal
-
-firmware/stm32/App incorpora selección local por equipo, brillo progresivo, dimming KNX relativo y mapping A2/14/3-B6/7/8 bajo0/0, con KVT/TP y feedback desde observaciones válidas. El recorrido completo es de 4 s. El núcleo pasó 53.285 comprobaciones nativas y la compilación de seis módulos Cortex-M3. El perfil Gateway_Debug enlaza las tareas, los periféricos y el transporte PA3/ESP32. [Integración y pruebas](docs/firmware/nucleo-principal.md), [evidencia](tests/results/nucleo-principal-software-20261124.json).
-
-## Firmware de prueba P3
-
-El proyecto CubeIDE existente firmware/stm32 (smarthouse_bridge) incorpora P3_Debug. Las [herramientas OpenOCD](tools/openocd/README.md) generan el perfil local smarthouse_bridge P3 OpenOCD de tipo GDB Hardware Debugging e inician el servidor externo en 127.0.0.1:3333. Compilar, cargar y operar desde el IDE siguiendo la [guía P3](docs/firmware/banco-p3.md). Las fuentes se enlazan desde firmware/bench/p3; arranca sin tráfico y asigna 0/1 solo por orden explícita, con un driver físico por vez. Importación/build CubeIDE y pruebas PC aprobados; tanda funcional de un driver aprobada por las salidas aportadas por el usuario. Debug/Release originales conservados; gateway V1 separado.
-
-Antecedente del11/11: [cierre del 11/11](docs/reports/cierre-sesion-20261111.md) y [resultados con un LCM](tests/results/P3-UN-DRIVER-20261111.md). En esa fecha A quedó en0 y B/coexistencia, LED/térmica seguían pendientes. El cierre actual del19/11 documenta los avances posteriores.
-
-Control local de banco por selección: J1/PA0 habilita edición de A0 y J2/PA1 de B1. J3/PA4 regula y apaga los equipos seleccionados; deseleccionar retiene la última consigna y reseleccionar adopta el pote actual. Calibración30..2000 conservada. Perfil130 con ADC5 ms, objetivos50 ms/canal, fade código1 (0,707 s nominales) y verificación posterior a los envíos. El usuario informa respuesta rápida con saltos en128 y confirma satisfacción con el fade corto130; no se midió su duración óptica. [Guía de Local_Debug](docs/firmware/control-switch.md), [decisión de arquitectura](docs/decisions/0005-control-local-por-seleccion.md).
-
-Cierre actual y próximo trabajo: [sesión del19/11/2026](docs/reports/cierre-sesion-20261119.md). Se retoma con el firmware final KNX↔DALI, reconciliando arquitectura y banco antes de integrar.
+El [export de ETS6](informe/evidencias/ets/KV%20v2.5%20-%20demo.knxproj) conserva la configuración de D4. Para repetir el ensayo, seguí la [guía de puesta en marcha](docs/firmware/knx-virtual-serial.md) desde el montaje hasta la verificación de ambas luces.

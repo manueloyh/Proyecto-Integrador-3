@@ -1,10 +1,10 @@
 # Puente ESP32 y primera comprobación USB
 
-> Estado158: ambas luces responden a ON/OFF, dimming mantenido y STOP desde KNX Virtual, confirmado por el usuario. El modo mantenido está solo en STM32 (ADR0008); ESP32 conserva reenvío opaco03/83 y timeout250ms. [Guía](../../docs/firmware/knx-virtual-serial.md). Puente COM6 activo indefinidamente por pedido del usuario.
+> Estado158: ambas luces responden a ON/OFF, dimming mantenido y STOP desde KNX Virtual, confirmado por el usuario. El modo mantenido está solo en STM32 (ADR0008); ESP32 conserva reenvío opaco03/83 y timeout250ms. [Guía](../../../docs/firmware/knx-virtual-serial.md). Puente COM6 activo indefinidamente por pedido del usuario.
 
-> Estado157: main.py añade reenvío opaco03/83 para KVT/control, conservando02/82 y timeout250ms. Sin interpretación de GA/DPT/DALI/READY en ESP32. [Puente real](../../docs/firmware/knx-virtual-serial.md), [ADR0007](../../docs/decisions/0007-ready-error-kvt-pa3.md). Archivo cargado/verificado; switching A/B confirmado, dimming completo pendiente de configuración ETS.
+> Estado157: main.py añade reenvío opaco03/83 para KVT/control, conservando02/82 y timeout250ms. Sin interpretación de GA/DPT/DALI/READY en ESP32. [Puente real](../../../docs/firmware/knx-virtual-serial.md), [ADR0007](../../../docs/decisions/0007-ready-error-kvt-pa3.md). Archivo cargado/verificado; switching A/B confirmado, dimming completo pendiente de configuración ETS.
 
-> **Estado156,26/11/2026:** ESP32↔PA3 confirmado físicamente con el main.py guardado y timeout original250ms:24intercambios correctos, RX/TX sin errores; serie de20 medida desde PC en82–101ms y reinicio ESP32 verificado. La corrección está en el diagnóstico de pilas del firmware STM32; no se amplía el timeout ni se cambia ESP32 en156. [Reporte](../../tests/results/pa3-latencia-corregida-20261126.json). READY/ERROR/KVT y KNX hacia LED aún pendientes. Las notas anteriores son históricas.
+> **Estado156,26/11/2026:** ESP32↔PA3 confirmado físicamente con el main.py guardado y timeout original250ms:24intercambios correctos, RX/TX sin errores; serie de20 medida desde PC en82–101ms y reinicio ESP32 verificado. La corrección está en el diagnóstico de pilas del firmware STM32; no se amplía el timeout ni se cambia ESP32 en156. [Reporte](../../../tests/results/pa3-latencia-corregida-20261126.json). READY/ERROR/KVT y KNX hacia LED aún pendientes. Las notas anteriores son históricas.
 
 > Actualización152,26/11/2026: se leyeron main.py y esp32_bridge_wire.py de COM6 y coincidían exactamente con la versión del repo anterior a este cambio. Se confirma un defecto: crear Pin.OPEN_DRAIN después de UART reasigna su matriz de salida a GPIO. Se corrige inicializando Pin antes de UART;29 tests raíz aprobados. Después de la confirmación del usuario de G27 libre, tres pruebas en RAM pasaron el eco y main.py corregido quedó guardado y verificado por hash. Dos probes normales aislados terminan en STM32 timeout, esperado sin peer. Falta probar reconexión STM32. El usuario aclaró que G27 todavía tenía un cable durante la repetición previa. No declarar válido el peer por esa prueba.
 
@@ -13,7 +13,7 @@ usuario ESP32-WROOM-32, ESP32-D0WD-V3 revisión 3.1, Flash 4 MB y CP210x en COM3
 
 Actualización145: el usuario confirmó la respuesta USB después de la corrección144.
 El peer diagnóstico STM32 está implementado y verificado en software. Su carga y
-ensayo físico siguen la [guía PA3](../../docs/firmware/enlace-pa3.md). Las secciones
+ensayo físico siguen la [guía PA3](../../../docs/firmware/enlace-pa3.md). Las secciones
 de instalación siguientes conservan el procedimiento inicial. El firmware
 MicroPython y los archivos ya cargados se conservan para esa prueba.
 
@@ -53,7 +53,7 @@ Tamaño 1734416 bytes. esptool image-info identifica ESP32, Flash 4 MB, DIO,
 ## Cargar la aplicación del puente
 
 El paquete portable contiene main.py, esp32_bridge_wire.py y esp32_bridge_probe.py.
-main.py procede de firmware/esp32_bridge. Los otros dos proceden de software.
+main.py procede de Software/firmware/esp32_bridge. Los otros dos proceden de software.
 Desde esa carpeta, con todas las condiciones de alimentación anteriores:
 
 ```powershell
@@ -91,7 +91,7 @@ INFO 01 devuelve 81 con identidad. EXCHANGE 02 reenvía la trama completa y espe
 82. Error E2 lleva un byte de causa, 1 petición inválida, 2 bus ocupado, 3 eco/TX
 inválido, 4 timeout de peer. El nonce correlaciona transporte y no acredita READY.
 
-El módulo software/esp32_bridge_wire.py se instala idéntico en CPython y ESP32.
+El módulo Software/python/esp32_bridge_wire.py se instala idéntico en CPython y ESP32.
 La prueba CPython compara el CRC contra binascii.crc_hqx, comprueba todas las
 longitudes, ruido, fragmentación y recuperación. El test invoca también el
 código real de INFO y EXCHANGE, con UART/reloj dobles para eco, respuesta y

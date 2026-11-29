@@ -8,7 +8,7 @@
 
 > Resultado155,26/11/2026: enlace bidireccional observado con tres respuestas STM1 en591–677ms al usar una ventana de2s solo en RAM ESP32. El timeout normal250ms todavía falla; no declarar aceptada esa configuración. Flash Gateway_Debug matched, cuatro tareas avanzando, panic0. Falta perfilar la latencia y el error RX inicial. [Reporte155](../../tests/results/pa3-swd-latencia-20261126.json).
 
-> Investigación152,26/11/2026: USB COM6 y archivos de la ESP32 verificados. El primer peer causa3 se repitió sin aislamiento confirmado; el usuario aclara que G27 aún tenía cable. Se aplica corrección ESP32 Pin antes de UART porque el orden anterior desconecta TX de la matriz GPIO (observado198→256). No se cambian STM32, baudrate, framing ni ventanas. Después de confirmar G27 libre, la corrección en RAM pasó tres ensayos y main.py quedó actualizado/verificado. Dos --peer aislados posteriores pasaron el eco y terminaron en el timeout esperado del STM32 ausente. Retomar ahora la reconexión; peer STM32 aún pendiente. [Detalles](../../firmware/esp32_bridge/README.md).
+> Investigación152,26/11/2026: USB COM6 y archivos de la ESP32 verificados. El primer peer causa3 se repitió sin aislamiento confirmado; el usuario aclara que G27 aún tenía cable. Se aplica corrección ESP32 Pin antes de UART porque el orden anterior desconecta TX de la matriz GPIO (observado198→256). No se cambian STM32, baudrate, framing ni ventanas. Después de confirmar G27 libre, la corrección en RAM pasó tres ensayos y main.py quedó actualizado/verificado. Dos --peer aislados posteriores pasaron el eco y terminaron en el timeout esperado del STM32 ausente. Retomar ahora la reconexión; peer STM32 aún pendiente. [Detalles](../../Software/firmware/esp32_bridge/README.md).
 
 > Actualización150,26/11/2026: reloj y avance de cuatro tareas confirmados148; control local autónomo de ambos drivers y nuevo sentido horario aceptados149–150. El diagnóstico PA3 es ahora el siguiente ensayo. Todavía no se recibió salida --peer. Las notas de pendientes de cierre147 y de paquetes/parches siguientes son antecedentes.
 
@@ -94,7 +94,7 @@ depurador, reanudar con F8. El probe necesita CPU corriendo. Desde la raíz del
 repositorio (COM3 fue el puerto observado; usar el actual):
 
 ```powershell
-python .\software\esp32_bridge_probe.py --port COM3 --peer
+python .\Software\python\esp32_bridge_probe.py --port COM3 --peer
 ```
 
 Esperado STM32 OK con clock_hz=8000000, host_online=0, rx_errors=tx_errors=0 y

@@ -125,7 +125,7 @@ hardware/
   exports/<revision>/           # PDF, SVG, vistas y netlist de consulta
   manufacturing/<release>/     # conjunto congelado Gerber/drill/BOM/CPL + manifiesto
   bom/                          # BOM de trabajo y documentación de selección
-firmware/stm32/                 # fuentes, .ioc, linker y configuración reproducible
+Software/firmware/stm32/                 # fuentes, .ioc, linker y configuración reproducible
 software/
   pc_bridge/
   status_ui/

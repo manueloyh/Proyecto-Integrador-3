@@ -8,8 +8,8 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-BENCH = ROOT / 'firmware/bench/p3'
-VENDOR = ROOT / 'firmware/stm32'
+BENCH = ROOT / 'Software/firmware/bench/p3'
+VENDOR = ROOT / 'Software/firmware/stm32'
 OUT = ROOT / 'build/p3'
 
 def main():

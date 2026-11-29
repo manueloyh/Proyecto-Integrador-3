@@ -3,21 +3,21 @@
 \label{cap:requisitos}
 
 \section{Control y monitoreo}
-Desde ETS se debe poder encender, apagar y regular cada driver DALI
-mediante las direcciones de grupo asignadas. En el sentido inverso,
-el sistema debe consultar el estado de cada driver y publicar el valor
-en el objeto KNX correspondiente. La aceptación consiste en seguir
-una orden hasta el equipo seleccionado y cotejar el estado mostrado en
-ETS con el que devuelve el driver~\cite{anteproyecto_shb}.
+Desde el pulsador D4 de KNX Virtual se debe poder encender, apagar
+y regular cada luminaria mediante las direcciones de grupo del
+proyecto. ETS6 se usa para configurar los objetos de D4 y observar
+los telegramas con su monitor de grupos. Para aceptar el control
+remoto se debe seguir la orden generada en KNX Virtual hasta el
+driver correspondiente. Para aceptar el retorno se debe cotejar el
+estado mostrado en el indicador de KNX Virtual con el valor devuelto
+por el driver DALI. \cite{anteproyecto_shb,firmware_operacion}
 
-El mando local debe funcionar con el PC desconectado. En el perfil
-implementado, cada interruptor selecciona la edición de su canal y el
-potenciómetro regula los canales seleccionados. Al deseleccionar un
-canal se conserva su consigna, incluido OFF. También se debe verificar
-la respuesta a la entrada directa acondicionada. Con el enlace KNX
-activo, el ensayo debe confirmar la prioridad cuando coinciden una
-acción local y una de red sobre el mismo
-canal~\cite{anteproyecto_shb,adr_fw}.
+El mando local debe funcionar con la PC desconectada. Cada interruptor
+selecciona la edición de su canal y el potenciómetro regula los
+canales seleccionados. Al deseleccionar un canal se conserva su
+consigna, incluido OFF. Con el enlace KNX activo, el ensayo debe
+confirmar la prioridad cuando coinciden una acción local y una de
+red sobre el mismo canal. \cite{anteproyecto_shb,adr_fw}
 
 \section{Enlace y condiciones de funcionamiento}
 Para el tramo serie entre el puente ESP32-WROOM y la STM32 elegimos
@@ -70,6 +70,5 @@ R06 & Regulación mantenida & Subir y bajar al mantener pulsado, detener la cons
 R07 & Retorno de estado & Consultar el nivel del driver y publicar el estado ON/OFF correspondiente en KNX; correlacionar orden, lectura y retorno. \\
 R08 & Integridad y sesión & Rechazar tramas inválidas o de un contexto anterior y admitir aplicación únicamente después de la sincronización. \\
 R09 & Recuperación ante fallos & Detectar pérdida de host o DALI, cerrar el contexto afectado y recuperar mediante el procedimiento definido, sin reproducir órdenes antiguas. \\
-R10 & Entrada directa & Comprobar el control con una señal externa acondicionada al rango de entrada previsto. \\
 R11 & Caracterización & Registrar tensiones, corriente límite, tiempos y temperaturas con método, carga y condiciones identificables. \\
 \end{longtable}

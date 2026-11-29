@@ -1,6 +1,6 @@
 # Puesta en marcha de SmartHome Bridge
 
-La sesión 158 confirmó encendido, apagado, regulación y parada al soltar en las dos luces desde KNX Virtual. Esta guía usa el montaje probado y el proyecto ETS «KV v2.5 - demo». [Integración READY/KVT](../../tests/results/ready-kvt-integracion-20261126.json) · [Prueba física de dimming](../../tests/results/knx-dimming-mantenido-20261126.json) · [Cómo funciona el código](como-funciona.md).
+La sesión 158 confirmó encendido, apagado, regulación y parada al soltar en las dos luces desde KNX Virtual. Esta guía usa el montaje probado y el proyecto ETS «KV v2.5 - demo». [Integración READY/KVT](../../tests/results/ready-kvt-integracion-20261126.json) · [Prueba física de dimming](../../tests/results/knx-dimming-mantenido-20261126.json) · [Referencia del firmware](referencia-firmware.md).
 
 ## Uso diario
 
@@ -21,24 +21,24 @@ La sesión 158 confirmó encendido, apagado, regulación y parada al soltar en l
 
 ### Abrir el puente
 
-Usá el checkout que contiene esta guía, Gateway_Debug y el script software/knx_serial_bridge.py. En PowerShell, reemplazá la ruta de ejemplo por la ubicación del repo:
+Usá el checkout que contiene esta guía, Gateway_Debug y el script Software/python/knx_serial_bridge.py. En PowerShell, reemplazá la ruta de ejemplo por la ubicación del repo:
 
 ~~~powershell
 Set-Location 'C:\ruta\a\SmartHomeBridge-repo'
 ~~~
 
-Prepará Python una sola vez. Si la carpeta KNXBridge\.venv ya existe, omití la primera línea.
+Prepará Python una sola vez. Si la carpeta Software/python/KNXBridge\.venv ya existe, omití la primera línea.
 
 ~~~powershell
-py -3.13 -m venv .\KNXBridge\.venv
-.\KNXBridge\.venv\Scripts\python.exe -m pip install -r .\KNXBridge\requirements.txt
+py -3.13 -m venv .\Software/python/KNXBridge\.venv
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -m pip install -r .\Software/python/KNXBridge\requirements.txt
 ~~~
 
 En esta PC se probó COM6. Si cambia, buscá el CP210x con el primer comando. Si quedó otro puente abierto, cerralo desde su terminal antes de abrir uno nuevo.
 
 ~~~powershell
-.\KNXBridge\.venv\Scripts\python.exe -m serial.tools.list_ports -v
-.\KNXBridge\.venv\Scripts\python.exe -B -u .\software\knx_serial_bridge.py --port COM6
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -m serial.tools.list_ports -v
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -B -u .\Software/python\knx_serial_bridge.py --port COM6
 ~~~
 
 Esperá una línea como **READY: epoch=… tunnel=1.0.255 init=3 failed=0**. El túnel asigna su dirección individual. **init=3** indica que terminaron los primeros intentos en los dos canales. **failed=0** indica que ambos arrancaron bien. Si hay un fallo, revisá la alimentación DALI y la dirección del driver afectado antes de seguir.
@@ -47,7 +47,7 @@ El puente queda activo hasta **Ctrl+C**. Para capturar una prueba acotada:
 
 ~~~powershell
 New-Item -ItemType Directory -Force .\build\mi-prueba
-.\KNXBridge\.venv\Scripts\python.exe -B -u .\software\knx_serial_bridge.py --port COM6 --seconds 30 --trace-file .\build\mi-prueba\kvt.jsonl
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -B -u .\Software/python\knx_serial_bridge.py --port COM6 --seconds 30 --trace-file .\build\mi-prueba\kvt.jsonl
 ~~~
 
 ### Probar y cerrar
@@ -77,8 +77,8 @@ New-Item -ItemType Directory -Force .\build\mi-prueba
 Para aislar el enlace en banco, dejá la fuente DALI y los drivers desenchufados. Con COM6 libre, ejecutá primero el probe USB. Para el segundo, conectá solo el enlace J7 y alimentá la STM32 según la [guía PA3](enlace-pa3.md).
 
 ~~~powershell
-.\KNXBridge\.venv\Scripts\python.exe -B .\software\esp32_bridge_probe.py --port COM6
-.\KNXBridge\.venv\Scripts\python.exe -B .\software\esp32_bridge_probe.py --port COM6 --peer
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -B .\Software/python\esp32_bridge_probe.py --port COM6
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -B .\Software/python\esp32_bridge_probe.py --port COM6 --peer
 ~~~
 
 **USB OK** confirma la comunicación PC–ESP32. **STM32 OK** comprueba el ida y vuelta hasta la STM32. Usá READY y las pruebas de ambas luces para comprobar el sistema completo.
@@ -87,7 +87,7 @@ Para aislar el enlace en banco, dejá la fuente DALI y los drivers desenchufados
 
 ### STM32 en CubeIDE y OpenOCD
 
-1. Importá firmware/stm32 como proyecto existente **smarthouse_bridge**. Seleccioná **Build Configurations → Set Active → Gateway_Debug**, limpiá esa configuración y compilá. El ELF queda en firmware/stm32/Gateway_Debug/smarthouse_bridge_gateway.elf.
+1. Importá Software/firmware/stm32 como proyecto existente **smarthouse_bridge**. Seleccioná **Build Configurations → Set Active → Gateway_Debug**, limpiá esa configuración y compilá. El ELF queda en Software/firmware/stm32/Gateway_Debug/smarthouse_bridge_gateway.elf.
 2. Cerrá el puente y conectá SWD con la alimentación retirada. Si la carrier alimenta el módulo, conectá GND, SWDIO/PA13 y SWCLK/PA14 y dejá libres las salidas de 3,3 V y 5 V del ST-Link. BOOT0 queda en 0. Volvé a alimentar la STM32.
 3. Desde la raíz, generá el perfil y arrancá un solo servidor:
 
@@ -107,13 +107,13 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\openocd\configur
 Cerrá el puente. Con las alimentaciones retiradas, separá la ESP32 de J7 y luego conectala solo por USB. En una ESP32 con MicroPython instalado, copiá desde la raíz del repo:
 
 ~~~powershell
-.\KNXBridge\.venv\Scripts\python.exe -m pip install mpremote==1.29.0
-.\KNXBridge\.venv\Scripts\python.exe -m mpremote connect COM6 fs cp .\software\esp32_bridge_wire.py :esp32_bridge_wire.py
-.\KNXBridge\.venv\Scripts\python.exe -m mpremote connect COM6 fs cp .\firmware\esp32_bridge\main.py :main.py
-.\KNXBridge\.venv\Scripts\python.exe -m mpremote connect COM6 reset
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -m pip install mpremote==1.29.0
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -m mpremote connect COM6 fs cp .\Software/python\esp32_bridge_wire.py :esp32_bridge_wire.py
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -m mpremote connect COM6 fs cp .\Software/firmware\esp32_bridge\main.py :main.py
+.\Software/python/KNXBridge\.venv\Scripts\python.exe -m mpremote connect COM6 reset
 ~~~
 
-Probá el USB y volvé a conectar J7 con las fuentes retiradas. Para una placa nueva, la [instalación inicial de MicroPython](../../firmware/esp32_bridge/README.md#alimentación-y-primera-carga) identifica el modelo y describe cómo reemplazar el contenido previo de la Flash.
+Probá el USB y volvé a conectar J7 con las fuentes retiradas. Para una placa nueva, la [instalación inicial de MicroPython](../../Software/firmware/esp32_bridge/README.md#alimentación-y-primera-carga) identifica el modelo y describe cómo reemplazar el contenido previo de la Flash.
 
 ### ETS si hay que reconstruir la configuración
 

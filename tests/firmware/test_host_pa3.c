@@ -35,7 +35,7 @@ static NVIC_Type test_nvic;
 #define NVIC_EnableIRQ(irq) ((void)(irq))
 #define __disable_irq() ((void)0)
 #define __enable_irq() ((void)0)
-#include "../../firmware/stm32/Platform/STM32F103/host_pa3.c"
+#include "../../Software/firmware/stm32/Platform/STM32F103/host_pa3.c"
 static unsigned checks;
 #define CHECK(x) do { ++checks;if(!(x)){printf("PA3 line %u\n",__LINE__);exit(1);} }while(0)
 static void input(const uint8_t *bytes,size_t length) {

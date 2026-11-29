@@ -7,14 +7,14 @@ import types
 import io
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "software"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "Software/python"))
 from esp32_bridge_probe import Parser, encode, peer_status
 import struct
 from esp32_bridge_wire import crc16
 import esp32_bridge_wire as wire
 
 spec = importlib.util.spec_from_file_location(
-    "esp32_app", Path(__file__).resolve().parents[2] / "firmware/esp32_bridge/main.py")
+    "esp32_app", Path(__file__).resolve().parents[2] / "Software/firmware/esp32_bridge/main.py")
 app = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)
 

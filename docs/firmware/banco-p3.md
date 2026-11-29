@@ -12,8 +12,8 @@ P3 es una utilidad de banco independiente. No implementa el gateway V1, KNX/UART
 
 ## Proyecto y fuentes
 
-- Proyecto existente: firmware/stm32, nombre smarthouse_bridge.
-- P3_Bench enlaza firmware/bench/p3; su main está en p3_target.c.
+- Proyecto existente: Software/firmware/stm32, nombre smarthouse_bridge.
+- P3_Bench enlaza Software/firmware/bench/p3; su main está en p3_target.c.
 - P3_Common enlaza el startup y system originales. No se modifica el vendor ni se regenera el .ioc.
 - Target configurado: STM32F103C8, 64 KiB Flash/20 KiB RAM, HSE 8 MHz. El registro leído informó device_id=0x10010414 y flash_kib=256: son datos conservados, sin ampliar linker ni dar por confirmado el marcado/modelo físico.
 - Imagen CubeIDE ensayada: P3_Debug/smarthouse_bridge_p3.elf, SHA-256 22fd045ee2382797333244b426a11a9f04b5d3d879fbe4ac1a1c889413576977. Los binarios se generan localmente; no se versionan.
@@ -38,7 +38,7 @@ GND MCU, GND_DALI y DALI_B se conservan separados. ST-Link se conecta únicament
 
 ## Abrir y compilar en CubeIDE
 
-1. File → Import → General → Existing Projects into Workspace, raíz firmware/stm32. **No marcar Copy projects into workspace**: rompería los enlaces relativos a P3_Bench.
+1. File → Import → General → Existing Projects into Workspace, raíz Software/firmware/stm32. **No marcar Copy projects into workspace**: rompería los enlaces relativos a P3_Bench.
 2. Refrescar F5; cerrar/reabrir el proyecto si no aparece la configuración.
 3. Build Configurations → Set Active → **P3_Debug**, después Build Project.
 4. Comprobar la salida **P3_Debug/smarthouse_bridge_p3.elf**. Core/Src/main.c del PWM no forma parte de esta configuración.

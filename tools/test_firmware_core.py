@@ -13,8 +13,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = ROOT / "firmware/stm32/App"
-FW_PLATFORM = ROOT / "firmware/stm32/Platform/STM32F103"
+APP = ROOT / "Software/firmware/stm32/App"
+FW_PLATFORM = ROOT / "Software/firmware/stm32/Platform/STM32F103"
 OUT = ROOT / "build/firmware-core"
 
 
@@ -32,7 +32,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     sources = sorted(p for p in APP.rglob("*.c") if "Tasks" not in p.relative_to(APP).parts)
     includes = [APP / name for name in ("Domain", "Protocol", "Services", "Config")]
-    includes.append(ROOT / "firmware/bench/p3")
+    includes.append(ROOT / "Software/firmware/bench/p3")
     flags = ["-std=c11", "-Wall", "-Wextra", "-Werror", "-Wpedantic", "-O2"]
     if args.sanitize:
         if args.arm or os.name == 'nt': parser.error('--sanitize requires native Linux GCC/Clang')
@@ -95,7 +95,7 @@ def main():
         ",".join(str(b) for b in bytes.fromhex(v['hex'])) + "};" for v in control_vectors)+"\n")
     evidence.append(control_fixture)
     tests = sorted((ROOT / 'tests/firmware').glob('test_*.c'))
-    cmsis = ROOT / "firmware/stm32/Drivers/CMSIS"
+    cmsis = ROOT / "Software/firmware/stm32/Drivers/CMSIS"
     results = []
     for test in tests:
         exe = out / (test.stem + (".exe" if os.name == "nt" else ""))
@@ -108,7 +108,7 @@ def main():
                 "-isystem", str(cmsis / "Include"),
                 "-isystem", str(cmsis / "Device/ST/STM32F1xx/Include"),
             ]
-        command = [cc, *args.cc_arg, *flags, *test_flags, *map(str, sources), *[str(ROOT / "firmware/bench/p3" / n) for n in ("p3_pot.c","p3_commission.c","p3_protocol.c")], str(test), "-o", str(exe)]
+        command = [cc, *args.cc_arg, *flags, *test_flags, *map(str, sources), *[str(ROOT / "Software/firmware/bench/p3" / n) for n in ("p3_pot.c","p3_commission.c","p3_protocol.c")], str(test), "-o", str(exe)]
         subprocess.run(command, check=True)
         result = subprocess.run([str(exe)], capture_output=True, text=True, timeout=30)
         print(result.stdout, end="")
@@ -118,7 +118,7 @@ def main():
     report = {"status": "native software tests passed; no HIL", "output": results,
               "compiler": subprocess.check_output([cc, *args.cc_arg, "--version"], text=True).splitlines()[0],
               "sources": {str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest()
-                          for p in [*sources, *APP.rglob("*.h"), *tests, *evidence, *(APP/"Tasks").glob("*.c"), *FW_PLATFORM.glob("*.[ch]"), *(ROOT/"tests/firmware/fakes").glob("*.h"), ROOT/"firmware/board_profile.h", ROOT/"firmware/bench/p3/p3_commission.c", ROOT/"firmware/bench/p3/p3_protocol.c", ROOT / "firmware/bench/p3/p3_pot.c", ROOT / "firmware/bench/p3/p3_pot.h", Path(__file__)]}}
+                          for p in [*sources, *APP.rglob("*.h"), *tests, *evidence, *(APP/"Tasks").glob("*.c"), *FW_PLATFORM.glob("*.[ch]"), *(ROOT/"tests/firmware/fakes").glob("*.h"), ROOT/"Software/firmware/board_profile.h", ROOT/"Software/firmware/bench/p3/p3_commission.c", ROOT/"Software/firmware/bench/p3/p3_protocol.c", ROOT / "Software/firmware/bench/p3/p3_pot.c", ROOT / "Software/firmware/bench/p3/p3_pot.h", Path(__file__)]}}
     (out / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
 

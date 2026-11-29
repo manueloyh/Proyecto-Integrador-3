@@ -25,7 +25,7 @@ Estado del 24/11/2026, bitácora141. `Gateway_Debug` es una configuración nueva
 | J2 / PA1 | A | 0 | Selección de edición de A |
 | J3 / PA4 / ADC1_IN4 | Compartido | Ambos seleccionados | Brillo progresivo y OFF |
 
-Se invierte únicamente la asignación de switches por pedido del usuario tras armar el dispositivo. `firmware/board_profile.h` es la referencia compartida por Local_Debug y Gateway_Debug. La asignación141 conserva polaridad activa baja, conexiones, direcciones DALI y GAs. El usuario confirma funcionamiento local autónomo de ambos canales en149. Desde149 se invierte además el sentido lógico del pote para que el giro horario aumente brillo; el usuario confirma en150 que el giro horario aumenta brillo tras la carga.
+Se invierte únicamente la asignación de switches por pedido del usuario tras armar el dispositivo. `Software/firmware/board_profile.h` es la referencia compartida por Local_Debug y Gateway_Debug. La asignación141 conserva polaridad activa baja, conexiones, direcciones DALI y GAs. El usuario confirma funcionamiento local autónomo de ambos canales en149. Desde149 se invierte además el sentido lógico del pote para que el giro horario aumente brillo; el usuario confirma en150 que el giro horario aumenta brillo tras la carga.
 
 Seleccionar adopta el pote actual; deseleccionar conserva la última consigna, incluido OFF. Sin seleccionados, el pote no cambia las luces. Calibración30..2000 y P3_POT_DEFAULT_REVERSED=true (horario aumenta; antihorario llega a OFF), media de cuatro muestras, histéresis16, OFF≤82/ON≥123 sobre0..4095 y antirrebote30ms. Al arrancar o recuperarse un canal se exige apertura antes de seleccionarlo. No se guarda la consigna en Flash.
 
@@ -60,7 +60,7 @@ El backend conserva HSE8MHz, PA8 TX activo bajo/reposo alto, TIM1_UP→DMA1 cana
 
 ## Compilar y depurar
 
-En CubeIDE: refrescar el proyecto `smarthouse_bridge`, elegir **Build Configurations → Set Active → Gateway_Debug**, Clean y Build. El ELF es `firmware/stm32/Gateway_Debug/smarthouse_bridge_gateway.elf`. No usar el ELF de Local_Debug o P3_Debug para depurar el principal.
+En CubeIDE: refrescar el proyecto `smarthouse_bridge`, elegir **Build Configurations → Set Active → Gateway_Debug**, Clean y Build. El ELF es `Software/firmware/stm32/Gateway_Debug/smarthouse_bridge_gateway.elf`. No usar el ELF de Local_Debug o P3_Debug para depurar el principal.
 
 Para generar el perfil local GDB Hardware Debugging, después de localizar las herramientas con el mecanismo existente:
 

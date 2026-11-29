@@ -69,7 +69,6 @@ extrapola el funcionamiento de los primeros ensayos ON/OFF de switches.
 En dos pulsos de nivel previos, pedimos 160 y leímos 159, y pedimos
 180 y leímos 176. La causa de esas diferencias quedó sin
 determinar~\cite{cierre_banco,cierre_banco_nov19}.
-La entrada directa acondicionada quedó sin ensayar con una señal externa.
 
 \section{Mediciones eléctricas y observación térmica}
 \label{sec:mediciones_banco}
@@ -100,6 +99,13 @@ evaluación térmica fue cualitativa.
 
 \section{Demostración integrada KNX--DALI}
 \label{sec:ensayo_integrado}
+Antes de habilitar los mandos KNX, verificamos el enlace PA3 con
+24 intercambios correctos tras trasladar el diagnóstico de pilas
+a Idle. En una serie de 20, el ida y vuelta medido desde la PC
+fue de 82 a 101\,ms. El timeout de la ESP32 se mantuvo en
+250\,ms. Esta medición corresponde al intercambio de diagnóstico
+del enlace. \cite{firmware_validacion_pa3}
+
 En la demostración final usamos un ESP32-WROOM como puente entre el PC y
 la STM32. El tramo entre ambos microcontroladores usó una UART
 \emph{half-duplex}. El cierre fue funcional e incluyó el recorrido
@@ -172,7 +178,6 @@ R06 & El usuario confirma regulación al mantener y parada al soltar en ambas; e
 R07 & Feedback en ambas direcciones de estado y 373 confirmaciones positivas en la instantánea. & Retorno registrado; correlación por operación pendiente. E07. \\
 R08 & Intercambios normales PA3 y sesión real aceptados; corrupción, épocas, secuencias y colas cubiertas en software. & Enlace normal y software verificados. E05--E08. \\
 R09 & Recuperación DALI ensayada en P3; cierres y lease cubiertos con dobles. & Parcial. E01 y E08; falta campaña física integrada. \\
-R10 & La placa dispone del acondicionamiento de entrada, sin ensayo de señal externa documentado. & Pendiente. \\
 R11 & Lecturas eléctricas puntuales, pulsos cualitativos y observación térmica; cálculos nominales separados. & Parcial. Faltan medidas bajo carga, tiempos y temperaturas trazables. \\
 \end{longtable}
 
@@ -191,8 +196,8 @@ El cierre de comunicación no equivale a apagado automático de las
 luces y una operación DALI ya admitida puede completar su ejecución.
 Los ensayos deben registrar ese comportamiento sin atribuir al
 prototipo una función de apagado de seguridad no implementada.
-La coincidencia de acciones locales y remotas, los límites de
-regulación y la entrada directa requieren sus propios casos físicos.
+La coincidencia de acciones locales y remotas y los límites de
+regulación requieren sus propios casos físicos.
 
 La caracterización cuantitativa debe añadir tensión de bus bajo
 carga, corriente límite, tiempos de trama y respuesta, evolución

@@ -50,7 +50,7 @@ void shb_pa3_stop(void) {}
 void shb_pa3_poll(uint32_t now,uint32_t hz,uint32_t ready,uint32_t online) {
     (void)now;(void)hz;(void)ready;(void)online;
 }
-#include "../../firmware/stm32/Platform/STM32F103/board.c"
+#include "../../Software/firmware/stm32/Platform/STM32F103/board.c"
 volatile ShbRtosStatus g_shb_rtos;
 ShbHostControl g_shb_host;
 volatile P3Adc g_p3_adc;

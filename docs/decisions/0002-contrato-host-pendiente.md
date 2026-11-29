@@ -4,7 +4,7 @@
 
 ## Actualización tras incorporar las fuentes Python — 2026-10-22
 
-El [ADR 0003](0003-integracion-knxbridge-kvt.md) y la [bitácora activa](../../KNXBridge/BITACORA.md) registran la implementación ahora presente en `KNXBridge/`: KVT v1, parser incremental, conversores, RX/TX con confirmaciones y enlace de bytes en memoria. Se mantienen UART física, errores locales hacia STM32 y validación experimental del adaptador como pendientes.
+El [ADR 0003](0003-integracion-knxbridge-kvt.md) y la [bitácora activa](../../Software/python/KNXBridge/BITACORA.md) registran la implementación ahora presente en `Software/python/KNXBridge/`: KVT v1, parser incremental, conversores, RX/TX con confirmaciones y enlace de bytes en memoria. Se mantienen UART física, errores locales hacia STM32 y validación experimental del adaptador como pendientes.
 
 El texto siguiente documenta la incorporación anterior de materiales (`68ac692`), cuando las fuentes Python aún no se habían recibido. Se conserva su evidencia, sus vectores y los límites físicos. Los puntos ya implementados en software no se consideran pendientes de reconstrucción; el estado vigente de cada capa se consulta en ADR 0003 y la bitácora activa.
 

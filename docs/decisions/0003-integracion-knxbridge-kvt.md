@@ -4,13 +4,13 @@ Fecha: 2026-10-22. Estado: aplicado al software Python incorporado; integración
 
 ## Contexto
 
-El repositorio organizaba hardware y firmware y dejaba el contrato host abierto en el ADR 0002. En paralelo se desarrolló una interfaz Python con XKNX 3.20.0, ensayos históricos con KNX Virtual y una suite automatizada. Al incorporar `KNXBridge/`, sus 22 archivos de código/pruebas/documentación coincidían byte por byte con la copia de desarrollo.
+El repositorio organizaba hardware y firmware y dejaba el contrato host abierto en el ADR 0002. En paralelo se desarrolló una interfaz Python con XKNX 3.20.0, ensayos históricos con KNX Virtual y una suite automatizada. Al incorporar `Software/python/KNXBridge/`, sus 22 archivos de código/pruebas/documentación coincidían byte por byte con la copia de desarrollo.
 
 La instrucción del usuario conserva Python como transceiver y transporte; GA/DPT/mapping/DALI corresponden a STM32. KVT v1 y el payload TP lógico completo son decisiones explícitas de esa línea de desarrollo, no inferencias de documentos históricos.
 
 ## Decisión
 
-- Incorporar `KNXBridge/` en su ubicación actual, conservando módulos, pruebas, simuladores y bitácora. `software/pc_bridge/` enlaza a la implementación, sin duplicar fuentes.
+- Incorporar `Software/python/KNXBridge/` en su ubicación actual, conservando módulos, pruebas, simuladores y bitácora. `software/pc_bridge/` enlaza a la implementación, sin duplicar fuentes.
 - Preservar KVT v1: `A5 5A`, versión `01`, TYPE, SEQ, LENGTH uint16 LE, payload y CRC-16/CCITT-FALSE LE sobre versión hasta payload. RX_IND/TX_REQ transportan TP lógico completo con check byte.
 - Mantener XKNX 3.20.0, Python 3.13 y la suite reproducible. Excluir entorno virtual, cachés y artefactos regenerables.
 - Conservar una TX activa, asociación estructural de L_Data.con, estados 00/01/02, recuperación tras resultados inciertos y eventos locales para errores cuyo formato KVT no se definió.
@@ -24,6 +24,6 @@ Siguen abiertos el contrato de errores locales hacia firmware, dimensionamiento 
 
 ## Evidencia y límites
 
-Ver `KNXBridge/BITACORA.md`, entradas 001–009. Las 154 pruebas de software incluyen dobles KNX/IP; no acreditan hardware, DALI ni UART. Los ensayos históricos no equivalen a ensayar nuevamente el adaptador integrado. La correlación no elimina la ambigüedad de confirmaciones tardías idénticas.
+Ver `Software/python/KNXBridge/BITACORA.md`, entradas 001–009. Las 154 pruebas de software incluyen dobles KNX/IP; no acreditan hardware, DALI ni UART. Los ensayos históricos no equivalen a ensayar nuevamente el adaptador integrado. La correlación no elimina la ambigüedad de confirmaciones tardías idénticas.
 
 No se modifica firmware, hardware, fabricación ni licencia. Esta incorporación local no publica ni fusiona cambios remotos.

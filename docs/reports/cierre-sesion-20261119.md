@@ -27,7 +27,7 @@ El fade es persistente en el driver cuando se aplica. Se omite STORE si ya coinc
 
 Publicación retomada el23/11/2026. Se incorporó por avance directo25d8a26 (figuras KiCad del informe), conservando y verificando todos los archivos locales y las preferencias del IDE.
 
-- [Entradas119–125 de la bitácora](../../KNXBridge/BITACORA.md): implementación, fallos de desarrollo, capturas y decisiones.
+- [Entradas119–125 de la bitácora](../../Software/python/KNXBridge/BITACORA.md): implementación, fallos de desarrollo, capturas y decisiones.
 - [Extremos ADC originales](../../tests/results/local-pot-extremos-20261119.json), [calibración incorporada](../../tests/results/local-pot-calibracion-firmware-20261119.json), [fade y build final](../../tests/results/local-fade-corto-software-20261119.json) y [confirmación de cierre](../../tests/results/cierre-banco-local-20261119.json).
 - Regresión final:4435 checks de protocolo/control,58000 de ISR/captura,113 locales,8488 del pote,41 ADC y83 fade;18 pruebas Python raíz y comprobación de55 componentes/135 pads/cuatro hojas aprobadas.
 - Regresión KNX de publicación: una ejecución de205 pruebas falló en test_timeout_invalidates_guard_and_does_not_send_queued_request (discarded esperado1, observado0). El grupo aislado pasó25 pruebas y la repetición completa pasó205 en8,491 s. Se conserva la incidencia intermitente sin cambiar ni ocultar la aserción; revisar temporización de esa prueba al integrar KNX.

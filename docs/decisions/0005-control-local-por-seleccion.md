@@ -60,4 +60,4 @@ Esto fija el mapping de mando y estado ON/OFF del banco. No asigna GA de brillo 
 
 Pruebas host cubren retención distinta de A/B, ambos selectores, adopción sin movimiento, OFF retenido, ruido/histéresis, ADC inválido, rebotes, ediciones que terminan antes de servir DALI, cambios posteriores a deselección, stop, fallos/recuperación, wrap y fade. Local_Debug y P3_Debug compilan. El ensayo con los dos drivers, la impresión de local_status/local_pot_status y el ajuste de la zona OFF se registrarán al cargar esta versión.
 
-Implementación portable del24/11/2026: [núcleo principal](../firmware/nucleo-principal.md), fuentes firmware/stm32/App y [evidencia140](../../tests/results/nucleo-principal-software-20261124.json). Mantiene el banco separado hasta integrar tareas/periféricos; no supone MIN/MAX reales de B ni UART interoperable.
+Implementación portable del24/11/2026: [núcleo principal](../firmware/nucleo-principal.md), fuentes Software/firmware/stm32/App y [evidencia140](../../tests/results/nucleo-principal-software-20261124.json). Mantiene el banco separado hasta integrar tareas/periféricos; no supone MIN/MAX reales de B ni UART interoperable.

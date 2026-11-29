@@ -30,14 +30,19 @@ Elemento & Ubicación y alcance \\
 \endfoot
 Circuito y PCB & \ruta{hardware/kicad/SHBRIDGE1.0.kicad_pro}, con sus hojas activas y PCB. Se conserva la jerarquía que termina en \texttt{04\_POWER}. \\
 Lista de materiales & \ruta{resources/archive/manufacturing-20260907/SHBRIDGE1.0_JLCPCB_BOM.csv}. Archivo de fabricación histórico; contrastar con el montaje final. \\
-Firmware STM32 & \ruta{firmware/stm32/}. Proyecto CubeIDE con perfiles P3\_Debug, Local\_Debug y Gateway\_Debug. \\
-Firmware ESP32 & \ruta{firmware/esp32_bridge/main.py} y \ruta{software/esp32_bridge_wire.py}. Aplicación MicroPython y framing compartido. \\
-Software PC & \ruta{KNXBridge/} y \ruta{software/knx_serial_bridge.py}. Adaptador KNX y transporte serie operacional. \\
+Firmware STM32 & \ruta{Software/firmware/stm32/}. Proyecto CubeIDE con perfiles P3\_Debug, Local\_Debug y Gateway\_Debug. \\
+Firmware ESP32 & \ruta{Software/firmware/esp32_bridge/main.py} y \ruta{Software/python/esp32_bridge_wire.py}. Aplicación MicroPython y framing compartido. \\
+Software PC & \ruta{Software/python/KNXBridge/} y \ruta{Software/python/knx_serial_bridge.py}. Adaptador KNX y transporte serie operacional. \\
 Decisiones & \ruta{docs/decisions/}. En particular ADR 0001, 0003, 0004, 0005, 0006, 0007 y 0008. \\
 Informe editable & \ruta{informe/main.tex}. Capítulos, figuras y bibliografía se mantienen en la misma carpeta. \\
 \end{longtable}
 
 \section{Índice de evidencias y configuración}
+El anexo de desarrollo \emph{SmartHome Bridge: Bitácora de desarrollo},
+disponible en \ruta{output/pdf/SmartHome-Bridge-Bitacora.pdf}, reúne el
+contraste con el anteproyecto y el Gantt y los registros completos.
+Las referencias a entradas numeradas mantienen los identificadores
+de la bitácora original.
 Las rutas siguientes se expresan desde la raíz del repositorio. Los
 registros conservan método, resultados y límites de cada ensayo;
 la bitácora aporta su secuencia y contexto. Las referencias a logs en
@@ -95,10 +100,10 @@ accionan el banco:
 
 \begingroup\small
 \begin{verbatim}
-py -3.13 -m venv .\KNXBridge\.venv
-.\KNXBridge\.venv\Scripts\python.exe -m pip install `
-  -r .\KNXBridge\requirements.txt
-.\KNXBridge\.venv\Scripts\python.exe -B -m unittest `
+py -3.13 -m venv .\Software\python\KNXBridge\.venv
+.\Software\python\KNXBridge\.venv\Scripts\python.exe -m pip install `
+  -r .\Software\python\KNXBridge\requirements.txt
+.\Software\python\KNXBridge\.venv\Scripts\python.exe -B -m unittest `
   discover -s tests/unit -q
 Push-Location .\KNXBridge
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -q
@@ -118,6 +123,16 @@ firmware de destino se utiliza CubeIDE y su toolchain ARM; las pruebas
 nativas no generan la imagen para grabar la placa.
 
 \subsection{Proyecto ETS y aplicación}
+\label{sec:export_ets}
+El export \textit{KV v2.5 - demo.knxproj} se incluye en
+\ruta{informe/evidencias/ets/}. Para reproducir la configuración,
+importar el archivo en ETS6 y usar el túnel de KNX Virtual para
+configurar el dispositivo virtual D4. El archivo identifica
+ETS6 con versión interna \texttt{6.4.8718.0} (build 8718).
+La lectura del export confirma los seis grupos de la
+tabla~\ref{tab:mapping_integrado}, sus tipos 1.001 y 3.007 y
+sus asociaciones a los canales CH4 y CH5 de D4.
+
 Se configuran D4 CH4 y CH5 como regulación con feedback de un bit.
 Los objetos 31/32/33 de CH4 se asocian a las direcciones de A, y
 41/42/43 de CH5 a las de B, en el orden ON/OFF, regulación y estado
@@ -133,12 +148,13 @@ de la ESP32 antes de abrirlo se usa:
 
 \begingroup\small
 \begin{verbatim}
-.\KNXBridge\.venv\Scripts\python.exe -m serial.tools.list_ports -v
+.\Software\python\KNXBridge\.venv\Scripts\python.exe -m `
+  serial.tools.list_ports -v
 \end{verbatim}
 \endgroup
 
 Las consultas de identidad y peer de
-\ruta{software/esp32_bridge_probe.py} sirven para aislar el transporte.
+\ruta{Software/python/esp32_bridge_probe.py} sirven para aislar el transporte.
 La guía de PA3 define qué fuentes retirar y qué enlaces conservar
 en cada etapa. Los ensayos de aplicación requieren READY, los
 canales disponibles y las cargas preparadas; una respuesta USB no
@@ -156,20 +172,21 @@ las siguientes pueden utilizar su caché.
 Este borrador conserva como trabajo de cierre los siguientes puntos:
 
 \begin{enumerate}
-\item Incorporar fotografías identificables del banco, de sus
-  conexiones y del montaje y disipación de los LED.
-\item Conservar y exportar el proyecto ETS \texttt{.knxproj} de la
-  demostración; registrar las versiones completas de ETS y KNX Virtual.
+\item Identificar la versión exacta del ejecutable KNX Virtual del
+  banco. El proyecto de ETS6 ya se incluye en la
+  sección~\ref{sec:export_ets}. Completar las vistas provisionales
+  de la figura~\ref{fig:montaje_general} con una foto posterior
+  que muestre la ESP32 y su conexión a la placa. Si se conserva
+  una toma del LED sobre su disipador, se puede añadir como detalle.
+
 \item Adjuntar una secuencia correlacionada de orden KNX, transacción
-  DALI, nivel devuelto y telegrama de estado. Los extractos E07 prueban
-  tráfico y el reporte conserva la aceptación visual, con alcance distinto.
+  DALI, nivel devuelto y telegrama de estado. Anotar tiempo, canal
+  y valor para seguir la misma operación. Los extractos E07 registran
+  tráfico y el reporte conserva la aceptación visual.
 \item Completar instrumento, referencia, escala, carga y duración de
   las medidas eléctricas; obtener corriente límite y temperaturas
   bajo condiciones controladas. La caracterización óptica requiere
   su propio método.
-\item Ejecutar y registrar la campaña física de recuperación y el
-  ensayo de entrada directa. Sus resultados se añadirán sin atribuir
-  a este borrador pruebas que todavía no se realizaron.
 \item Revisar la BOM contra lo efectivamente montado y confirmar
   metadatos, formato y requisitos de entrega de la institución.
 \end{enumerate}

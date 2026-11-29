@@ -56,7 +56,7 @@ Las capas puras no incluyen headers HAL/FreeRTOS. Los drivers no llaman directam
 
 ## 3. Organización de firmware a implementar
 
-Mantener el proyecto existente en `firmware/stm32/`. El árbol siguiente es un destino de diseño, no un inventario de archivos ya creados:
+Mantener el proyecto existente en `Software/firmware/stm32/`. El árbol siguiente es un destino de diseño, no un inventario de archivos ya creados:
 
 ```text
 Core/                       # CubeMX, callbacks minimos, startup y handlers
@@ -310,7 +310,7 @@ Python asocia L_Data.con por estructura de cEMI con la solicitud activa. El caso
 
 ## 13. Contrato de sesión READY y errores: interfaz fijada, wire por cerrar
 
-Esta entrega fija **qué debe hacer** la sesión. No asigna un payload arbitrario a los TYPE 04/05 reservados: todavía no existe ese contrato en Python, y sus instrucciones exigen acordarlo antes de emitirlo. El siguiente puerto lógico ya está implementado en [HostSession](../../KNXBridge/HOST_SESSION.md) y compuesto con MemoryHostLink mediante session_guard, probado con control y KNX/IP simulados; la codificación binaria se entrega después en un ADR y fixtures comunes C/Python. Esta es una dependencia explícita de integración, no una funcionalidad existente ni una autorización para enviar mensajes provisionales.
+Esta entrega fija **qué debe hacer** la sesión. No asigna un payload arbitrario a los TYPE 04/05 reservados: todavía no existe ese contrato en Python, y sus instrucciones exigen acordarlo antes de emitirlo. El siguiente puerto lógico ya está implementado en [HostSession](../../Software/python/KNXBridge/HOST_SESSION.md) y compuesto con MemoryHostLink mediante session_guard, probado con control y KNX/IP simulados; la codificación binaria se entrega después en un ADR y fixtures comunes C/Python. Esta es una dependencia explícita de integración, no una funcionalidad existente ni una autorización para enviar mensajes provisionales.
 
 ```text
 HostSessionState = OFFLINE | SYNCHRONIZING | WAIT_READY | ACTIVE | RECOVERING
@@ -499,7 +499,7 @@ TX_CON no contiene el valor ON/OFF; comparte bytes cuando SEQ/status coinciden e
 
 - Prompt del equipo `SHBRIDGE_V1_Prompt_Maestro_Codex.txt`, recibido antes de esta entrega, SHA-256 `EBDF1237FD9D1E8E1A99D49DBCB10D25C120644E76E461E5DFA0F293F9DEE85E`. Este MD condensa sus requisitos; no depende de una ruta privada de Downloads.
 - [ADR 0001: revisión física](../decisions/0001-revision-de-trabajo.md), [lectura de esquemáticos](../hardware/lectura-esquematicos.md) y [verificación inicial](../reports/verificacion-inicial.md): conectividad y límites físicos.
-- [ADR 0003](../decisions/0003-integracion-knxbridge-kvt.md), [KVT recuperado](../protocols/kvt-v1-recuperado.md), [fuentes Python](../../KNXBridge/README.md) y sus pruebas: contratos binarios existentes. El contenido histórico de esos documentos conserva su fecha.
+- [ADR 0003](../decisions/0003-integracion-knxbridge-kvt.md), [KVT recuperado](../protocols/kvt-v1-recuperado.md), [fuentes Python](../../Software/python/KNXBridge/README.md) y sus pruebas: contratos binarios existentes. El contenido histórico de esos documentos conserva su fecha.
 - [ADR 0004](../decisions/0004-arquitectura-firmware-v1.md): adopción de esta arquitectura para desarrollo.
 - [Build/entorno actual](../firmware/entorno-y-compilacion.md): reconstrucción de la prueba PWM; no afirmar que ya construye el gateway descrito.
 

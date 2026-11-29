@@ -19,7 +19,7 @@ La observación acredita actuación funcional en el ensayo informado, sin extrap
 | Driver | Un LCM-40DA en dirección corta0; segundo driver no ensayado |
 | Carga | LED24 W conectado, atornillado a chapa con pasta térmica según usuario |
 | Corriente | DIP350 mA para estos ensayos |
-| Proyecto | CubeIDE existente firmware/stm32, smarthouse_bridge |
+| Proyecto | CubeIDE existente Software/firmware/stm32, smarthouse_bridge |
 | Control por switch | Local_Debug/smarthouse_bridge_local.elf; perfil GDB Hardware Debugging smarthouse_bridge Local OpenOCD |
 | Comandos manuales | P3_Debug/smarthouse_bridge_p3.elf; perfil P3 OpenOCD, distinto del local |
 
