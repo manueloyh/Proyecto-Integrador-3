@@ -230,14 +230,18 @@ que se evalúe.
 La tabla~\ref{tab:pines} resume las conexiones de la placa portadora.
 En la placa actual, J7.1 es \texttt{GND\_MCU} y J7.2 llega a PA3
 (USART2 RX) mediante R20 de 1 k$\Omega$. R21 de 10 k$\Omega$ mantiene
-la línea en alto en reposo. En la demostración, el ESP8266 y la STM32
+la línea en alto en reposo. En la demostración, el ESP32-WROOM y la STM32
 se comunicaron por UART \emph{half-duplex}, con un hilo de datos
 compartido y una referencia de masa.
 
 El modo de un hilo del USART de la STM32F103 usa el pin TX para
 transmitir y recibir. Si se utiliza USART2 sin remapeo, ese pin es
-PA2~\cite{st_rm0008,st_stm32f103}. El pin usado en la demostración
-debe registrarse junto con la configuración del enlace.
+PA2~\cite{st_rm0008,st_stm32f103}, que no tiene un retorno funcional
+por J7 en esta placa. El firmware recibe mediante USART2 RX en PA3 y
+genera la transmisión por ese mismo pin con TIM3 y DMA, configurando
+la salida como drenador abierto. El otro extremo es GPIO27 del
+ESP32-WROOM y el enlace opera a 38.400\,bit/s, 8N1.
+\cite{firmware_transporte}
 
 \begin{table}[htbp]
 \centering

@@ -1,16 +1,47 @@
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
-SmartHome Bridge es un prototipo que comunica KNX Virtual con un bus
-DALI físico y permite controlar la iluminación mediante mandos locales.
-Diseñamos una placa con STM32, fuente de bus propia, interfaz DALI y
-entradas acondicionadas. En la demostración final usamos un ESP8266
-como puente entre el PC y la STM32 mediante UART \emph{half-duplex}.
+SmartHome Bridge es un prototipo de control de iluminación que vincula
+una instalación simulada en KNX Virtual con un bus DALI físico y
+permite operar las luminarias desde mandos locales. El trabajo reúne
+el diseño y la fabricación de la placa SHBRIDGE1.0, el desarrollo del
+firmware y del adaptador de PC, y la integración con dos drivers
+comerciales Mean Well LCM-40DA.
 
-Los dos drivers LCM-40DA compartieron el bus y cada uno respondió a
-las diez consultas dirigidas. Verificamos el mando local y mostramos
-el recorrido de las órdenes y los estados entre KNX y DALI.
-La observación térmica fue cualitativa y la entrada directa con
-señal externa quedó sin ensayar.
+La placa incorpora un módulo STM32F103, una fuente de bus con limitación
+de corriente, una interfaz de transmisión y recepción DALI y tres
+entradas acondicionadas. El firmware integrado usa cuatro tareas
+FreeRTOS con memoria estática para adquirir las entradas, procesar KNX,
+arbitrar las consignas y ejecutar las transacciones DALI. Los tiempos
+de transmisión y recepción se resuelven con temporizadores y DMA.
+
+En el montaje presentado, Python accede al túnel de KNX Virtual y un
+ESP32-WROOM con MicroPython transporta las tramas entre USB y la STM32
+por una UART de un hilo. La interpretación de direcciones de grupo,
+la prioridad local y la generación de órdenes DALI residen en la
+STM32. El enlace incluye sincronización de sesión, control de integridad
+y cierre ante pérdida de comunicación.
+
+Los ensayos registraron comunicación con dos drivers en un bus
+compartido, control local autónomo y encendido y apagado independientes
+desde KNX. El 26 de noviembre se aceptó visualmente la regulación
+mantenida y la parada al soltar en ambas luces. Los registros de
+software y del enlace aportan evidencia complementaria; no sustituyen
+la observación de los LED ni una medición de flujo luminoso.
+
+El resultado demuestra la viabilidad funcional del prototipo en el
+banco ensayado. Quedan pendientes la campaña física sistemática de
+recuperación ante fallos, la entrada directa con señal externa y la
+caracterización eléctrica, óptica y térmica completa. La conexión
+directa a KNX TP1 y las escenas se mantienen como ampliaciones futuras.
 
 \textbf{Palabras clave}\par
-Domótica, KNX, DALI, STM32, iluminación.
+Domótica, KNX, DALI, STM32, ESP32, FreeRTOS, iluminación.
+
+\section*{Alcance de este borrador}
+Este documento contrasta las fuentes de \revisionFuentes\ con los
+ensayos conservados hasta el 27 de noviembre de 2026. Distingue
+resultados observados, cálculos de diseño y verificaciones pendientes.
+El anexo A identifica los archivos para reproducir el montaje y los
+datos que faltan para cerrar la entrega. El formato y los metadatos
+deben revisarse contra la pauta institucional antes de presentar la
+versión definitiva.

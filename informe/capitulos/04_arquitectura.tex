@@ -1,30 +1,114 @@
 % !TeX root = ../main.tex
 \chapter{Arquitectura del sistema}
 \label{cap:arquitectura}
+
 \section{Distribución de responsabilidades}
-En el PC, KNX Virtual simula la instalación y KNXBridge adapta sus
-telegramas. En la demostración, un ESP8266 enlaza el PC con la STM32.
-En la arquitectura prevista, la STM32 interpreta las direcciones de
-grupo y los tipos de dato, arbitra entre las órdenes de red y los
-mandos locales, y genera las operaciones DALI.
+
+El prototipo implementado integra un PC, un ESP32-WROOM con MicroPython,
+una STM32F103 y dos drivers DALI LCM-40DA. ETS6 configura los dispositivos
+de KNX Virtual; durante la operación, el adaptador Python del PC recibe
+y transmite telegramas mediante el túnel KNXnet/IP del simulador. La
+ESP32 transporta bytes entre USB y la STM32. La STM32 interpreta las
+direcciones de grupo y los tipos de dato, arbitra entre las órdenes de
+red y los mandos locales, y ejecuta las operaciones DALI.
+Esta distribución está implementada y cuenta con aceptación funcional
+en el banco del 26 de noviembre de 2026.
+\cite{adr_fw,firmware_principal,firmware_validacion_knx}
+
+La interpretación de la aplicación reside en la STM32 para conservar
+el control local sin PC y un único estado por luminaria. El adaptador
+del PC valida y convierte representaciones KNX, pero no decide qué
+driver accionar ni calcula el brillo. La ESP32 tampoco interpreta
+direcciones KNX, niveles DALI o estados READY.
+
 \section{Interfaces y flujo de información}
-Las órdenes y los estados recorren el enlace en sentidos opuestos.
-Entre el ESP8266 y la STM32, la UART \emph{half-duplex} usa una línea
-de datos compartida. Los interruptores y el potenciómetro entran
-directamente a la STM32.
 
-\begin{center}
-\begin{tabular}{@{}ccccc@{}}
-PC & \(\longleftrightarrow\) & ESP8266 &
-\(\overset{\text{\scriptsize UART half-duplex}}{\longleftrightarrow}\) & STM32
- \(\longleftrightarrow\) bus DALI
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  bloque/.style={draw=azulInforme,fill=azulInforme!4,rounded corners=2pt,
+    text width=12cm,align=center,inner sep=7pt},
+  enlace/.style={<->,>=Latex,thick},
+  node distance=17mm]
+\node[bloque] (pc) {\textbf{PC: KNX Virtual y adaptador Python}\\
+  ETS6 configura D4; KNXBridge accede al túnel KNXnet/IP};
+\node[bloque,below=of pc] (esp) {\textbf{ESP32-WROOM / MicroPython}\\
+  Puente de transporte USB--UART};
+\node[bloque,below=of esp] (stm) {\textbf{STM32F103 / Gateway\_Debug}\\
+  KNX, arbitraje local/remoto y ejecutor DALI; entradas J1, J2 y J3};
+\node[bloque,below=of stm] (dali) {\textbf{Bus DALI y luminarias}\\
+  Driver A: dirección corta 0; driver B: dirección corta 1};
+\draw[enlace] (pc) -- node[right,font=\small] {USB, 115.200 bit/s} (esp);
+\draw[enlace] (esp) -- node[right,font=\small] {GPIO27--PA3, 38.400 bit/s} (stm);
+\draw[enlace] (stm) -- node[right,font=\small] {Órdenes y respuestas DALI} (dali);
+\end{tikzpicture}
+\caption{Arquitectura del montaje probado. Las flechas representan
+comunicación en ambos sentidos; la UART de un hilo opera por turnos.}
+\label{fig:arquitectura_integrada}
+\end{figure}
+
+El enlace GPIO27--PA3 usa J7 y una señal de datos compartida, con
+salidas de drenador abierto y formato 8N1. El protocolo organiza turnos
+de solicitud y respuesta; solo hay un intercambio pendiente. USART2
+recibe por PA3 y TIM3/DMA transmite por ese mismo pin. El bus DALI
+es compartido por ambos drivers y tiene un único ejecutor en la STM32.
+Los mandos locales entran directamente a la placa y no recorren el PC.
+\cite{firmware_principal,firmware_transporte}
+
+Se distinguen tres representaciones del enlace: KNXnet/IP y cEMI en
+el PC; KVT v1 para transportar el telegrama KNX TP lógico completo;
+y el sobre SB para correlacionar solicitudes y respuestas físicas.
+En USB, SB se representa mediante una línea \texttt{SB1} y bytes
+hexadecimales; en la UART de un hilo se envía en binario. La sesión
+READY/ACTIVATE y sus errores viajan dentro de KVT. Ninguno de estos
+formatos sustituye la trama DALI que genera la STM32.
+\cite{adr_kvt,firmware_transporte}
+
+\begin{table}[htbp]
+\centering
+\caption{Asignación implementada para el banco KNX Virtual.}
+\label{tab:mapping_integrado}
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+Luz & Driver DALI & Selección local & ON/OFF & Regulación & Estado \\
+\midrule
+A & 0 & J2 / PA1 & 0/0/2 & 0/0/14 & 0/0/3 \\
+B & 1 & J1 / PA0 & 0/0/6 & 0/0/7 & 0/0/8 \\
+\bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-KVT~v1 define el transporte lógico de telegramas entre el software
-del PC y el firmware~\cite{adr_kvt}. La
-sección~\ref{sec:ensayo_integrado} describe el alcance de la demostración.
+D4 usa CH4 para A y CH5 para B. ON/OFF y estado usan DPT 1.001;
+la regulación relativa usa DPT 3.007. El potenciómetro de J3 regula
+las luces seleccionadas, con aumento de brillo en sentido horario.
+La selección local tiene prioridad por canal y, al retirarla,
+se conserva la última consigna. No se reproduce la última orden
+KNX ignorada durante la selección local.
+\cite{firmware_principal,firmware_validacion_knx}
+
 \section{Decisiones y límites de integración}
-\pendiente{Relacionar los ADR con las decisiones de arquitectura. Separar
-el firmware objetivo, las utilidades P3 y Local\_Debug y cualquier trabajo
-de ramas que todavía no esté integrado en main.}
+
+Los ADR 0003 y 0004 fijan el transporte KNX completo y la distribución
+de responsabilidades. Los ADR 0005 y 0006 desarrollan la selección
+local, el estado por canal y la separación entre cuatro tareas y un
+ejecutor DALI. El ADR 0007 concreta la sesión READY/ERROR y KVT sobre
+PA3. El ADR 0008 configura el modo de regulación mantenida usado por
+los botones de KNX Virtual. Esta última es una política explícita
+del receptor del banco: no redefine los pasos DPT 3.007 para cualquier
+dispositivo KNX. \cite{adr_kvt,adr_fw,firmware_transporte,firmware_dimming}
+
+\texttt{Gateway\_Debug} es el perfil integrado descrito en este informe.
+\texttt{P3\_Debug} conserva las operaciones manuales de diagnóstico y
+comisionamiento DALI; \texttt{Local\_Debug} permite aislar las pruebas
+de mandos locales. Son perfiles del mismo proyecto, con propósitos
+distintos; sus ensayos históricos no sustituyen la validación del
+gateway completo.
+
+La operación normal de las dos luces quedó aceptada visualmente:
+ON/OFF independiente, regulación mantenida y parada al soltar.
+Quedan pendientes la campaña física sistemática ante reinicios,
+desconexiones y fallos de bus, y las mediciones cuantitativas ópticas
+y térmicas. Las escenas y los efectos siguen propuestos. El enlace
+usa KNX Virtual en el PC; no se ensayó un transceptor KNX TP físico
+ni se declara certificación de interoperabilidad.
+\cite{firmware_validacion_knx}

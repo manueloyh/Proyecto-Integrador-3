@@ -1,0 +1,20 @@
+El ejecutor consulta al driver y el dominio conserva el nivel
+observado separado de la consigna y del nivel enviado. El feedback
+configurado publica el estado ON/OFF en \texttt{0/0/3} para A y
+\texttt{0/0/8} para B. No se configuró un objeto de brillo absoluto
+para transmitir el nivel numérico completo.
+
+La instantánea de la traza E07 contiene 195 telegramas de feedback
+en \texttt{0/0/3}, 178 en \texttt{0/0/8} y 373 confirmaciones
+\texttt{TX\_CON=00}. La lectura SWD del mismo ensayo registra
+\texttt{observed=0} en A y \texttt{observed=149} en B, con ambos
+canales disponibles. La lectura es no atómica y no está correlacionada
+evento por evento con esos telegramas. Por tanto, los contadores
+acreditan tráfico de retorno y sus confirmaciones KNX; no describen
+373 verificaciones ópticas ni demuestran la correspondencia temporal
+de cada consulta individual.
+
+Para cerrar la trazabilidad de este recorrido se debe conservar una
+secuencia que relacione la orden, la consulta y respuesta DALI y el
+telegrama de estado correspondiente. El anexo A mantiene esa tarea
+como pendiente documental. \cite{firmware_principal,firmware_validacion_knx}

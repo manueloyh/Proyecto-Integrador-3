@@ -2,7 +2,12 @@
 \chapter{Firmware del microcontrolador}
 \label{cap:firmware}
 
-Este capítulo documenta el perfil que se probó con la ESP32 y MicroPython el 26 de noviembre. La demostración con ESP8266 mencionada en otros capítulos corresponde a la configuración registrada por el equipo para esa presentación. Los parámetros y resultados de prueba de este capítulo se refieren al montaje con ESP32. \cite{firmware_validacion_pa3,firmware_validacion_knx}
+Este capítulo documenta el perfil \texttt{Gateway\_Debug}, probado con un
+ESP32-WROOM y MicroPython el 26 de noviembre de 2026 y utilizado en la
+demostración del equipo. La descripción se contrasta con la implementación
+integrada en \texttt{main}, revisión \texttt{fedcac0}. Los resultados físicos
+corresponden al montaje y a las condiciones registradas en cada ensayo.
+\cite{firmware_validacion_pa3,firmware_validacion_knx}
 
 \section{Perfiles y criterios de diseño}
 
@@ -10,15 +15,56 @@ El firmware debía controlar dos luminarias DALI de forma independiente, mantene
 
 Se conservaron tres perfiles en el proyecto CubeIDE. \texttt{P3\_Debug} permite ensayar y comisionar los drivers con comandos explícitos de banco. \texttt{Local\_Debug} permite probar los switches y el potenciómetro sin depender del transporte hacia la PC. \texttt{Gateway\_Debug} integra el control local, KNX y DALI con FreeRTOS. Esta separación permite reproducir un problema de bus o de entradas con menos subsistemas activos antes de investigarlo en el firmware integral. La secuencia de arranque del gateway presupone que las direcciones de los dos drivers ya fueron comisionadas. \cite{firmware_principal,firmware_banco}
 
+El punto de entrada de Gateway\_Debug es
+\ruta{Platform/STM32F103/main_v1.c}. Primero ejecuta
+\texttt{shb\_board\_init()} y luego \texttt{shb\_tasks\_start()}, que
+inicializa el dominio, crea las colas y tareas estáticas y arranca el
+planificador. Los canales comienzan deshabilitados hasta completar
+su perfil DALI y la comprobación de OFF. Un fallo de inicialización
+de plataforma o una aserción detiene la ejecución en la rutina de
+pánico, consultable mediante SWD.
+
 \section{Distribución de responsabilidades y concurrencia}
 
 El mapeo entre direcciones de grupo KNX y drivers, el arbitraje y la consigna de cada luz se resuelven en la STM32. Si esa lógica se repartiera entre la PC y la placa, ambas tendrían que reconciliar cambios locales, órdenes remotas y desconexiones. Mantener un único dueño del estado permite que la placa continúe operando localmente y que aplique la misma política cualquiera sea el origen del comando. La PC adapta y transporta telegramas KNX y la ESP32 reenvía tramas entre USB y la UART. \cite{firmware_principal,firmware_transporte}
 
 Un bucle cooperativo también podía atender las entradas y los protocolos con máquinas de estados. Se eligieron cuatro tareas FreeRTOS para separar el muestreo de entradas, la comunicación KNX, el arbitraje y el acceso DALI. El ejecutor DALI queda como único dueño del bus compartido. La tarea Gateway es la única que modifica el estado lógico de las luminarias. El costo de esta separación es reservar una pila por tarea y coordinar el intercambio de eventos. Por eso las tareas y las colas se crean estáticamente, con capacidades conocidas. Las órdenes y los resultados que deben entregarse usan colas. Las muestras del potenciómetro y las consignas sucesivas usan buzones que conservan el dato más reciente. Así, si la perilla se mueve más rápido que el bus, el driver puede aplicar el último objetivo disponible sin recorrer una lista de pasos que ya perdieron vigencia. \cite{firmware_principal}
 
+\begin{table}[htbp]
+\centering
+\caption{Tareas de aplicación del perfil Gateway\_Debug. Las pilas se expresan en palabras de 32 bits.}
+\label{tab:tareas_firmware}
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+Tarea & Prioridad & Pila & Responsabilidad \\
+\midrule
+Inputs & 2 & 192 & ADC, antirrebote y última edición local por canal. \\
+KNX & 2 & 384 & Sesión, recepción KVT, interpretación KNX y feedback. \\
+Gateway & 3 & 320 & Arbitraje, rampas, consignas y observaciones vigentes. \\
+DALI & 3 & 512 & Acceso exclusivo al bus, inicialización y verificación. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Se usa FreeRTOS V11.1.0 con preempción y tick de 1\,ms. La prioridad
+numérica mayor corresponde a la tarea de mayor prioridad. Además de las
+cuatro tareas se reserva Idle con 128 palabras y no se habilita asignación
+dinámica de memoria. Las colas admiten 24 eventos para Gateway, cuatro
+consultas para DALI y ocho estados para feedback KNX. Los resultados
+DALI pendientes se conservan cuando la cola de Gateway está llena.
+Las iteraciones ceden al menos un tick; esto no constituye una garantía
+de período exacto ni de latencia máxima bajo toda carga.
+
+El código se separa en dominio de control, protocolos, servicios,
+orquestación de tareas y plataforma STM32. Los módulos de dominio y
+protocolo pueden probarse sin periféricos. La capa de plataforma reúne
+los registros, interrupciones y temporizadores. Los mensajes internos
+son estructuras tipadas; el enlace serie transmite formatos binarios
+definidos explícitamente, sin serializar directamente esas estructuras C.
+
 \section{Temporización y verificación DALI}
 
-El gateway conserva el reloj de 8\,MHz y la temporización probada en P3. DALI requiere semibits nominales de aproximadamente 417\,$\mu$s. El tick de FreeRTOS, de 1\,ms, es demasiado grueso para generarlos y además las tareas pueden ser interrumpidas. Se eligió temporizador y DMA para transmitir por PA8. Para recibir por PB10 se usa captura de flancos con TIM2 CH3. TIM2 CH4 programa el armado de la captura al finalizar la transmisión sin esperar a que vuelva a ejecutarse la tarea DALI. Se reutilizó la captura de un solo canal del banco, adecuada al pin de recepción de la placa. Esto reserva temporizadores y DMA, a cambio de desacoplar los tiempos de bit de la planificación de tareas. \cite{st_rm0008,firmware_banco,firmware_principal}
+El gateway conserva el reloj de 8\,MHz y la temporización probada en P3, con HSE directo y sin PLL. DALI requiere semibits nominales de aproximadamente 417\,$\mu$s. El tick de FreeRTOS, de 1\,ms, es demasiado grueso para generarlos y además las tareas pueden ser interrumpidas. Se eligió TIM1 Update y DMA1 canal 5 para transmitir por PA8, activo bajo y con reposo alto. Para recibir por PB10 se usa captura de flancos con TIM2 CH3, normalizando la inversión de la entrada. TIM2 CH4 programa el armado de la captura al finalizar la transmisión sin esperar a que vuelva a ejecutarse la tarea DALI. Se reutilizó la captura de un solo canal del banco, adecuada al pin de recepción de la placa. Esto reserva temporizadores y DMA, a cambio de desacoplar los tiempos de bit de la planificación de tareas. \cite{st_rm0008,firmware_banco,firmware_principal}
 
 Cada driver se inicializa por separado. Se solicita OFF, se comprueba el nivel observado y se consultan los límites y el estado antes de habilitar ese canal. La consigna, el nivel enviado y el nivel leído son estados distintos. Por ejemplo, enviar una trama de nivel indica que el firmware realizó la transmisión. Una consulta posterior permite verificar que el driver reporta el nivel esperado, considerando el fade. Las revisiones por canal evitan que una consulta anterior confirme una consigna más nueva. Con un fallo se invalida la observación del canal afectado y se reintenta su inicialización. La respuesta del driver es la evidencia disponible para el feedback KNX. La verificación del flujo luminoso requeriría una medición adicional. \cite{firmware_principal}
 
@@ -28,13 +74,46 @@ El fade corto del driver (código 1) suaviza los saltos cuando el ADC produce co
 
 Con un único potenciómetro para dos luces, usar los switches como ON/OFF habría obligado a agregar otro mecanismo para elegir qué luz regular. Por eso cada switch selecciona qué luz se está configurando. Al seleccionarla, la luz adopta la posición actual del potenciómetro y se evita un desajuste entre el recorrido de la perilla y el brillo asignado. Al deseleccionarla, conserva su última consigna. Esta decisión admite un salto de brillo al entrar en edición. En el extremo bajo, el potenciómetro también permite apagar. El antirrebote, el filtrado ADC y la histéresis limitan cambios espurios por contactos y pequeñas variaciones alrededor de un umbral. Cada canal usa los límites consultados a su driver. \cite{firmware_principal}
 
+La calibración del potenciómetro usa 30 a 2000 cuentas ADC, filtro de
+cuatro muestras e histéresis de 16 unidades sobre la posición normalizada
+de 0 a 4095; los switches tienen
+antirrebote de 30\,ms. Tras el arranque o la recuperación de un canal,
+se exige liberar el selector antes de volver a admitir su selección.
+Las posiciones se convierten a niveles a partir de los límites MIN/MAX
+consultados al driver. Un porcentaje de recorrido de control no es
+una medición de porcentaje de flujo luminoso.
+
 El modo local tiene prioridad por canal para que el resultado de mover el potenciómetro sea predecible mientras se configura una luz. El otro canal puede seguir aceptando órdenes KNX. En el demo, la pulsación larga de D4 envía un paso relativo y al soltar envía \textit{Break}. Aplicando el paso del demo de forma literal, el cambio solicitado terminaba en aproximadamente 250\,ms para un recorrido completo de 4\,s. Esto explicaba que mantener el botón no produjera el recorrido esperado. Se adoptó una política explícita de banco en la que el paso inicia una rampa hacia el extremo y \textit{Break} detiene la actualización de la consigna. Se conserva la opción de pasos finitos para otros perfiles. Al bajar se llega al mínimo encendido y el apagado remoto usa la orden OFF. Los 4\,s describen el recorrido lógico. La respuesta óptica depende también del bus y del fade del driver. \cite{firmware_principal,firmware_validacion_knx}
 
 \section{Transporte y recuperación}
 
-J7 ofrece masa y una señal conectada a PA3. Una UART con líneas TX y RX separadas habría requerido un segundo camino de datos en la placa. Se eligió un enlace de un hilo, en \textit{half duplex}, con salidas de drenador abierto y turnos de solicitud y respuesta a 38.400\,bit/s. Solo se admite un intercambio en curso. Esto limita el caudal, pero simplifica la conmutación de sentido y la correlación de la respuesta. El enlace usa KVT para preservar la trama KNX y añade confirmaciones y un estado de sesión. READY indica que finalizaron los intentos iniciales de ambos canales y distingue sus fallos. ACTIVATE habilita el tráfico de aplicación. Si vence la sesión, se detienen las rampas remotas y una nueva conexión empieza con otra época, sin volver a entregar órdenes previas. El control local sigue disponible en los canales DALI operativos. \cite{firmware_transporte}
+J7 ofrece masa y una señal conectada a PA3. Una UART con líneas TX y RX separadas habría requerido un segundo camino de datos en la placa. Se eligió un enlace de un hilo, en \textit{half duplex}, con salidas de drenador abierto y turnos de solicitud y respuesta a 38.400\,bit/s. Solo se admite un intercambio en curso. Esto limita el caudal, pero simplifica la conmutación de sentido y la correlación de la respuesta. USART2 recibe por PA3 y TIM3 con DMA1 canal 3 genera la transmisión por el mismo pin; PA2 permanece sin utilizar. El enlace usa KVT para preservar la trama KNX y añade confirmaciones y un estado de sesión. READY indica que finalizaron los primeros intentos de inicialización de ambos canales, incluso si alguno falló; no afirma que ambas luces estén disponibles. La habilitación DALI se decide por canal a partir del perfil y del OFF observado. ACTIVATE habilita el tráfico de aplicación. \cite{firmware_transporte}
+
+La apertura sigue HELLO, consultas de READY y ACTIVATE, con una época de
+32 bits y una secuencia creciente del sobre de transporte. Las respuestas
+STATUS informan preparación, activación y fallos. El perfil operacional
+admite un KVT de hasta 41 bytes por solicitud y devuelve STATUS más,
+como máximo, un TX\_REQ o ERROR. Si faltan intercambios válidos durante
+3\,s, se cierra la sesión y se cancelan las rampas remotas. Una nueva
+ejecución negocia otra época, sin reintentar ni reproducir órdenes
+anteriores. El cierre del host conserva el control local en los canales
+DALI operativos; no equivale a una orden de apagado general.
 
 El diagnóstico de pilas inicialmente recorría las cuatro pilas en la tarea DALI y retrasaba la atención del enlace serie. Se trasladó al tiempo ocioso, con una pila por consulta, en lugar de aceptar una latencia mayor como parte del protocolo. En la prueba posterior se registraron 24 intercambios correctos y una serie de 20 midió entre 82 y 101\,ms desde la PC, con el timeout de la ESP32 de 250\,ms. Esto acredita el ensayo del enlace en esas condiciones. La prueba de KNX Virtual validó visualmente el encendido, apagado, dimming y parada al soltar en las dos luces. La campaña física de recuperación ante fallos quedó pendiente. \cite{firmware_validacion_pa3,firmware_validacion_knx}
+
+El muestreo de diagnóstico actual se ejecuta desde el hook de Idle: lee
+una pila cada 250\,ms cuando existe tiempo ocioso, sin recuperar de golpe
+las muestras omitidas. El perfil de interrupciones del módulo ensayado
+usa tres bits de prioridad, según la máscara NVIC leída en banco. Esta
+configuración se debe revalidar si se sustituye el módulo.
+
+En la compilación CubeIDE ensayada para el modo mantenido se registraron
+22.204 bytes de Flash, 14.736 bytes de RAM reservada y 5.744 bytes sin
+comprometer, dentro del presupuesto de 64\,KiB de Flash y 20\,KiB de RAM.
+Son cifras de enlace y no una medición del margen de pila para toda
+carga posible. El registro distingue pruebas automatizadas con dobles,
+compilación, programación verificada y aceptación visual de las luces.
+\cite{firmware_validacion_knx}
 
 \section{Extensión propuesta para escenas}
 

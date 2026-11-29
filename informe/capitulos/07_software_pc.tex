@@ -1,15 +1,104 @@
 % !TeX root = ../main.tex
 \chapter{Software de PC y transporte KNX}
 \label{cap:pc}
+
 \section{Entorno KNX Virtual, ETS y Python}
-\pendiente{Documentar topología y versiones reproducibles. Separar las
-pruebas manuales registradas de las comprobaciones automatizadas.}
+
+El banco utiliza ETS6 para parametrizar D4 y asociar sus objetos a las
+seis direcciones de grupo de la tabla~\ref{tab:mapping_integrado}.
+KNX Virtual ofrece el túnel local en \texttt{127.0.0.1:3671}; D4 tiene
+dirección individual \texttt{1.0.1}. El adaptador obtiene la dirección
+individual efectiva asignada a su túnel, observada como
+\texttt{1.0.255} en el ensayo. No utiliza la dirección de D4 como
+dirección propia de origen.
+
+El programa de operación es \ruta{software/knx_serial_bridge.py}.
+Sus dependencias se fijan en \ruta{KNXBridge/requirements.txt}:
+\texttt{xknx==3.20.0} y \texttt{pyserial==3.5}. ETS configura y permite
+diagnosticar los telegramas; el programa Python mantiene el enlace
+con la STM32 durante la operación. La guía del repositorio indica
+liberar el túnel de ETS antes de abrir el puente. El puerto USB
+observado fue COM6, asignación dependiente de cada PC. El montaje
+empleó ESP32-WROOM con MicroPython.
+\cite{firmware_operacion,firmware_validacion_knx}
+
 \section{Conversión y validación de telegramas}
-\pendiente{Explicar cEMI, KNX TP lógico y confirmaciones locales de enlace.}
+
+\ruta{KNXBridge/knx_transceiver.py} adapta la representación cEMI del
+túnel a un telegrama KNX TP lógico completo, incluyendo su checksum,
+y realiza la conversión inversa para el retorno de estados. Los
+telegramas se transportan dentro de KVT v1: sincronismo, versión,
+tipo, secuencia de ocho bits, longitud y CRC16. Los tipos RX\_IND,
+TX\_REQ y TX\_CON distinguen recepción hacia la STM32, solicitud de
+transmisión desde ella y confirmación del envío KNX.
+\cite{adr_kvt,firmware_transporte}
+
+La validación de formato y la correlación de confirmaciones evitan
+aceptar un telegrama incompleto o atribuirle una respuesta ajena.
+TX\_CON informa el resultado del enlace KNX; no acredita que el
+driver haya respondido a DALI ni que el LED haya alcanzado un flujo
+luminoso. El arbitraje, la interpretación de DPT y el mapeo de
+direcciones a las luces se conservan en la STM32.
+
 \section{Transporte KVT y sesión del host}
-\pendiente{Describir framing, CRC, parser incremental, correlación y estados
-probados en memoria. Registrar la configuración PC--ESP8266 usada durante
-la demostración y el estado del contrato READY/ERROR.}
+
+\ruta{KNXBridge/serial_gateway.py} compone la sesión y el transceptor
+KNX. Se emplean colas acotadas de ocho telegramas hacia la STM32 y
+una solicitud de transmisión KNX pendiente. Un trabajador procesa
+esta última y produce una única confirmación. El transporte de
+\ruta{software/esp32_transport.py} serializa los intercambios USB
+mediante un bloqueo asíncrono y un trabajador de E/S serie.
+La cancelación espera que termine ese intercambio acotado antes de
+cerrar o reutilizar el puerto.
+
+El sobre SB incorpora una época de 32 bits y una secuencia creciente
+para correlacionar cada respuesta. El opcode operacional 03/83
+transporta una trama KVT de hasta 41 bytes por solicitud y devuelve
+STATUS seguido, como máximo, de un TX\_REQ o ERROR. La ESP32 reenvía
+estos bytes sin interpretar sus direcciones o su significado.
+\cite{firmware_transporte}
+
+La apertura obtiene la dirección real del túnel, elige una época no
+nula y ejecuta HELLO, QUERY hasta READY y ACTIVATE. Durante esta
+sincronización se descartan los telegramas de aplicación capturados.
+El plazo absoluto para READY es de 15\,s. READY indica que terminaron
+los primeros intentos de inicialización de los dos canales; los
+campos de estado distinguen los intentos fallidos y la disponibilidad
+actual. ACTIVATE confirma por separado la apertura del tráfico.
+
+En operación se consulta continuamente, con una pausa nominal de
+10\,ms entre intercambios, además del tiempo de USB y UART. La STM32
+cierra la sesión si transcurren 3\,s sin intercambios válidos. Un
+timeout, ERROR, desconexión o pérdida de habilitación cierra la
+compuerta y descarta las colas. El programa no reconecta ni reproduce
+órdenes automáticamente. Relanzarlo inicia una época nueva.
+La época y los CRC aportan correlación e integridad, no autenticación
+ni cifrado. \cite{firmware_transporte}
+
 \section{Uso y ampliación}
-\pendiente{Referenciar los comandos actuales, configuración y límites de
-responsabilidad entre Python y STM32.}
+
+Con el montaje previamente preparado y el puerto serie libre,
+desde la raíz del repositorio se ejecuta:
+
+\begingroup\small
+\begin{verbatim}
+.\KNXBridge\.venv\Scripts\python.exe -B -u `
+  .\software\knx_serial_bridge.py --port COM6
+\end{verbatim}
+\endgroup
+
+El acento grave indica continuación de línea en PowerShell.
+COM6 se sustituye por el puerto que enumere la PC. La guía de puesta
+en marcha contiene la preparación del entorno y el procedimiento de
+conexión. No se debe abrir otro monitor serie sobre ese mismo puerto.
+La opción \texttt{--trace-file} conserva una traza JSONL de los
+KVT enviados y recibidos; \texttt{--seconds} acota la duración del
+ensayo. Para operación normal se espera READY y se prueban ambos
+canales con los selectores locales liberados.
+\cite{firmware_operacion}
+
+Las direcciones de grupo, prioridades de control y generación de
+rampas se amplían en la STM32. Python y la ESP32 conservan su función
+de transporte. Por ahora solo están configuradas las direcciones de
+estado ON/OFF de cada luz; no se presentan como implementados nuevos
+objetos de brillo absoluto, fallos, validez o escenas.

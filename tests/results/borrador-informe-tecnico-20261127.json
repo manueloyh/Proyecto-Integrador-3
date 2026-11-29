@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-27",
+  "scope": "Borrador 1 del informe técnico; documentación, sin nuevo ensayo de hardware",
+  "source_revision": "fedcac045daf51576a219c1139019b32f979ff7a",
+  "outputs": {
+    "pdf": "informe/build/SmartHome_Bridge_Informe_Tecnico_Borrador_1.pdf",
+    "pages": 61,
+    "sha256": "295a7d913f75e70237bb1cfc48173c98c334862b5697eaa3ea66d878e1cbe0a2",
+    "versioned": false
+  },
+  "contents": [
+    "Resumen",
+    "12 capítulos",
+    "Matriz R01-R11",
+    "Índice E01-E08",
+    "Extractos KVT reales",
+    "Anexo de reproducción y cierre documental",
+    "Esquemáticos"
+  ],
+  "verification": {
+    "tectonic_exit_code": 0,
+    "tex_warnings": 0,
+    "undefined_references": 0,
+    "overfull_or_underfull_boxes": 0,
+    "appendix_paths_verified": 28,
+    "kvt_frames_exactly_matched_to_original": 2,
+    "visual_review": "61 páginas renderizadas e inspeccionadas; tablas de requisitos, resultados y evidencias comprobadas a mayor resolución",
+    "personal_preferences_preserved": true
+  },
+  "software_regression_reference": "tests/results/revision-informe-firmware-20261127.json",
+  "new_software_or_hardware_tests_run_for_this_document_only": false,
+  "warnings_preserved": [
+    "Fontconfig no encuentra configuración por defecto en el runtime; Tectonic genera el PDF con fuentes del bundle y la tipografía se revisó visualmente."
+  ],
+  "remaining": [
+    "Fotografías de montaje",
+    "Export del proyecto ETS y versiones exactas",
+    "Correlación orden/consulta/respuesta/feedback por evento",
+    "Campaña física de recuperación y arbitraje mixto",
+    "Entrada directa con señal externa",
+    "Caracterización eléctrica, óptica y térmica",
+    "Revisión de BOM y pauta institucional"
+  ],
+  "source_sha256": {
+    "informe/anexos/documentacion.tex": "2edada1f1bde9c6e8f23c1610290f5e04624278c178e533951bfc947a3d70b68",
+    "informe/anexos/esquematicos.tex": "19b3d306c7ced7aadf96cf0c40153b9b3ef2297548103c8fe0d362537e2176eb",
+    "informe/capitulos/01_introduccion.tex": "ffdda49b956152fb1493be7f0df8b884189deaf581afde53cb4cce9887414f4a",
+    "informe/capitulos/02_fundamentos.tex": "bb8c3f7d9f7bc3c2f5afe26d26264e875eb83418d39e7cdd0ec5ce70c8afd5cf",
+    "informe/capitulos/03_requisitos.tex": "9a71f87e1761b5e6feb302a62d4d1562a04923eed5a7e02633ebd7a2e76401e8",
+    "informe/capitulos/04_arquitectura.tex": "c3f6633aaf3eba8a4d13a203394250fc7c0051c25bd361256f178fb9166fa252",
+    "informe/capitulos/05_diseno_electronico.tex": "e122541813a46674a705a1cf4a893bf289fedf6c962031012b0086c962f10b0f",
+    "informe/capitulos/06_firmware.tex": "673d43002371ff6f731a208b01ed7614089853f56dfbe18b31759301bab840d3",
+    "informe/capitulos/07_software_pc.tex": "605cbf001c00a94855903851e7e91250096195a53ec5ba1e52692a73bc664164",
+    "informe/capitulos/08_puesta_en_marcha.tex": "29db4ccb3bf221b291a5b5681f326c9f80e9e7cc677fc156a0eec320bef88c1f",
+    "informe/capitulos/09_validacion.tex": "97b666d77c871fbbf23c643291ae4889200e354d86be0320d9818afc16c883c9",
+    "informe/capitulos/10_discusion.tex": "09b046c721be55d7991de21136584218a25019ba1cfbbde94b6f520b8df332d2",
+    "informe/capitulos/11_gestion_costos.tex": "2de5378bcc81fa287370018f2e575a5999b735cbb18f59a97f7cd611cc6e8551",
+    "informe/capitulos/12_conclusiones.tex": "20c8d316e199b2cbb967fcaa522001dd36583a547f3f6604936ce2530752d38c",
+    "informe/configuracion/datos.tex": "fb8d5c3826a37e6cdfa632ef720660492bf0f15360c226f5b417fef769e664d0",
+    "informe/configuracion/preambulo.tex": "30fd91daa8ad5ce65820f5642db1ed3b129340de8a737d7966f3fbf4287aede9",
+    "informe/evidencias/dali-a-knx.tex": "2e0128b1f2f41fdc5427c6157976b5197a054e4f55da57e086727ccdc8ce370c",
+    "informe/evidencias/knx-a-dali.tex": "e0e9220fc5ac5863a89d0b0aa1ba74567f74f2919048308fad858b8c56e0a4f4",
+    "informe/figuras/dominios_electricos.tex": "bc3fa5179ca92a6ecec972f4f1379f87778d34a7116cd115393dc5553018f8a0",
+    "informe/figuras/knx_tp1_pulso.tex": "bd18f4ec0b7ca012e2749fa21c15cec017a59070b6c4a5c7725b9dee21467e7e",
+    "informe/figuras/manchester_dali.tex": "26a26b7ec9ca8560ba8bd647be91446f458de73966706b8987ee2586266c9ad8",
+    "informe/main.tex": "ba2fddc5111ea39a1ad552f53d3c23966d4902b16bb54a90fe8cdbcf0b5f66c8",
+    "informe/preliminares/glosario.tex": "19b8eeabc77a5743113e54a7b77e518bc7eaef4f54c00b4f0f64424120d4e36d",
+    "informe/preliminares/portada.tex": "2ead31aa58c9379b6bf3dc7b5945faee2ad5bb39166b72087fb154e2c0f9701e",
+    "informe/preliminares/resumen.tex": "bfad5dbcd41dc2c1dfd9a9bed5442d5e8b40177dd74c9232ab5df42288fd1b46",
+    "informe/bibliografia/referencias.bib": "ab1939611c3881936386eff09d072b2de15775b1841fa8f01b18331b816c9760",
+    "informe/README.md": "f525d6db7f9cdd5bcf5ba7fe99152f1779ef1cd056514f9148c279f5fb5466a9",
+    "informe/EVIDENCIAS-PENDIENTES.md": "1dbdf3540ace312c9839c36deb1dada72484d7fa5fe92bc62055153246c21513"
+  }
+}

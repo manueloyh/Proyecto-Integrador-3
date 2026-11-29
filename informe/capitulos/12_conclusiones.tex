@@ -16,9 +16,21 @@ Virtual y devuelve estados a ese entorno. La
 sección~\ref{sec:ensayo_integrado} describe ambos sentidos del
 intercambio~\cite{banco_dali_dos,cierre_banco_nov19}.
 
-Con esos ensayos cumplimos el objetivo general del prototipo en el
-banco. La entrada directa con señal externa quedó sin ensayar y la
-evaluación térmica fue cualitativa.
+La integración final del 26 de noviembre añadió una sesión real por
+PA3 y aceptación visual de ON/OFF y regulación mantenida con parada
+al soltar en A y B. El reparto de responsabilidades permitió mantener
+la lógica de aplicación en la STM32 y conservar el PC y la ESP32 como
+adaptadores de transporte. El perfil de regulación responde al
+comportamiento acordado para los botones de KNX Virtual.
+\cite{firmware_validacion_knx,firmware_dimming}
+
+Con esos ensayos demostramos el funcionamiento del recorrido
+KNX Virtual--DALI y del mando local en el banco. La matriz de resultados
+del capítulo~\ref{cap:validacion} conserva las verificaciones parciales:
+la entrada directa con señal externa quedó sin ensayar, la evaluación
+térmica fue cualitativa y la campaña física de recuperación integrada
+continúa pendiente. La precisión óptica y la interoperabilidad general
+no se deducen de la demostración funcional.
 
 Los esquemas, las fuentes de firmware y del adaptador KNX, las
 guías de banco y los registros de ensayo se conservan en el

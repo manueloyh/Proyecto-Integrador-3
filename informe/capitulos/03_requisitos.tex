@@ -10,24 +10,26 @@ en el objeto KNX correspondiente. La aceptación consiste en seguir
 una orden hasta el equipo seleccionado y cotejar el estado mostrado en
 ETS con el que devuelve el driver~\cite{anteproyecto_shb}.
 
-El mando local debe funcionar con el PC desconectado. Cada interruptor
-debe accionar su canal de forma independiente, y el potenciómetro debe
-regular el nivel de los canales encendidos. También se debe verificar
+El mando local debe funcionar con el PC desconectado. En el perfil
+implementado, cada interruptor selecciona la edición de su canal y el
+potenciómetro regula los canales seleccionados. Al deseleccionar un
+canal se conserva su consigna, incluido OFF. También se debe verificar
 la respuesta a la entrada directa acondicionada. Con el enlace KNX
 activo, el ensayo debe confirmar la prioridad cuando coinciden una
 acción local y una de red sobre el mismo
 canal~\cite{anteproyecto_shb,adr_fw}.
 
 \section{Enlace y condiciones de funcionamiento}
-Para el tramo serie entre el puente ESP8266 y la STM32 elegimos
+Para el tramo serie entre el puente ESP32-WROOM y la STM32 elegimos
 UART \emph{half-duplex} con un hilo de datos compartido. La especificación
 KVT~v1 define las tramas en ambos sentidos. Los ensayos de enlace deben
 comprobar su integridad y verificar que el sistema
-descarte mensajes inválidos sin accionar los drivers. Quedan por
-definir el contrato de arranque y error y por verificar la recuperación
-tras un reinicio. Ante una pérdida del bus DALI, el controlador debe
+descarte mensajes inválidos sin accionar los drivers. El contrato de
+arranque y error se implementa mediante READY/ERROR según ADR0007.
+Queda por completar su campaña física de recuperación tras reinicios,
+pérdida de USB y vencimiento de sesión. Ante una pérdida del bus DALI, el controlador debe
 informar el error y recuperar la comunicación al restablecer la
-alimentación~\cite{adr_kvt,pruebas_p3_nov11}.
+alimentación~\cite{adr_kvt,firmware_transporte,pruebas_p3_nov11}.
 
 La caracterización eléctrica requiere medir las alimentaciones bajo
 carga, la tensión diferencial del bus y la limitación de corriente de
@@ -38,3 +40,36 @@ bajo carga con los límites de los componentes
 ~\cite{microchip_dali,ti_dali_ref}. El capítulo~\ref{cap:electronica}
 presenta los valores de diseño y los puntos de prueba. El
 capítulo~\ref{cap:validacion} recoge las mediciones y observaciones de banco.
+
+\section{Matriz de requisitos verificables}
+La tabla~\ref{tab:criterios_requisitos} descompone el alcance en criterios
+que pueden verificarse por separado. El estado alcanzado y la evidencia
+de cada requisito se presentan en la tabla~\ref{tab:resultados_requisitos}.
+Un resultado funcional no cierra por sí solo la caracterización
+eléctrica o la recuperación ante fallos.
+
+\begin{longtable}{@{}P{0.09\linewidth}P{0.27\linewidth}P{0.57\linewidth}@{}}
+\caption{Requisitos y criterios de aceptación del prototipo.}
+\label{tab:criterios_requisitos}\\
+\toprule
+ID & Requisito & Criterio de aceptación \\
+\midrule
+\endfirsthead
+\toprule
+ID & Requisito & Criterio de aceptación \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R01 & Placa e interfaz DALI & Alimentar el bus desde la placa y transmitir y recibir sin unir los dominios de masa separados del diseño. \\
+R02 & Dos equipos independientes & Consultar y accionar A y B mediante direcciones cortas distintas en un bus compartido. \\
+R03 & Control local autónomo & Seleccionar y regular cada luz sin PC; conservar la consigna al deseleccionar y comprobar el sentido de la perilla. \\
+R04 & Arbitraje por canal & Dar prioridad al control local de la luz seleccionada y mantener disponible el otro canal para KNX. \\
+R05 & ON/OFF desde KNX & Encender y apagar cada luz desde su dirección de grupo sin actuar sobre la otra. \\
+R06 & Regulación mantenida & Subir y bajar al mantener pulsado, detener la consigna al soltar y respetar los extremos del perfil configurado. \\
+R07 & Retorno de estado & Consultar el nivel del driver y publicar el estado ON/OFF correspondiente en KNX; correlacionar orden, lectura y retorno. \\
+R08 & Integridad y sesión & Rechazar tramas inválidas o de un contexto anterior y admitir aplicación únicamente después de la sincronización. \\
+R09 & Recuperación ante fallos & Detectar pérdida de host o DALI, cerrar el contexto afectado y recuperar mediante el procedimiento definido, sin reproducir órdenes antiguas. \\
+R10 & Entrada directa & Comprobar el control con una señal externa acondicionada al rango de entrada previsto. \\
+R11 & Caracterización & Registrar tensiones, corriente límite, tiempos y temperaturas con método, carga y condiciones identificables. \\
+\end{longtable}
