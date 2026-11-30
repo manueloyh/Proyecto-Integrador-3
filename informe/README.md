@@ -1,16 +1,13 @@
 # Informe de SmartHome Bridge
 
 Proyecto LaTeX del informe de Proyecto Integrador 3. El documento principal
-es `main.tex`; el formato A4, los márgenes y el estilo bibliográfico IEEE son
-una base de trabajo, pendiente de contrastar con la pauta institucional.
+es `main.tex`, en formato A4 y con bibliografía IEEE.
 
-**Borrador 1 — 27/11/2026.** Incluye resumen, objetivos y criterios,
+**Revisión documental PI3-2026-11-30.** Incluye resumen, objetivos y criterios,
 fundamentos, arquitectura, diseño electrónico, firmware, software PC,
 montaje, validación, discusión, costos, conclusiones y anexos. La matriz
 de requisitos y el índice E01–E08 distinguen aceptación funcional, comprobación
-de software y ensayos pendientes. El PDF se genera en `build/main.pdf`;
-la copia para revisión se denomina
-`build/SmartHome_Bridge_Informe_Tecnico_Borrador_1.pdf`.
+de software y ensayos pendientes. El PDF se genera en `build/main.pdf`.
 
 ## Abrir y compilar en esta PC
 
@@ -51,29 +48,21 @@ tectonic --synctex --keep-logs --keep-intermediates --outdir build main.tex
 | `preliminares/portada.tex` | Portada del informe. |
 | `capitulos/` | Un archivo por capítulo, numerado en orden de lectura. |
 | `figuras/` | Diagramas editables y figuras utilizadas. |
-| [EVIDENCIAS-PENDIENTES.md](EVIDENCIAS-PENDIENTES.md) | Espacios del informe, archivos esperados y tareas de cierre. |
+| [EVIDENCIAS-PENDIENTES.md](EVIDENCIAS-PENDIENTES.md) | Evidencias incorporadas y alcance del cierre documental. |
 | `bibliografia/referencias.bib` | Bibliografía compartida. |
 | `anexos/` | Documentación de apoyo y reproducción. |
 
-Los nombres de integrantes y tutores se recuperaron del anteproyecto; revisar
-los metadatos antes de entregar. La revisión documental actual contrasta
-la arquitectura y el firmware con main `fedcac0` (27/11/2026). Las
-referencias de carga y ensayo corresponden a los registros del 26/11,
-no a una nueva comprobación de hardware durante esta revisión.
+Los nombres de integrantes y tutores se cotejaron con el anteproyecto.
+La revisión documental del 30/11 se preparó sobre `eb8dd3f`; el anexo A
+identifica la base técnica `fedcac0` y el SHA-256 de la imagen cargada
+en el ensayo del 26/11.
 
 Los capítulos 4, 6 y 7 describen el montaje con **ESP32-WROOM** confirmado
 por el equipo: Gateway_Debug, cuatro tareas FreeRTOS, enlace PA3,
 READY/ERROR/KVT y regulación mantenida de ambas luces. La recuperación
 física ante fallas y las mediciones cuantitativas siguen pendientes.
 
-## Dónde empezar a escribir
-
-El primer borrador desarrollado es
-`capitulos/05_diseno_electronico.tex`: dominios, fuente del bus, limitación,
-TX/RX, entradas, conectores y testpoints. Se basa en
-`../docs/hardware/lectura-esquematicos.md` y en la revisión SHBRIDGE1.0
-seleccionada por el ADR 0001. Incluye un diagrama vectorial y cálculos
-nominales explícitamente separados de las mediciones pendientes.
+## Evidencias y bitácora
 
 La [bitácora de desarrollo en PDF](../output/pdf/SmartHome-Bridge-Bitacora.pdf)
 se edita en [bitacora.tex](bitacora.tex), un documento LaTeX independiente
@@ -89,21 +78,10 @@ latexmk -lualatex -outdir=build -jobname=SmartHome-Bridge-Bitacora bitacora.tex
 El PDF regenerado queda en build/. El PDF enlazado en el repositorio
 corresponde al anexo de presentación.
 
-El [registro de evidencias pendientes](EVIDENCIAS-PENDIENTES.md) indica
-dónde incorporar logs, fotos y datos de configuración. Orden sugerido
-para continuar:
-
-1. Revisar los objetivos y criterios de aceptación de los capítulos 1 y 3
-   al incorporar los ensayos de integración.
-2. Revisar el capítulo 5 contra los componentes instalados; agregar fichas
-   primarias, tolerancias, PCB y justificaciones de dimensionamiento.
-3. Revisar los capítulos de arquitectura, firmware y software ya
-   desarrollados contra la configuración final de entrega. READY/ERROR
-   está implementado bajo ADR 0007; el modo mantenido sigue ADR 0008.
-4. Completar las evidencias que faltan: el capítulo 9 ya incluye los
-   valores de órdenes capturados y el alcance de los contadores de retorno.
-5. Cerrar los puntos del anexo A: fotos, export ETS, correlación por
-   operación, caracterización y campaña física pendiente.
+El [registro de evidencias](EVIDENCIAS-PENDIENTES.md) identifica las
+fuentes de la configuración física, el alcance de los ensayos y las
+mejoras documentales opcionales. El anexo A enlaza las fuentes y reúne
+los pasos de reproducción.
 
 ## Cómo editar y ampliar
 

@@ -11,11 +11,11 @@ esquemáticos citada en el capítulo~\ref{cap:electronica}.\par}
 Los resultados de las comprobaciones del esquema y del PCB en KiCad
 se conservan en el registro de verificación~\cite{verificacion_inicial}.
 
-La revisión \texttt{fedcac0} identifica la base técnica consultada.
-Las rutas de este anexo siguen la estructura del repositorio introducida
-en \texttt{000bf19}. El registro E07 conserva el identificador de la
-imagen efectivamente cargada. En la entrega se debe confirmar también
-la revisión del informe y del repositorio que lo acompaña.
+La revisión documental \revisionInforme{} se preparó sobre el commit
+\baseInforme{} de la rama \texttt{main}. Las rutas siguen la estructura
+introducida en \texttt{000bf19}. La revisión \revisionFuentes{}
+identifica la base técnica consultada y E07 conserva el SHA-256 del
+ejecutable STM32 cargado durante el ensayo.
 
 \begin{longtable}{@{}P{0.25\linewidth}P{0.68\linewidth}@{}}
 \caption{Fuentes editables y documentos de referencia.}\\
@@ -73,6 +73,10 @@ E07 & \ruta{tests/results/knx-dimming-mantenido-20261126.json}. Política de reg
 E08 & \ruta{tests/results/revision-informe-firmware-20261127.json}. Regresiones Python y C, revisión documental y alcance sin nuevos ensayos físicos. \\
 \end{longtable}
 
+El registro \ruta{informe/evidencias/configuracion-defensa.md}
+complementa el índice con la confirmación retrospectiva de la
+alimentación lógica y la posición de los DIP durante la defensa.
+
 La imagen STM32 cargada para E07 es Gateway\_Debug. El ensayo registra
 el siguiente SHA256 del ELF:
 \begingroup\small
@@ -95,9 +99,9 @@ Para interpretar el diseño de hardware se usa
 \ruta{docs/hardware/lectura-esquematicos.md}.
 
 \subsection{Software y regresiones}
-Desde la raíz del repositorio, en PowerShell, el entorno del adaptador
-se prepara con las dependencias fijadas. Los comandos de pruebas no
-accionan el banco:
+Desde la raíz del repositorio, en PowerShell con Python 3.13 instalado,
+el entorno del adaptador se prepara con las dependencias fijadas.
+Los comandos de pruebas no accionan el banco:
 
 \begingroup\small
 \begin{verbatim}
@@ -109,8 +113,10 @@ py -3.13 -m venv .\Software\python\KNXBridge\.venv
 Push-Location .\Software\python\KNXBridge
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -q
 Pop-Location
-python -B tools/test_firmware_core.py --cc clang
-python -B tools/test_firmware_core.py --cc clang `
+.\Software\python\KNXBridge\.venv\Scripts\python.exe -B `
+  tools/test_firmware_core.py --cc clang
+.\Software\python\KNXBridge\.venv\Scripts\python.exe -B `
+  tools/test_firmware_core.py --cc clang `
   --cc-arg=-DSHB_KNX_VIRTUAL_HOLD_DIMMING=0
 \end{verbatim}
 \endgroup
@@ -170,30 +176,22 @@ El archivo principal es \ruta{informe/main.tex}. Desde esa carpeta,
 de versiones. La primera compilación puede descargar paquetes;
 las siguientes pueden utilizar su caché.
 
-\section{Datos por completar antes de la entrega}
+\section{Alcance de los registros de entrega}
 \label{sec:cierre_documental}
-Este borrador conserva como trabajo de cierre los siguientes puntos:
 
 \begin{enumerate}
-\item Identificar la versión exacta del ejecutable KNX Virtual del
-  banco. El proyecto de ETS6 ya se incluye en la
-  sección~\ref{sec:export_ets}. Completar las vistas provisionales
-  de la figura~\ref{fig:montaje_general} con una foto posterior
-  que muestre la ESP32 y su conexión a la placa. Si se conserva
-  una toma del LED sobre su disipador, se puede añadir como detalle.
-
-\item Adjuntar una secuencia correlacionada de orden KNX, transacción
-  DALI, nivel devuelto y telegrama de estado. Anotar tiempo, canal
-  y valor para seguir la misma operación. Los extractos E07 registran
-  tráfico y el reporte conserva la aceptación visual.
-\item Completar instrumento, referencia, escala, carga y duración de
-  las medidas eléctricas; obtener corriente límite y temperaturas
-  bajo condiciones controladas. La caracterización óptica requiere
-  su propio método.
-\item Registrar la alimentación lógica y la posición de JP7 en la
-  configuración final, junto con la corriente seleccionada en cada driver
-  y la referencia de los módulos LED. Contrastar la BOM con las piezas
-  montadas.
-\item Confirmar metadatos, revisión del repositorio, formato y requisitos
-  de entrega de la institución.
+\item El export de la sección~\ref{sec:export_ets} identifica ETS6.
+  Para KNX Virtual se conserva la versión 2.6.1 anotada en la
+  instalación del 25/11 (bitácora, entrada 143).
+\item Las fotos del 24/11 muestran la disposición física del panel.
+  La conexión de la ESP32 y la alimentación durante la defensa
+  se documentan en la tabla~\ref{tab:conexiones_banco}. Los LED están
+  identificados por familia y la BOM corresponde al pedido histórico.
+\item E07 conserva la aceptación visual y el tráfico de estado
+  de ambos canales. La correlación de cada orden con su consulta DALI,
+  su respuesta y el telegrama de estado queda fuera de ese registro.
+\item Las lecturas eléctricas puntuales y la observación térmica
+  se describen en la sección~\ref{sec:mediciones_banco}. La
+  caracterización cuantitativa y la recuperación física integrada
+  quedan fuera del alcance demostrado.
 \end{enumerate}

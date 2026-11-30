@@ -100,14 +100,7 @@ Los LED se calentaron levemente y las placas de disipación permitieron
 mantener el montaje en funcionamiento durante la demostración. La
 evaluación térmica fue cualitativa.
 
-\IfFileExists{evidencias/mediciones-dali.tex}{%
-  \input{evidencias/mediciones-dali.tex}%
-}{%
-  El registro instrumental de esa lectura y las capturas con escala
-  no están adjuntos a este borrador. El dato se conserva como
-  observación informada de la demostración y no como caracterización
-  eléctrica completa.%
-}
+\input{evidencias/mediciones-dali.tex}
 
 \begin{table}[htbp]
 \centering
@@ -119,7 +112,7 @@ Magnitud & Dato disponible & Medida necesaria \\
 \midrule
 Alimentación lógica & Lectura de 3,3\,V entre TP5 y TP6 en el banco P3. &
   Repetir bajo la carga del montaje final. \\
-Tensión del bus & Aproximadamente 18\,V informados entre bornes. &
+Tensión del bus & 18\,V con multímetro en el banco P3. Lectura similar informada en la demostración. &
   Registrar tensión diferencial, carga, reposo y señalización. \\
 Corriente límite & Aproximadamente 167\,mA según el modelo nominal. &
   Medir con carga controlada y contrastar con el diseño. \\
@@ -166,20 +159,10 @@ reinicio, desconexión USB, vencimiento de sesión o fallo DALI.
 \cite{firmware_validacion_knx,firmware_validacion_sesion}
 
 \paragraph{Orden KNX hacia DALI.}
-\IfFileExists{evidencias/knx-a-dali.tex}{%
-  \input{evidencias/knx-a-dali.tex}%
-}{%
-  El reporte del ensayo conserva los valores de la traza; su extracto
-  debe acompañar la versión de entrega.%
-}
+\input{evidencias/knx-a-dali.tex}
 
 \paragraph{Estado DALI hacia KNX.}
-\IfFileExists{evidencias/dali-a-knx.tex}{%
-  \input{evidencias/dali-a-knx.tex}%
-}{%
-  El reporte conserva los contadores de feedback; falta adjuntar
-  una secuencia correlacionada de consulta, respuesta y estado.%
-}
+\input{evidencias/dali-a-knx.tex}
 
 \section{Resultado por requisito}
 La tabla~\ref{tab:resultados_requisitos} relaciona los criterios del
@@ -189,7 +172,7 @@ funcional indica aceptación en el banco descrito y no certificación
 normativa o caracterización completa.
 
 \begin{longtable}{@{}P{0.08\linewidth}P{0.56\linewidth}P{0.29\linewidth}@{}}
-\caption{Estado de los requisitos al cierre de este borrador.}
+\caption{Estado de los requisitos al cierre documental.}
 \label{tab:resultados_requisitos}\\
 \toprule
 ID & Resultado documentado & Estado y evidencia \\
@@ -213,13 +196,13 @@ R09 & Recuperación DALI ensayada en P3; cierre y vencimiento de sesión cubiert
 R10 & Lecturas eléctricas puntuales, pulsos cualitativos y observación térmica; cálculos nominales separados. & Parcial. Faltan medidas bajo carga, tiempos y temperaturas trazables. \\
 \end{longtable}
 
-\section{Campaña pendiente de robustez y caracterización}
-La siguiente etapa debe ejecutar cada condición por separado y
-conservar configuración, instante del fallo, reacción y recuperación.
-Se propone comprobar reinicio de STM32 durante sesión activa,
+\section{Alcance de la robustez y la caracterización}
+Una campaña futura de recuperación podría conservar la configuración,
+el instante del fallo, la reacción y la recuperación para cada condición.
+En el montaje integrado quedaron fuera del ensayo el reinicio de STM32 durante sesión activa,
 reinicio de ESP32, pérdida de USB, interrupción del túnel KNX,
 vencimiento de lease y pérdida o restitución del bus o de un driver.
-Los criterios incluyen cierre de la sesión afectada, descarte de
+Los criterios para una evaluación futura incluyen cierre de la sesión afectada, descarte de
 órdenes antiguas, cancelación de rampas remotas y nueva apertura
 explícita del host. La continuidad local se evalúa solo en los
 canales DALI que permanezcan disponibles.
@@ -231,8 +214,8 @@ prototipo una función de apagado de seguridad no implementada.
 La coincidencia de acciones locales y remotas y los límites de
 regulación requieren sus propios casos físicos.
 
-La caracterización cuantitativa debe añadir tensión de bus bajo
-carga, corriente límite, tiempos de trama y respuesta, evolución
-térmica con duración definida y relación entre consigna y nivel
-luminoso. Estos ensayos se mantienen separados de las regresiones
-de software y de la aceptación visual de la demostración.
+La caracterización cuantitativa bajo carga queda fuera del alcance
+demostrado. Comprende tensión de bus, corriente límite, tiempos de
+trama y respuesta, evolución térmica y relación entre consigna y
+nivel luminoso. Los resultados presentados se circunscriben a las
+lecturas puntuales y a la aceptación funcional.

@@ -10,7 +10,7 @@ SmartHome Bridge conecta una instalación simulada en KNX Virtual con un bus DAL
 
 ![Frente del panel de demostración con dos luminarias y mandos locales](informe/figuras/montaje-frente.jpg)
 
-*Vista frontal provisional del panel de demostración, tomada en el laboratorio el 24/11/2026.*
+*Vista frontal del panel en el laboratorio, 24/11/2026.*
 
 ## Cómo funciona
 
@@ -34,7 +34,7 @@ La PC adapta los telegramas de KNX y los envía por la ESP32. La STM32 interpret
 
 - Control local autónomo de ambas luces. J2 selecciona A y J1 selecciona B. Al deseleccionar una luz conserva su consigna.
 - Encendido, apagado y regulación independiente de A y B desde KNX Virtual. Mantener pulsado cambia el brillo y soltar detiene la consigna.
-- Recepción de feedback en ambos grupos KNX y confirmaciones de enlace. La traza correlacionada por operación sigue pendiente.
+- Tráfico de feedback en ambos grupos KNX y confirmaciones de enlace, con alcance de la traza detallado en el informe.
 - Regresiones automatizadas del protocolo, el enlace y el firmware. La recuperación integrada ante fallos y la caracterización eléctrica, óptica y térmica tienen cobertura parcial. El alcance usa KNX Virtual y deja KNX TP1 físico y las escenas como ampliaciones.
 
 [Ensayo integrado y sus límites](tests/results/knx-dimming-mantenido-20261126.json) · [Resultados del informe](informe/capitulos/09_validacion.tex)

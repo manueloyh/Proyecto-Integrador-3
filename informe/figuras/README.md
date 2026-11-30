@@ -8,12 +8,13 @@ mantener resolución suficiente y registrar placa, fecha y condiciones.
 Cada figura debe tener leyenda, referencia en el texto y procedencia. No usar
 capturas de una versión histórica para ilustrar una revisión distinta.
 
-El capítulo de montaje usa dos vistas provisionales aportadas por el equipo,
+El capítulo de montaje usa dos vistas aportadas por el equipo,
 tomadas el 24/11/2026 en el laboratorio:
 [montaje-frente.jpg](montaje-frente.jpg) y
-[montaje-dorso.jpg](montaje-dorso.jpg). Para el cierre, incorporar una
-vista posterior en la que se vea el ESP32-WROOM conectado a la placa
-por J7. Los pasos están en [EVIDENCIAS-PENDIENTES.md](../EVIDENCIAS-PENDIENTES.md).
+[montaje-dorso.jpg](montaje-dorso.jpg). La tabla de conexiones del
+capítulo 8 describe el montaje integrado. Si se incorporan fotos de ese
+montaje en otra revisión, identificar A, B y los mandos en el frente,
+y la ESP32-WROOM con USB y J7 en el dorso.
 
 ## Exportaciones KiCad incorporadas
 

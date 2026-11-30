@@ -1,84 +1,39 @@
-# Evidencias y espacios por completar
+# Evidencias y alcance de la entrega
 
-## Para Manuel · cierre del informe del 30/11/2026
+Revisión documental **PI3-2026-11-30**, sobre `eb8dd3f`. Las rutas son
+relativas a la raíz del repositorio. La base técnica consultada fue
+`fedcac0`; el registro E07 conserva el SHA-256 del ELF cargado el 26/11.
 
-- **Primero, reemplazar las vistas provisionales de §8.1.** La foto del
-  frente debe mostrar las dos luminarias y los mandos. En la foto del
-  dorso deben verse los drivers, la placa y el **ESP32-WROOM**, con su
-  cable USB a la PC y el enlace a J7 identificables. Si una sola toma no
-  permite seguir J7, agregar una foto de detalle.
-- Los lugares reservados usan
-  [montaje-frente.jpg](figuras/montaje-frente.jpg) y
-  [montaje-dorso.jpg](figuras/montaje-dorso.jpg). Al sustituirlos,
-  actualizar la leyenda de la figura del [capítulo 8](capitulos/08_puesta_en_marcha.tex),
-  quitar la indicación de «provisionales» y recompilar.
-- **El proyecto ETS ya está adjunto y verificado.** Falta confirmar
-  la versión de KNX Virtual. Si se conserva evidencia de banco,
-  priorizar la traza correlacionada y la captura instrumental que
-  se indican abajo. Registrar los resultados con el alcance observado.
+## Evidencia incorporada
 
-## Estado de las evidencias
-
-Las rutas se indican desde la raíz del repositorio. El borrador 1 ya
-incluye extractos de los registros disponibles, una matriz de requisitos
-y un anexo de reproducción. Los ítems pendientes siguientes corresponden
-a material que falta, no a secciones vacías del documento.
-Para logs extensos, conservar el original en `tests/results/` y colocar
-en el informe un extracto breve con la ruta del original. Un bloque
-`verbatim` permite pegar las líneas del log como texto literal.
-
-| Estado | Espacio en el informe | Archivo y contenido para completar |
+| Estado | Punto | Registro y alcance |
 | --- | --- | --- |
-| [x] | Orden KNX hacia DALI | `informe/evidencias/knx-a-dali.tex` · Valores y dos tramas KVT reales del reporte158; aceptación visual identificada como evidencia distinta. |
-| [ ] | Estado DALI hacia KNX | `informe/evidencias/dali-a-knx.tex` incluye los contadores y niveles observados disponibles. Falta una secuencia correlacionada de consulta DALI, respuesta y publicación KNX por operación. |
-| [ ] | §9.5 Medición y pulsos DALI | La figura de TP7 del 12/11 ya está incorporada como evidencia cualitativa. Falta una captura diferencial del bus con condiciones de medida, o el registro original de los 18 V si se conserva. La observación térmica queda cualitativa. |
-| [ ] | Configuración física final (§8.1) | Confirmar alimentación de la STM32 y posición de JP7, corriente DIP por cada driver, referencia de los módulos LED y componentes montados que difieran de la BOM. |
-| [ ] | Fotos definitivas del montaje (§8.1) | [Frente provisional](figuras/montaje-frente.jpg) · [Dorso provisional](figuras/montaje-dorso.jpg). Falta que se vea la ESP32 y su conexión en el dorso. |
-| [x] | Export ETS6 (anexo A) | [KV v2.5 - demo.knxproj](evidencias/ets/KV%20v2.5%20-%20demo.knxproj). Verificados los seis grupos, sus tipos y sus asociaciones a D4. |
-| [ ] | Detalle del LED | Pendiente si se conserva una toma del LED fijado a su disipador. |
+| [x] | Configuración física de la defensa (§8.1) | [Confirmación del equipo](evidencias/configuracion-defensa.md). Cargador USB de la caja, JP7 cerrado y seis DIP en OFF en cada LCM-40DA, correspondientes a 350 mA nominales. La bitácora identifica los LED por familia Edison EPSX-HRBF. |
+| [x] | Panel (§8.1) | [Frente](figuras/montaje-frente.jpg) y [dorso](figuras/montaje-dorso.jpg) en el laboratorio, 24/11. La tabla de conexiones documenta el enlace ESP32–J7 usado en la defensa. |
+| [x] | Configuración de KNX Virtual y ETS6 (§7 y anexo A) | La [entrada 143 de la bitácora](../Software/python/KNXBridge/BITACORA.md) registra la instalación de KNX Virtual 2.6.1 el 25/11. El [export ETS](evidencias/ets/KV%20v2.5%20-%20demo.knxproj) acredita ETS6 build 8718 y el mapping de D4. |
+| [x] | Orden KNX hacia DALI (§9) | [Extracto de E07](evidencias/knx-a-dali.tex) y [registro del ensayo integrado](../tests/results/knx-dimming-mantenido-20261126.json). Encendido, apagado, regulación mantenida y STOP observados en A y B. Los 4 s refieren al recorrido de la consigna. |
+| [x] | Estado DALI hacia KNX (§9) | [Extracto de E07](evidencias/dali-a-knx.tex). Tráfico en ambos grupos de estado y confirmaciones de enlace. El registro es agregado por canal. |
+| [x] | Evidencia instrumental disponible (§9.5) | [Extracto](evidencias/mediciones-dali.tex) de 18 V con multímetro entre los bornes de J6 en el P3 del 12/11, con condiciones parciales. La captura TP7 del mismo día documenta actividad del TX lógico. La lectura informada en la defensa y la observación térmica se presentan con su alcance. |
+| [x] | Portada y anexo A | Integrantes y tutores cotejados con el anteproyecto. La fecha del 30/11 corresponde a esta revisión documental. El anexo distingue el estado de las evidencias y las revisiones del informe y del firmware. |
 
-- [ ] **Versión de KNX Virtual.** El export acredita ETS6, build 8718. El nombre del proyecto es KV v2.5 - demo. Falta identificar la versión del ejecutable KNX Virtual usado en el banco.
+## Límites consignados en el informe
 
-La aceptación funcional de ON/OFF y regulación mantenida/STOP de ambas
-luces ya consta en el ensayo 158; los espacios anteriores piden incorporar
-extractos trazables al informe. La campaña física de recuperación ante
-resets, desconexiones, lease y fallos DALI continúa pendiente. READY/ERROR
-ya está implementado: no debe figurar como contrato sin definir.
+- **R07.** La traza E07 acredita tráfico de estado y confirmaciones de
+  enlace. Queda sin correlacionar una operación completa de orden,
+  consulta DALI, respuesta y publicación KNX.
+- **R09 y R10.** La recuperación física integrada y la caracterización
+  eléctrica, térmica y óptica conservan cobertura parcial. La captura de
+  osciloscopio en TP7 y la lectura de multímetro en J6 corresponden al
+  banco previo.
+- **Configuración y gestión.** Se conserva la versión de instalación de
+  KNX Virtual. No se aportó captura de «Acerca de» de la defensa, nueva
+  evidencia instrumental ni devolución documentada de la contraparte.
 
-## Qué registrar en las próximas capturas
+## Mejora documental opcional
 
-1. **Detalle opcional del montaje.** Buscar una toma de J6/J7 o del LED
-   fijado al disipador si se quiere documentar el cableado o el montaje térmico.
-
-2. **Trazabilidad de una operación.** Guardar un registro breve con orden
-   generada desde KNX Virtual, datos del driver consultado y feedback,
-   usando marcas de tiempo, canal y valores que permitan correlacionarlos.
-   Una captura de ETS6 ayuda a respaldar el mapping y la versión del
-   proyecto. Si la misma interfaz está ocupada por el puente, usar la
-   traza de Python para el ensayo integrado y reservar ETS6 para su
-   propia captura de configuración.
-3. **Captura instrumental, si se dispone de ella.** Priorizar una forma de
-   onda con escala y punto de medida identificados. Adjuntar el registro
-   original de los 18 V si se conserva. Distinguir una captura en TP7 de
-   una medición diferencial del bus DALI.
-
-## Redacción y referencias pendientes
-
-- [x] **Arquitectura (cap. 4).** Actualizada sobre `fedcac0`: responsabilidades, diagrama, mapping y ADR; revisar con el equipo antes de entregar.
-- [x] **Firmware (cap. 6).** Desarrollados perfiles, tareas, temporización, operaciones DALI, prioridad local, sesión, diagnóstico y límites de validación.
-- [x] **Software de PC (cap. 7).** Desarrollados topología, dependencias fijadas, conversión de telegramas, sesión y uso. El export identifica la versión de ETS6; queda por verificar el ejecutable de KNX Virtual.
-- [x] **Montaje (cap. 8).** Redactados conexiones, entorno, programación, procedimiento y alcance instrumental. Incluye vistas frontal y posterior provisionales. Faltan la foto del dorso con la ESP32 y las condiciones cuantitativas.
-- [x] **Discusión (cap. 10).** Redactada con el alcance de la demostración, la precisión de regulación y la observación térmica.
-- [x] **Gestión y costos (cap. 11).** Redactado con el anteproyecto, el costo del lote de JLCPCB y las compras de materiales del montaje.
-- [x] **Apéndice A.** Incluye fuentes, BOM histórica identificada, índice E01–E08, hash del ELF cargado y guías. Incluye el export ETS. La revisión de BOM contra montaje y el cierre de evidencias se listan al final del anexo.
-- [ ] **Metadatos de entrega.** Revisar integrantes, tutoría y fecha.
-
-Para encontrar los avisos vigentes, ejecutar desde la raíz del repositorio:
-
-```powershell
-rg -n -F -e '\pendiente{' -e 'Foto pendiente' informe -g '*.tex' -g '!**/build/**'
-```
-
-Al completar un ítem, marcarlo acá y recompilar para revisar la página
-donde se incluyó. Las observaciones de cierre también figuran en el
-anexo A; no se sustituyen por imágenes o medidas ilustrativas.
+En otra revisión se puede sustituir la fotografía del panel por una
+toma en que se identifiquen A, B y sus mandos, y otra en que se vea la
+ESP32 con el USB hacia la PC y el enlace a J7. Acompañar un cambio de
+fotos con la actualización de la leyenda del capítulo 8 y del README.
+Los registros originales se conservan en `tests/results/` y en la
+bitácora fuente.
