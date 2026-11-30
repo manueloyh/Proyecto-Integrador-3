@@ -1,0 +1,55 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+  font=\small,
+  node distance=1cm,
+  block/.style={draw=azulInforme, rounded corners=2pt, align=center,
+    inner sep=5pt, text width=#1},
+  task/.style={block=#1, fill=azulInforme!7},
+  endpoint/.style={block=#1, fill=black!3},
+  flow/.style={draw=azulInforme, line width=0.7pt, -{Latex[length=2.3mm]}},
+  feedback/.style={flow, dashed},
+  note/.style={font=\footnotesize, align=center, inner sep=2pt}
+]
+\node[endpoint=50mm] (controls) at (-3.25,0) {Selectores J1/J2 y potenciómetro J3};
+\node[endpoint=50mm] (remote) at (3.25,0) {KNX Virtual vía ESP32 y J7/PA3};
+\node[task=50mm] (inputs) at (-3.25,-1.65) {
+  \textbf{Task\_Inputs}\\Antirrebote y filtrado ADC
+};
+\node[task=50mm] (knx) at (3.25,-1.65) {
+  \textbf{Task\_KNX}\\Sesión, validación KVT\\y mapeo KNX
+};
+\node[task=91mm] (gateway) at (0,-4.15) {
+  \textbf{Task\_Gateway}\\
+  Arbitra cada luz y actualiza su consigna\\
+  En edición local aplica el potenciómetro.\\
+  Fuera de edición admite órdenes KNX válidas.
+};
+\node[task=91mm] (dali) at (0,-7.05) {
+  \textbf{Task\_DALI}\\Envía órdenes y consulta el estado del driver
+};
+\node[endpoint=91mm] (drivers) at (0,-9.10) {
+  Drivers LCM-40DA en J6 (A en 0 y B en 1)
+};
+
+\draw[flow] (controls.south) -- (inputs.north);
+\draw[flow] ([xshift=-5mm]remote.south) -- ([xshift=-5mm]knx.north);
+\draw[feedback] ([xshift=5mm]knx.north) -- ([xshift=5mm]remote.south);
+
+\draw[flow] (inputs.south) -- (gateway.north -| inputs.south)
+  node[midway,note,right] {Última edición};
+\draw[flow] (knx.south) -- (gateway.north -| knx.south)
+  node[midway,note,left] {Eventos KNX};
+
+\draw[flow] ([xshift=-16mm]gateway.south) -- ([xshift=-16mm]dali.north)
+  node[midway,note,left] {Consigna o consulta};
+\draw[feedback] ([xshift=16mm]dali.north) -- ([xshift=16mm]gateway.south)
+  node[midway,note,right] {Resultado DALI};
+\draw[feedback] (gateway.east) -- (6.45,-4.15) --
+  node[pos=.45,note,left,xshift=-1mm] {Estado\\ON/OFF}
+  (6.45,-1.65) -- (knx.east);
+
+\draw[flow] ([xshift=-16mm]dali.south) -- ([xshift=-16mm]drivers.north)
+  node[midway,note,left] {Tramas DALI};
+\draw[feedback] ([xshift=16mm]drivers.north) -- ([xshift=16mm]dali.south)
+  node[midway,note,right] {Respuestas};
+\end{tikzpicture}

@@ -1,36 +1,45 @@
 % !TeX root = ../main.tex
 \chapter{Discusión y limitaciones}
 \label{cap:discusion}
-\section{Interpretación de los resultados}
-El paso de uno a dos drivers permitió comprobar que el direccionamiento
-individual se mantenía en un bus compartido. Los ensayos de banco
-también dieron una referencia para distinguir problemas de
-direccionamiento DALI de problemas en el enlace con
-KNX~\cite{pruebas_p3_nov11,banco_dali_dos}.
 
-Los mandos locales conservan su utilidad cuando el PC está desconectado.
-En ese modo, la placa puede accionar y regular los canales desde el
-montaje sin depender del transporte de órdenes por
-KNX~\cite{cierre_banco_nov19}.
+\section{Qué permitió integrar el sistema}
+Los ensayos con uno y dos drivers permitieron verificar el bus y el
+direccionamiento antes de incorporar KNX. Con los mandos locales
+validamos el recorrido hasta la luz con la PC desconectada
+~\cite{pruebas_p3_nov11,banco_dali_dos,cierre_banco_nov19}.
 
-\section{Limitaciones y alternativas de mejora}
-Con el potenciómetro se observó una variación progresiva de la luz.
-Las diferencias puntuales entre los niveles solicitados y leídos
-impiden inferir la precisión a lo largo de todo el rango. Para
-caracterizarla, conviene comparar la consigna con el nivel devuelto
-una vez estabilizada la transición.
+Leer las cuatro pilas en cada iteración de DALI demoraba la atención
+de PA3. Tras mover ese diagnóstico a Idle obtuvimos 24 intercambios
+correctos. En 20 medidas desde la PC, la ida y vuelta del diagnóstico
+tomó de 82 a 101\,ms, dentro de la espera de 250\,ms de la ESP32
+~\cite{firmware_validacion_pa3}.
 
-Los 18~V corresponden a la tensión media medida entre
-\texttt{DALI\_A} y \texttt{DALI\_B}. El intervalo calculado de
-17,37 a 19,87~V del capítulo~\ref{cap:electronica} corresponde a
-la salida del regulador entre \texttt{DALI\_A} y \texttt{GND\_DALI}.
-La estimación de la tensión entre bornes debe incluir la caída en
-la rama de retorno por Q3 y R14. La verificación de los márgenes
-eléctricos y térmicos requiere capturas con escala,
-mediciones de la limitación de corriente bajo carga controlada y
-temperaturas registradas con la carga y la duración del ensayo.
+La primera versión procesaba el paso de D4 como un incremento
+finito de 6,25\,\%. La consigna dejaba de cambiar tras unos
+250\,ms aunque el botón siguiera pulsado. Con el modo mantenido,
+un paso inicia el desplazamiento de la consigna hacia el extremo
+y \emph{Break} lo detiene al soltar el botón. La prueba visual
+confirmó ese comportamiento en ambas luces. Los cuatro segundos
+indican el recorrido lógico completo de la consigna. El driver
+aplica su propio tiempo de transición~\cite{firmware_dimming,firmware_validacion_knx}.
 
-La traza integrada acredita tráfico KNX de ida y vuelta. Para
-determinar si un indicador refleja una operación concreta, hace
-falta correlacionar la respuesta del driver con el telegrama que
-la publica, como se especifica en el anexo~\ref{sec:cierre_documental}.
+\section{Límites de la demostración}
+Las lecturas de 159 y 176 para consignas de 160 y 180 son
+puntuales. Para evaluar precisión se necesitan más puntos, con
+cada transición estabilizada. El firmware traduce la posición del
+mando a códigos DALI. Para relacionarlos con la luz emitida se
+puede medir iluminancia en un punto fijo
+~\cite{cierre_banco,firmware_principal,beckhoff_dali_curva}.
+
+Los aproximadamente 18\,V informados se refieren al par DALI.
+El intervalo calculado de 17,37 a 19,87\,V del
+capítulo~\ref{cap:electronica} corresponde a la salida del regulador
+referida a \texttt{GND\_DALI}. Para contrastar ambos valores se
+necesita medir la caída en el retorno y declarar la carga del bus.
+La tabla~\ref{tab:alcance_caracterizacion} identifica las medidas
+que faltan para evaluar márgenes eléctricos y térmicos.
+
+Para medir cuándo un indicador refleja una orden concreta, falta
+correlacionar esa orden con la respuesta del driver y su telegrama
+de retorno. La matriz del capítulo~\ref{cap:validacion} registra
+también el alcance de las pruebas de arbitraje y recuperación.

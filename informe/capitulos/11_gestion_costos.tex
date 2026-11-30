@@ -9,18 +9,37 @@ simulación KNX, la integración y la validación a Agustina Crosa. El
 equipo compartió las tareas de revisión y
 documentación~\cite{anteproyecto_shb}.
 
-Tras recibir las placas, pasamos de verificar el direccionamiento y
-la recuperación con un driver a ensayar dos equipos y el mando local.
-Las pruebas separadas del bus DALI y de KNX Virtual sirvieron de
-referencia para la demostración integrada con el ESP32-WROOM
-~\cite{pruebas_p3_nov11,banco_dali_dos,cierre_banco_nov19,ensayos_knx_nov}.
+La bitácora compara las fechas previstas con la primera evidencia
+conservada de cada resultado. La tabla~\ref{tab:hitos_desarrollo}
+resume tres hitos. Durante la integración incorporamos un
+ESP32-WROOM como puente USB--UART y reutilizamos J7/PA3 como enlace
+bidireccional de un hilo, lo que permitió conservar la placa.
+
+\begin{table}[htbp]
+\centering
+\caption{Hitos del plan y primera evidencia de los resultados indicados.}
+\label{tab:hitos_desarrollo}
+\begin{tabularx}{\linewidth}{@{}p{0.20\linewidth}YY@{}}
+\toprule
+Etapa & Inicio previsto & Resultado registrado \\
+\midrule
+KNX simulado & 05/10. Simulador y enlace serie. &
+  05/11. Recepción y retorno en KNX Virtual, en banco del PC. \\
+Firmware DALI & 02/11. Ajuste en hardware. &
+  11/11. Direccionamiento y retención con un driver. El 16/11 respondieron ambos. \\
+Integración & 09/11. Inicio de integración. &
+  26/11. Control independiente de las dos luces desde KNX Virtual. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\cite{expediente_shb,pruebas_p3_nov11,banco_dali_dos,ensayos_knx_nov,firmware_validacion_knx}
 
 \section{Materiales y costos}
 En el lote de cinco placas de JLCPCB (tabla~\ref{tab:costo_placas}),
 cada placa ensamblada costó USD~19,56 antes del envío y USD~27,09 con
 envío. Estos costos excluyen el módulo STM32 y la fuente externa de
-24~V~\cite{factura_jlcpcb_shb}. Para una revisión con ambos integrados,
-estimamos USD~25 por placa sin envío.
+24~V~\cite{factura_jlcpcb_shb}. Para una revisión con ambos integrados se planteó una estimación
+preliminar de USD~25 por placa sin envío, pendiente de cotizar.
 
 \begin{table}[!htbp]
 \centering
@@ -40,14 +59,13 @@ Componentes prepagados & $-3{,}70$ \\
 \end{tabularx}
 \end{table}
 
-\clearpage
 \subsection{Materiales del montaje}
 La tabla~\ref{tab:costo_montaje} reúne las compras adicionales al
-pedido de placas que figuran en la planilla. Los subtotales se
-expresan por moneda. La planilla registra una unidad de LED y una
-de driver. La demostración usó dos conjuntos, por lo que el
-subtotal representa las compras documentadas y no el costo
-completo de reproducir el montaje. \cite{planilla_compras_shb}
+pedido de placas que figuran en la planilla~\cite{planilla_compras_shb}.
+El total equivalente en pesos uruguayos usa la conversión consultada
+el 29/11/2026 para las compras en dólares. La planilla registra una
+unidad de LED y una de driver. La demostración usó dos conjuntos, de
+modo que el total abarca únicamente las compras documentadas.
 
 \begin{table}[htbp]
 \centering
@@ -65,8 +83,10 @@ Placa de MDF & Plakards (Mercado Libre) & 1 & UYU 990 & UYU 990 \\
 Conector de cinco entradas WG5030 & Fivisa & 5 & USD 1,54 & USD 7,70 \\
 Caja estanca & NAF MF Shop (Mercado Libre) & 1 & UYU 231 & UYU 231 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Subtotal USD (11,00 + 30,00 + 7,70)}} & \textbf{USD 48,70} \\
-\multicolumn{4}{@{}l}{\textbf{Subtotal en UYU}} & \textbf{UYU 1\,523} \\
+\multicolumn{4}{@{}l}{\textbf{Subtotal de compras en USD}} & \textbf{USD 48,70} \\
+\multicolumn{4}{@{}l}{\textbf{Subtotal de compras en UYU}} & \textbf{UYU 1\,523,00} \\
+\multicolumn{4}{@{}l}{Equivalente en UYU del subtotal en USD} & UYU 1\,988,53 \\
+\multicolumn{4}{@{}l}{\textbf{Total equivalente en UYU}} & \textbf{UYU 3\,511,53} \\
 \bottomrule
 \end{tabularx}
 \end{table}

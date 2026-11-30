@@ -16,20 +16,20 @@ en el banco del 26 de noviembre de 2026.
 \cite{adr_fw,firmware_principal,firmware_validacion_knx}
 
 La interpretación de la aplicación reside en la STM32 para conservar
-el control local sin PC y un único estado por luminaria. El adaptador
+el control local sin PC y mantener un único responsable del estado de cada luminaria. El adaptador
 del PC valida y convierte representaciones KNX, pero no decide qué
 driver accionar ni calcula el brillo. La ESP32 tampoco interpreta
 direcciones KNX, niveles DALI o estados READY.
 
 \section{Interfaces y flujo de información}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   bloque/.style={draw=azulInforme,fill=azulInforme!4,rounded corners=2pt,
     text width=12cm,align=center,inner sep=7pt},
   enlace/.style={<->,>=Latex,thick},
-  node distance=17mm]
+  node distance=11mm]
 \node[bloque] (pc) {\textbf{PC: KNX Virtual y adaptador Python}\\
   ETS6 configura D4; KNXBridge accede al túnel KNXnet/IP};
 \node[bloque,below=of pc] (esp) {\textbf{ESP32-WROOM / MicroPython}\\

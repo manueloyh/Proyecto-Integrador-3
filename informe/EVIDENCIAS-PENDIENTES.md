@@ -31,7 +31,8 @@ en el informe un extracto breve con la ruta del original. Un bloque
 | --- | --- | --- |
 | [x] | Orden KNX hacia DALI | `informe/evidencias/knx-a-dali.tex` · Valores y dos tramas KVT reales del reporte158; aceptación visual identificada como evidencia distinta. |
 | [ ] | Estado DALI hacia KNX | `informe/evidencias/dali-a-knx.tex` incluye los contadores y niveles observados disponibles. Falta una secuencia correlacionada de consulta DALI, respuesta y publicación KNX por operación. |
-| [ ] | §9.5 Medición y pulsos DALI | `informe/evidencias/mediciones-dali.tex` · Adjuntar lo que se conservó de la lectura media de 18 V entre DALI_A y DALI_B y de los pulsos Manchester. Indicar instrumento, escala o carga cuando consten. La observación térmica queda cualitativa. |
+| [ ] | §9.5 Medición y pulsos DALI | La figura de TP7 del 12/11 ya está incorporada como evidencia cualitativa. Falta una captura diferencial del bus con condiciones de medida, o el registro original de los 18 V si se conserva. La observación térmica queda cualitativa. |
+| [ ] | Configuración física final (§8.1) | Confirmar alimentación de la STM32 y posición de JP7, corriente DIP por cada driver, referencia de los módulos LED y componentes montados que difieran de la BOM. |
 | [ ] | Fotos definitivas del montaje (§8.1) | [Frente provisional](figuras/montaje-frente.jpg) · [Dorso provisional](figuras/montaje-dorso.jpg). Falta que se vea la ESP32 y su conexión en el dorso. |
 | [x] | Export ETS6 (anexo A) | [KV v2.5 - demo.knxproj](evidencias/ets/KV%20v2.5%20-%20demo.knxproj). Verificados los seis grupos, sus tipos y sus asociaciones a D4. |
 | [ ] | Detalle del LED | Pendiente si se conserva una toma del LED fijado a su disipador. |

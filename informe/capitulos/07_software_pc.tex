@@ -84,13 +84,21 @@ CRC16 & 2 & Protege desde la versión hasta el payload. Usa polinomio \texttt{10
 \end{description}
 \cite{firmware_transporte}
 
-Por ejemplo, para un ON de D4 a \texttt{0/0/2}, el contenido de
-RX\_IND es el telegrama TP con la escritura de valor 1. La STM32
-usa el destino para seleccionar A y calcular su consigna. Al
-verificar el nivel consultado al driver, genera un TX\_REQ hacia
-\texttt{0/0/3}. TX\_CON confirma el envío de ese telegrama por KNX.
-La evidencia sobre el nivel proviene de la consulta DALI. El
-capítulo~\ref{cap:validacion} muestra los extractos del ensayo.
+La trama de encendido de A del ensayo E07 permite seguir esta
+conversión. El campo \texttt{TYPE=01} indica RX\_IND, \texttt{SEQ=02}
+identifica la trama y \texttt{09 00} anuncia nueve bytes de telegrama TP.
+En ese telegrama, \texttt{10 01} identifica a D4, \texttt{00 02} lleva
+el grupo \texttt{0/0/2} y \texttt{00 81} contiene la escritura con
+valor 1. La trama íntegra está en el
+capítulo~\ref{cap:validacion}~\cite{firmware_validacion_knx}.
+
+A partir del grupo y del valor, el firmware selecciona el driver 0 y
+calcula la consigna de encendido. El ejecutor DALI consulta el nivel
+del driver tras la actuación. Cuando hay una observación vigente,
+la STM32 prepara un TX\_REQ con el estado ON/OFF para \texttt{0/0/3}.
+TX\_CON indica el resultado del envío KNX. El ensayo registra ambos
+sentidos de comunicación. La correlación temporal completa de una
+operación sigue pendiente.
 
 \section{Implementación del puente Python y conexión UART}
 \label{sec:puente_uart_pc}
@@ -147,30 +155,6 @@ intercambios válidos. Volver a ejecutar el puente crea otra época.
 Las órdenes antiguas se descartan y el transporte carece de
 autenticación y cifrado. \cite{firmware_transporte}
 
-\section{Uso y ampliación}
-
-Con el montaje previamente preparado y el puerto serie libre,
-desde la raíz del repositorio se ejecuta:
-
-\begingroup\small
-\begin{verbatim}
-.\Software\python\KNXBridge\.venv\Scripts\python.exe -B -u `
-  .\Software\python\knx_serial_bridge.py --port COM6
-\end{verbatim}
-\endgroup
-
-El acento grave indica continuación de línea en PowerShell.
-COM6 se sustituye por el puerto que enumere la PC. La guía de puesta
-en marcha contiene la preparación del entorno y el procedimiento de
-conexión. No se debe abrir otro monitor serie sobre ese mismo puerto.
-La opción \texttt{--trace-file} conserva una traza JSONL de los
-KVT enviados y recibidos; \texttt{--seconds} acota la duración del
-ensayo. Para operación normal se espera READY y se prueban ambos
-canales con los selectores locales liberados.
-\cite{firmware_operacion}
-
-Las direcciones de grupo, prioridades de control y generación de
-rampas se amplían en la STM32. Python y la ESP32 conservan su función
-de transporte. Por ahora solo están configuradas las direcciones de
-estado ON/OFF de cada luz; no se presentan como implementados nuevos
-objetos de brillo absoluto, fallos, validez o escenas.
+La guía de puesta en marcha reúne los comandos de operación,
+identificación de puerto y captura de tramas. El capítulo~\ref{cap:montaje}
+describe la secuencia seguida en el banco~\cite{firmware_operacion}.

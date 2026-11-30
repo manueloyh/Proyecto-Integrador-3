@@ -41,9 +41,8 @@ a través del limitador y no coincide con \texttt{GND\_DALI}.
 Unir estas redes modificaría el circuito y evitaría la limitación
 descripta en la sección~\ref{sec:limitador}.
 
-Esta descripción corresponde al diseño. La alimentación efectivamente
-utilizada en banco, la posición de JP7 y la coordinación con el
-programador se documentarán en el capítulo~\ref{cap:montaje}.
+Esta descripción corresponde al diseño. El capítulo~\ref{cap:montaje} reúne las opciones de alimentación
+del módulo y la conexión con el programador.
 La presencia de componentes de aislamiento tampoco constituye, por sí
 sola, una evaluación de seguridad eléctrica del montaje completo.
 
@@ -252,9 +251,9 @@ ESP32-WROOM y el enlace opera a 38.400\,bit/s, 8N1.
 Función & Pin STM32 & Conexión o recurso \\
 \midrule
 Entrada local 1/2/3 & PA0 / PA1 / PA4 & J1 / J2 / J3 \\
-DALI TX & PA8 & U3; recurso TIM1 CH1 \\
+DALI TX & PA8 & U3. TIM1 Update dispara DMA1 canal 5 para escribir en \texttt{GPIOA\_BSRR}. \\
 DALI RX & PB10 & U4; recurso TIM2 CH3 remapeado \\
-Entrada serie en la placa & PA3 & J7.2, USART2 RX \\
+Enlace serie de un hilo & PA3 & J7.2. USART2 RX y TX por TIM3/DMA en Gateway\_Debug. \\
 Depuración SWD & PA13 / PA14 & Acceso desde el módulo \\
 \bottomrule
 \end{tabularx}
@@ -288,9 +287,9 @@ La figura~\ref{fig:pcb_3d} muestra una representación del diseño con los
 modelos 3D disponibles. Sirve para ubicar el módulo, los conectores y las
 áreas del circuito; no documenta el estado de montaje de una placa física.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.87\linewidth]{kicad/pcb-3d.png}
+\includegraphics[width=0.78\linewidth,height=0.32\textheight,keepaspectratio]{kicad/pcb-3d.png}
 \caption[Vista superior del modelo 3D de SHBRIDGE1.0]{Vista superior
 del modelo 3D de SHBRIDGE1.0 generada en KiCad 10.0.6.
 Para U1 se muestra un módulo Bluepill con zócalos y pines SWD verticales.
@@ -360,9 +359,10 @@ La evaluación del aislamiento del conjunto también depende de las
 fuentes, el montaje y las condiciones de uso.
 
 \subsection{Componentes y montaje documentado}
-En el banco se registró un módulo Bluepill colocado en la placa portadora,
-la alimentación lógica por el depurador con J5 sin cable y JP7 abierto,
-la entrada de 24 V por J4 y el bus DALI por J6. Los ensayos del 16 y 17 de
+En una etapa de banco anterior a la demostración integrada se registró
+un módulo Bluepill en la placa portadora, alimentado por el depurador
+con J5 sin cable y JP7 abierto. Se usaron J4 para la entrada de 24 V
+y J6 para el bus DALI. Los ensayos del 16 y 17 de
 noviembre registran dos drivers en el mismo bus, A en dirección 0 y B en
 dirección 1, y el control con los switches conectados a J1 y J2.
 El expediente identifica los drivers del banco como Mean Well LCM-40DA.
@@ -464,20 +464,16 @@ corriente y de la tensión mínima para que U5 regule. La verificación
 de niveles del bus y de PB10 pertenece al
 capítulo~\ref{cap:validacion}.
 
-\begin{figure}[!htbp]
+\begin{figure}[!p]
 \centering
-\includegraphics[height=0.50\textheight]{kicad/pcb-superior.pdf}
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{kicad/pcb-superior.pdf}
 \caption[PCB visto desde la cara superior]{PCB visto desde la cara
-superior: F.Cu, F.Silkscreen y Edge.Cuts. Exportación vectorial con cobre
-en gris y serigrafía en negro de la revisión de trabajo SHBRIDGE1.0.}
+superior. Capas F.Cu, F.Silkscreen y Edge.Cuts de SHBRIDGE1.0.}
 \label{fig:pcb_superior}
-\end{figure}
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[height=0.50\textheight]{kicad/pcb-inferior.pdf}
+\medskip
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{kicad/pcb-inferior.pdf}
 \caption[PCB visto desde la cara inferior]{PCB visto desde la cara
-inferior: B.Cu, B.Silkscreen y Edge.Cuts. La exportación se refleja
-horizontalmente para representar la observación desde ese lado.}
+inferior. Capas B.Cu, B.Silkscreen y Edge.Cuts reflejadas horizontalmente.}
 \label{fig:pcb_inferior}
 \end{figure}

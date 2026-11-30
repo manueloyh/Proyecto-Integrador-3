@@ -13,12 +13,11 @@ corresponden al montaje y a las condiciones registradas en cada ensayo.
 \section{Desarrollo incremental y perfiles de CubeIDE}
 \label{sec:perfiles_firmware}
 
-Los tres perfiles son configuraciones de compilación del mismo proyecto
-STM32CubeIDE. Cada uno selecciona las fuentes y el punto de entrada que
-corresponden a su etapa, y genera su propio archivo ELF para programar o
-depurar. Para pasar de un perfil a otro se selecciona la configuración,
-se compila y se carga su ELF. Así pudimos probar primero cada parte por
-separado y conservar herramientas para reproducir fallos al integrarlas.
+El proyecto de STM32CubeIDE tiene tres configuraciones de compilación.
+Cada perfil selecciona las fuentes y el punto de entrada de su etapa y
+genera un archivo ELF para carga y depuración. Cambiar de perfil exige
+compilar y cargar el ELF correspondiente. Así pudimos probar cada parte
+por separado y reproducir fallos de integración.
 
 \begin{description}
 \item[\texttt{P3\_Debug}.] Empezamos por el bus DALI mediante comandos
@@ -63,7 +62,15 @@ La STM32 conserva el estado de cada luminaria y aplica la política de
 control local o remoto. El capítulo~\ref{cap:arquitectura} muestra
 cómo se distribuyen las responsabilidades entre la PC, la ESP32 y la
 STM32. Dentro de esta última, una tarea mantiene las consignas y otra
-tiene acceso exclusivo al bus DALI.
+tiene acceso exclusivo al bus DALI. La figura~\ref{fig:flujo_firmware}
+muestra el recorrido de una orden y el retorno del estado ON/OFF.
+
+\begin{figure}[!htbp]
+\centering
+\input{figuras/flujo-firmware}
+\caption{Flujo de control y retorno de estado en Gateway\_Debug.~\cite{firmware_principal}}
+\label{fig:flujo_firmware}
+\end{figure}
 
 El equipo ya había utilizado FreeRTOS en el obligatorio de Sistemas
 Embebidos. Esa experiencia nos dio una base para diseñar y depurar
@@ -119,7 +126,7 @@ definidos explícitamente, sin serializar directamente esas estructuras C.
 
 El gateway conserva el reloj de 8\,MHz y la temporización probada en P3, con HSE directo y sin PLL. DALI requiere semibits nominales de aproximadamente 417\,$\mu$s. El tick de FreeRTOS, de 1\,ms, es demasiado grueso para generarlos y además las tareas pueden ser interrumpidas. Se eligió TIM1 Update y DMA1 canal 5 para transmitir por PA8, activo bajo y con reposo alto. Para recibir por PB10 se usa captura de flancos con TIM2 CH3, normalizando la inversión de la entrada. TIM2 CH4 programa el armado de la captura al finalizar la transmisión sin esperar a que vuelva a ejecutarse la tarea DALI. Se reutilizó la captura de un solo canal del banco, adecuada al pin de recepción de la placa. Esto reserva temporizadores y DMA, a cambio de desacoplar los tiempos de bit de la planificación de tareas. \cite{st_rm0008,firmware_banco,firmware_principal}
 
-Cada driver se inicializa por separado. Se solicita OFF, se comprueba el nivel observado y se consultan los límites y el estado antes de habilitar ese canal. La consigna, el nivel enviado y el nivel leído son estados distintos. Por ejemplo, enviar una trama de nivel indica que el firmware realizó la transmisión. Una consulta posterior permite verificar que el driver reporta el nivel esperado, considerando el fade. Las revisiones por canal evitan que una consulta anterior confirme una consigna más nueva. Con un fallo se invalida la observación del canal afectado y se reintenta su inicialización. La respuesta del driver es la evidencia disponible para el feedback KNX. La verificación del flujo luminoso requeriría una medición adicional. \cite{firmware_principal}
+Cada driver se inicializa por separado. Se solicita OFF, se comprueba el nivel observado y se consultan los límites y el estado antes de habilitar ese canal. La consigna, el nivel enviado y el nivel leído son estados distintos. Por ejemplo, enviar una trama de nivel indica que el firmware realizó la transmisión. Una consulta posterior permite verificar que el driver reporta el nivel esperado, considerando el fade. Las revisiones por canal evitan que una consulta anterior confirme una consigna más nueva. Con un fallo se invalida la observación del canal afectado y se reintenta su inicialización. La respuesta del driver es la evidencia disponible para el feedback KNX. La verificación del efecto luminoso requeriría una medición adicional. \cite{firmware_principal}
 
 El fade corto del driver (código 1) suaviza los saltos cuando el ADC produce consignas discretas. Se eligió después de que el ajuste rápido se percibiera escalonado y un fade más largo hiciera visible la subida al encender. El fade corto es un compromiso entre respuesta y continuidad visual. Se comprueba el valor almacenado antes de escribirlo, para evitar escrituras repetidas en la memoria del driver. La aceptación fue visual. \cite{firmware_principal}
 

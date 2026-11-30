@@ -60,7 +60,7 @@ calibrado entre 30 y 2000 cuentas~\cite{cierre_banco_nov19}.
 El montaje integral del 26 de noviembre usa una asignación posterior:
 J1 selecciona B, dirección 1, y J2 selecciona A, dirección 0. Al
 seleccionar una luz, adopta el potenciómetro; al deseleccionarla,
-retiene la consigna. El usuario confirmó el control local autónomo
+retiene la consigna. En banco se confirmó el control local autónomo
 de ambas y luego aceptó el sentido horario de aumento de brillo.
 Esta asignación es la documentada en los capítulos 4 y 6; no se
 extrapola el funcionamiento de los primeros ensayos ON/OFF de switches.
@@ -74,15 +74,27 @@ determinar~\cite{cierre_banco,cierre_banco_nov19}.
 \label{sec:mediciones_banco}
 En el primer banco se registraron 3,3~V entre TP5 y TP6, en la
 alimentación lógica. Una captura posterior mostró actividad de
-transmisión en TP7, con retorno al nivel alto de reposo. La captura
-aporta evidencia cualitativa porque quedaron sin confirmar las
-condiciones de medida necesarias para cuantificar amplitudes y
-tiempos~\cite{pruebas_p3_nov11,captura_tp7}.
+transmisión en TP7, con retorno al nivel alto de reposo. La figura~\ref{fig:captura_tp7_historica} documenta esa actividad
+lógica. La referencia efectiva y la atenuación quedaron sin confirmar.
+El registro también indica que el tomacorriente carecía de tierra de
+protección. Este ensayo se conserva como observación histórica de TX.
+La caracterización del bus queda pendiente~\cite{pruebas_p3_nov11,captura_tp7}.
 
-En la demostración final medimos una tensión media de aproximadamente
-18~V entre los terminales \texttt{DALI\_A} y \texttt{DALI\_B}.
-En la interfaz con optoemuladores observamos pulsos con la forma
-esperada para la codificación Manchester.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[height=48mm,keepaspectratio]{../tests/results/p3-scope-20261112/tp7-ch1-01.jpeg}
+\caption{Actividad lógica de transmisión en TP7/PA8 durante el banco P3
+del 12 de noviembre. Tektronix TBS1042, CH1. La pantalla muestra
+1,00\,V/div y 2,50\,ms/div. La captura se conserva como evidencia
+cualitativa~\cite{captura_tp7}.}
+\label{fig:captura_tp7_historica}
+\end{figure}
+
+Para la demostración final se informó una lectura de aproximadamente
+18~V entre \texttt{DALI\_A} y \texttt{DALI\_B}, junto con una
+observación de pulsos de forma compatible con Manchester. La
+tabla~\ref{tab:alcance_caracterizacion} relaciona esos datos con el
+dimensionamiento y las medidas pendientes.
 Durante el funcionamiento la placa no mostró calentamiento evidente.
 Los LED se calentaron levemente y las placas de disipación permitieron
 mantener el montaje en funcionamiento durante la demostración. La
@@ -96,6 +108,28 @@ evaluación térmica fue cualitativa.
   observación informada de la demostración y no como caracterización
   eléctrica completa.%
 }
+
+\begin{table}[htbp]
+\centering
+\caption{Alcance de la caracterización eléctrica, térmica y óptica.}
+\label{tab:alcance_caracterizacion}
+\begin{tabularx}{\linewidth}{@{}p{0.23\linewidth}YY@{}}
+\toprule
+Magnitud & Dato disponible & Medida necesaria \\
+\midrule
+Alimentación lógica & Lectura de 3,3\,V entre TP5 y TP6 en el banco P3. &
+  Repetir bajo la carga del montaje final. \\
+Tensión del bus & Aproximadamente 18\,V informados entre bornes. &
+  Registrar tensión diferencial, carga, reposo y señalización. \\
+Corriente límite & Aproximadamente 167\,mA según el modelo nominal. &
+  Medir con carga controlada y contrastar con el diseño. \\
+Temporización & Semibit nominal de 416,7\,$\mu$s. Actividad TX en TP7. &
+  Capturar niveles y tiempos de trama y respuesta en condiciones conocidas. \\
+Temperatura e iluminancia & Observación cualitativa en la demostración. &
+  Registrar temperatura ambiente y bajo carga. Medir iluminancia con geometría fija. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Demostración integrada KNX--DALI}
 \label{sec:ensayo_integrado}
@@ -111,10 +145,10 @@ la STM32. El tramo entre ambos microcontroladores usó una UART
 \emph{half-duplex}. El cierre fue funcional e incluyó el recorrido
 de las órdenes hacia los drivers y el retorno de estados hacia KNX.
 
-El registro del 26 de noviembre distingue dos aceptaciones: switching
-independiente en A y B, y luego regulación mantenida hacia arriba y
-hacia abajo con parada al soltar. La segunda se obtuvo con el perfil
-explícito del ADR 0008, sin cambiar el paso de 16 de D4. La imagen
+El 26 de noviembre observamos encendido y apagado independientes en
+A y B, y luego regulación mantenida en ambos sentidos con parada al
+soltar. La segunda prueba usó el perfil del ADR 0008. D4 conservó su
+configuración de 16 pasos. La imagen
 Gateway\_Debug fue compilada con cero errores y cero advertencias,
 programada y verificada. \cite{firmware_validacion_knx,firmware_dimming}
 
@@ -123,8 +157,6 @@ La lectura SWD en vivo de ese ensayo mostró \texttt{ready\_mask=3},
 886 tramas PA3 recibidas y transmitidas, sin errores de RX, TX o formato
 en esa muestra. Al tratarse de una lectura no atómica, estos contadores
 no se presentan como una captura simultánea ni como medición óptica.
-La instantánea de la traza contenía feedback en 0/0/3 y 0/0/8 y
-373 confirmaciones TX\_CON positivas.
 
 Se conserva la advertencia del ensayo anterior: una transmisión quedó
 sin confirmar al cierre, junto con una confirmación ignorada y dos
@@ -169,16 +201,16 @@ ID & Resultado documentado & Estado y evidencia \\
 \endhead
 \bottomrule
 \endfoot
-R01 & PCB fabricado; la fuente y la interfaz de la placa permiten comunicar con los drivers del banco. & Funcional. Esquemas, E01 y E02; caracterización en R11. \\
-R02 & A=0 y B=1 responden con ambos conectados; diez consultas por dirección y switching independiente posterior. & Funcional. E02, E06 y E07. \\
+R01 & PCB fabricado; la fuente y la interfaz de la placa permiten comunicar con los drivers del banco. & Funcional. Esquemas, E01 y E02; caracterización en R10. \\
+R02 & A=0 y B=1 responden con ambos conectados; diez consultas por dirección y conmutación independiente posterior. & Funcional. E02, E06 y E07. \\
 R03 & Control local autónomo aceptado en ambos; sentido horario confirmado; calibración y retención cubiertas por software. & Funcional. E03, E04 y E08; ampliar ensayos de extremos. \\
 R04 & La prioridad local por canal y las órdenes al canal restante pasan en los cuerpos reales de tareas con dobles. & Software verificado, campaña física mixta pendiente. E08. \\
-R05 & El usuario confirma ON/OFF independiente desde KNX Virtual en A y B. & Funcional. E06 y E07. \\
-R06 & El usuario confirma regulación al mantener y parada al soltar en ambas; el recorrido lógico es 4\,s. & Funcional para el perfil ADR 0008. E07. \\
-R07 & Feedback en ambas direcciones de estado y 373 confirmaciones positivas en la instantánea. & Retorno registrado; correlación por operación pendiente. E07. \\
+R05 & En banco se observó encendido y apagado independientes desde KNX Virtual en A y B. & Funcional. E06 y E07. \\
+R06 & En ambas luces se observó regulación mantenida y parada al soltar. El recorrido lógico completo dura 4\,s. & Funcional para el perfil ADR 0008. E07. \\
+R07 & Retorno registrado en los dos grupos de estado KNX, con confirmaciones de enlace. & Retorno registrado; correlación por operación pendiente. E07. \\
 R08 & Intercambios normales PA3 y sesión real aceptados; corrupción, épocas, secuencias y colas cubiertas en software. & Enlace normal y software verificados. E05--E08. \\
-R09 & Recuperación DALI ensayada en P3; cierres y lease cubiertos con dobles. & Parcial. E01 y E08; falta campaña física integrada. \\
-R11 & Lecturas eléctricas puntuales, pulsos cualitativos y observación térmica; cálculos nominales separados. & Parcial. Faltan medidas bajo carga, tiempos y temperaturas trazables. \\
+R09 & Recuperación DALI ensayada en P3; cierre y vencimiento de sesión cubiertos con dobles. & Parcial. E01 y E08; falta campaña física integrada. \\
+R10 & Lecturas eléctricas puntuales, pulsos cualitativos y observación térmica; cálculos nominales separados. & Parcial. Faltan medidas bajo carga, tiempos y temperaturas trazables. \\
 \end{longtable}
 
 \section{Campaña pendiente de robustez y caracterización}

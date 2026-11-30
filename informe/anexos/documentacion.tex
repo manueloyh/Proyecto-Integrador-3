@@ -11,10 +11,11 @@ esquemáticos citada en el capítulo~\ref{cap:electronica}.\par}
 Los resultados de las comprobaciones del esquema y del PCB en KiCad
 se conservan en el registro de verificación~\cite{verificacion_inicial}.
 
-La base de código consultada es \texttt{fedcac0}, integrada en
-\texttt{main}. Las modificaciones del borrador son documentales.
-Los hashes de las imágenes efectivamente cargadas se toman de los
-ensayos y no se deducen del identificador del commit.
+La revisión \texttt{fedcac0} identifica la base técnica consultada.
+Las rutas de este anexo siguen la estructura del repositorio introducida
+en \texttt{000bf19}. El registro E07 conserva el identificador de la
+imagen efectivamente cargada. En la entrega se debe confirmar también
+la revisión del informe y del repositorio que lo acompaña.
 
 \begin{longtable}{@{}P{0.25\linewidth}P{0.68\linewidth}@{}}
 \caption{Fuentes editables y documentos de referencia.}\\
@@ -67,7 +68,7 @@ E02 & \ruta{tests/results/p3-two-drivers-verify-20261116.json}. Dos equipos en d
 E03 & \ruta{tests/results/cierre-banco-local-20261119.json} y \ruta{tests/results/local-pot-calibracion-firmware-20261119.json}. Control local y calibración del potenciómetro. \\
 E04 & \ruta{tests/results/pote-sentido-horario-aceptacion-20261126.json}. Confirmación del sentido horario de aumento de brillo en la configuración final. \\
 E05 & \ruta{tests/results/pa3-latencia-corregida-20261126.json}. Diagnóstico de la latencia, 24 intercambios normales y serie medida desde el PC. \\
-E06 & \ruta{tests/results/ready-kvt-integracion-20261126.json}. Sesión real y switching A/B; conserva una transmisión sin confirmar al cierre. \\
+E06 & \ruta{tests/results/ready-kvt-integracion-20261126.json}. Sesión real y encendido y apagado de A y B; conserva una transmisión sin confirmar al cierre. \\
 E07 & \ruta{tests/results/knx-dimming-mantenido-20261126.json}. Política de regulación mantenida, carga verificada y aceptación visual de ambas luces. \\
 E08 & \ruta{tests/results/revision-informe-firmware-20261127.json}. Regresiones Python y C, revisión documental y alcance sin nuevos ensayos físicos. \\
 \end{longtable}
@@ -105,7 +106,7 @@ py -3.13 -m venv .\Software\python\KNXBridge\.venv
   -r .\Software\python\KNXBridge\requirements.txt
 .\Software\python\KNXBridge\.venv\Scripts\python.exe -B -m unittest `
   discover -s tests/unit -q
-Push-Location .\KNXBridge
+Push-Location .\Software\python\KNXBridge
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -q
 Pop-Location
 python -B tools/test_firmware_core.py --cc clang
@@ -137,26 +138,28 @@ Se configuran D4 CH4 y CH5 como regulación con feedback de un bit.
 Los objetos 31/32/33 de CH4 se asocian a las direcciones de A, y
 41/42/43 de CH5 a las de B, en el orden ON/OFF, regulación y estado
 de la tabla~\ref{tab:mapping_integrado}. D4 tiene dirección 1.0.1.
-El paso de 16 se conserva; el comportamiento mantenido se configura
+La configuración de 16 pasos (6,25\,\% por paso) se conserva. El comportamiento mantenido se configura
 en el receptor STM32, según ADR 0008. Los actuadores virtuales que
 compartan esas direcciones deben quedar desvinculados para no
 introducir actuaciones ajenas al puente. \cite{firmware_operacion}
 
-Con el banco preparado y el puerto libre, el comando de operación
-se muestra en el capítulo~\ref{cap:pc}. Para identificar el puerto
-de la ESP32 antes de abrirlo se usa:
+Con el banco preparado y el puerto libre, ejecutar desde la raíz
+del repositorio. Sustituir COM6 por el puerto detectado en esa PC:
 
 \begingroup\small
 \begin{verbatim}
 .\Software\python\KNXBridge\.venv\Scripts\python.exe -m `
   serial.tools.list_ports -v
+.\Software\python\KNXBridge\.venv\Scripts\python.exe -B -u `
+  .\Software\python\knx_serial_bridge.py --port COM6
 \end{verbatim}
 \endgroup
 
 Las consultas de identidad y peer de
 \ruta{Software/python/esp32_bridge_probe.py} sirven para aislar el transporte.
-La guía de PA3 define qué fuentes retirar y qué enlaces conservar
-en cada etapa. Los ensayos de aplicación requieren READY, los
+Las opciones \texttt{--trace-file} y \texttt{--seconds} permiten guardar
+una traza KVT en JSONL y acotar la duración del ensayo. La guía de PA3
+define qué fuentes retirar y qué enlaces conservar en cada etapa. Los ensayos de aplicación requieren READY, los
 canales disponibles y las cargas preparadas; una respuesta USB no
 equivale a esa aceptación.
 
@@ -187,6 +190,10 @@ Este borrador conserva como trabajo de cierre los siguientes puntos:
   las medidas eléctricas; obtener corriente límite y temperaturas
   bajo condiciones controladas. La caracterización óptica requiere
   su propio método.
-\item Revisar la BOM contra lo efectivamente montado y confirmar
-  metadatos, formato y requisitos de entrega de la institución.
+\item Registrar la alimentación lógica y la posición de JP7 en la
+  configuración final, junto con la corriente seleccionada en cada driver
+  y la referencia de los módulos LED. Contrastar la BOM con las piezas
+  montadas.
+\item Confirmar metadatos, revisión del repositorio, formato y requisitos
+  de entrega de la institución.
 \end{enumerate}

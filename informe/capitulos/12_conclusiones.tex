@@ -12,38 +12,32 @@ regulación mantenida y parada al soltar en ambos canales. El retorno
 registrado y su alcance se detallan en la
 sección~\ref{sec:ensayo_integrado}. \cite{banco_dali_dos,firmware_validacion_knx}
 
-El prototipo demostró el control local y remoto en las condiciones
-del banco. La matriz de resultados deja identificadas las
-verificaciones parciales de arbitraje, retorno de estado, recuperación
-y caracterización. Las fuentes, esquemas y registros del anexo A
-permiten reproducir la configuración ensayada.
+Los ensayos sustentan la comunicación con dos drivers DALI y el
+control local y remoto descrito en los objetivos del
+capítulo~\ref{cap:introduccion}. Para el objetivo de demostrar ambos
+recorridos, la orden hacia los drivers cuenta con tramas registradas
+y aceptación visual. El retorno cuenta con telegramas de estado y
+confirmaciones de enlace. Queda por correlacionar una orden con su
+consulta DALI y el estado publicado. La
+tabla~\ref{tab:resultados_requisitos} recoge esta limitación y las
+verificaciones parciales de arbitraje, recuperación y caracterización.
 
 \section{Trabajo futuro}
-\paragraph{Implementación completa de KNX.}
-La ampliación de mayor impacto funcional sería conectar SmartHome
-Bridge directamente a una instalación KNX TP1, sin depender del PC
-para el transporte durante el funcionamiento. Es también la mejora
-más compleja, porque requiere incorporar la interfaz física, ejecutar
-la pila KNX en el equipo, configurar sus objetos de grupo desde ETS y
-validar el intercambio de órdenes y estados con dispositivos reales.
+Conectar SmartHome Bridge directamente a una instalación KNX TP1 permitiría
+operar sin depender de la PC. Es la ampliación de mayor impacto y
+complejidad. Requiere incorporar la interfaz física, ejecutar la pila KNX
+en el equipo, configurar sus objetos desde ETS y validar órdenes y
+estados con dispositivos reales.
 
-\paragraph{Integración en una sola placa.}
-Una nueva revisión podría montar el STM32 directamente en el PCB e
-incorporar un ST-LINK para programación y depuración por SWD. Si se
-conserva el enlace PC--STM32, la revisión puede sacar TX y RX a pines
-separados, con una referencia de masa común. La placa también
-podría integrar una fuente aislada de 24~V y bornes para distribuir la
-alimentación de red de 220~V CA y la tierra de protección a los equipos
-del montaje. Esto reduciría el cableado externo. La integración
-requeriría diseñar y verificar la separación entre la red y los
-circuitos de baja tensión, las protecciones y la continuidad de la
-tierra de protección.
+Una nueva revisión podría montar el STM32 y un ST-LINK en la PCB para
+programación y depuración por SWD. Si se conserva el enlace con la PC, se
+podrían separar TX y RX con masa común. Integrar una fuente aislada de
+24~V y bornes de red de 220~V CA y tierra de protección reduciría el
+cableado. Habría que verificar la separación entre la red y la baja
+tensión, las protecciones y la continuidad de tierra.
 
-\paragraph{Automatización residencial y acceso remoto.}
-Con una plataforma de mayor capacidad de procesamiento y memoria,
-SmartHome Bridge podría centralizar escenas, horarios y automatizaciones
-de la vivienda a partir de los estados y eventos de los dispositivos
-conectados. Una conexión opcional a la nube permitiría consultar
-estados y enviar órdenes a distancia mediante acceso autenticado.
-Los interruptores, el potenciómetro y las automatizaciones locales
-seguirían disponibles aunque se perdiera la conexión a Internet.
+Una plataforma con más memoria y capacidad de procesamiento podría
+ejecutar escenas, horarios y automatizaciones según los estados y eventos
+de los dispositivos. El acceso autenticado opcional a la nube permitiría
+consultar estados y enviar órdenes a distancia. Los mandos y las
+automatizaciones locales seguirían funcionando sin Internet.

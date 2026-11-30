@@ -74,13 +74,15 @@ por el actuador. Las operaciones de grupo distinguen escritura, lectura
 y respuesta~\cite{knx_group_objects}.
 
 El tipo de dato del punto, o DPT (\emph{Datapoint Type}), define cómo
-interpretar el valor. DPT~1.001 representa un mando binario con
-\texttt{0} para apagado y \texttt{1} para encendido. DPT~5.001
-representa una escala de 0 a 100\,\% codificada en un octeto, con 0 y
-255 en los extremos. El significado se obtiene de la configuración
-de la dirección de grupo y sus objetos~\cite{knx_dpt}. Estos son
-ejemplos de semántica KNX. El mapeo final del prototipo debe fijar
-los objetos, direcciones y tipos de dato efectivos de cada canal.
+interpretar el valor. DPT~1.001 representa encendido y apagado con
+\texttt{1} y \texttt{0}. DPT~3.007 usa cuatro bits para la regulación
+relativa. El bit más significativo indica el sentido y los tres
+restantes indican el paso. El valor cero en esos tres bits significa
+detener la regulación (\emph{Break}). En el mando configurado para el
+banco se observaron \texttt{0D} para subir, \texttt{05} para bajar y
+\texttt{08}/\texttt{00} para detener. La
+tabla~\ref{tab:mapping_integrado} indica los grupos que usan ambos
+tipos de dato~\cite{knx_dpt,firmware_dimming}.
 
 \subsection{Entorno KNX del prototipo}
 El prototipo usa KNXnet/IP para intercambiar telegramas con una
@@ -193,11 +195,16 @@ para la evaluación térmica, junto con la temperatura ambiente, la
 potencia y la duración del ensayo~\cite{ti_led_thermal}.
 
 \section{Alternativas y elección de la solución}
-En KNX TP1, los pulsos se superponen a la tensión continua que
-alimenta la electrónica de los nodos. En nuestro montaje, el par
-DALI se usa para la comunicación. La fuente fija el nivel de reposo
-y la interfaz conmuta entre alto y bajo para formar los bits Manchester.
-Elegimos concentrar el diseño electrónico en la fuente y la interfaz
-del bus DALI. KNX Virtual nos permitió trabajar con las órdenes y los
-estados de KNX desde el PC. Dejamos la conexión a una línea física KNX
-TP1 para una ampliación del prototipo~\cite{anteproyecto_shb}.
+Consideramos dos maneras de incorporar KNX al prototipo. Una línea
+TP1 física permite conectar mandos y actuadores reales y prescindir
+de la PC durante la operación. Para ello hacen falta una fuente de
+línea, un transceptor y una pila de comunicación que gestione el
+acceso al medio. Con KNX Virtual se pueden configurar objetos en ETS6
+y observar órdenes y estados desde la PC, que debe permanecer en
+funcionamiento para transportar los mensajes.
+
+Elegimos KNX Virtual para concentrar el diseño electrónico en la
+fuente y la interfaz del bus DALI. Esta configuración nos permitió
+validar la interpretación de las órdenes KNX y su efecto en drivers
+reales. La conexión a una instalación TP1 queda como una ampliación
+del prototipo~\cite{anteproyecto_shb,firmware_validacion_knx}.

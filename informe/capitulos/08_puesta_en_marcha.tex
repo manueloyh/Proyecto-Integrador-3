@@ -7,7 +7,10 @@ LCM-40DA con sus cargas LED, dos selectores y un potenciómetro. Ambos
 drivers comparten el bus DALI y conservan las direcciones cortas
 comisionadas: A en 0 y B en 1. La fuente externa de 24\,V alimenta el
 circuito de bus de la placa; la alimentación lógica de 5\,V corresponde
-al módulo STM32. Los drivers suministran la potencia de los LED.
+al módulo STM32. Los drivers suministran la potencia de los LED. Las compras del montaje
+registran un LED Edison de 24\,W. El banco inicial documentó un ajuste
+de 350\,mA en el driver. La referencia completa de cada LED y la
+posición de los DIP en la demostración quedan por confirmar.
 \cite{lectura_esquematicos,banco_dali_dos}
 
 En el montaje de demostración fijamos la placa, los drivers y las
@@ -26,7 +29,7 @@ su retorno separado.
 \toprule
 Interfaz & Conexión y función \\
 \midrule
-Alimentación lógica & J5 y JP7 según la guía de montaje; una sola fuente de 5\,V para el módulo. \\
+Alimentación lógica & Si se alimenta por J5, JP7 conecta sus 5\,V al módulo. En el banco previo se usó el depurador con JP7 abierto. Confirmar cuál se usó en la demostración. \\
 Fuente de bus & Entrada de 24\,V por J4, con la polaridad del esquema; salida DALI en J6. \\
 PC--ESP32 & USB mediante CP210x, 115.200\,bit/s, 8N1; COM6 en el ensayo final. \\
 ESP32--STM32 & GPIO27 a J7.2/PA3 y GND a J7.1; UART de un hilo, 38.400\,bit/s, 8N1 y drenador abierto. \\
